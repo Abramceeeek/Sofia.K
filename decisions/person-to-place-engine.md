@@ -51,7 +51,7 @@ The engine is `brain/src/brain/match.py`, reached by `GET /v1/me/matches` (now a
 
 **The ranking (`rank`)** puts what they asked for first and not suitable last, and orders everything else **by score**. The class is the label, not the order. Ordering by class put low-confidence places below poor matches, which made missing evidence count against a place.
 
-**What the planner still does differently** (shadow mode, by Abram's instruction): it bans a whole kind after one "didn't enjoy" (`dayplan.kept_out`), and it reads the cards' own closures, so it would plan the Natural History Museum on 25 December. Both are reported, not changed.
+**The planner now agrees with the engine on dislikes and closures** (m369, Abram's approval): one disliked place no longer bans its kind; similar places lose a little by the same rule (`match.similar_cut`); a whole kind only on an explicit category dislike; and the Christmas closures are structured on the cards the planner reads. The engine itself is still in shadow mode.
 
 ## Decision first
 

@@ -429,6 +429,28 @@ def similarity(a: str, b: str, know: Knowledge | None) -> float:
     return 0.5 if ka and ka == kb else 0.0
 
 
+def similar_cut(card: str, dislikes: list[tuple[str, str]], likes: list[str],
+                know: Knowledge | None) -> tuple[float, str | None, float, bool]:
+    """How much a place loses for being like one they didn't enjoy: (cut, that place's label, similarity, halved).
+
+    **One rule for the planner and the engine** (m369, Abram: "the planner and shadow matching engine apply compatible
+    preference semantics"). `dislikes` are (target, label): a card, or "swipe:N" for a swipe place with no card (its
+    kind comes from the swipe item). A similar place they loved or found fine halves it (the planner's old caveat).
+    Never a ban: a disliked place itself is kept out elsewhere (D100), and a whole kind only on an explicit request."""
+    worst, src = 0.0, None
+    for target, label in dislikes:
+        if target == card:
+            continue
+        sim = similarity(card, target, know)
+        if sim > worst:
+            worst, src = sim, label
+    if src is None:
+        return 0.0, None, 0.0, False
+    liked = max((similarity(card, t, know) for t in likes if t != card), default=0.0)
+    halved = liked >= worst
+    return DISLIKE_SIMILAR * worst * (0.5 if halved else 1.0), src, worst, halved
+
+
 def _predictive_ratio(pop: PopulationModel, t: Traveller, x: dict[str, float]) -> float | None:
     """sqrt(xᵀΣx) / sqrt(xᵀΣ₀x) on the personal features: 1 means their answers taught nothing about this place."""
     names = pop.personal_names
@@ -539,27 +561,22 @@ def match(pop: PopulationModel, t: Traveller, m: Moment, day: Day, *, amap: Aspi
         against = what + (f" ({why})." if why else ".")
         adj_note = {"adjustment": -round(DISLIKE_PLACE * f, 3), "why": "a place they didn't enjoy", "context": why}
     elif win is None or win.kind not in ("must_go", "love_place", "rated"):
-        worst, src = 0.0, None
-        for i in evidence_by_place(t):
-            if not _negative_stance(i) or i.target == m.id:
-                continue
-            sim = similarity(m.id, i.target, know)
-            if sim > worst:
-                worst, src = sim, i
-        # the planner's own caveat, kept: a similar place they loved or found fine halves it
-        liked = max((similarity(m.id, i.target, know) for i in evidence_by_place(t)
-                     if i.kind in ("love_place", "fine_place") or _positive_stance(i)), default=0.0)
-        if src is not None:
+        ev_all = evidence_by_place(t)
+        bad = [i for i in ev_all if _negative_stance(i)]
+        cut, src_label, worst, halved = similar_cut(
+            m.id, [(i.target, i.label or i.target) for i in bad],
+            [i.target for i in ev_all if i.kind in ("love_place", "fine_place") or _positive_stance(i)], know)
+        if src_label is not None:
+            src = next(i for i in bad if (i.label or i.target) == src_label)
             f, why = _context_factor(src, day)
-            if liked >= worst:
-                f *= 0.5
+            if halved:
                 why = (why + "; " if why else "") + "they enjoyed a similar place"
-            cut = DISLIKE_SIMILAR * worst * f
+            cut *= f
             score -= cut
-            adj_note = {"adjustment": -round(cut, 3), "why": f"similar to {src.label or src.target}, which they "
-                        "didn't enjoy", "similarity": round(worst, 2), "context": why}
-            if worst >= 0.5 and liked < worst:
-                against = f"You didn't enjoy {src.label or src.target}, and this is a similar kind of place."
+            adj_note = {"adjustment": -round(cut, 3), "why": f"similar to {src_label}, which they didn't enjoy",
+                        "similarity": round(worst, 2), "context": why}
+            if worst >= 0.5 and not halved:
+                against = f"You didn't enjoy {src_label}, and this is a similar kind of place."
 
     # restrictions: hard rules and current explicit exclusions; the newest instruction wins over older exclusions
     restr = restrictions_for(m, t, day, know=know, checked=checked)

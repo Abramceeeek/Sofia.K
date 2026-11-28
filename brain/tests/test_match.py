@@ -119,7 +119,9 @@ def test_every_reason_has_evidence_on_both_sides_and_none_on_a_partial_tag(real)
 def test_one_place_ranks_differently_for_different_people(real):
     """Abram's demonstration: Borough Market for a food lover and for a quiet traveller who avoids crowds."""
     food = _person(real, {3: "loved", 14: "loved"}, profile={"fields": ["food"]})
-    quiet = _person(real, {7: "didnt_enjoy", 6: "loved", 16: "loved"}, profile={"why_travel": ["peaceful"]})
+    # m369: the quiet traveller didn't enjoy Big Ben (not Camden Market, a market like Borough: see the end), so this
+    # test is about crowds alone
+    quiet = _person(real, {1: "didnt_enjoy", 6: "loved", 16: "loved"}, profile={"why_travel": ["peaceful"]})
     ob = real.get("/v1/onboarding", headers=quiet).json()
     pick = [{"task": t["task"], "choice": "A" if "mostly quiet" in t["A"] else "B"} for t in ob["conjoint_tasks"]]
     assert real.post("/v1/me/conjoint", headers=quiet, json={"items": pick}).status_code == 204
@@ -137,6 +139,12 @@ def test_one_place_ranks_differently_for_different_people(real):
     assert aft["against"] == "You picked quieter days, and this place is busy on Saturday afternoons."
     morning = _one(_matches(real, quiet, date="2026-12-05", window="saturday_morning"), "m_borough_market_graze")
     assert morning["class"] != "poor_match" or not morning["against"].endswith("on Saturday afternoons.")
+    # m369: a market they didn't enjoy (Camden, a swipe place with no card) makes Borough Market a similar place: a
+    # small negative, said, never a ban
+    camden = _person(real, {7: "didnt_enjoy", 6: "loved"})
+    bm = _one(_matches(real, camden), "m_borough_market_graze")
+    assert bm["class"] != "not_suitable" and bm["restrictions"] == []
+    assert bm["against"] == "You didn't enjoy Camden Market, and this is a similar kind of place."
 
 
 def test_asking_for_matches_changes_no_plan(real):

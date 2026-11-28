@@ -46,7 +46,9 @@ and for the whole party against the budget, the original G2, and the extra place
   G3b (m353, Abram, 25 Nov: "Loved places should be protected across the entire trip… Test that favourite places are
       considered across the complete trip") each place they loved that has a ready card, open on one of the trip's
       days, is in the trip at least once, when the trip has at least as many days as such places
-  G4  no stop of a kind the person didn't enjoy (unless they loved or were fine with a place of that kind)
+  G4  no stop at a place the person didn't enjoy, and none of a kind they said isn't for them (m369, Abram, 28 Nov:
+      "One disliked museum must not automatically exclude every museum"). Until m369 it was "no stop of a kind the
+      person didn't enjoy"; that old rule is still counted, as "G4 old kind rule", and no longer blocks
   G5  card rules hold: no stop below its minimum age for a party with children; a booking the card needs is said
   G6  every "Why" and best-time line is true of the stop: no internal wording, no best time the visit misses
   G7  the stated pace holds: someone who asked for a gentle day gets no strenuous stop (m329, Abram: "never make a
@@ -140,10 +142,12 @@ def kinds_of(reaction: set[str], swipes: dict) -> set[str]:
 
 def check(p: dict, trip: dict, chance: dict | None = None) -> dict[str, list[str]]:
     t, sw = p["trip"], p["swipes"]
-    fails = {g: [] for g in (*GATES, "G2orig")}
+    fails = {g: [] for g in (*GATES, "G2orig", "G4old")}
     loved_cards = {c for i, r in sw.items() if r == "loved" for c in ITEMS[i].get("cards") or []}
     loved_kinds = kinds_of({"loved"}, sw)
-    bad_kinds = kinds_of({"didnt_enjoy"}, sw) - kinds_of({"loved", "fine"}, sw)
+    bad_kinds = kinds_of({"didnt_enjoy"}, sw) - kinds_of({"loved", "fine"}, sw)   # the old G4 (kept as a measure)
+    disliked_cards = {c for i, r in sw.items() if r == "didnt_enjoy" for c in ITEMS[i].get("cards") or []}
+    said_kinds = set(p.get("not_for_me_kinds") or [])   # m369: a kind they said isn't for them (none of the six do)
     reflected = False
     stated = []
     q = {"_band": p["profile"].get("budget_band"), "waits": [], "starts": [], "unused": {}, "extras": [], "ends": [], "travel": {}, "time": {}, "meals": [], "fit": [], "pins": {}, "stops": set(),
@@ -195,8 +199,10 @@ def check(p: dict, trip: dict, chance: dict | None = None) -> dict[str, list[str
             q["stops"].add(mid)
             if mid in loved_cards or KIND.get(mid) in loved_kinds:
                 reflected = True
+            if mid in disliked_cards or KIND.get(mid) in said_kinds:
+                fails["G4"].append(f"{d['date']} {st['title'][:40]} ({'a place they didn' + chr(39) + 't enjoy' if mid in disliked_cards else KIND.get(mid)})")
             if KIND.get(mid) in bad_kinds:
-                fails["G4"].append(f"{d['date']} {st['title'][:40]} ({KIND.get(mid)})")
+                fails["G4old"].append(f"{d['date']} {st['title'][:40]} ({KIND.get(mid)}, like a place they didn't enjoy)")
             card = CARDS.get(mid, {})
             stay = depart - arrive
             if travel > 30 and travel > stay and mid not in loved_cards \
@@ -641,6 +647,8 @@ def one_run() -> dict:
             f.pop("_free")
             qual.append((p, f.pop("_q")))
             g2 = f.pop("G2orig")
+            g4old = f.pop("G4old")
+            orig["g4old"] = orig.get("g4old", 0) + len(g4old)
             orig["all"] += len(g2)
             orig["six"] += 0 if p.get("variant") else len(g2)
             rows.append(f"| {p['key']} | {p['trip'].get('day_feel') or 'balanced'} | " +
@@ -650,6 +658,7 @@ def one_run() -> dict:
                 total[g] += len(items)
                 detail += [f"- **{p['key']} {g}:** {x}" for x in items]
             detail += [f"- {p['key']} G2 (original, not a blocker): {x}" for x in g2]
+            detail += [f"- {p['key']} G4 old kind rule (not a blocker since m369): {x}" for x in g4old]
     unused = sum(m for _, q in qual for m in q["unused"].values())
     waits = [w[0] for _, q in qual for w in q["waits"]]
     over = sum(1 for p, q in qual for m in q["travel"].values()
@@ -684,7 +693,7 @@ def main(runs: int = RUNS) -> int:
            "run.", "",
            "G1 gap ≤ 20 min · **G2a** the places asked for (meals apart), no more than the day feel adds · **G2b** the "
            "day matches Relaxed, Balanced or Full · **G2c** time left at the end is said on the plan · G3 a loved place "
-           "reflected · G4 no disliked kind · G5 age and booking rules · G6 every Why and best-time line true · "
+           "reflected · G4 no place they didn't enjoy, and no kind they said isn't for them · G5 age and booking rules · G6 every Why and best-time line true · "
            "G7 a gentle pace kept · G8 no journey longer than its visit · **G9** open for the whole visit that date · "
            "**G10** a sunset stop at sunset · **G11** travel within 20 min of the pace's budget · **G12** no serious route "
            "defect (a walkable link by Tube, back over a ride's course, a return after going far away) · **G13** no false "
@@ -692,13 +701,15 @@ def main(runs: int = RUNS) -> int:
            "two substantial meals at least three hours apart (a tasting or a snack never counts)", "",
            "All of these block a release (m350). The measures further down are for a person to review.", "",
            "**G2 (original)** (no day ending more than 45 min early) is reported for comparison with the earlier "
-           "reports, as Abram asked, and no longer blocks (m346).", "",
+           "reports, as Abram asked, and no longer blocks (m346). **G4 old kind rule** (no stop of a kind the person "
+           "didn't enjoy one place of) is counted the same way and no longer blocks (m369): Abram's rule is that one "
+           "disliked place never bans its kind.", "",
            "| Traveller | Day feel | " + " | ".join(GATES) + " | G2 original |",
            "|---|---|" + "---|" * len(GATES) + "---|",
            *first["rows"], "",
            "Failures in total (run 1): " + ", ".join(f"{g} {n}" for g, n in first["total"].items()) +
            f"; G2 original {first['orig']['six']} for the six travellers ({first['orig']['all']} with the two "
-           "combinations)", "",
+           f"combinations); G4 old kind rule {first['orig'].get('g4old', 0)} (not a blocker since m369)", "",
            *rep, "",
            *quality(first["qual"]),
            "**The test measures a good trip; it doesn't define one.** Never make a traveller's day worse to turn a "

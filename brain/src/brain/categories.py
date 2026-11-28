@@ -29,6 +29,7 @@ class Category:
     phrase: str          # inside a sentence: "You love big museums, …"
     example: str | None  # a ready London card whose photo the app shows (always set in the served file, tested)
     moment: Moment       # the tags, as a pseudo-place
+    kinds: tuple[str, ...] = ()   # m369: the catalogue kinds it stands for, for an explicit "Not for me"
 
 
 @dataclass(frozen=True)
@@ -53,7 +54,7 @@ def category_from(key: str, it: dict) -> Category:
     m = Moment.model_validate({"id": f"cat_{key}", "title": it["title"], "place": {"name": it["title"]},
                                "features": {"place": it["place"], "moment": it["moment"]},
                                "cost_gbp": None, "source": "category-card"})
-    return Category(key, it["title"], it["line"], it["phrase"], it.get("example"), m)
+    return Category(key, it["title"], it["line"], it["phrase"], it.get("example"), m, tuple(it.get("kinds") or ()))
 
 
 def category_observation(pop: PopulationModel, cat: Category, reaction: str, want: str | None) -> Observation | None:

@@ -602,6 +602,24 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(404, "no such moment")
         return card(Moment.model_validate(row.record))
 
+    def place_knowledge(day_iso: str | None = None) -> match_engine.Knowledge:
+        """m369: the place records and kinds both the planner and the engine judge similarity with. A swipe place
+        with no card counts by its own kind ("swipe:N")."""
+        if getattr(app.state, "place_records", None) is None:   # m366: the place records (brain/data/places)
+            app.state.place_records = load_places(settings.data_dir / "places")
+        kinds = {**app.state.card_kinds,
+                 **{f"swipe:{i}": t[0] for i, t in app.state.swipe_types.items() if t}}
+        return match_engine.Knowledge.build(app.state.place_records, kinds, day_iso or date.today().isoformat())
+
+    def explicit_kinds(user: db.User) -> list[str]:
+        """m369: kinds the person said aren't for them: a visitor's "Not for me" on a kinds-of-places card, or "no"
+        to trying a kind they've never tried. The only category-level dislike ODYS has; it keeps the whole kind out."""
+        fixed = corrected(user)
+        cats = app.state.categories.items if app.state.categories else {}
+        return sorted({k for a in user.categories if f"kind:{a.key}" not in fixed and a.key in cats
+                       and (a.reaction == "didnt_enjoy" or (a.reaction == "never_tried" and a.want == "no"))
+                       for k in cats[a.key].kinds})
+
     def personal_day(s: Session, user: db.User, p: PopulationModel, brief: dayplan.Brief, ready: list[Moment], *,
                      must_do: str | None = None, familiar: bool = True, keep: list[str] = (), exclude: list[str] = (),
                      blind: bool = False, end_window: tuple[int, int] | None = None,
@@ -621,7 +639,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         disliked = [cards_at[sw.item] for sw in swipes if sw.reaction == "didnt_enjoy" and sw.item in cards_at]
         disliked += dayplan.kept_out(ready, [(sw.item, sw.reaction) for sw in swipes], app.state.swipe_types,
                                      app.state.card_kinds, (user.profile or {}).get("company"),
-                                     (user.profile or {}).get("activity"), children)   # m358: the trip's children
+                                     (user.profile or {}).get("activity"), children,   # m358: the trip's children
+                                     explicit_kinds=explicit_kinds(user))
+        # m369: a place like one they didn't enjoy loses a little; the whole kind is never banned for one place
+        penalty = dayplan.similar_penalties(ready, [(sw.item, sw.reaction) for sw in swipes], cards_at,
+                                            place_knowledge(brief.date))
         post = post or posterior(user, p)
 
         def run(keep: set[str], exclude: set[str]):
@@ -629,7 +651,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 p, post, ready, brief, travel, must_do=must_do, amap=app.state.amap,
                 fields=person_fields(user), end_window=end_window, loved=loved, disliked=disliked, familiar=familiar,
                 keep=keep, exclude=exclude,
-                popularity=app.state.popularity.shares if app.state.popularity else None)
+                popularity=app.state.popularity.shares if app.state.popularity else None, penalty=penalty)
 
         failed = lambda pl: pl.status != "ok" or not pl.stops
 
@@ -791,7 +813,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         out = {}
         for why, ids in dayplan.kept_out(ready, [(sw.item, sw.reaction) for sw in swipes], app.state.swipe_types,
                                          app.state.card_kinds, prof.get("company"), prof.get("activity"),
-                                         children or None):
+                                         children or None):   # explicit kinds: as instructions, below
             for cid in ids:
                 out.setdefault(cid, why)
         loved_tags = tuple((items[sw.item].place.name if sw.item not in cards_at else cards_at[sw.item][0],
@@ -805,9 +827,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         def at(v):
             return v if v.tzinfo else v.replace(tzinfo=timezone.utc)
         word = {"loved": "love_place", "fine": "fine_place", "didnt_enjoy": "dislike_place"}
+        # m369: a swipe place with no card still counts, by its kind ("swipe:N"), as it does for the planner
         ins = [I(word[sw.reaction], cid, at(sw.created_at), "swipe", cards_at[sw.item][0])
                for sw in swipes if sw.reaction in word and sw.item in cards_at
-               for cid in cards_at[sw.item][1]]
+               for cid in (cards_at[sw.item][1] or [f"swipe:{sw.item}"])]
+        # m369: a visitor's "Not for me" on a kinds-of-places card is a category dislike: respected until changed,
+        # and, like any request, overtaken by a newer one (a must-go for one museum)
+        cats = app.state.categories.items if app.state.categories else {}
+        ins += [I("dislike_kind", k, at(a.created_at), "settings", k.replace("_", " "))
+                for a in user.categories if f"kind:{a.key}" not in fixed and a.key in cats
+                and (a.reaction == "didnt_enjoy" or (a.reaction == "never_tried" and a.want == "no"))
+                for k in cats[a.key].kinds]
         ins += [I("rated", r.moment_id, at(r.created_at), "rating", r.moment_id, r.rating,
                   (("window", "weekend" if at(r.created_at).weekday() >= 5 else "weekday"),))
                 for r in user.ratings]
@@ -847,10 +877,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                              rain_prob=rain_prob, window=window)
         if getattr(app.state, "checked_cards", None) is None:
             app.state.checked_cards = load_checked("london", settings.data_dir).get("cards", {})
-        if getattr(app.state, "place_records", None) is None:   # m366: the place records (brain/data/places)
-            app.state.place_records = load_places(settings.data_dir / "places")
-        know = match_engine.Knowledge.build(app.state.place_records, app.state.card_kinds,
-                                            (day or date.today()).isoformat())
+        know = place_knowledge((day or date.today()).isoformat())   # m369: the planner's own
         out = match_engine.rank([match_engine.match(p, t, m, d, amap=app.state.amap, know=know,
                                                     checked=app.state.checked_cards.get(m.id)) for m in ready])
         counts = {c: sum(r.cls == c for r in out) for c in match_engine.CLASSES}
@@ -1401,10 +1428,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         cards_at = app.state.swipe_cards
         disliked = {cid for sw in user.swipes if f"place:{sw.item}" not in fixed and sw.reaction == "didnt_enjoy"
                     and sw.item in cards_at for cid in cards_at[sw.item][1]}
-        disliked |= {cid for _, ids in dayplan.kept_out(   # m326: kinds they didn't enjoy, and age rules
+        disliked |= {cid for _, ids in dayplan.kept_out(   # m326 age rules; m369: kinds only when said of the kind
             ready, [(sw.item, sw.reaction) for sw in user.swipes if f"place:{sw.item}" not in fixed],
             app.state.swipe_types, app.state.card_kinds, (user.profile or {}).get("company"),
-            (user.profile or {}).get("activity")) for cid in ids}
+            (user.profile or {}).get("activity"), explicit_kinds=explicit_kinds(user)) for cid in ids}
         fields = person_fields(user)
         asp = {m.id: (app.state.amap.match(m, fields) if app.state.amap else 0.0) for m in ready}
         per_day = max(1, min(body.stops_per_day, span // tripdays.MIN_PER_STOP))

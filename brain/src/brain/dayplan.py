@@ -361,7 +361,8 @@ def rides() -> frozenset[str]:
 
 def kept_out(ready: list[Moment], swipes: list[tuple[int, str]], swipe_types: Mapping[int, list[str]],
              card_kinds: Mapping[str, str], company: str | None,
-             activity: str | None = None, children: Sequence[int] | None = None) -> list[tuple[str, list[str]]]:
+             activity: str | None = None, children: Sequence[int] | None = None,
+             explicit_kinds: Sequence[str] = ()) -> list[tuple[str, list[str]]]:
     """m326 (the London gate, G4 and G5; Abram's acceptance tests, 24 Nov): cards never planned for this person, as
     extra "didn't enjoy" entries (D100 keeps those out of every plan):
     - **a kind they didn't enjoy:** every card of a kind (a rooftop garden, a tower, a market) where they said they
@@ -375,12 +376,15 @@ def kept_out(ready: list[Moment], swipes: list[tuple[int, str]], swipe_types: Ma
 
     m358: a trip's own children (`children`, their ages, from "Who's going") count too, whatever the profile says: an
     age rule keeps a card out when any child is under it, and a place only for children with their adults is allowed."""
-    bad = {t for i, r in swipes if r == "didnt_enjoy" for t in swipe_types.get(i, [])}
-    bad -= {t for i, r in swipes if r in ("loved", "fine") for t in swipe_types.get(i, [])}
+    # m369 (Abram, 28 Nov: "One disliked museum must not automatically exclude every museum"): a place they didn't
+    # enjoy keeps out that place's own cards (D100, in the callers), and similar places lose a little
+    # (`similar_penalties`); a whole kind is kept out only when they said so of the kind itself (`explicit_kinds`:
+    # a visitor's "Not for me" on a kinds-of-places card). `swipes` and `swipe_types` stay for the callers.
     out = []
-    kinds = [m.id for m in ready if card_kinds.get(m.id) in bad]
+    said = set(explicit_kinds)
+    kinds = [m.id for m in ready if card_kinds.get(m.id) in said]
     if kinds:
-        out.append(("kinds they didn't enjoy: " + ", ".join(sorted(bad)), kinds))
+        out.append(("kinds you said aren't for you: " + ", ".join(sorted(said)), kinds))
     if children:
         aged = [m.id for m in ready if (m.rules or {}).get("min_age") and min(children) < m.rules["min_age"]]
         if aged:
@@ -402,6 +406,27 @@ def kept_out(ready: list[Moment], swipes: list[tuple[int, str]], swipe_types: Ma
         hard = [m.id for m in ready if (m.features.place.get("active") or 0) >= 2]
         if hard:
             out.append(("a gentle pace", hard))
+    return out
+
+
+def similar_penalties(ready: list[Moment], swipes: list[tuple[int, str]], swipe_cards: Mapping[int, tuple[str, list[str]]],
+                      know) -> dict[str, float]:
+    """m369: each card's loss for being like a place they didn't enjoy, by the same rule as the engine
+    (`match.similar_cut`). A swipe place with no card counts by its kind ("swipe:N" in `know.kinds`)."""
+    from .match import similar_cut
+
+    def targets(item: int) -> list[str]:
+        return list(swipe_cards[item][1]) or [f"swipe:{item}"]
+    dislikes = [(t, swipe_cards[i][0]) for i, r in swipes if r == "didnt_enjoy" and i in swipe_cards
+                for t in targets(i)]
+    if not dislikes:
+        return {}
+    likes = [t for i, r in swipes if r in ("loved", "fine") and i in swipe_cards for t in targets(i)]
+    out = {}
+    for m in ready:
+        cut, *_ = similar_cut(m.id, dislikes, likes, know)
+        if cut:
+            out[m.id] = cut
     return out
 
 
@@ -734,18 +759,20 @@ def personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mome
                   loved: list[tuple[str, list[str]]] = (), disliked: list[tuple[str, list[str]]] = (),
                   familiar: bool = False, keep: set[str] | frozenset[str] = frozenset(),
                   exclude: set[str] | frozenset[str] = frozenset(), popularity: Mapping[str, float] | None = None,
-                  cap: float = NUDGE_CAP) -> tuple[DayPlan, list[dict], list[dict], PlanNotes]:
+                  cap: float = NUDGE_CAP, penalty: Mapping[str, float] | None = None,
+                  ) -> tuple[DayPlan, list[dict], list[dict], PlanNotes]:
     """The personalised plan (see `_personal_plan`). D113: with `popularity` (card → reference share of plans), a
     second plan is made with each card's utility lowered by NUDGE_GAMMA × its share, and it is kept only if, by the
     person's own estimated weights, it loses at most `cap` against the usual plan and is no less feasible."""
     args = (pop, post, moments, brief, travel, must_do, amap, fields, end_window, loved, disliked, familiar,
             keep, exclude)
-    usual = _personal_plan(*args)
+    usual = _personal_plan(*args, penalty=penalty)
     if not popularity:
         return usual
     # the second solve only looks for near-ties, so it gets half the time (at least 0.3 s): a plan request stays quick
     quick = replace(brief, time_limit_s=max(0.3, brief.time_limit_s / 2))
-    nudged = _personal_plan(*args[:3], quick, *args[4:], offset={k: NUDGE_GAMMA * v for k, v in popularity.items()})
+    nudged = _personal_plan(*args[:3], quick, *args[4:], offset={k: NUDGE_GAMMA * v for k, v in popularity.items()},
+                            penalty=penalty)
     plan0, notes0 = usual[0], usual[3]
     plan1, notes1 = nudged[0], nudged[3]
     feasible = bool(plan1.stops) and (plan1.status == "ok" or plan0.status != "ok")
@@ -761,6 +788,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                    end_window: tuple[int, int] | None, loved: list[tuple[str, list[str]]],
                    disliked: list[tuple[str, list[str]]], familiar: bool, keep: set[str] | frozenset[str],
                    exclude: set[str] | frozenset[str], offset: Mapping[str, float] | None = None,
+                   penalty: Mapping[str, float] | None = None,
                    ) -> tuple[DayPlan, list[dict], list[dict], PlanNotes]:
     """The personalised plan. `end_window` (earliest, latest end in minutes) keeps it ending within
     30 min of the generic plan (D97); if that can't be met, it plans without it and says so in `status`.
@@ -787,7 +815,8 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     disliked_ids = {cid for _, ids in disliked for cid in ids} - {must_do}
     loved_ids = {cid for _, ids in loved for cid in ids} - disliked_ids
     floor = pop.cutpoints["rating"][1]
-    u_hat = {m.id: float(pop.vector(moment_features(m, cond, aspiration_match=asp[m.id])) @ b)
+    pen = penalty or {}   # m369: a place like one they didn't enjoy loses a little (`similar_penalties`), never banned
+    u_hat = {m.id: float(pop.vector(moment_features(m, cond, aspiration_match=asp[m.id])) @ b) - pen.get(m.id, 0.0)
              for m in usable if m.id not in disliked_ids}
     off = offset or {}
     # a card the nudge pushes below the floor drops out; if the day can't then be filled, the usual plan is kept
