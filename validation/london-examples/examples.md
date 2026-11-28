@@ -1,6 +1,6 @@
 # ODYS: example London trips
 
-Made by `scripts/london_examples.py` on 28 Nov 2026, from Brain commit 3ab2b73 (no app build: the planner is called directly).
+Made by `scripts/london_examples.py` on 28 Nov 2026, from Brain commit bc02052 (no app build: the planner is called directly).
 
 **Synthetic people.** Each person is invented. Their onboarding answers are listed, and the plans are exactly what ODYS's planner returns for them, in the words the app shows. Nothing was edited by hand. These are for judging the product, not evidence about real travellers.
 
@@ -15,34 +15,14 @@ Trips start on Friday 4 December 2026. No weather forecast is used here, and no 
 - Trip: 2 day(s), 11:00–20:00, 3 places a day, days to feel full
 - "So far, I've learned": You want to feel excited on a day out. You want to feel curious on a day out. You loved Borough Market: food with a bit of atmosphere. You loved Brick Lane for food: local food with a bit of history. You loved Camden Market: busy markets and street food. British Museum wasn't for you.
 
-### A curious day: Wahaca, the Southbank and King's Cross (2026-12-04)
-*A curious day: good food, the river, a famous sight, a reveal, some history, then somewhere new*
-> Start: Charing Cross at 11:00 · 6 stops, including lunch
-> Costs: about £32 for food and entry, plus about £6 transport
-> In the app: £38.00 per person, entry, food and fares; finishes at 19:38
+### A curious day: Borough Market, Padella and King's Cross (2026-12-04)
+*A curious day: a famous sight, good food, some history, something hands-on, then somewhere new*
+> Start: Charing Cross at 11:00 · 5 stops, including lunch
+> Costs: about £30 for food and entry, plus about £8.90 transport
+> In the app: £38.90 per person, entry, food and fares; finishes at 19:15
 
-**12:00–13:02 · Mexican street food at Wahaca, in shipping containers on the Southbank** · _Lively_
-- A gentle start: your first stop is at 12:00, so the time before it is yours.
-- Getting there: about 13 min on foot from Charing Cross.
-- Walk to the Queen Elizabeth Hall terrace on the Southbank.
-- You eat Mexican street food in a colourful, many-levelled restaurant built from recycled shipping containers above the river walk.
-- Food: about £17
-- Why: You loved Borough Market, and this has good food too.
-- Why: It fits your interest in food.
-- Why: From your answers, it has what you like: food, your interest in food.
-- Why: 13 min on foot from Charing Cross.
-
-**13:10–13:58 · A rest in the Royal Festival Hall's free foyers by the river** · _Resting_
-- Getting there: about 3 min on foot from Wahaca Southbank.
-- Walk to the Southbank Centre by the river and go into the Royal Festival Hall.
-- You find a seat in the big, open foyers, free to anyone, and rest with a coffee or a book while the river path bustles outside.
-- Cost: free
-- Why: We don't know much about you yet: this one suits most people and fits your route.
-- Why: 3 min on foot from Wahaca Southbank.
-- Why: Free to visit.
-
-**14:21–15:41 · Graze your way round Borough Market** · _Lively_
-- Getting there: about 23 min. Walk to Waterloo or Embankment station, then take the Tube or bus to London Bridge station.
+**11:26–12:46 · Graze your way round Borough Market** · _Lively_
+- Getting there: about 26 min by Tube or bus from Charing Cross to London Bridge station.
 - Walk into the market; it sits right beside the station.
 - You taste your way round the stalls, pick a few things, and eat standing up among the traders.
 - Allow about 10 min to queue.
@@ -53,105 +33,113 @@ Trips start on Friday 4 December 2026. No weather forecast is used here, and no 
 - Why: From your answers, it has what you like: food, your interest in food.
 - Why: Good to know: it can be busy.
 
-**15:59–16:44 · The Garden at 120: a rooftop garden among the City towers** · _Big views_
-- Getting there: about 18 min on foot from Borough Market.
-- Go into Hogarth Court from Fenchurch Street or Fenchurch Avenue, pass an airport-style security check, and take the lift to floor 15.
-- You step out 15 floors up into a planted roof garden around a water feature, with the City's towers all around and views to the Thames and Tower Bridge.
-- Best: At dusk, when the towers light up
+**12:48–14:13 · Fresh pasta at Padella, by Borough Market** · _Lively_
+- Walk to the corner of Borough Market on Southwark Street.
+- You join the virtual queue, then sit down to a plate of fresh pasta made in the open kitchen.
+- Allow about 20 min to queue.
+- Food: about £15
+- Book ahead: Join the virtual queue on padella.co: no table bookings (groups of up to six)
+- Why: You loved Camden Market, and this has good food too.
+- Why: It fits your interest in food.
+- Why: From your answers, it has what you like: food, your interest in food.
+- Why: 2 min on foot from Borough Market.
+- Why: Good to know: it can be busy.
+
+**14:48–16:03 · The Hunterian: the art and science of surgery** · _Curious_
+- Getting there: about 25 min. Walk to London Bridge station, then take the Tube or bus to Holborn station.
+- Walk across Lincoln's Inn Fields to the Royal College of Surgeons.
+- You see the art and science of surgery from ancient times to today, around John Hunter's collection of specimens.
 - Cost: free
+- Book ahead: Booking a free ticket ahead is recommended, to avoid queues at busy times
 - Why: You go out to feel curious, and this has somewhere local and new.
 - Why: From your answers, it has what you like: local, new-to-you places.
-- Why: You're there at its best time, 15:29–16:29.
 - Why: Free to visit.
 
-**17:15–18:00 · Quiet treasures in the British Library** · _Quiet_
-- Getting there: about 31 min. Walk to Bank, Monument or Fenchurch Street station, then take the Tube or bus to King's Cross St Pancras station.
-- Walk along Euston Road to the British Library's piazza and go in at the main entrance.
-- You walk slowly round the free Treasures Gallery, among some of the most inspiring items in the Library's collection, in a calm room away from the traffic of Euston Road.
+**16:26–17:29 · An unhurried hour in the Wellcome Collection's Reading Room** · _Quiet_
+- Getting there: about 23 min. Walk to Holborn station, then take the Tube or bus to Euston or Euston Square station.
+- Walk along Euston Road to number 183, go in and take the stairs or the lift to level 2.
+- You climb to the Reading Room on level 2, part library and part museum, and settle into a comfortable seat among books, artworks and objects, for as long as you like.
 - Cost: free
-- Why: Another that suits most people and fits your route.
+- Why: We don't know much about you yet: this one suits most people and fits your route.
 - Why: Free to visit.
-- Why: The trade-off: 31 min by Tube or bus from The Garden at 120.
 
-**18:15–19:38 · Canal steps and Coal Drops Yard at King's Cross** · _Wandering_
-- Getting there: about 13 min on foot from British Library.
+**17:52–19:15 · Canal steps and Coal Drops Yard at King's Cross** · _Wandering_
+- Getting there: about 23 min on foot from Wellcome Collection.
 - Walk north from the station up King's Boulevard to Granary Square.
 - You sit on the wide steps down to Regent's Canal, walk through the fountains in Granary Square, and wander under the curved roofs of Coal Drops Yard, among the new tech offices.
 - Best: Dusk, when Coal Drops Yard is lit
 - Cost: free
-- Dinner isn't in the plan: with about £22 for it, today would go over your £40 budget.
+- Dinner isn't in the plan: with about £9 for it, today would go over your £40 budget.
 - Why: You loved Borough Market, and this has somewhere local and new too.
 - Why: From your answers, it has what you like: local, new-to-you places.
 - Why: You're there at its best time, 15:39–19:14.
-- Why: 13 min on foot from British Library.
+- Why: Free to visit.
 
 
-### A curious day: Flat Iron, Dr Johnson's House and a Brick Lane bagel (2026-12-05)
-*A curious day: good food, some history, a place to share, a photo spot, a reveal, then one big discovery*
+### A curious day: Burlington Arcade, Wahaca and a Brick Lane bagel (2026-12-05)
+*A curious day: a photo spot, some history, good food, the river, somewhere new, then one place to share*
 > Start: Charing Cross at 11:00 · 6 stops, including lunch
-> Costs: about £37 for food and entry, plus about £3 transport
-> In the app: £40.00 per person, entry, food and fares; finishes at 18:55
-> Free time: The rest of the day is yours from 18:55, about 1 hr 5 min until 20:00. It's kept free rather than filled with a place that suits you less.
+> Costs: about £24.50 for food and entry, plus about £3 transport
+> In the app: £27.50 per person, entry, food and fares; finishes at 18:05
+> Free time: The rest of the day is yours from 18:05, about 1 hr 55 min until 20:00. It's kept free rather than filled with a place that suits you less.
 
-**11:30–12:35 · A steak and dripping chips at Flat Iron, Covent Garden** · _Lively_
-- A gentle start: your first stop is at 11:30, so the time before it is yours.
-- Getting there: about 7 min on foot from Charing Cross.
-- Walk to Henrietta Street, off the Covent Garden piazza.
-- You sit down to a flat iron steak, sliced at the table, with a side of beef dripping chips.
-- Food: about £19.50
-- Book ahead: Tables can be booked on flatironsteak.co.uk
-- Why: You loved Borough Market, and this has good food too.
-- Why: It fits your interest in food.
-- Why: From your answers, it has what you like: food, your interest in food.
-- Why: 7 min on foot from Charing Cross.
-
-**13:02–14:07 · Through the courts off Fleet Street to Dr Johnson's House** · _Curious_
-- Getting there: about 22 min on foot from Flat Iron.
-- Turn off Fleet Street into the narrow courts that open into Gough Square.
-- You leave the traffic of Fleet Street through narrow courts into a quiet square, then climb the townhouse where Samuel Johnson made his Dictionary, up to the garret.
-- Ticket: £10
-- Why: You loved Brick Lane for food, and this has somewhere local and new too.
-- Why: From your answers, it has what you like: local, new-to-you places.
-
-**14:26–15:39 · A wander through Covent Garden and Soho** · _Wandering_
-- Getting there: about 19 min on foot from Dr Johnson's House.
-- No set route: wander from the Piazza towards Soho.
-- An unplanned wander through Covent Garden's streets into Soho.
-- Cost: free
-- If it rains: Centuries of British faces at the National Portrait Gallery, about 10 min away on foot. Free.
-- Why: We don't know much about you yet: this one suits most people and fits your route.
-- Why: Free to visit.
-- Why: Good to know: it can be busy.
-
-**15:49–16:44 · Liberty's wooden galleries, built from two old warships** · _Browsing_
-- Getting there: about 10 min on foot from Soho Square.
-- Walk down Regent Street, turn left into Great Marlborough Street and go in through the timbered front.
-- You climb through wooden galleries around three open atriums, in a 1924 Tudor-style shop built from the timbers of two old warships; their decks are now the floors.
-- Cost: free
-- Why: Another that suits most people and fits your route.
-- Why: 10 min on foot from Soho Square.
-- Why: Free to visit.
-
-**16:54–17:25 · Burlington Arcade: a covered shopping street from 1819** · _Browsing_
-- Getting there: about 10 min on foot from Liberty.
+**11:18–11:47 · Burlington Arcade: a covered shopping street from 1819** · _Browsing_
+- Getting there: about 18 min on foot from Charing Cross.
 - Walk along Piccadilly and turn in at the arcade's entrance, beside the Royal Academy.
 - You walk the length of a covered arcade from 1819, between Piccadilly and Bond Street, past small shops for watches, jewellery, shoes and perfume.
 - Cost: free
-- Why: One more that most people enjoy, close to your route.
-- Why: 10 min on foot from Liberty.
+- Why: We don't know much about you yet: this one suits most people and fits your route.
 - Why: Free to visit.
 
-**18:05–18:55 · Beigel Bake: a salt beef bagel on Brick Lane** · _Lively_
-- Getting there: about 37 min. Walk to Green Park or Piccadilly Circus station, then take the Tube or bus to Liverpool Street or Aldgate East station.
+**12:02–13:09 · Centuries of British faces at the National Portrait Gallery** · _Curious_
+- Getting there: about 15 min on foot from Burlington Arcade.
+- Walk to St Martin's Place, beside the National Gallery, and go in.
+- You walk past the portraits of kings and queens, writers, scientists and people in today's news, and put faces to names you know.
+- Cost: free
+- Why: Another that suits most people and fits your route.
+- Why: 15 min on foot from Burlington Arcade.
+- Why: Free to visit.
+
+**13:26–14:28 · Mexican street food at Wahaca, in shipping containers on the Southbank** · _Lively_
+- Getting there: about 17 min on foot from National Portrait Gallery.
+- Walk to the Queen Elizabeth Hall terrace on the Southbank.
+- You eat Mexican street food in a colourful, many-levelled restaurant built from recycled shipping containers above the river walk.
+- Food: about £17
+- Why: You loved Borough Market, and this has good food too.
+- Why: It fits your interest in food.
+- Why: From your answers, it has what you like: food, your interest in food.
+
+**14:36–15:24 · A rest in the Royal Festival Hall's free foyers by the river** · _Resting_
+- Getting there: about 3 min on foot from Wahaca Southbank.
+- Walk to the Southbank Centre by the river and go into the Royal Festival Hall.
+- You find a seat in the big, open foyers, free to anyone, and rest with a coffee or a book while the river path bustles outside.
+- Cost: free
+- Why: One more that most people enjoy, close to your route.
+- Why: 3 min on foot from Wahaca Southbank.
+- Why: Free to visit.
+
+**15:54–17:00 · Browsing Old Spitalfields Market** · _Wandering_
+- Getting there: about 30 min. Walk to Waterloo or Embankment station, then take the Tube or bus to Liverpool Street station.
+- No set route: wander between the stalls and the shops around them.
+- You browse the market's stalls, shops and food traders under one roof; on Thursdays there's an antiques market.
+- Cost: free
+- Fares are estimated: £3.00 a Tube or bus journey, at most £8.90 a day (TfL's fares, read Sep 2026). TfL charges the real fare.
+- Why: You loved Brick Lane for food, and this has somewhere local and new too.
+- Why: From your answers, it has what you like: local, new-to-you places.
+- Why: Free to visit.
+- Why: Good to know: it can be busy.
+
+**17:15–18:05 · Beigel Bake: a salt beef bagel on Brick Lane** · _Lively_
+- Getting there: about 11 min on foot from Old Spitalfields Market.
 - Walk up Brick Lane to number 159.
 - You queue at a counter that never closes and eat a hot salt beef bagel with mustard on the pavement.
 - Allow about 10 min to queue.
 - Food: about £7.50
-- Fares are estimated: £3.00 a Tube or bus journey, at most £8.90 a day (TfL's fares, read Sep 2026). TfL charges the real fare.
+- Dinner isn't in the plan: with about £22 for it, today would go over your £40 budget.
 - Why: You loved Brick Lane for food.
 - Why: You loved Camden Market, and this has good food too.
 - Why: From your answers, it has what you like: food, local, new-to-you places.
-- Why: The trade-off: 37 min by Tube or bus from Burlington Arcade.
+- Why: 11 min on foot from Old Spitalfields Market.
 
 
 ---
@@ -479,47 +467,52 @@ Trips start on Friday 4 December 2026. No weather forecast is used here, and no 
 - Trip: 1 day(s), 10:00–18:00, 3 places a day, days to feel relaxed
 - "So far, I've learned": You want to feel peaceful on a day out. You want to feel restored on a day out. You loved Regent's Canal walk from Little Venice: a quiet canal-side walk. You loved Primrose Hill at sunset: a hilltop sunset over the city. You loved Hyde Park: big green spaces and long walks. Big Ben and Parliament Square wasn't for you.
 
-### A peaceful day: the Hunterian, the Wellcome Collection and Hyde Park (2026-12-04)
-*A peaceful day: some history, lunch, something hands-on, then a long green break*
+### A peaceful, restoring day: the Garden at 120, St Dunstan-in-the-East and Hyde Park (2026-12-04)
+*A peaceful, restoring day: one big reveal, some history, lunch, then a green break*
 > Start: Charing Cross at 10:00 · 4 stops, including lunch
-> Costs: about £15 for food and entry, plus about £3 transport
-> In the app: £18.00 per person, entry, food and fares; finishes at 16:00
-> Free time: A relaxed day, as you asked: the rest of it is yours from 16:00, about 2 hr until 18:00.
+> Costs: about £6 for food and entry, plus about £6 transport
+> In the app: £12.00 per person, entry, food and fares; finishes at 15:20
+> Free time: A relaxed day, as you asked: the rest of it is yours from 15:20, about 2 hr 40 min until 18:00. Hyde Park is open until 16:00 if you'd like to stay on.
 
-**10:20–11:40 · The Hunterian: the art and science of surgery** · _Curious_
-- Getting there: about 20 min on foot from Charing Cross.
-- Walk across Lincoln's Inn Fields to the Royal College of Surgeons.
-- You see the art and science of surgery from ancient times to today, around John Hunter's collection of specimens.
+**10:29–11:19 · The Garden at 120: a rooftop garden among the City towers** · _Big views_
+- Getting there: about 29 min by Tube or bus from Charing Cross to Bank, Monument or Fenchurch Street station.
+- Go into Hogarth Court from Fenchurch Street or Fenchurch Avenue, pass an airport-style security check, and take the lift to floor 15.
+- You step out 15 floors up into a planted roof garden around a water feature, with the City's towers all around and views to the Thames and Tower Bridge.
 - Cost: free
-- Book ahead: Booking a free ticket ahead is recommended, to avoid queues at busy times
+- Fares are estimated: £3.00 a Tube or bus journey, at most £8.90 a day (TfL's fares, read Sep 2026). TfL charges the real fare.
+- Why: You loved Primrose Hill at sunset, and this has green space too.
 - Why: You loved Regent's Canal walk from Little Venice, and this has somewhere local and new too.
-- Why: From your answers, it has what you like: local, new-to-you places.
+- Why: From your answers, it has what you like: green spaces and nature, your interest in nature.
 - Why: Free to visit.
 
-**12:01–12:46 · Lunch near Tottenham Court Road or Holborn station** · _Lunch_
-- Getting there: about 16 min on foot from Hunterian Museum.
-- Pick a café, pub or food stall nearby.
-- Food: about £15, ODYS's estimate
+**11:30–12:20 · St Dunstan-in-the-East: a ruined church garden hidden in the City** · _Calm_
+- Getting there: about 6 min on foot from The Garden at 120.
+- Walk down St Dunstan's Hill towards the river.
+- Among office blocks, you walk into the ruins of a medieval church that is now a public garden.
+- Cost: free
+- Why: You loved Hyde Park, and this has green space too.
+- Why: It fits your interest in nature.
+- Why: From your answers, it has what you like: green spaces and nature, your interest in nature.
+- Why: 6 min on foot from The Garden at 120.
+- Why: Free to visit.
+
+**12:38–13:23 · Lunch near London Bridge station** · _Lunch_
+- Getting there: about 13 min on foot from St Dunstan-in-the-East.
+- A cheaper lunch: a bakery, market stall or supermarket nearby.
+- Food: about £6, ODYS's estimate
 - The price is ODYS's planning estimate for a meal nearby, not a menu price.
 
-**13:08–14:28 · An unhurried hour in the Wellcome Collection's Reading Room** · _Quiet_
-- Getting there: about 17 min on foot from Tottenham Court Road or Holborn station.
-- Walk along Euston Road to number 183, go in and take the stairs or the lift to level 2.
-- You climb to the Reading Room on level 2, part library and part museum, and settle into a comfortable seat among books, artworks and objects, for as long as you like.
-- Cost: free
-- Why: We don't know much about you yet: this one suits most people and fits your route.
-- Why: Free to visit.
-
-**15:08–16:00 · A park break: the Serpentine in Hyde Park** · _Calm_
-- Getting there: about 30 min. Walk to Euston or Euston Square station, then take the Tube or bus to Hyde Park Corner or Knightsbridge station.
+**14:12–15:20 · A park break: the Serpentine in Hyde Park** · _Calm_
+- Getting there: about 39 min. Walk to London Bridge station, then take the Tube or bus to Hyde Park Corner or Knightsbridge station.
 - Walk into the park.
 - Walk into the park to the Serpentine and slow down by the water.
 - Cost: free
-- Fares are estimated: £3.00 a Tube or bus journey, at most £8.90 a day (TfL's fares, read Sep 2026). TfL charges the real fare.
+- If it rains: An unhurried hour in the Wellcome Collection's Reading Room, about 30 min away by Tube or bus. Free.
 - Why: You loved Hyde Park.
-- Why: You loved Primrose Hill at sunset, and this has green space too.
+- Why: You go out to feel restored, and this has green space.
 - Why: From your answers, it has what you like: green spaces and nature, your interest in nature.
 - Why: Free to visit.
+- Why: The trade-off: 39 min by Tube or bus from London Bridge station.
 
 
 ---
@@ -533,15 +526,15 @@ Trips start on Friday 4 December 2026. No weather forecast is used here, and no 
 - Trip: 2 day(s), 11:00–21:00, 4 places a day, days to feel full
 - "So far, I've learned": You want to feel excited on a day out. You want to feel connected on a day out. You loved Camden Market: busy markets and street food. You loved Sky Garden: views from the top of a tower. You loved IFS Cloud Cable Car: views from up high. You loved Hampstead Heath ponds (swimming): a cold outdoor swim.
 
-### A bike ride in Hyde Park, Wahaca and a Brick Lane bagel (2026-12-04)
-*A long green break, good food, a photo spot, the river, a big view, a reveal, dinner, then somewhere new*
+### A bike ride in Hyde Park, Wahaca and the Southbank (2026-12-04)
+*A long green break, good food, a reveal, the river, a big view, dinner, a photo spot, then some history*
 > Start: Charing Cross at 11:00 · 8 stops, including lunch
-> Costs: about £49.50 for food and entry, plus about £8.90 transport
-> In the app: £58.40 per person, entry, food and fares; finishes at 20:43
-> For all 4 of you: about £233.60 (Adult 1 £58.40; Adult 2 £58.40; Adult 3 £58.40; Adult 4 £58.40). Each person pays for their own tickets, food and fares: nothing in this day is shared, so nothing is split.
+> Costs: about £42 for food and entry, plus about £8.90 transport
+> In the app: £50.90 per person, entry, food and fares; finishes at 21:00
+> For all 4 of you: about £203.60 (Adult 1 £50.90; Adult 2 £50.90; Adult 3 £50.90; Adult 4 £50.90). Each person pays for their own tickets, food and fares: nothing in this day is shared, so nothing is split.
 
-**12:03–12:59 · A bike loop round Hyde Park** · _Active_
-- A gentle start: your first stop is at 12:03, so the time before it is yours.
+**11:53–12:49 · A bike loop round Hyde Park** · _Active_
+- A gentle start: your first stop is at 11:53, so the time before it is yours.
 - Getting there: about 23 min by Tube or bus from Charing Cross to Hyde Park Corner.
 - Take a Santander Cycle from a docking station at Hyde Park Corner and ride into the park on the permitted routes.
 - You hire a Santander Cycle and ride an easy loop on the park's cycle routes, along Serpentine Road beside the lake and up the Broad Walk, then dock it again.
@@ -551,7 +544,7 @@ Trips start on Friday 4 December 2026. No weather forecast is used here, and no 
 - Why: You loved Hampstead Heath ponds (swimming), and this has something active too.
 - Why: From your answers, it has what you like: being active, green spaces and nature.
 
-**13:25–14:27 · Mexican street food at Wahaca, in shipping containers on the Southbank** · _Lively_
+**13:15–14:17 · Mexican street food at Wahaca, in shipping containers on the Southbank** · _Lively_
 - Getting there: about 26 min. Walk to Hyde Park Corner station, then take the Tube or bus to Waterloo station.
 - Walk to the Queen Elizabeth Hall terrace on the Southbank.
 - You eat Mexican street food in a colourful, many-levelled restaurant built from recycled shipping containers above the river walk.
@@ -560,30 +553,29 @@ Trips start on Friday 4 December 2026. No weather forecast is used here, and no 
 - Why: It fits your interest in food.
 - Why: From your answers, it has what you like: your interest in food.
 
-**14:41–15:26 · A park break in Victoria Embankment Gardens** · _Calm_
-- Getting there: about 9 min on foot from Wahaca Southbank.
-- Walk into the gardens beside the station.
-- A slow walk through the long riverside gardens between the Embankment and the Strand, with benches, flower beds and the old York Water Gate.
+**14:53–15:23 · St Dunstan-in-the-East: a ruined church garden hidden in the City** · _Calm_
+- Getting there: about 26 min. Walk to Waterloo station, then take the Tube or bus to Monument or Tower Hill station.
+- Walk down St Dunstan's Hill towards the river.
+- Among office blocks, you walk into the ruins of a medieval church that is now a public garden.
 - Cost: free
-- If it rains: A rest in the Royal Festival Hall's free foyers by the river, about 10 min away on foot. Free.
+- If it rains: Level 58: the City from Horizon 22, about 10 min away on foot. Free.
 - Why: You loved Hampstead Heath ponds (swimming), and this has green space too.
 - Why: From your answers, it has what you like: green spaces and nature.
-- Why: 9 min on foot from Wahaca Southbank.
 - Why: Free to visit.
 
-**15:30–16:03 · Down Villiers Street until the river opens up** · _Wonder_
-- Getting there: about 4 min on foot from Victoria Embankment Gardens.
-- From the Strand, walk down Villiers Street to Embankment station.
-- You leave the busy Strand, walk down the narrow slope of Villiers Street, then climb the steps onto the footbridge as the Thames opens up wide on both sides.
-- Best: Sunset and evening
+**15:42–16:24 · Tower Bridge at sunset from Alderman Stairs** · _Awe_
+- Getting there: about 19 min on foot from St Dunstan-in-the-East.
+- Walk east along St Katharine's Way past St Katharine Docks to Millers Wharf; beside Alderman Stairs, follow the Thames Path sign between the buildings to the raised terrace.
+- You stand still on a quiet riverside terrace while the light goes over Tower Bridge and the city keeps rushing past on the water and the roads.
+- Best: Sunset
 - Cost: free
-- Why: You loved Hampstead Heath ponds (swimming), and this has time outdoors too.
-- Why: From your answers, it has what you like: being outdoors.
-- Why: You're there at its best time, 15:24–19:54.
-- Why: 4 min on foot from Victoria Embankment Gardens.
+- Why: You loved Sky Garden, and this has views too.
+- Why: From your answers, it has what you like: movement and views.
+- Why: You're there at its best time, 15:14–16:14.
+- Why: Free to visit.
 
-**16:33–17:43 · London from the Sky Garden, at the top of a City tower** · _Awe_
-- Getting there: about 27 min. Walk to Embankment station, then take the Tube or bus to Monument station.
+**16:50–18:00 · London from the Sky Garden, at the top of a City tower** · _Awe_
+- Getting there: about 21 min on foot from Alderman Stairs.
 - Walk up Philpot Lane to the entrance on Sky Garden Walk.
 - You go up to a free garden under glass at the top of a City tower and look out over London, the river and Tower Bridge.
 - Cost: free
@@ -593,43 +585,52 @@ Trips start on Friday 4 December 2026. No weather forecast is used here, and no 
 - Why: From your answers, it has what you like: movement and views.
 - Why: Free to visit.
 
-**17:52–18:27 · Through the City towers, Bank to Liverpool Street** · _Wonder_
-- Getting there: about 9 min on foot from Sky Garden.
-- Walk east along Cornhill and turn right into Gracechurch Street.
-- You turn off Gracechurch Street into Leadenhall Market under its high glass roof, come out by Lloyd's and the Leadenhall Building, then go up St Mary Axe past the Gherkin and along Bishopsgate to Liverpool Street, among people heading to work.
-- Cost: free
-- Why: You loved Hampstead Heath ponds (swimming), and this has time outdoors too.
-- Why: From your answers, it has what you like: being outdoors.
-- Why: 9 min on foot from Sky Garden.
-- Why: Free to visit.
-
-**18:37–19:37 · Dinner near Old Spitalfields Market** · _Dinner_
-- Getting there: about 10 min on foot from Liverpool Street station.
+**18:00–19:00 · Dinner near Sky Garden** · _Dinner_
 - Pick a restaurant, pub or food hall nearby.
 - Food: about £22, ODYS's estimate
 - The price is ODYS's planning estimate for a meal nearby, not a menu price.
 
-**19:53–20:43 · Beigel Bake: a salt beef bagel on Brick Lane** · _Lively_
-- Getting there: about 11 min on foot from Old Spitalfields Market.
-- Walk up Brick Lane to number 159.
-- You queue at a counter that never closes and eat a hot salt beef bagel with mustard on the pavement.
-- Allow about 10 min to queue.
-- Food: about £7.50
-- Why: You loved Sky Garden, and this has somewhere to bring people too.
-- Why: From your answers, it has what you like: places to bring people.
-- Why: 11 min on foot from Old Spitalfields Market.
+**19:38–20:09 · Down Villiers Street until the river opens up** · _Wonder_
+- Getting there: about 28 min. Walk to Monument station, then take the Tube or bus to Charing Cross station, on the Strand.
+- From the Strand, walk down Villiers Street to Embankment station.
+- You leave the busy Strand, walk down the narrow slope of Villiers Street, then climb the steps onto the footbridge as the Thames opens up wide on both sides.
+- Best: Sunset and evening
+- Cost: free
+- Why: You loved Hampstead Heath ponds (swimming), and this has time outdoors too.
+- Why: From your answers, it has what you like: being outdoors.
+- Why: You're there at its best time, 15:24–19:54.
+- Why: Free to visit.
+
+**20:14–21:00 · A rest in the Royal Festival Hall's free foyers by the river** · _Resting_
+- Getting there: about 5 min on foot from the Golden Jubilee footbridge.
+- Walk to the Southbank Centre by the river and go into the Royal Festival Hall.
+- You find a seat in the big, open foyers, free to anyone, and rest with a coffee or a book while the river path bustles outside.
+- Cost: free
+- Why: We don't know much about you yet: this one suits most people and fits your route.
+- Why: 5 min on foot from the Golden Jubilee footbridge.
+- Why: Free to visit.
 
 
-### Flat Iron, the Garden at 120 and King's Cross (2026-12-05)
-*Good food, one big reveal, some history, the river, something hands-on, somewhere new, then dinner*
+### A sociable day: Flat Iron, the Garden at 120 and King's Cross (2026-12-05)
+*A sociable day: a green break, good food, one big reveal, something hands-on, somewhere new, a place to share, then dinner*
 > Start: Charing Cross at 11:00 · 7 stops, including lunch
-> Costs: about £47.90 for food and entry, plus about £8.90 transport
-> In the app: £56.80 per person, entry, food and fares; finishes at 20:51
-> For all 4 of you: about £227.20 (Adult 1 £56.80; Adult 2 £56.80; Adult 3 £56.80; Adult 4 £56.80). Each person pays for their own tickets, food and fares: nothing in this day is shared, so nothing is split.
+> Costs: about £55.40 for food and entry, plus about £8.90 transport
+> In the app: £64.30 per person, entry, food and fares; finishes at 20:14
+> For all 4 of you: about £257.20 (Adult 1 £64.30; Adult 2 £64.30; Adult 3 £64.30; Adult 4 £64.30). Each person pays for their own tickets, food and fares: nothing in this day is shared, so nothing is split.
+> Free time: The rest of the day is yours from 20:14, about 46 min until 21:00. It's kept free rather than filled with a place that suits you less.
 
-**12:04–13:09 · A steak and dripping chips at Flat Iron, Covent Garden** · _Lively_
-- A gentle start: your first stop is at 12:04, so the time before it is yours.
-- Getting there: about 7 min on foot from Charing Cross.
+**11:05–11:50 · A park break in Victoria Embankment Gardens** · _Calm_
+- Getting there: about 5 min on foot from Charing Cross.
+- Walk into the gardens beside the station.
+- A slow walk through the long riverside gardens between the Embankment and the Strand, with benches, flower beds and the old York Water Gate.
+- Cost: free
+- Why: You loved Hampstead Heath ponds (swimming), and this has green space too.
+- Why: From your answers, it has what you like: green spaces and nature.
+- Why: 5 min on foot from Charing Cross.
+- Why: Free to visit.
+
+**11:58–13:03 · A steak and dripping chips at Flat Iron, Covent Garden** · _Lively_
+- Getting there: about 8 min on foot from Victoria Embankment Gardens.
 - Walk to Henrietta Street, off the Covent Garden piazza.
 - You sit down to a flat iron steak, sliced at the table, with a side of beef dripping chips.
 - Food: about £19.50
@@ -637,64 +638,48 @@ Trips start on Friday 4 December 2026. No weather forecast is used here, and no 
 - Why: You loved Sky Garden, and this has somewhere to bring people too.
 - Why: You go out to feel connected, and this has good food.
 - Why: From your answers, it has what you like: places to bring people.
-- Why: 7 min on foot from Charing Cross.
+- Why: 8 min on foot from Victoria Embankment Gardens.
 
-**13:47–14:27 · The Garden at 120: a rooftop garden among the City towers** · _Big views_
+**13:41–14:26 · The Garden at 120: a rooftop garden among the City towers** · _Big views_
 - Getting there: about 28 min. Walk to Covent Garden station, then take the Tube or bus to Bank, Monument or Fenchurch Street station.
 - Go into Hogarth Court from Fenchurch Street or Fenchurch Avenue, pass an airport-style security check, and take the lift to floor 15.
 - You step out 15 floors up into a planted roof garden around a water feature, with the City's towers all around and views to the Thames and Tower Bridge.
 - Cost: free
 - Fares are estimated: £3.00 a Tube or bus journey, at most £8.90 a day (TfL's fares, read Sep 2026). TfL charges the real fare.
 - Why: You loved IFS Cloud Cable Car, and this has views too.
-- Why: You loved Hampstead Heath ponds (swimming), and this has green space too.
 - Why: From your answers, it has what you like: movement and views, green spaces and nature.
 - Why: Free to visit.
 
-**14:33–15:03 · St Dunstan-in-the-East: a ruined church garden hidden in the City** · _Calm_
-- Getting there: about 6 min on foot from The Garden at 120.
-- Walk down St Dunstan's Hill towards the river.
-- Among office blocks, you walk into the ruins of a medieval church that is now a public garden.
-- Cost: free
-- Why: You loved Hampstead Heath ponds (swimming), and this has green space too.
-- Why: From your answers, it has what you like: green spaces and nature, being outdoors.
-- Why: 6 min on foot from The Garden at 120.
-- Why: Free to visit.
-
-**15:22–16:04 · Tower Bridge at sunset from Alderman Stairs** · _Awe_
-- Getting there: about 19 min on foot from St Dunstan-in-the-East.
-- Walk east along St Katharine's Way past St Katharine Docks to Millers Wharf; beside Alderman Stairs, follow the Thames Path sign between the buildings to the raised terrace.
-- You stand still on a quiet riverside terrace while the light goes over Tower Bridge and the city keeps rushing past on the water and the roads.
-- Best: Sunset
-- Cost: free
-- Why: You loved Sky Garden, and this has views too.
-- Why: You loved Hampstead Heath ponds (swimming), and this has time outdoors too.
-- Why: From your answers, it has what you like: movement and views.
-- Why: You're there at its best time, 15:14–16:14.
-- Why: Free to visit.
-
-**16:48–18:03 · A heated outdoor swim at London Fields Lido** · _Active_
-- Getting there: about 34 min. Walk to Tower Hill station, then take the Tube or bus to London Fields station.
+**14:57–16:12 · A heated outdoor swim at London Fields Lido** · _Active_
+- Getting there: about 31 min. Walk to Bank, Monument or Fenchurch Street station, then take the Tube or bus to London Fields station.
 - Walk into London Fields park to the lido on its west side.
 - You swim lengths in a 50 m pool heated to 25 C under an open sky: warm water, cold air, and floodlights after dark.
-- Best: After dark under the floodlights, or a crisp morning
 - Entry: £6.40
 - Why: You go out to feel excited, and this has something active.
 - Why: From your answers, it has what you like: being active.
-- Why: You're there at its best time, 16:30–20:00.
-- Why: The trade-off: 34 min by Tube or bus from Alderman Stairs.
+- Why: The trade-off: 31 min by Tube or bus from The Garden at 120.
 
-**18:38–19:51 · Canal steps and Coal Drops Yard at King's Cross** · _Wandering_
-- Getting there: about 35 min. Walk to London Fields station, then take the Tube or bus to King's Cross St Pancras station.
+**16:37–17:27 · Beigel Bake: a salt beef bagel on Brick Lane** · _Lively_
+- Getting there: about 25 min. Walk to London Fields station, then take the Tube or bus to Liverpool Street or Aldgate East station.
+- Walk up Brick Lane to number 159.
+- You queue at a counter that never closes and eat a hot salt beef bagel with mustard on the pavement.
+- Allow about 10 min to queue.
+- Food: about £7.50
+- Why: It fits your interest in food.
+- Why: From your answers, it has what you like: places to bring people.
+
+**18:01–19:14 · Canal steps and Coal Drops Yard at King's Cross** · _Wandering_
+- Getting there: about 32 min. Walk to Liverpool Street or Aldgate East station, then take the Tube or bus to King's Cross St Pancras station.
 - Walk north from the station up King's Boulevard to Granary Square.
 - You sit on the wide steps down to Regent's Canal, walk through the fountains in Granary Square, and wander under the curved roofs of Coal Drops Yard, among the new tech offices.
 - Best: Dusk, when Coal Drops Yard is lit
 - Cost: free
-- Why: You loved Sky Garden, and this has somewhere to bring people too.
+- Why: You loved Hampstead Heath ponds (swimming), and this has time outdoors too.
 - Why: From your answers, it has what you like: places to bring people.
 - Why: You're there at its best time, 15:39–19:14.
-- Why: The trade-off: 35 min by Tube or bus from London Fields Lido.
+- Why: The trade-off: 32 min by Tube or bus from Beigel Bake.
 
-**19:51–20:51 · Dinner near Granary Square and Coal Drops Yard** · _Dinner_
+**19:14–20:14 · Dinner near Granary Square and Coal Drops Yard** · _Dinner_
 - Pick a restaurant, pub or food hall nearby.
 - Food: about £22, ODYS's estimate
 - The price is ODYS's planning estimate for a meal nearby, not a menu price.

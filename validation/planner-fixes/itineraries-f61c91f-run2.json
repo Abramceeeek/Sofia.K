@@ -1,0 +1,133 @@
+{
+ "sam": {
+  "2026-12-04": [
+   "m_wahaca_southbank",
+   "m_rfh_foyers_rest",
+   "m_borough_market_graze",
+   "m_garden_at_120",
+   "m_british_library_treasures",
+   "a_kings_cross_canal"
+  ],
+  "2026-12-05": [
+   "m_flat_iron_covent_garden",
+   "m_dr_johnsons_house",
+   "a_covent_garden_soho",
+   "m_liberty_timber_galleries",
+   "m_burlington_arcade",
+   "m_beigel_bake_late"
+  ]
+ },
+ "priya": {
+  "2026-12-04": [
+   "m_bm_great_court",
+   "lunch@a_covent_garden_soho",
+   "m_burlington_arcade",
+   "m_national_gallery",
+   "m_rfh_foyers_rest",
+   "m_waterloo_bridge_sunset"
+  ],
+  "2026-12-05": [
+   "m_nhm_whale_hall",
+   "lunch@m_va_south_kensington",
+   "m_va_south_kensington",
+   "m_liberty_timber_galleries",
+   "m_sky_garden"
+  ],
+  "2026-12-06": [
+   "m_wellcome_reading_room",
+   "m_millennium_bridge_dome",
+   "lunch@m_millennium_bridge_dome",
+   "m_tate_modern",
+   "m_alderman_stairs_sunset"
+  ]
+ },
+ "family": {
+  "2026-12-04": [
+   "m_garden_at_120",
+   "m_st_dunstan_garden",
+   "m_park_break_hyde",
+   "lunch@m_park_break_hyde",
+   "m_diana_playground"
+  ],
+  "2026-12-05": [
+   "m_greenwich_wolfe_view",
+   "m_uber_boat_west_day",
+   "lunch@m_uber_boat_west_day",
+   "m_burlington_arcade",
+   "m_liberty_timber_galleries"
+  ]
+ },
+ "jonas": {
+  "2026-12-04": [
+   "m_hunterian_museum",
+   "lunch@m_bm_great_court",
+   "m_wellcome_reading_room",
+   "m_park_break_hyde"
+  ]
+ },
+ "friends": {
+  "2026-12-04": [
+   "m_park_bike_loop_hyde",
+   "m_wahaca_southbank",
+   "m_park_break_embankment",
+   "m_to_river_villiers",
+   "m_sky_garden",
+   "m_city_towers_walk",
+   "dinner@a_old_spitalfields_market",
+   "m_beigel_bake_late"
+  ],
+  "2026-12-05": [
+   "m_flat_iron_covent_garden",
+   "m_garden_at_120",
+   "m_st_dunstan_garden",
+   "m_alderman_stairs_sunset",
+   "m_london_fields_lido",
+   "a_kings_cross_canal",
+   "dinner@a_kings_cross_canal"
+  ]
+ },
+ "margaret": {
+  "2026-12-04": [
+   "m_tate_modern",
+   "lunch@m_tate_modern",
+   "m_millennium_bridge_dome"
+  ],
+  "2026-12-05": [
+   "m_national_gallery",
+   "lunch@m_dishoom_covent_garden",
+   "m_bm_great_court"
+  ],
+  "2026-12-06": [
+   "m_queens_house",
+   "m_uber_boat_west_day",
+   "lunch@m_uber_boat_west_day"
+  ]
+ },
+ "jonas+full": {
+  "2026-12-04": [
+   "m_hunterian_museum",
+   "lunch@m_flat_iron_covent_garden",
+   "m_park_break_hyde",
+   "m_wellcome_reading_room",
+   "m_british_library_treasures"
+  ]
+ },
+ "friends+relaxed": {
+  "2026-12-04": [
+   "m_park_bike_loop_hyde",
+   "m_wahaca_southbank",
+   "m_st_dunstan_garden",
+   "m_alderman_stairs_sunset",
+   "m_sky_garden",
+   "dinner@m_sky_garden"
+  ],
+  "2026-12-05": [
+   "m_flat_iron_covent_garden",
+   "m_garden_at_120",
+   "m_greenwich_peninsula_walk",
+   "m_london_fields_lido",
+   "a_kings_cross_canal",
+   "dinner@a_kings_cross_canal"
+  ]
+ }
+}
