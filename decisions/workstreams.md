@@ -1,0 +1,11 @@
+# Tracked workstreams (28 Nov 2026; Abram, m369)
+
+Abram: "We need to know whether each improvement is actually solving the problem it claims to solve." So each workstream has its own measure, and none is mixed into another's.
+
+| # | Workstream | The problem | Its own measure | State |
+|---|---|---|---|---|
+| 1 | **Planner quality: Day Feel and the pace's travel budget** | The London gate fails G2b (the day matches Relaxed, Balanced or Full: 5) and G11 (travel within 20 min of the pace's budget: 5) in every run since batch 6 | The gate's G2b and G11, three runs, never weakened | Open. Not touched in batches 8–10. **Kept apart from the preference benchmark** |
+| 2 | **Preference measurement** | No evidence yet that personalisation beats what most people like | `scripts/preference_bench.py` on the sealed travellers, both truth sources, against the population and the old engines (`validation/benchmark/`) | Built in batch 10; the independent review is in `validation/benchmark/review.md`. No tuning until Abram has read it |
+| 3 | **The uncertainty signal** | Three confidence levels that don't separate good judgements from bad | `decisions/uncertainty-signal.md` §6, on the benchmark | Designed; builds after workstream 2 is accepted |
+| 4 | **Place records** | 67 of 74 places known only by hand-set tags | `decisions/place-records-plan.md`: the standard's checks, blind second scoring, the benchmark before and after | Planned; starts after workstream 2 |
+| 5 | **Stored, trip-scoped requests** | A must-go or "not this place" lives in one query | Tests; the engine bench's must-go trials | After 2–4 |
