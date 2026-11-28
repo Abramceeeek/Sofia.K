@@ -10,14 +10,17 @@ KINDS = dayplan.load_card_kinds(DATA_DIR / "catalogue" / "london.yaml")
 out_ids = lambda entries: {cid for _, ids in entries for cid in ids}
 
 
-def test_a_place_they_didnt_enjoy_keeps_out_places_of_the_same_kind():
-    # Jonas (the examples): didn't enjoy Sky Garden, a garden at the top of a tower
+def test_a_place_they_didnt_enjoy_no_longer_keeps_out_its_whole_kind():
+    """m369 (Abram, 28 Nov: "One disliked museum must not automatically exclude every museum"), replacing m326's
+    kind rule. Jonas (the examples) didn't enjoy the Sky Garden, a garden at the top of a tower: the other towers and
+    roof gardens stay plannable (they lose a little instead: `tests/test_planner_fixes.py`). Only a kind they said
+    isn't for them is kept out."""
     gone = out_ids(dayplan.kept_out(READY, [(9, "didnt_enjoy")], TYPES, KINDS, "solo"))
-    assert {"m_garden_at_120", "m_horizon_22"} <= gone
-    assert "m_greenwich_wolfe_view" not in gone            # a hilltop view is another kind
-    # …unless they loved or were fine with another place of that kind: then it's the place, not the kind
-    assert "m_horizon_22" not in out_ids(dayplan.kept_out(
-        READY, [(9, "didnt_enjoy"), (9, "fine")], TYPES, KINDS, "solo"))
+    assert not ({"m_garden_at_120", "m_horizon_22"} & gone)
+    said = out_ids(dayplan.kept_out(READY, [(9, "didnt_enjoy")], TYPES, KINDS, "solo",
+                                    explicit_kinds=["tower", "roof_garden"]))
+    assert {"m_garden_at_120", "m_horizon_22"} <= said
+    assert "m_greenwich_wolfe_view" not in said            # a hilltop view is another kind
     assert [e for e in dayplan.kept_out(READY, [(9, "loved")], TYPES, KINDS, "solo") if e[0] != "only with children"] == []
 
 
