@@ -12,4 +12,6 @@ Abram: "fix the two planner bugs first, then freeze the resulting baseline befor
 | Preference benchmark v2, sealed test travellers | `validation/benchmark/results/sealed-test.md`, raw `test-{A,B}-after.json.gz` ("after" is `bc02052`) |
 | Android, iPhone | run 65, run 125 (no upload): both passed |
 
-**The sealed test travellers** (seeds 100–104, 16 archetypes, 80 per truth source) are run once per engine version, for a report. Nothing in the engine is chosen by looking at them.
+**The sealed test travellers** (seeds 100–104, 16 archetypes, 80 per truth source) were run once, for this report.
+- **Not reused for every later change** (corrected after the independent review, `review.md`). A later decision gets a fresh test salt, and every sealed run is logged.
+- Truth source A has already shaped the engine (two thresholds in batch 9), so it can't count as held out.

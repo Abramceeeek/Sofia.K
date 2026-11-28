@@ -11,7 +11,8 @@
 2. **Two truth sources,** run separately:
    - **A:** Claude's attributes from the catalogue kind and the card's words (`hidden_truth.py`, version 1).
    - **B:** a separate assessor's ratings (`independent_attributes.yaml`). The assessor saw only each card's title and its description of the visit (`independent_attributes_input.yaml`), never ODYS's tags, kinds, records or engine.
-   - The two agree on food (correlation 0.96), shopping (0.90), views (0.88) and science (0.87), and much less on art (0.59) and crowds (0.55). So results that hold on both don't depend on one author's assumptions.
+   - The two agree on food (correlation 0.96), shopping (0.90), views (0.88) and science (0.87), and much less on art (0.59) and crowds (0.55).
+   - **Corrected after the review:** B is independent in access, not in content. Its ratings nearly copy the cards' tags (food r = 0.98, nature 0.91), because the assessor read descriptions written by the same team that set the tags. So agreement between A and B doesn't rule out a shared bias (`results.md` §2).
 3. **Onboarding through the app's own API**, noisy and incomplete:
    - reactions with noise;
    - a quarter "haven't been";
@@ -43,8 +44,8 @@
 | The old kind ban against the population | **Does the bench reward category bans?** | at or below 0; above 0 means the truth ties taste to kinds, and the result is flagged |
 | Disliked place in the top 10 | Does a dislike hold? | 0 |
 | Places of a disliked place's kind still eligible | Do similar places disappear? | all of them, bar hard rules |
-| Flip one answer: share of rank movement on that place and its kind | Does one answer change only what it should? | high share near, little movement elsewhere |
-| Two swipes against full: share "low confidence" | Does it admit when it doesn't know? | higher with two swipes |
+| Flip one answer: share of rank movement on that place and its kind | Does one answer change only what it should? | **mis-specified** (the review): "near" should be the truth's own relatedness, not the catalogue kind |
+| Two swipes against full: share "low confidence" | Does it admit when it doesn't know? | **mis-specified** (the review): counting labels rewards labelling more; it should be calibration |
 | "Not for me" big museums | Is an explicit category respected, and only it? | museums 1.00, others 0 |
 | The planned day's percentile in their own taste | Does the planner pick places they'd like more than the population's day? | higher than the population's |
 

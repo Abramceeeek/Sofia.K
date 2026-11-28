@@ -10,7 +10,7 @@
 |---|---|---|
 | Targeted: `test_planner_fixes.py` (12), `test_kept_out.py` (8), `test_match.py` (12), `test_preferences.py` (28) | all | 0 |
 | Full Brain suite on `bc02052` | 713 | **1**: `test_kept_out.py::test_a_place_they_didnt_enjoy_keeps_out_places_of_the_same_kind`, which asserted the old kind ban Abram has now replaced. Rewritten to the approved rule in `dbd6b8f` |
-| Full Brain suite on `dbd6b8f` | see `suite-final.txt` (reported in the batch summary) | |
+| Full Brain suite on `dbd6b8f` (the final commit) | **718** | **0** |
 
 ## The London gate (3 runs on `bc02052`): NOT PASSED
 
