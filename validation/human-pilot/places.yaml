@@ -1,0 +1,30 @@
+# The human pilot's places (batch 11, m371; design only). Card ids are the Brain's; the form shows the name, one
+# credited photo and the place's own official link, never ODYS's description, tags or scores.
+held_out:   # not linked to any onboarding swipe place: ODYS can't have been told about them directly
+  - m_national_gallery
+  - m_science_museum
+  - m_va_south_kensington
+  - m_soane_museum
+  - m_cutty_sark
+  - m_st_dunstan_garden
+  - m_park_break_regents
+  - m_richmond_park_view
+  - m_horizon_22
+  - m_garden_at_120
+  - a_greenwich_market
+  - a_portobello_saturday
+  - m_leadenhall_market
+  - m_liberty_timber_galleries
+  - m_dishoom_covent_garden
+  - a_soho_chinatown_evening
+  - m_go_karting_canary_wharf
+  - m_london_fields_lido
+  - m_evensong_st_pauls
+  - a_kings_cross_canal
+reference:  # optional: onboarding swipe places, evaluated only for a person who answered "haven't been" to them
+  - m_bm_great_court
+  - m_borough_market_graze
+  - m_nhm_whale_hall
+  - m_park_break_hyde
+  - m_sky_garden
+  - m_tate_modern
