@@ -1,6 +1,6 @@
 # ODYS: example London trips
 
-Made by `scripts/london_examples.py` on 28 Nov 2026, from Brain commit 2082790 with uncommitted changes (no app build: the planner is called directly).
+Made by `scripts/london_examples.py` on 28 Nov 2026, from Brain commit 3ab2b73 (no app build: the planner is called directly).
 
 **Synthetic people.** Each person is invented. Their onboarding answers are listed, and the plans are exactly what ODYS's planner returns for them, in the words the app shows. Nothing was edited by hand. These are for judging the product, not evidence about real travellers.
 
@@ -288,15 +288,14 @@ Trips start on Friday 4 December 2026. No weather forecast is used here, and no 
 
 
 ### A curious day: the Wellcome Collection, the Millennium Bridge and Tower Bridge at sunset (2026-12-06)
-*A curious day: some history, a wow moment, lunch, the river, then a big view*
+*A curious day: some history, the river, lunch, a famous sight, then a big view*
 > Start: Charing Cross at 09:30 · 5 stops, including lunch
 > Costs: about £15 for food and entry, plus about £8.90 transport
 > In the app: £23.90 per person, entry, food and fares; finishes at 16:03
 > For all 2 of you: about £47.80 (Adult 1 £23.90; Adult 2 £23.90). Each person pays for their own tickets, food and fares: nothing in this day is shared, so nothing is split.
 > Free time: The rest of the day is yours from 16:03, about 1 hr 57 min until 18:00. It's kept free rather than filled with a place that suits you less.
 
-**10:55–11:58 · An unhurried hour in the Wellcome Collection's Reading Room** · _Quiet_
-- A gentle start: your first stop is at 10:55, so the time before it is yours.
+**10:11–11:19 · An unhurried hour in the Wellcome Collection's Reading Room** · _Quiet_
 - Getting there: about 25 min by Tube or bus from Charing Cross to Euston or Euston Square station.
 - Walk along Euston Road to number 183, go in and take the stairs or the lift to level 2.
 - You climb to the Reading Room on level 2, part library and part museum, and settle into a comfortable seat among books, artworks and objects, for as long as you like.
@@ -305,37 +304,35 @@ Trips start on Friday 4 December 2026. No weather forecast is used here, and no 
 - Why: We don't know much about you yet: this one suits most people and fits your route.
 - Why: Free to visit.
 
-**12:10–12:57 · Quiet treasures in the British Library** · _Quiet_
-- Getting there: about 12 min on foot from Wellcome Collection.
-- Walk along Euston Road to the British Library's piazza and go in at the main entrance.
-- You walk slowly round the free Treasures Gallery, among some of the most inspiring items in the Library's collection, in a calm room away from the traffic of Euston Road.
-- Cost: free
-- Why: You loved British Museum, and this has history too.
-- Why: It fits your interest in history & culture.
-- Why: From your answers, it has what you like: history and culture, your interest in history & culture.
-- Why: 12 min on foot from Wellcome Collection.
-- Why: Free to visit.
-
-**13:08–13:53 · Lunch near Russell Square station** · _Lunch_
-- Getting there: about 11 min on foot from British Library.
-- Pick a café, pub or food stall nearby.
-- Food: about £15, ODYS's estimate
-- The price is ODYS's planning estimate for a meal nearby, not a menu price.
-
-**14:30–14:48 · Across the Millennium Bridge towards St Paul's dome** · _Wonder_
-- Getting there: about 26 min. Walk to Russell Square station, then take the Tube or bus to Tate Modern, Bankside (Southwark or Blackfriars station).
+**11:48–12:06 · Across the Millennium Bridge towards St Paul's dome** · _Wonder_
+- Getting there: about 29 min. Walk to Euston or Euston Square station, then take the Tube or bus to Tate Modern, Bankside (Southwark or Blackfriars station).
 - From Tate Modern's river side, step onto the south end of the bridge and walk north.
 - You walk north across the steel footbridge, and St Paul's dome sits dead ahead, growing with every step.
 - Cost: free
-- If it rains: Into the Turbine Hall and the free galleries of Tate Modern, about 5 min away on foot. Free.
-- Why: You loved walking from South Kensington tube to the Natural History Museum, and this has history too.
-- Why: You loved Big Ben and Parliament Square, and this has a famous sight too.
+- Why: You loved British Museum, and this has history too.
+- Why: You loved walking from South Kensington tube to the Natural History Museum, and this has a famous sight too.
 - Why: From your answers, it has what you like: history and culture, your interest in history & culture.
 - Why: Free to visit.
 - Why: Good to know: it's in the open, so wrap up.
 
+**12:09–12:54 · Lunch near St Paul's Cathedral** · _Lunch_
+- Pick a café, pub or food stall nearby.
+- Food: about £15, ODYS's estimate
+- The price is ODYS's planning estimate for a meal nearby, not a menu price.
+
+**13:12–14:57 · Into the Turbine Hall and the free galleries of Tate Modern** · _Curious_
+- Getting there: about 13 min on foot from St Paul's Cathedral.
+- Walk to the river at Bankside and go in through the Turbine Hall.
+- You walk down into the vast Turbine Hall, then up through free galleries of modern art, with the river below the windows.
+- Cost: free
+- Why: You loved Big Ben and Parliament Square, and this has history too.
+- Why: It fits your interest in history & culture.
+- Why: From your answers, it has what you like: history and culture, your interest in history & culture.
+- Why: 13 min on foot from St Paul's Cathedral.
+- Why: Good to know: it can be busy.
+
 **15:21–16:03 · Tower Bridge at sunset from Alderman Stairs** · _Awe_
-- Getting there: about 25 min. Walk to St Paul's station, then take the Tube or bus to Tower Hill station.
+- Getting there: about 24 min. Walk to Southwark or Blackfriars station, then take the Tube or bus to Tower Hill station.
 - Walk east along St Katharine's Way past St Katharine Docks to Millers Wharf; beside Alderman Stairs, follow the Thames Path sign between the buildings to the raised terrace.
 - You stand still on a quiet riverside terrace while the light goes over Tower Bridge and the city keeps rushing past on the water and the roads.
 - Best: Sunset

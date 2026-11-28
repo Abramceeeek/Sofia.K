@@ -1,6 +1,6 @@
 # The London gate (m326)
 
-Run on 28 Nov 2026, from Brain commit 417594a.
+Run on 28 Nov 2026, from Brain commit 3ab2b73.
 
 **NOT PASSED.** Six synthetic travellers, and two more Day Feel combinations, through the real planner (`scripts/london_gate.py`). London passes only when every check passes in every run.
 
@@ -30,8 +30,8 @@ Failures in total (run 1): G1 0, G2a 0, G2b 5, G2c 0, G3 0, G3b 0, G4 0, G5 0, G
 | Run | G1 | G2a | G2b | G2c | G3 | G3b | G4 | G5 | G6 | G7 | G8 | G9 | G10 | G11 | G12 | G13 | G14 | G15 | G2 original (six; all eight) | Unused time | Waits mid-day | Days over the travel budget | Minutes over it | Different places |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 9; 11 | 1818 min | 0, 0 min | 11 of 16 | 228 min | 83 |
-| 2 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 9; 11 | 1873 min | 0, 0 min | 11 of 16 | 236 min | 83 |
-| 3 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 9; 11 | 1867 min | 0, 0 min | 11 of 16 | 239 min | 83 |
+| 2 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 9; 11 | 1818 min | 0, 0 min | 11 of 16 | 228 min | 83 |
+| 3 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 9; 11 | 1818 min | 0, 0 min | 11 of 16 | 228 min | 83 |
 
 ## Quality measures (reviewed, not pass or fail)
 
