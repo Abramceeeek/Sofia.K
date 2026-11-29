@@ -15,6 +15,7 @@ is complex enough that the search's time could be the cause.
       minutes early (0 of 18): that day lacks fitting places, which more search doesn't create;
     - 3× (3 s) never improved on 2× (2 of 2 tries, 28 s each), and a fixed 3 s matched a fixed 2 s on every gate
       check, so 3× isn't a step.
+    - an excess of 23 minutes (Sam's travel over budget) never gained in 8 tries; 34 and 54 did, so MIN_EXCESS is 30.
 - **A request stops escalating** once it has run REQUEST_MAX_S. The apps wait 90 s for a reply (BrainClient).
 - **Each stretch is logged** (`brain.searchtime`, counts only, no personal data): its signals, steps, times and
   outcome.
@@ -33,7 +34,9 @@ log = logging.getLogger("brain.searchtime")
 MULTIPLIERS = (2.0,)       # the escalation steps, × the usual search time (1, 2 and 3 s tested: 3 s added nothing)
 MAX_SEARCH_S = 2.0         # the strict maximum for one escalated search, whatever the usual time is set to
 REQUEST_MAX_S = 45.0       # a request stops escalating after this long (half the apps' 90 s wait)
-MIN_EXCESS = 15            # minutes still wrong below which a plan isn't searched again
+MIN_EXCESS = 30            # minutes still wrong below which a plan isn't searched again (measured: 23, Sam's
+                           # travel over budget, never gained in 8 tries; 34 and 54 did. Set on the gate's
+                           # travellers, so re-checked from the logs on real plans)
 FIXED_SLACK_MIN = 30       # a place whose window leaves at most this much slack has a fixed time
 # complex_enough's thresholds (see its docstring; measured in validation/solver-time/report.md)
 EARLY_SEARCHABLE = 30      # an early end (past EARLY_MAX_MIN) above this is the day, not the search
@@ -135,8 +138,9 @@ def escalate(rec: Record, best: tuple, want, tries: Callable[[float], tuple], st
     (its excess at index 3) and `tries(budget)` searches the stretch's stop counts at that budget, returning (plan or
     None, the loved place still asked for).
     - A step's plan replaces `best` only if its excess is lower, and `worse(step, best)` (a defect the usual plan
-      didn't have, e.g. a route back across London) is false. Measured: the family's longer search cut their excess
-      from 54 to 29 minutes but brought a route back (G12), so that plan isn't kept.
+      didn't have, e.g. a route back across London or a stop on a ride's own course) is false. Measured: the family's
+      longer search cut their excess from 54 to 29 minutes, but put the Millennium Bridge on the Uber Boat's course the
+      same day (the gate's G12), so that plan isn't kept.
     - No gain ends the escalation; so does an excess below MIN_EXCESS, and the request having run REQUEST_MAX_S since
       `started`.
     Returns (best, want), and fills in `rec`'s steps."""

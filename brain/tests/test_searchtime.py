@@ -216,3 +216,18 @@ def test_the_setting(monkeypatch, raw, expected):
     else:
         monkeypatch.setenv("BRAIN_PLANNER_ADAPTIVE", raw)
     assert get_settings().planner_adaptive is expected
+
+
+def test_a_stop_on_the_boats_own_course_is_a_defect_the_gate_would_flag():
+    """Measured (the family, 5 Dec): the Millennium Bridge, then the Uber Boat up the river past it the same day."""
+    from brain import dayplan
+    from brain.moments import load_moments
+    cards = {m.id: m for m in load_moments(DATA_DIR / "moments")}
+
+    def stop(cid):
+        p = cards[cid].start()
+        return {"moment_id": cid, "pin": {"lat": p.lat, "lon": p.lon}}
+    day = [stop("m_millennium_bridge_dome"), stop("m_greenwich_wolfe_view"), stop("m_uber_boat_west_day")]
+    assert dayplan.on_ride_course(day, cards, set())
+    assert not dayplan.on_ride_course(day[1:], cards, set())                       # the boat alone: fine
+    assert not dayplan.on_ride_course(day, cards, {"m_millennium_bridge_dome"})    # a place they loved: allowed

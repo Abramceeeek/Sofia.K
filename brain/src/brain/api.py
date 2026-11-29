@@ -1551,8 +1551,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 minutes=end - tripdays.mins(part.start_time))
             rec = searchtime.Record(part=tag, base_s=settings.planner_time_limit_s, signals=sig)
             rec.escalate, rec.reason = searchtime.complex_enough(sig)
-            def defects(st: list[dict]) -> bool:   # the route checks applied after the search (m353, m360)
-                return bool(dayplan.backtracks(st, loved_cards) or dayplan.meals_close(st, app.state.card_kinds))
+            def defects(st: list[dict]) -> bool:
+                """The route checks applied after the search (m353, m360), and a stop on a ride's own course the
+                same day judged by its pin, as the London gate's G12 does (the solver's own rule reads the end
+                point; measured: the family's longer search found a day the two disagree on)."""
+                return bool(dayplan.backtracks(st, loved_cards) or dayplan.meals_close(st, app.state.card_kinds)
+                            or dayplan.on_ride_course(st, by_ready, loved_cards))
             best, want = searchtime.escalate(rec, best, want, tries, t_request,
                                              worse=lambda c, b: defects(c[1]) and not defects(b[1]))
             rec.emit()

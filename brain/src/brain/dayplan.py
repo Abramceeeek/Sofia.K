@@ -1539,3 +1539,18 @@ def blind_stop(s: dict, label: str, i: int) -> dict:
                chosen_for=[], why=[], reasons=[], card=None, worth_gbp=None, match=None, feel_word=None, reveal=False,
                approach_steps=[], best_light="", best_window="")
     return out
+
+
+def on_ride_course(stops: list[dict], by_id: Mapping[str, Moment], loved: set[str] | frozenset[str]) -> bool:
+    """m372: a stop whose pin lies along a ride's own course the same day (planner.along_ride), a place they didn't
+    love: the London gate's G12 check. The solver applies the same rule to a stop's end point; this reads the pin, so
+    a search that finds a day the two disagree on can be told apart (searchtime.escalate's `worse`)."""
+    from .planner import along_ride
+    rides = [by_id[b] for st in stops if (b := st["moment_id"].split("#")[0]) in by_id and by_id[b].route]
+    for m in rides:
+        c = candidate_for(m, 0.0)
+        for st in stops:
+            b = st["moment_id"].split("#")[0]
+            if b != m.id and b not in loved and st.get("pin") and along_ride(Point(**st["pin"]), c):
+                return True
+    return False
