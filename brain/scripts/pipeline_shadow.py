@@ -1,0 +1,159 @@
+"""Shadow evaluation (batch 12, m374): would the pipeline's researched records help the travellers the gate fails?
+
+Nothing live changes. The researched records (`brain/data/pipeline/london/places/`) become temporary cards in a
+copy of the data directory, and every gate traveller's trip is planned once with the copy and once without, through
+the real API. A record becomes a shadow card only with:
+- a location;
+- hours quoted from a stored official page that `catalogue.parse_hours` can read (else the card can't be planned
+  safely);
+- a price quoted from a stored page (a number, or "free").
+Its tags come from `experiences.legacy_tags` (unknown reads as 0); a missing duration uses 60 min (a GUESS, counted
+in the report). The shadow cards are marked ready in the copy only.
+
+Usage: python scripts/pipeline_shadow.py [--out ../validation/pipeline/shadow.md]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(HERE))
+D = ROOT / "data" / "pipeline" / "london"
+CACHE = ROOT / ".cache" / "pipeline" / "pages"
+DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+
+
+def _hhmm(m: int) -> str:
+    return f"{m // 60:02d}:{m % 60:02d}"
+
+
+def shadow_cards() -> tuple[list[dict], list[dict]]:
+    """(cards, skipped with the reason) from the validated records."""
+    import pipeline_run as pr
+    from brain.catalogue import parse_hours
+    from brain.experiences import legacy_tags, parse_place
+    from brain.pipeline.evidence import check_claims
+    man = pr.manifest()
+    cards, skipped = [], []
+    for path in sorted((D / "places").glob("*.yaml")):
+        raw = yaml.safe_load(path.read_text())
+        place, _ = check_claims(parse_place(raw, str(path)), man, CACHE)
+        claims = list(place.claims().values())
+        ok = lambda c: c.status in ("verified", "researched") and c.quote  # noqa: E731
+        hours = next((c for c in claims if c.fact_type == "hours" and ok(c)), None)
+        price = next((c for c in claims if c.fact_type == "price" and ok(c)), None)
+        why = [w for w, bad in (("no location", place.lat is None), ("no quoted hours", hours is None),
+                                ("no quoted price", price is None)) if bad]
+        table = parse_hours(hours.claim) if hours else None
+        if hours and not table:
+            why.append("hours not machine-readable")
+        cost = None
+        if price:
+            q = (price.claim + " " + (price.quote or "")).lower()
+            nums = re.findall(r"£\s?(\d+(?:\.\d{1,2})?)", price.claim)
+            cost = 0.0 if "free" in q and not nums else (float(nums[0]) if nums else None)
+            if cost is None:
+                why.append("price has no number")
+        if why or not place.experiences:
+            skipped.append({"record": place.id, "why": why or ["no experience"]})
+            continue
+        tags = {k: (v or 0) for k, v in legacy_tags(place).items()}
+        e = place.experiences[0]
+        days = [d for d in DAYS if table.get(d)]
+        windows = {d: [f"{_hhmm(a)}-{_hhmm(b)}" for a, b in table[d]] for d in days}
+        common = max(windows.values(), key=lambda w: sum(1 for v in windows.values() if v == w))
+        dur = list(e.duration_min) if e.duration_min else 60
+        place_tags = ("movement_views", "food", "green_nature", "history_culture", "iconic", "local_novel", "crowds",
+                      "walking_effort", "active", "outdoor_exposure", "photo_potential")
+        cards.append({
+            "id": f"pl_{place.id.removeprefix('p_')}", "title": e.title, "status": "ready", "kind": "moment",
+            "place": {"name": place.name, "lat": place.lat, "lon": place.lon},
+            "approach": {"start_point": {"lat": place.lat, "lon": place.lon}, "duration_min": 2},
+            "experience": {"what_happens": e.what_you_do, "duration_min": dur},
+            "best_time": {"time_of_day": common, "days": days if len(days) < 7 else [],
+                          "time_of_day_days": {d: w for d, w in windows.items() if w != common},
+                          "weather": ["any"], "opening_hours": hours.claim},
+            "features": {"place": {t: int(tags.get(t, 0)) for t in place_tags},
+                         "moment": {t: int(tags.get(t, 0)) for t in ("contrast_reveal", "absorption", "awe",
+                                                                    "social_pull")}},
+            "cost_gbp": cost, "source": "pipeline-shadow", "last_checked": str(hours.checked),
+            "_default_duration": e.duration_min is None})
+    return cards, skipped
+
+
+def plan_all(data_dir: Path) -> dict:
+    import brain.ops as ops
+    from fastapi.testclient import TestClient
+    from brain import db
+    from brain.api import create_app
+    from brain.config import Settings
+    import london_gate as gate
+    import london_examples as ex
+    ops.LIMITS["install"] = (100000, 3600)
+    tmp = tempfile.mkdtemp()
+    s = Settings(database_url=f"sqlite:///{tmp}/s.db", data_dir=data_dir, admin_token="x", alert_webhook_url=None,
+                 planner_time_limit_s=gate.TIME_LIMIT_S)
+    out = {}
+    with TestClient(create_app(s)) as c:
+        for p in gate.travellers():
+            r = c.post("/v1/installs", json={"channel": "stranger", "src": "shadow", "consent": {
+                "version": "2026-09", "research": True, "ai_processing": False}})
+            h, uid = {"Authorization": f"Bearer {r.json()['token']}"}, r.json()["user_id"]
+            c.put("/v1/me/profile", headers=h, json=p["profile"])
+            c.post("/v1/me/swipes", headers=h, json={"items": [{"item": i, "reaction": x} for i, x in p["swipes"].items()]})
+            trip = c.post("/v1/me/trips/days", headers=h, json={"start_date": ex.START.isoformat(), **p["trip"]}).json()
+            f = gate.check(p, trip, gate.chances(c.app, uid))
+            with c.app.state.Session() as ss:
+                util = sum(float(st["predicted"]) for pl in ss.query(db.Plan).filter(db.Plan.user_id == uid)
+                           for st in pl.stops if st.get("predicted") is not None and st.get("rateable"))
+            used = [st["moment_id"].split("#")[0] for d in trip["days"] for st in (d.get("plan") or {}).get("stops", [])]
+            out[p["key"]] = {"fails": {g: len(v) for g, v in f.items() if g in gate.GATES and v},
+                             "utility": round(util, 2), "shadow_used": [u for u in used if u.startswith("pl_")]}
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(ROOT.parent / "validation" / "pipeline" / "shadow.md"))
+    a = ap.parse_args()
+    cards, skipped = shadow_cards()
+    shadow = Path(tempfile.mkdtemp()) / "data"
+    shutil.copytree(ROOT / "data", shadow)
+    for c in cards:
+        body = {k: v for k, v in c.items() if not k.startswith("_")}
+        (shadow / "moments" / f"{c['id']}.yaml").write_text(yaml.safe_dump(body, sort_keys=False, allow_unicode=True))
+    base, shad = plan_all(ROOT / "data"), plan_all(shadow)
+    L = ["# Shadow evaluation: would the first researched records help? (batch 12, m374)", "",
+         "Generated by `brain/scripts/pipeline_shadow.py`. Every gate traveller's trip, planned through the real API once "
+         "with today's cards and once with the pipeline's records added as temporary cards in a copy of the data. **Nothing "
+         "live changed.** One run each: a time-limited search varies a little between runs.", "",
+         f"Shadow cards built: **{len(cards)}** (with a default 60-min duration: "
+         f"{sum(1 for c in cards if c['_default_duration'])}); records skipped: {len(skipped)}.", "",
+         "| Traveller | Gate failures today | With the shadow cards | Predicted utility today → shadow | Shadow cards planned |",
+         "|---|---|---|---|---|"]
+    for k in base:
+        b, s = base[k], shad[k]
+        L.append(f"| {k} | {sum(b['fails'].values())} {b['fails'] or ''} | {sum(s['fails'].values())} {s['fails'] or ''} | "
+                 f"{b['utility']} → {s['utility']} | {', '.join(s['shadow_used']) or '—'} |")
+    L += ["", "**Skipped records** (why a record couldn't become a safe card):", ""]
+    L += [f"- `{x['record']}`: {', '.join(x['why'])}" for x in skipped]
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text("\n".join(L) + "\n")
+    Path(a.out).with_suffix(".json").write_text(json.dumps({"base": base, "shadow": shad, "cards": cards,
+                                                            "skipped": skipped}, indent=1, default=str))
+    print(f"written {a.out}: {len(cards)} shadow cards")
+
+
+if __name__ == "__main__":
+    main()
