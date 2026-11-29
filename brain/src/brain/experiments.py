@@ -9,7 +9,11 @@ Three rules, each off unless named in `settings.planner_experiments` (BRAIN_PLAN
   three for a person whose stated interest is history and culture, and to four only for an explicitly requested
   history-heavy day (`TripDaysIn.history_day`). The global cap is unchanged.
 - `recovery`: a day whose continuous activity runs past the person's own threshold gets a real break. The break is
-  a restful stop (Resting, Calm or Quiet: a park, a garden, a quiet room) planned into the run; never waiting.
+  a place to rest (Resting or Calm: a park, a garden, a seated foyer) planned into the run; never waiting, and never
+  a visit. A quiet museum is visiting, not resting (Abram: travel, walking, visiting, resting and waiting are
+  separate). The break is kept only if the day loses at most RECOVERY_LOSS_MAX of predicted enjoyment (the D113
+  tolerance, about £4). The first version (commit 3205091) also took Quiet visits as breaks; its result is kept in
+  `validation/planner-experiments/report.md`.
   The threshold follows the person's needs:
   - a Relaxed day (breathing room, Day Feel);
   - a gentle pace (physical, Pace);
@@ -95,7 +99,9 @@ def history_cap(profile: Mapping | None, history_day: bool = False) -> int:
 
 # ---- recovery -------------------------------------------------------------------------------------------------------
 BREAK_MIN = 20                       # a break is at least this long (the London gate's own measure)
-REST_WORDS = ("Resting", "Calm", "Quiet")
+REST_WORDS = ("Resting", "Calm")   # resting, not visiting (the gate also counts Quiet; this is stricter)
+RECOVERY_LOSS_MAX = 0.1              # D113's tolerance (dayplan.NUDGE_CAP): 0.1 utility ≈ £4
+RECOVERY_TRIES = 3
 RELAXED_RUN, GENTLE_RUN, CHILD_RUN = 120, 150, 120   # minutes of continuous activity before a break is due
 
 
@@ -118,7 +124,7 @@ def _m(hhmm: str) -> int:
 
 def activity_runs(stops: list[dict], by_id: Mapping, feel_word) -> list[int]:
     """The day's runs of continuous activity, in minutes: visits plus the walking between them. A run ends at a meal,
-    a food stop, a restful stop (Resting, Calm, Quiet) or free time of BREAK_MIN or more. A seated journey and
+    a food stop, a place to rest (Resting, Calm) or free time of BREAK_MIN or more. A seated journey and
     waiting neither add to a run nor end it."""
     runs, run = [], 0
     for st in stops:
@@ -142,8 +148,9 @@ def activity_runs(stops: list[dict], by_id: Mapping, feel_word) -> list[int]:
 
 
 def break_candidates(pool: list, used: set[str], feel_word) -> list:
-    """Restful places that can be a real break."""
-    return [m for m in pool if m.id not in used and feel_word(m) in REST_WORDS]
+    """Places to rest that can be a real break: Resting or Calm, little walking, nothing active."""
+    return [m for m in pool if m.id not in used and feel_word(m) in REST_WORDS and (m.tag("walking_effort") or 0) <= 1
+            and (m.tag("active") or 0) < 2]
 
 
 def parse(raw: str | None) -> frozenset[str]:

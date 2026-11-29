@@ -1,0 +1,72 @@
+"""Batch 13 planner experiments (m376): off by default, and each rule does only what it says."""
+from types import SimpleNamespace as NS
+
+import pytest
+
+from brain import experiments as xp
+from brain.config import DATA_DIR
+from brain.dayplan import feel_word
+from brain.moments import load_moments
+
+
+def test_no_experiment_runs_unless_named():
+    assert xp.parse(None) == frozenset() and xp.parse("") == frozenset()
+    assert xp.parse("history, recovery") == {"history", "recovery"}
+    with pytest.raises(ValueError):
+        xp.parse("history,everything")
+
+
+def test_the_history_cap_is_personal_and_the_default_stays_two():
+    assert xp.history_cap({}) == 2 and xp.history_cap(None) == 2
+    assert xp.history_cap({"fields": ["food"]}) == 2
+    assert xp.history_cap({"fields": ["history_culture"]}) == 3
+    assert xp.history_cap({"fields": []}, history_day=True) == 4
+
+
+def test_recovery_needs_follow_the_traveller_and_keep_day_feel_apart_from_pace():
+    assert xp.recovery_need({"activity": "moderate"}, "balanced", None) is None     # no rule for everyone
+    assert xp.recovery_need({}, "relaxed", None) == xp.RELAXED_RUN                    # Day Feel
+    assert xp.recovery_need({"activity": "gentle"}, "full", None) == xp.GENTLE_RUN    # Pace, on a Full day too
+    assert xp.recovery_need({"activity": "gentle"}, "relaxed", [8]) == min(xp.RELAXED_RUN, xp.GENTLE_RUN, xp.CHILD_RUN)
+    assert xp.recovery_need({}, "balanced", [15]) is None
+
+
+def _st(mid, arrive, depart, travel=0, mode="walk", **kw):
+    return {"moment_id": mid, "arrive": arrive, "depart": depart, "travel_min": travel, "travel_mode": mode, **kw}
+
+
+def test_a_quiet_visit_is_visiting_and_a_park_is_a_rest():
+    cards = {"museum": NS(cost_kind="ticket", meal=False, w="Quiet"), "park": NS(cost_kind="free", meal=False, w="Calm"),
+             "view": NS(cost_kind="ticket", meal=False, w="Awe")}
+    fw = lambda m: m.w  # noqa: E731
+    day = [_st("view", "10:00", "11:00"), _st("museum", "11:10", "12:10", 10), _st("view", "12:20", "13:00", 10)]
+    assert xp.activity_runs(day, cards, fw) == [60 + 10 + 60 + 10 + 40]
+    rested = [_st("view", "10:00", "11:00"), _st("park", "11:10", "11:40", 10), _st("view", "11:50", "12:30", 10)]
+    assert xp.activity_runs(rested, cards, fw) == [60, 40]     # the walk out of a break starts nothing
+
+
+def test_a_seated_journey_neither_adds_nor_rests_and_lunch_resets():
+    cards = {"a": NS(cost_kind="ticket", meal=False, w="Awe")}
+    fw = lambda m: m.w  # noqa: E731
+    day = [_st("a", "10:00", "11:00"), _st("a", "11:30", "12:00", 30, mode="tube"),
+           _st("lunch@a", "12:00", "12:45"), _st("a", "12:50", "13:20", 5)]
+    assert xp.activity_runs(day, cards, fw) == [90, 30]
+
+
+def test_breaks_are_places_to_rest_never_museum_visits():
+    ready = [m for m in load_moments(DATA_DIR / "moments") if m.status == "ready"]
+    ids = {m.id for m in xp.break_candidates(ready, set(), feel_word)}
+    assert "m_british_library_treasures" not in ids and "m_wallace_collection" not in ids   # Quiet visits
+    assert {"m_park_break_regents", "m_park_break_st_james"} <= ids
+    assert all(feel_word(m) in xp.REST_WORDS for m in ready if m.id in ids)
+
+
+def test_the_soft_anchor_keeps_every_place_and_caps_its_cost():
+    P = lambda lat, lon: NS(lat=lat, lon=lon)  # noqa: E731
+    anchor = NS(id="loved", start=lambda: P(51.48, 0.0))
+    near = NS(id="near", start=lambda: P(51.481, 0.001))
+    far = NS(id="far", start=lambda: P(51.60, -0.30))
+    travel = NS(minutes=lambda a, b: 45.0)
+    pen, info = xp.anchor_penalty([anchor, near, far], anchor, P(51.5, -0.12), travel)
+    assert info["anchored"] and set(pen) == {"near", "far"} and pen["near"] == 0.0 and pen["far"] == xp.ANCHOR_MAX
+    assert xp.anchor_penalty([anchor, near], anchor, P(51.5, -0.12), NS(minutes=lambda a, b: 10.0))[0] is None

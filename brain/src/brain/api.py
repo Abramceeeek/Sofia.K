@@ -1564,25 +1564,38 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 q = m.start()
                 return experiments._km(Point(**mid), q) if mid and q else 99.0
             rec = {"date": day.isoformat(), "rule": "recovery", "need": need, "longest": max(runs)}
-            for brk in sorted(experiments.break_candidates(pool, used | planned, dayplan.feel_word), key=dist)[:3]:
+            util = lambda sts: sum(st["predicted"] for st in sts  # noqa: E731
+                                   if st.get("rateable") and st.get("predicted") is not None)
+            u0, ok, tried = util(stops), [], []
+            for brk in sorted(experiments.break_candidates(pool, used | planned, dayplan.feel_word),
+                              key=dist)[:experiments.RECOVERY_TRIES]:
                 plan2, stops2, head2 = personal_day(
                     s, user, p, brief, pool, familiar=False, exclude=sorted(used), keep=[brk.id],
                     must_do=want if want in {m.id for m in pool} else None, post=post, feelings=feelings or None,
                     fallback=False, travel=view, children=kids)
                 if brk.id not in {st["moment_id"].split("#")[0] for st in stops2} or \
                         not any(st["rateable"] for st in stops2):
+                    tried.append({"break": brk.id, "why": "not planned"})
                     continue
                 runs2 = runs_of(stops2, brief)
                 ex2 = excess_of(stops2, brief, part)
                 defect = bool(dayplan.backtracks(stops2, loved_cards) or dayplan.on_ride_course(
                     stops2, by_ready, loved_cards)) and not bool(dayplan.backtracks(stops, loved_cards) or
                                                                  dayplan.on_ride_course(stops, by_ready, loved_cards))
-                if max(runs2, default=0) <= need and not defect and ex2 <= excess + BACK_EXCESS_MAX:
-                    if outlook:
-                        head2["weather"] = outlook.out()
-                    xp_note({**rec, "break": brk.id, "kept": True, "longest_after": max(runs2, default=0)})
-                    return (plan2, stops2, head2, ex2, brief, outlook)
-            xp_note({**rec, "kept": False})
+                loss = round(u0 - util(stops2), 3)
+                why = ("run still long" if max(runs2, default=0) > need else "route defect" if defect else
+                       "more wrong" if ex2 > excess + BACK_EXCESS_MAX else
+                       "enjoyment lost" if loss > experiments.RECOVERY_LOSS_MAX else None)
+                tried.append({"break": brk.id, "why": why or "fits", "loss": loss})
+                if why is None:
+                    ok.append((loss, brk.id, max(runs2, default=0), (plan2, stops2, head2, ex2, brief, outlook)))
+            if ok:
+                loss, bid, after, chosen = min(ok, key=lambda x: x[0])
+                if outlook:
+                    chosen[2]["weather"] = outlook.out()
+                xp_note({**rec, "break": bid, "kept": True, "longest_after": after, "loss": loss, "tried": tried})
+                return chosen
+            xp_note({**rec, "kept": False, "tried": tried})
             return best
 
         def more_time(best: tuple, want: str | None, tag: str, part: tripdays.Part, extra_max: int, own: int,
