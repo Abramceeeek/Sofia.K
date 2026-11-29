@@ -1,0 +1,298 @@
+{
+ "base": {
+  "sam": {
+   "fails": {
+    "G11": 1
+   },
+   "utility": 0.86,
+   "shadow_used": []
+  },
+  "priya": {
+   "fails": {
+    "G2b": 2
+   },
+   "utility": 7.2,
+   "shadow_used": []
+  },
+  "family": {
+   "fails": {
+    "G11": 2
+   },
+   "utility": 4.47,
+   "shadow_used": []
+  },
+  "jonas": {
+   "fails": {
+    "G11": 1
+   },
+   "utility": 1.0,
+   "shadow_used": []
+  },
+  "friends": {
+   "fails": {
+    "G2b": 1,
+    "G11": 2
+   },
+   "utility": 2.39,
+   "shadow_used": []
+  },
+  "margaret": {
+   "fails": {},
+   "utility": 3.53,
+   "shadow_used": []
+  },
+  "jonas+full": {
+   "fails": {
+    "G2b": 1,
+    "G11": 1
+   },
+   "utility": -0.78,
+   "shadow_used": []
+  },
+  "friends+relaxed": {
+   "fails": {
+    "G2b": 1,
+    "G11": 1
+   },
+   "utility": 2.67,
+   "shadow_used": []
+  }
+ },
+ "shadow": {
+  "sam": {
+   "fails": {
+    "G11": 1
+   },
+   "utility": 0.86,
+   "shadow_used": []
+  },
+  "priya": {
+   "fails": {
+    "G2b": 2
+   },
+   "utility": 7.2,
+   "shadow_used": []
+  },
+  "family": {
+   "fails": {
+    "G11": 2
+   },
+   "utility": 4.47,
+   "shadow_used": []
+  },
+  "jonas": {
+   "fails": {
+    "G11": 1
+   },
+   "utility": 1.0,
+   "shadow_used": []
+  },
+  "friends": {
+   "fails": {
+    "G2b": 2,
+    "G11": 1,
+    "G12": 1
+   },
+   "utility": 1.44,
+   "shadow_used": []
+  },
+  "margaret": {
+   "fails": {},
+   "utility": 3.53,
+   "shadow_used": []
+  },
+  "jonas+full": {
+   "fails": {
+    "G2b": 1,
+    "G11": 1
+   },
+   "utility": -0.78,
+   "shadow_used": []
+  },
+  "friends+relaxed": {
+   "fails": {
+    "G2b": 1,
+    "G11": 1
+   },
+   "utility": 2.67,
+   "shadow_used": []
+  }
+ },
+ "cards": [
+  {
+   "id": "pl_fan_museum",
+   "title": "A small museum devoted to fans",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "The Fan Museum",
+    "lat": 51.479073,
+    "lon": -0.007869
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.479073,
+     "lon": -0.007869
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Look at fans and fan-making history in two restored Georgian townhouses",
+    "duration_min": 60
+   },
+   "best_time": {
+    "time_of_day": [
+     "11:00-17:00"
+    ],
+    "days": [
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat"
+    ],
+    "time_of_day_days": {},
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Tue-Sat 11:00-17:00, last admission 16:30, closed Sunday and Monday"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 0,
+     "history_culture": 0,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 5.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-11-29",
+   "_default_duration": true
+  },
+  {
+   "id": "pl_national_maritime_museum",
+   "title": "The free maritime galleries",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "National Maritime Museum",
+    "lat": 51.480815,
+    "lon": -0.005512
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.480815,
+     "lon": -0.005512
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Walk the free galleries of the National Maritime Museum",
+    "duration_min": 60
+   },
+   "best_time": {
+    "time_of_day": [
+     "10:00-17:00"
+    ],
+    "days": [],
+    "time_of_day_days": {},
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Daily 10:00-17:00, last entry 16:15"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 0,
+     "history_culture": 0,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 0.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-11-29",
+   "_default_duration": true
+  }
+ ],
+ "skipped": [
+  {
+   "record": "p_floating_pocket_park",
+   "why": [
+    "no quoted hours",
+    "no quoted price"
+   ]
+  },
+  {
+   "record": "p_frameless",
+   "why": [
+    "no quoted hours"
+   ]
+  },
+  {
+   "record": "p_frith_street_gallery",
+   "why": [
+    "no quoted price"
+   ]
+  },
+  {
+   "record": "p_hamiltons_gallery",
+   "why": [
+    "no quoted hours"
+   ]
+  },
+  {
+   "record": "p_mall_galleries",
+   "why": [
+    "no quoted hours"
+   ]
+  },
+  {
+   "record": "p_pace_gallery",
+   "why": [
+    "no quoted hours",
+    "no quoted price"
+   ]
+  },
+  {
+   "record": "p_rangers_house",
+   "why": [
+    "no quoted hours",
+    "no quoted price"
+   ]
+  },
+  {
+   "record": "p_wellington_arch",
+   "why": [
+    "no quoted price"
+   ]
+  }
+ ]
+}

@@ -98,6 +98,7 @@ def validate() -> None:
     man = manifest()
     card_ids = {m.id for m in load_moments(ROOT / "data" / "moments")}
     results, queue = [], []
+    qc = _y(D / "qc.yaml") or {}   # the independent reviewer's verdicts, carried into the queue (a person decides)
     for path in sorted((D / "places").glob("*.yaml")):
         raw = yaml.safe_load(path.read_text())
         place = parse_place(raw, str(path))
@@ -107,6 +108,7 @@ def validate() -> None:
         results.append({"record": place.id, "name": place.name, "key": raw.get("pipeline", {}).get("key"),
                         "experiences": len(place.experiences), "problems": probs, "evidence": s, "claims": claims})
         queue.append({"record": place.id, "name": place.name, "decision": "pending",
+                      "qc": qc.get(place.id, "not reviewed"),
                       "for_gaps": raw.get("pipeline", {}).get("gaps", []),
                       "hard_facts_quoted": f"{s['hard_found']} of {s['hard_total']}",
                       "downgraded": [c["claim"] for c in claims if c.get("downgraded")],

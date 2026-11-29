@@ -1,0 +1,69 @@
+id: p_floating_pocket_park
+name: Floating Pocket Park
+kind: park
+area: Paddington
+official_url: http://merchantsquare.co.uk
+location:
+  lat: 51.51883
+  lon: -0.17124
+pipeline:
+  key: ovt:b2093a8f-9eda-48a9-bb46-b068f3a7ad0d
+  gaps:
+  - A_near_hyde_park
+  source: overture_places
+facts: []
+experiences:
+- id: e_floating_park
+  title: A rest on London's floating park
+  what_you_do: Sit and relax at the floating park in Merchant Square on the canal
+  activity: rest
+  status: draft
+  primary: []
+  secondary: []
+  scores: {}
+  atmosphere:
+    peaceful:
+    - value: 1
+      claims:
+      - fpp_calm
+    outdoors:
+    - value: 1
+      claims:
+      - fpp_calm
+  claims:
+  - id: fpp_park
+    claim: Merchant Square describes a floating park on the canal at Paddington Basin
+    fact_type: contents
+    status: researched
+    source: http://merchantsquare.co.uk
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Discover London's only floating park This is a little oasis of calm in a very busy part of London
+    central: true
+  - id: fpp_calm
+    claim: The estate calls it a little oasis of calm
+    fact_type: interpretation
+    status: researched
+    source: http://merchantsquare.co.uk
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: This is a little oasis of calm in a very busy part of London - a lovely spot to relax with a sandwich or a coffee on a sunny day.
+    kind: interpretation
+    note: The estate's own words.
+  - id: fpp_listed
+    claim: It is listed among the attractions at Merchant Square
+    fact_type: contents
+    status: researched
+    source: https://merchantsquare.co.uk/visiting-merchant-square
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Attractions GoBoatThe Boathouse Boutique HotelThe Floating Pocket ParkPaddle boardingThe Fan BridgeThe Fountain Maze
+  needs:
+  - Opening hours or whether it is always open
+  - Price (not stated)
+  - Size and what is there to do
+  - Step-free access
+  - Duration

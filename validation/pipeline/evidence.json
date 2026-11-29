@@ -1,0 +1,582 @@
+[
+ {
+  "record": "p_fan_museum",
+  "name": "The Fan Museum",
+  "key": "ovt:5260798b-8852-4fb2-870d-444311f4a939",
+  "experiences": 2,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 6,
+   "quoted_and_found": 6,
+   "downgraded": 0,
+   "hard_found": 3,
+   "hard_total": 3,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "fm_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.thefanmuseum.org.uk/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fm_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.thefanmuseum.org.uk/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fm_booking",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "https://www.thefanmuseum.org.uk/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fm_contents",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.thefanmuseum.org.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fm_houses",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "http://www.thefanmuseum.org.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fm_workshop",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.thefanmuseum.org.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ]
+ },
+ {
+  "record": "p_floating_pocket_park",
+  "name": "Floating Pocket Park",
+  "key": "ovt:b2093a8f-9eda-48a9-bb46-b068f3a7ad0d",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 3,
+   "quoted_and_found": 3,
+   "downgraded": 0,
+   "hard_found": 0,
+   "hard_total": 0,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "fpp_park",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://merchantsquare.co.uk",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fpp_calm",
+    "fact_type": "interpretation",
+    "status": "researched",
+    "source": "http://merchantsquare.co.uk",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fpp_listed",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://merchantsquare.co.uk/visiting-merchant-square",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ]
+ },
+ {
+  "record": "p_frameless",
+  "name": "Frameless Immersive Art Experience",
+  "key": "ovt:aa51a924-27c9-44d9-b2be-f4b052427694",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 6,
+   "quoted_and_found": 6,
+   "downgraded": 0,
+   "hard_found": 3,
+   "hard_total": 3,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "fr_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://frameless.com/tickets-and-prices/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fr_age",
+    "fact_type": "age",
+    "status": "researched",
+    "source": "https://frameless.com/tickets-and-prices/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fr_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://frameless.com/tickets-and-prices/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fr_contents",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://frameless.com/tickets-and-prices/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fr_immersive",
+    "fact_type": "interpretation",
+    "status": "researched",
+    "source": "https://frameless.com/tickets-and-prices/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fr_duration",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.frameless.com/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ]
+ },
+ {
+  "record": "p_frith_street_gallery",
+  "name": "Frith Street Gallery",
+  "key": "ovt:50d16ab5-791c-45dd-a29f-e1d3eb9b633f",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 3,
+   "quoted_and_found": 3,
+   "downgraded": 0,
+   "hard_found": 1,
+   "hard_total": 1,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "fsg_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "http://www.frithstreetgallery.com/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fsg_now",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.frithstreetgallery.com/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fsg_late",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.frithstreetgallery.com/news/365-jaki-irvine-first-wednesdays-soho-extended-hours/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ]
+ },
+ {
+  "record": "p_hamiltons_gallery",
+  "name": "Hamiltons Gallery",
+  "key": "ovt:e00fae2e-cdaa-40bd-bc35-bbf3fb3ba1d5",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 2,
+   "quoted_and_found": 2,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "hg_free",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "http://www.hamiltonsgallery.com/contact/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hg_nobook",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "http://www.hamiltonsgallery.com/contact/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   }
+  ]
+ },
+ {
+  "record": "p_mall_galleries",
+  "name": "Mall Galleries",
+  "key": "ovt:40ae3c47-3671-4c98-9f3a-be3869e6c09c",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 4,
+   "quoted_and_found": 4,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "mg_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.mallgalleries.org.uk/visit-us/admission",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "mg_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.mallgalleries.org.uk/visit-us/access",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "mg_prog",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.mallgalleries.org.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "mg_now",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.mallgalleries.org.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ]
+ },
+ {
+  "record": "p_national_maritime_museum",
+  "name": "National Maritime Museum",
+  "key": "ovt:ab7afd0a-ceee-41dc-bed2-9007415d72bf",
+  "experiences": 2,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 7,
+   "quoted_and_found": 7,
+   "downgraded": 0,
+   "hard_found": 4,
+   "hard_total": 4,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "nmm_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.rmg.co.uk/plan-your-visit",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "nmm_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.rmg.co.uk/plan-your-visit/tickets-prices",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "nmm_booking",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "http://www.rmg.co.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "nmm_stories",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.rmg.co.uk/plan-your-visit",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "nmm_library",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.rmg.co.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "nmm_astro",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.rmg.co.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "nmm_astro_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.rmg.co.uk/plan-your-visit/tickets-prices",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   }
+  ]
+ },
+ {
+  "record": "p_pace_gallery",
+  "name": "Pace Gallery",
+  "key": "ovt:7f383cd3-dea4-452a-8ae1-c0d4fd41f409",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 1,
+   "quoted_and_found": 1,
+   "downgraded": 0,
+   "hard_found": 0,
+   "hard_total": 0,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "pace_now",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.pacegallery.com/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ]
+ },
+ {
+  "record": "p_rangers_house",
+  "name": "Ranger's House",
+  "key": "ovt:70dde2e8-67b3-454b-8cb3-9163575b1bf4",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 4,
+   "quoted_and_found": 4,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "rh_closed",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "rh_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "rh_collection",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "rh_villa",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ]
+ },
+ {
+  "record": "p_wellington_arch",
+  "name": "Wellington Arch",
+  "key": "ovt:8215f655-3d50-4f29-bfce-0baff903e86d",
+  "experiences": 2,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 5,
+   "quoted_and_found": 5,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "wa_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/wellington-arch",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "wa_lift",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/wellington-arch",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "wa_balcony",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/wellington-arch",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "wa_sculpture",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/wellington-arch",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "wa_displays",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/wellington-arch",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ]
+ }
+]

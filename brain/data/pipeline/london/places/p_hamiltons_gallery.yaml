@@ -1,0 +1,46 @@
+id: p_hamiltons_gallery
+name: Hamiltons Gallery
+kind: gallery
+official_url: http://www.hamiltonsgallery.com/contact/
+location:
+  lat: 51.510636
+  lon: -0.149715
+pipeline:
+  key: ovt:e00fae2e-cdaa-40bd-bc35-bbf3fb3ba1d5
+  gaps:
+  - A_near_hyde_park
+  source: overture_places
+facts:
+- id: hg_free
+  claim: Free
+  fact_type: price
+  status: researched
+  source: http://www.hamiltonsgallery.com/contact/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Admission to the gallery is free of charge and booking is not required.
+- id: hg_nobook
+  claim: No booking required
+  fact_type: booking
+  status: researched
+  source: http://www.hamiltonsgallery.com/contact/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Admission to the gallery is free of charge and booking is not required.
+experiences:
+- id: e_hamiltons_visit
+  title: A free walk-in gallery visit
+  what_you_do: Walk in to the gallery at 13 Carlos Place
+  activity: look
+  status: draft
+  primary: []
+  secondary: []
+  scores: {}
+  claims: []
+  needs:
+  - Opening hours (the page gives Monday-Friday 10am-6pm "September-May only" and Saturday 11am-4pm, so the hours vary by season and are not stated plainly)
+  - What is shown now
+  - Duration
+  - Access

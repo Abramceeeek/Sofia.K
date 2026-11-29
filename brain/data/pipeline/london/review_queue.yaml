@@ -1,0 +1,102 @@
+generated: '2026-11-29'
+items:
+- record: p_fan_museum
+  name: The Fan Museum
+  decision: pending
+  qc: fix
+  for_gaps:
+  - A_near_greenwich
+  hard_facts_quoted: 3 of 3
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_floating_pocket_park
+  name: Floating Pocket Park
+  decision: pending
+  qc: reject
+  for_gaps:
+  - A_near_hyde_park
+  hard_facts_quoted: 0 of 0
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_frameless
+  name: Frameless Immersive Art Experience
+  decision: pending
+  qc: fix
+  for_gaps:
+  - A_near_hyde_park
+  hard_facts_quoted: 3 of 3
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_frith_street_gallery
+  name: Frith Street Gallery
+  decision: pending
+  qc: keep
+  for_gaps:
+  - B_quiet_near_centre
+  hard_facts_quoted: 1 of 1
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_hamiltons_gallery
+  name: Hamiltons Gallery
+  decision: pending
+  qc: fix
+  for_gaps:
+  - A_near_hyde_park
+  hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_mall_galleries
+  name: Mall Galleries
+  decision: pending
+  qc: keep
+  for_gaps:
+  - B_quiet_near_centre
+  hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_national_maritime_museum
+  name: National Maritime Museum
+  decision: pending
+  qc: keep
+  for_gaps:
+  - A_near_greenwich
+  hard_facts_quoted: 4 of 4
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_pace_gallery
+  name: Pace Gallery
+  decision: pending
+  qc: reject
+  for_gaps:
+  - B_quiet_near_centre
+  hard_facts_quoted: 0 of 0
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_rangers_house
+  name: Ranger's House
+  decision: pending
+  qc: fix
+  for_gaps:
+  - A_near_greenwich
+  hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_wellington_arch
+  name: Wellington Arch
+  decision: pending
+  qc: keep
+  for_gaps:
+  - A_near_hyde_park
+  hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
