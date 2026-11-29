@@ -181,6 +181,9 @@ class Match:
     warnings: list[str] = field(default_factory=list)         # facts that can't drive a rule, said instead
     model_score: float = 0.0                                  # the score before the dislike adjustments
     misfit: bool = False                                      # loved, but the model scores it below the floor
+    # m371 (the pilot review): the price's part of model_score (the person's cost weight × the price), so enjoyment
+    # can be compared without it. Diagnostic only: no plan or ranking reads it.
+    cost_term: float = 0.0
 
     def out(self) -> dict:
         return {"place": self.place, "title": self.title, "class": self.cls, "score": round(self.score, 3),
@@ -188,7 +191,8 @@ class Match:
                 "positives": self.positives, "negatives": self.negatives, "evidence": self.evidence,
                 "reason": self.reason, "against": self.against, "missing": self.missing,
                 "confidence": self.confidence, "basis": self.basis, "preferences": self.preferences,
-                "experiences": self.experiences, "warnings": self.warnings, "misfit": self.misfit}
+                "experiences": self.experiences, "warnings": self.warnings, "misfit": self.misfit,
+                "cost_term": round(self.cost_term, 3)}
 
 
 def _tag(m: Moment, name: str) -> int:
@@ -526,6 +530,7 @@ def match(pop: PopulationModel, t: Traveller, m: Moment, day: Day, *, amap: Aspi
     x = moment_features(m, Conditions(day.temp_c, day.rain_prob), aspiration_match=asp)
     b = pop.b_person(t.delta)
     model_score = float(pop.vector(x) @ b)
+    cost_term = float(pop.vector({"cost_per_10gbp": x["cost_per_10gbp"]}) @ b)   # diagnostic (m371): price's part
     kind = know.kinds.get(m.id) if know else None
     rec = know.records.get(m.id) if know else None
 
@@ -784,7 +789,7 @@ def match(pop: PopulationModel, t: Traveller, m: Moment, day: Day, *, amap: Aspi
                  against=against if cls in ("poor_match", "good_discovery", "must_go", "low_confidence",
                                             "strong_match") else None,
                  missing=miss, confidence=conf, basis=basis, preferences=prefs, experiences=exp_rows,
-                 warnings=warnings, model_score=model_score, misfit=misfit)
+                 warnings=warnings, model_score=model_score, misfit=misfit, cost_term=cost_term)
 
 
 ART_KINDS = ("gallery", "arts_centre")   # their cards' history_culture stands for art (the vocabulary splits them)

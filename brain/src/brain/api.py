@@ -10,6 +10,7 @@ import hashlib
 import os
 import re
 import secrets
+import time
 import uuid
 from contextlib import asynccontextmanager
 from dataclasses import replace
@@ -23,7 +24,7 @@ from fastapi.responses import HTMLResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import (backup, daybudget, dayplan, db, explain, food, fx, notify, ops, preview, reasons, share, stayprices, summary, testb, travelcalendar, traveltiming, triplength,
+from . import (backup, daybudget, dayplan, db, explain, food, fx, notify, ops, preview, reasons, searchtime, share, stayprices, summary, testb, travelcalendar, traveltiming, triplength,
                trips, tripdays)
 from .categories import category_observation, cohort, load_categories
 from .aspiration import NONE, load_aspiration
@@ -1454,6 +1455,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         D122: each day runs at the person's hours with their places a day (lunch extra); the first day starts where
         they land or arrive (`legs`), with one place on the way if they travel light and land early (`before`); the
         last day ends with the way back to the stay and on to the airport, station or car (tripdays.py)."""
+        t_request = time.perf_counter()   # m372: a request stops escalating after searchtime.REQUEST_MAX_S
         dest = _destination(body.destination)
         if not dest.day_plans:
             raise HTTPException(422, "day plans aren't ready for that destination yet")
@@ -1526,29 +1528,69 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                        b.kind == "plans" and b.meal)
                          for b in (d.mine if d else []) if tripdays.mins(b.start) < tripdays.mins(b.end))
 
+        def more_time(best: tuple, want: str | None, tag: str, part: tripdays.Part, extra_max: int, own: int,
+                      want0: str | None, pool: list[Moment], tries) -> tuple[tuple, str | None]:
+            """m372 (searchtime.py): a stretch whose plan still has searchtime.MIN_EXCESS minutes wrong after the usual
+            search, and whose problem is complex, is searched again at 2× and then 3× the usual time (at most
+            MAX_SEARCH_S a search). A step's plan is kept only if it lowers what's wrong, the next step runs only if
+            this one did, and the request stops escalating after REQUEST_MAX_S. Logged, counts only."""
+            _, stops, _, excess, brief, _ = best
+            end = tripdays.mins(part.end_time)
+            left = [m for m in pool if m.id not in used]
+            sig = searchtime.Signals(
+                excess=int(excess),
+                early=max(0, end - max(tripdays.mins(st["depart"]) for st in stops) - dayplan.EARLY_MAX_MIN),
+                wait=dayplan.avoidable_wait(stops, brief.start_time, by_ready, brief.end_time, brief.weekday,
+                                            brief.date),
+                travel_over=dayplan.travel_over(stops, brief.pace), stops=part.stops,
+                tries_max=part.stops + (0 if tag == "before" or own else extra_max), candidates=len(left),
+                timed=sum(1 for m in left if any(e - s - (m.duration_min() or 0) <= searchtime.FIXED_SLACK_MIN
+                                                 for s, e in m.windows(brief.weekday, brief.date))),
+                must_do=want0 is not None, own_blocks=own,
+                travel_budget=bool(brief.pace and dayplan.PACE_TRAVEL_BUDGET.get(brief.pace)),
+                minutes=end - tripdays.mins(part.start_time))
+            rec = searchtime.Record(part=tag, base_s=settings.planner_time_limit_s, signals=sig)
+            rec.escalate, rec.reason = searchtime.complex_enough(sig)
+            best, want = searchtime.escalate(rec, best, want, tries, t_request)
+            rec.emit()
+            return best, want
+
         def fill(part: tripdays.Part, day: date, i: int, label: str, tag: str,
                  mine: tuple[dayplan.Block, ...] = (), relaxed: bool = False) -> tuple[dict, list[dict]] | None:
             """Plan one stretch of the day, trying one stop fewer if the planner can't fit them all. m200: `mine` is
             the person's own time, planned around. m326 (the London gate, G2): a stretch that would end more than
             EARLY_MAX_MIN before its end time tries up to EXTRA_PLACES_MAX more places, so the person's places a day are a pace,
             not where the day stops; the first that fills the stretch is kept, else the one that ends latest."""
-            best = None
             # m346: the extra places follow the day feel: none for relaxed, up to 2 for balanced, up to 4 for full,
             # strong matches only (m335) and within the pace's journeys (m333)
             extra_max = EXTRA_BY_FEEL[day_feel]
             more = () if tag == "before" or mine else tuple(part.stops + k for k in range(1, extra_max + 1))
-            want = None if tag == "before" or mine else loved_for(part, day)
-            for n in dict.fromkeys((part.stops, *more, part.stops - 1)):
-                if n < 1 or (best is not None and n < part.stops):
-                    continue
-                if best is not None and n > part.stops and best[3] <= 0:   # m331: no excess left: keep it
-                    break
-                # m326: an extra place never takes what the trip's later days need (their places a day, each)
-                if n > part.stops and len(ready) - len(used) - n < (total - i - 1) * body.stops_per_day:
-                    break
+            want0 = None if tag == "before" or mine else loved_for(part, day)
+
+            view = est.for_day(day, part.start_time) if isinstance(est, TflTravel) else est
+            pool = ready if part.toward is None else [   # D122: the place on the way really is on the way
+                m for m in ready if (pt := m.start()) and tripdays.on_the_way(pt, part.start, part.toward)]
+
+            def tries(base_s: float) -> tuple[tuple | None, str | None]:
+                """The stretch's stop counts, each searched for base_s (the extra tries for half): the best plan, and
+                the loved place still asked for."""
+                best, want = None, want0
+                for n in dict.fromkeys((part.stops, *more, part.stops - 1)):
+                    if n < 1 or (best is not None and n < part.stops):
+                        continue
+                    if best is not None and n > part.stops and best[3] <= 0:   # m331: no excess left: keep it
+                        break
+                    # m326: an extra place never takes what the trip's later days need (their places a day, each)
+                    if n > part.stops and len(ready) - len(used) - n < (total - i - 1) * body.stops_per_day:
+                        break
+                    best, want = one(n, base_s, best, want)
+                return best, want
+
+            def one(n: int, base_s: float, best: tuple | None, want: str | None) -> tuple[tuple | None, str | None]:
+                """One stop count's search: the better of `best` and this plan, by what's still wrong with it."""
                 outlook = app.state.forecast.for_window(day, part.start_time, part.end_time)   # Stage 1
                 # m326: the extra tries search for half as long, so a trip still plans in seconds
-                limit = settings.planner_time_limit_s if n <= part.stops else settings.planner_time_limit_s / 2
+                limit = base_s if n <= part.stops else base_s / 2
                 brief = dayplan.Brief(start_name=part.start_name, start=part.start, start_time=part.start_time,
                                       end_time=part.end_time, stops=n, budget_gbp=budget, day_label=label,
                                       weekday=day.strftime("%a").lower(), date=day.isoformat(), time_limit_s=limit,
@@ -1568,9 +1610,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       temp_c=outlook.temp_c if outlook else None,
                                       rain_prob=outlook.rain_prob if outlook else None,
                                       lunch_gbp=daybudget.choose_lunch(budget).gbp)   # m217: lunch fits the budget
-                view = est.for_day(day, part.start_time) if isinstance(est, TflTravel) else est
-                pool = ready if part.toward is None else [   # D122: the place on the way really is on the way
-                    m for m in ready if (pt := m.start()) and tripdays.on_the_way(pt, part.start, part.toward)]
                 plan, stops, head = personal_day(s, user, p, brief, pool, familiar=False, exclude=sorted(used),
                                                  must_do=want if want in {m.id for m in pool} else None,
                                                  post=post, feelings=feelings or None, fallback=False, travel=view,
@@ -1580,7 +1619,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 if outlook:
                     head["weather"] = outlook.out()
                 if not any(st["rateable"] for st in stops):   # journey round 2: lunch alone isn't a planned day
-                    continue
+                    return best, want
                 early = tripdays.mins(part.end_time) - max(tripdays.mins(st["depart"]) for st in stops)
                 # m331: what's still wrong with this plan: an early end past EARLY_MAX_MIN, and avoidable waiting
                 # mid-day (each wait past FREE_TIME_MIN), minute for minute; m333: and travel past the pace's
@@ -1591,9 +1630,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 # m329 (Abram: "near his existing route, without a disproportionate transfer"): a plan with extra
                 # places is kept only if no journey in it is longer than the visit it leads to (30 min always allowed)
                 if n > part.stops and dayplan.disproportionate(stops, loved_cards):
-                    continue
+                    return best, want
                 if best is None or excess < best[3]:
                     best = (plan, stops, head, excess, brief, outlook)
+                return best, want
+
+            best, want = tries(settings.planner_time_limit_s)
+            if settings.planner_adaptive and best is not None:   # m372: more search time, only where it helps
+                best, want = more_time(best, want, tag, part, extra_max, len(mine), want0, pool, tries)
             if best is None:
                 return None
             # m353 (G12): a day that crosses London and comes back to where it was loses the place it comes back to,

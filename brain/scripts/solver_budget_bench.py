@@ -1,8 +1,10 @@
 """Solver time against plan quality and latency, on the London gate's travellers (batch 11, m371).
 
 Usage:
-  python scripts/solver_budget_bench.py run --budget 1.0 --repeat 3 --out FILE.json   # a fixed budget
-  python scripts/solver_budget_bench.py run --adaptive --repeat 3 --out FILE.json     # the app's own setting
+  python scripts/solver_budget_bench.py run --budget 1.0 --repeat 3 --out FILE.json   # a fixed budget, no escalation
+  python scripts/solver_budget_bench.py run --adaptive --repeat 3 --out FILE.json     # the app's own setting (m372)
+  python scripts/solver_budget_bench.py run --adaptive --probe --repeat 2 --out FILE.json   # escalate every stretch
+                                                                                            # with excess (measurement)
   python scripts/solver_budget_bench.py report FILE.json [FILE.json ...] --out FILE.md
 
 Every gate traveller's trip is planned through the real API (`POST /v1/me/trips/days`), in a fresh app each repeat,
@@ -10,7 +12,8 @@ with identical inputs and data. For each request it records:
 - the end-to-end latency (the whole request, not just the solver);
 - every solver call (`planner.plan_day`): candidates, constraints, time budget and actual runtime;
 - the gate's checks for that traveller, and each day's quality (places, the person's own predicted utility, the time
-  left at the end).
+  left at the end);
+- with the adaptive search (m372), each stretch's record from `brain.searchtime`: its signals, steps and outcome.
 
 Run it on a quiet machine: latency is measured, and other work skews it.
 """
@@ -19,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import subprocess
 import sys
 import tempfile
@@ -33,8 +37,30 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(HERE))
 
 
-def run(budget: float | None, repeat: int, out: Path) -> None:
+def predicted(app, uid: str) -> dict:
+    """Each stop's predicted utility for the person, from the stored plans (kept with the plan, never sent)."""
+    from brain import db
+    import london_gate as gate
+    with app.state.Session() as s:
+        return {(r.date, gate.base(st["moment_id"])): float(st["predicted"])
+                for r in s.query(db.Plan).filter(db.Plan.user_id == uid).all()
+                for st in r.stops if st.get("predicted") is not None}
+
+
+class _Records(logging.Handler):
+    """The search-time records (`brain.searchtime`), as logged."""
+    def __init__(self) -> None:
+        super().__init__(logging.INFO)
+        self.items: list[dict] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        if hasattr(record, "searchtime"):
+            self.items.append(record.searchtime)
+
+
+def run(budget: float | None, repeat: int, out: Path, probe: bool = False) -> None:
     import brain.ops as ops
+    import brain.searchtime as searchtime
     import brain.planner as planner
     from fastapi.testclient import TestClient
     from brain.api import create_app
@@ -42,6 +68,11 @@ def run(budget: float | None, repeat: int, out: Path) -> None:
     import london_gate as gate
     import london_examples as ex
     ops.LIMITS["install"] = (100000, 3600)
+    searchtime.PROBE = probe
+    recs = _Records()
+    lg = logging.getLogger("brain.searchtime")
+    lg.addHandler(recs)
+    lg.setLevel(logging.INFO)
     calls: list[dict] = []
     orig = planner.plan_day
 
@@ -65,7 +96,8 @@ def run(budget: float | None, repeat: int, out: Path) -> None:
     rows = []
     for rep in range(repeat):
         tmp = tempfile.mkdtemp()
-        kw = {} if budget is None else {"planner_time_limit_s": budget}
+        # a fixed budget searches every stretch for that long, with no escalation; adaptive is the app's own setting
+        kw = {"planner_adaptive": True} if budget is None else {"planner_time_limit_s": budget, "planner_adaptive": False}
         settings = Settings(database_url=f"sqlite:///{tmp}/s.db", data_dir=ROOT / "data", admin_token="x",
                             alert_webhook_url=None, **({"planner_time_limit_s": gate.TIME_LIMIT_S} | kw))
         with TestClient(create_app(settings)) as c:
@@ -78,26 +110,30 @@ def run(budget: float | None, repeat: int, out: Path) -> None:
                 c.post("/v1/me/swipes", headers=h,
                        json={"items": [{"item": i, "reaction": x} for i, x in p["swipes"].items()]})
                 calls.clear()
+                recs.items.clear()
                 t0 = time.perf_counter()
                 trip = c.post("/v1/me/trips/days", headers=h,
                               json={"start_date": ex.START.isoformat(), **p["trip"]}).json()
                 wall = time.perf_counter() - t0
                 f = gate.check(p, trip, gate.chances(c.app, uid))
+                pred = predicted(c.app, uid)
                 days = []
                 for d in trip["days"]:
                     pl = d.get("plan") or {}
                     stops = pl.get("stops") or []
                     end = max((gate.mins(s["depart"]) for s in stops), default=None)
                     days.append({"date": d["date"], "places": sum(1 for s in stops if s.get("rateable")),
-                                 "utility": round(sum(s.get("predicted") or 0.0 for s in stops), 3),
+                                 "utility": round(sum(pred.get((d["date"], gate.base(s["moment_id"])), 0.0)
+                                                      for s in stops if s.get("rateable")), 3),
                                  "left_at_end_min": (gate.mins(p["trip"]["day_end"]) - end) if end else None,
                                  "stops": [gate.base(s["moment_id"]) for s in stops]})
                 rows.append({"repeat": rep, "key": p["key"], "wall_s": round(wall, 3), "calls": list(calls),
                              "fails": {g: len(v) for g, v in f.items() if g in gate.GATES},
-                             "days": days})
-    out.write_text(json.dumps({"commit": commit, "budget_s": budget, "adaptive": budget is None,
+                             "fail_text": {g: list(v) for g, v in f.items() if g in gate.GATES and v},
+                             "stretches": list(recs.items), "days": days})
+    out.write_text(json.dumps({"commit": commit, "budget_s": budget, "adaptive": budget is None, "probe": probe,
                                "repeat": repeat, "rows": rows}, indent=1))
-    print(f"{len(rows)} trips at {'adaptive' if budget is None else budget} s: {out}")
+    print(f"{len(rows)} trips at {'adaptive' if budget is None else budget} s{' (probe)' if probe else ''}: {out}")
 
 
 def report(files: list[Path], out: Path) -> None:
@@ -168,6 +204,7 @@ def main() -> None:
     g = r.add_mutually_exclusive_group(required=True)
     g.add_argument("--budget", type=float)
     g.add_argument("--adaptive", action="store_true", help="the app's own setting (adaptive search)")
+    r.add_argument("--probe", action="store_true", help="with --adaptive: escalate every stretch with excess")
     r.add_argument("--repeat", type=int, default=3)
     r.add_argument("--out", required=True)
     p = sub.add_parser("report")
@@ -175,7 +212,7 @@ def main() -> None:
     p.add_argument("--out", required=True)
     a = ap.parse_args()
     if a.cmd == "run":
-        run(None if a.adaptive else a.budget, a.repeat, Path(a.out))
+        run(None if a.adaptive else a.budget, a.repeat, Path(a.out), probe=a.probe)
     else:
         report([Path(f) for f in a.files], Path(a.out))
 
