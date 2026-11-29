@@ -118,3 +118,28 @@ That is catalogue work (`research/launch/programme.md` §1.5), not search time.
   - the stretch's length;
   - and the candidates.
 - **Category-wide bans were not restored,** and the gate is unchanged.
+
+## 6. Batch 12 (m374): the ride-course fix, two new rules, and adaptive switched off
+
+**Abram (batch 12):**
+- "Keep the experimental behaviour isolated until the measurements justify enabling it."
+- "Never make days longer simply by adding weaker recommendations."
+
+**So, at `f29265e`:**
+- **The solver's ride-course rule reads a stop's start as well as its end** (`planner.on_course`), so the solver and the gate now agree. `tests/test_ride_course.py` fails under the old rule.
+- **A longer search's plan is also not kept if it lowers the stretch's predicted enjoyment.**
+- **Adaptive search is off by default** (`BRAIN_PLANNER_ADAPTIVE=1` turns it on).
+
+| At `f29265e`, 3 repeats each | Latency: median / p95 | Gate failures per repeat (G2b / G11 / G12) | Predicted utility a day | Places a day |
+|---|---|---|---|---|
+| Fixed 1 s (the default now) | 10.2 / 17.8 s | 13.3 (5.3 / 7.7 / 0.3) | 1.314 | 4.25 |
+| Adaptive on | 10.2 / 33.1 s | 13.3 (5.3 / 7.7 / 0.3) | 1.319 | 4.25 |
+
+**What the escalations did:**
+- **The family's** is now kept: their second day is 54 → 22 minutes wrong, with no defect, because the solver itself now avoids the boat's course. But no gate check changes, and it costs 18.6 s.
+- **The friends'** is rejected: its extra place lowers their predicted enjoyment, the weaker-place case Abram ruled out.
+
+**Verdict: the measurements don't justify enabling it.**
+- No gate gain, utility within noise, and 15 s more at p95.
+- It stays built, tested and off. The logs and the bench can re-measure it if the catalogue changes.
+- **The gate's remaining failures aren't search time** (`validation/gate-diagnosis/summary.md`).
