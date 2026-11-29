@@ -1557,8 +1557,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 point; measured: the family's longer search found a day the two disagree on)."""
                 return bool(dayplan.backtracks(st, loved_cards) or dayplan.meals_close(st, app.state.card_kinds)
                             or dayplan.on_ride_course(st, by_ready, loved_cards))
+            def enjoyment(st: list[dict]) -> float:   # the person's own predicted utility over the stretch's places
+                return sum(float(x.get("predicted") or 0.0) for x in st if x.get("rateable"))
+            # m374 (Abram: "Never make days longer simply by adding weaker recommendations"): a longer search's plan
+            # is also not kept if it lowers the stretch's total predicted enjoyment
             best, want = searchtime.escalate(rec, best, want, tries, t_request,
-                                             worse=lambda c, b: defects(c[1]) and not defects(b[1]))
+                                             worse=lambda c, b: (defects(c[1]) and not defects(b[1]))
+                                             or enjoyment(c[1]) < enjoyment(b[1]) - 1e-9)
             rec.emit()
             return best, want
 

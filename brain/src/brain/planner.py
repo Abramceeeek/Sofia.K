@@ -85,6 +85,13 @@ def along_ride(p: Point, ride: Candidate) -> bool:
     return _seg_m(p, pts[0], pts[0]) > ENDS_M and _seg_m(p, pts[-1], pts[-1]) > ENDS_M
 
 
+def on_course(o: "Candidate", ride: "Candidate") -> bool:
+    """m374 (batch 12): a stop is on a ride's course if its start or its end is (along_ride). The London gate judges
+    a stop by its map pin, the card's start; this rule read only the end, so a longer search found a day the two
+    disagreed on (the Millennium Bridge, then the Uber Boat past it: validation/solver-time/report.md §3)."""
+    return along_ride(o.start, ride) or along_ride(o.end, ride)
+
+
 def candidate_for(m: Moment, utility: float, weekday: str | None = None, date: str | None = None) -> Candidate:
     """The planner's view of a plannable moment."""
     return Candidate(m.id, m.start(), m.end(), int(round(m.duration_min())), tuple(m.windows(weekday, date)),
@@ -340,7 +347,7 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
     for j, c in enumerate(cands, start=1):
         if c.ride and c.route:
             for k, o in enumerate(cands, start=1):
-                if k != j and not o.ride and not o.mine and not o.loved and along_ride(o.end, c):
+                if k != j and not o.ride and not o.mine and not o.loved and on_course(o, c):
                     solver.Add(routing.ActiveVar(manager.NodeToIndex(j)) +
                                routing.ActiveVar(manager.NodeToIndex(k)) <= 1)
     if travel_budget_min is not None and TRAVEL_OVER_COST:
@@ -455,8 +462,8 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
                 continue
             if (c.lunch and (meals or (lunch_not_first and not route))) or (c.rest and not route):
                 continue
-            if any(along_ride(c.end, cands[r - 1]) for r in route if cands[r - 1].ride and not c.loved) or (
-                    c.ride and c.route and any(along_ride(cands[r - 1].end, c) for r in route
+            if any(on_course(c, cands[r - 1]) for r in route if cands[r - 1].ride and not c.loved) or (
+                    c.ride and c.route and any(on_course(cands[r - 1], c) for r in route
                                                if not cands[r - 1].mine and not cands[r - 1].loved)):
                 continue   # m353: never back over a ride's own course
             if c.ride and c.moment_id not in must and T[prev][j] > RIDE_APPROACH_MAX:   # m333: near its start

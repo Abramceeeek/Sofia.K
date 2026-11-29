@@ -208,7 +208,7 @@ def test_the_request_cap_holds_through_the_planner(caplog, monkeypatch):
             assert r["stopped"] == "the request's time"
 
 
-@pytest.mark.parametrize("raw,expected", [(None, True), ("1", True), ("0", False)])
+@pytest.mark.parametrize("raw,expected", [(None, False), ("1", True), ("0", False), ("yes", False)])
 def test_the_setting(monkeypatch, raw, expected):
     from brain.config import get_settings
     if raw is None:

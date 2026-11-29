@@ -35,8 +35,9 @@ class Settings:
     # Off unless BRAIN_API_DOCS=1, which is for a developer's own machine and never set in Render.
     api_docs: bool = False
     # m372 (batch 11): more search time for a trip stretch whose plan still has something measurably wrong and whose
-    # problem is complex (searchtime.py). BRAIN_PLANNER_ADAPTIVE=0 turns it off, and every search keeps the usual time.
-    planner_adaptive: bool = True
+    # problem is complex (searchtime.py). m374 (Abram, batch 12: "Keep the experimental behaviour isolated until the
+    # measurements justify enabling it"): off by default; BRAIN_PLANNER_ADAPTIVE=1 turns it on.
+    planner_adaptive: bool = False
 
 
 def driver_url(raw: str) -> str:
@@ -91,5 +92,5 @@ def get_settings() -> Settings:
         backup_token=_first("BRAIN_BACKUP_TOKEN"),
         ops_webhook_url=_first("BRAIN_OPS_WEBHOOK_URL"),
         api_docs=os.environ.get("BRAIN_API_DOCS", "") == "1",
-        planner_adaptive=os.environ.get("BRAIN_PLANNER_ADAPTIVE", "1") != "0",
+        planner_adaptive=os.environ.get("BRAIN_PLANNER_ADAPTIVE", "0") == "1",
     )
