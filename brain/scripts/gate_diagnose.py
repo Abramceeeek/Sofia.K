@@ -224,11 +224,104 @@ def report(days: list[dict]) -> str:
     return "\n".join(L) + "\n"
 
 
+# ---- which rule binds: each failing traveller's real trip again, one rule relaxed at a time (diagnostic only) ------
+
+COUNTERFACTUALS = {
+    "as built": {},
+    "no history cap (D127's two a day)": {"max_theme": 99},
+    "no travel budget in the solver (m333)": {"travel_budget_min": None},
+    "no strong-match bar for extra places (m333)": {"weak_below": None},
+    "more extra places allowed (m346: +2 balanced, +2 full)": {"extra": True},
+    "no detour rule for extra places (m329)": {"disproportionate": True},
+    "no pull from places they loved (m331)": {"no_loved": True},
+}
+
+
+def run_counterfactuals(out_dir: Path) -> None:
+    """Every gate traveller's trip under each counterfactual; which failing checks each removes, and what it costs
+    in the person's own predicted utility. One run each (a time-limited search varies a little between runs)."""
+    import brain.api as api
+    import brain.dayplan as dayplan
+    import brain.ops as ops
+    import brain.planner as planner
+    from dataclasses import replace
+    from fastapi.testclient import TestClient
+    from brain.api import create_app
+    from brain.config import Settings
+    import london_gate as gate
+    import london_examples as ex
+    ops.LIMITS["install"] = (100000, 3600)
+    orig_pd, orig_disp, orig_extra = planner.plan_day, dayplan.disproportionate, dict(api.EXTRA_BY_FEEL)
+    results = {}
+    for name, cf in COUNTERFACTUALS.items():
+        def pd(*a, _cf=cf, **k):
+            for key in ("max_theme", "travel_budget_min", "weak_below"):
+                if key in _cf:
+                    k[key] = _cf[key]
+            if _cf.get("no_loved"):
+                a = (tuple(replace(c, loved=False) for c in a[0]),) + a[1:]
+                a = (list(a[0]),) + a[1:]
+                k["must_include"] = frozenset()
+            return orig_pd(*a, **k)
+        planner.plan_day = pd
+        dayplan.plan_day = pd
+        dayplan.disproportionate = (lambda *a, **k: []) if cf.get("disproportionate") else orig_disp
+        api.EXTRA_BY_FEEL.clear()
+        api.EXTRA_BY_FEEL.update({"relaxed": 0, "balanced": 4, "full": 6} if cf.get("extra") else orig_extra)
+        tmp = tempfile.mkdtemp()
+        settings = Settings(database_url=f"sqlite:///{tmp}/c.db", data_dir=ROOT / "data", admin_token="x",
+                            alert_webhook_url=None, planner_time_limit_s=gate.TIME_LIMIT_S)
+        rows = {}
+        with TestClient(create_app(settings)) as c:
+            for p in gate.travellers():
+                r = c.post("/v1/installs", json={"channel": "stranger", "src": "diagnose", "consent": {
+                    "version": "2026-09", "research": True, "ai_processing": False}})
+                h, uid = {"Authorization": f"Bearer {r.json()['token']}"}, r.json()["user_id"]
+                c.put("/v1/me/profile", headers=h, json=p["profile"])
+                c.post("/v1/me/swipes", headers=h,
+                       json={"items": [{"item": i, "reaction": x} for i, x in p["swipes"].items()]})
+                trip = c.post("/v1/me/trips/days", headers=h,
+                              json={"start_date": ex.START.isoformat(), **p["trip"]}).json()
+                f = gate.check(p, trip, gate.chances(c.app, uid))
+                from brain import db
+                with c.app.state.Session() as s:
+                    util = sum(float(st["predicted"]) for pl in s.query(db.Plan).filter(db.Plan.user_id == uid)
+                               for st in pl.stops if st.get("predicted") is not None and st.get("rateable"))
+                rows[p["key"]] = {"fails": sorted(m for g in ("G2b", "G11", "G12") for m in
+                                                  (f"{g} {x[:10]}" for x in f.get(g, []))),
+                                  "all": sum(len(v) for g, v in f.items() if g in gate.GATES),
+                                  "utility": round(util, 2)}
+        results[name] = rows
+        print(name, {k: v["fails"] for k, v in rows.items() if v["fails"]})
+    planner.plan_day, dayplan.plan_day, dayplan.disproportionate = orig_pd, orig_pd, orig_disp
+    api.EXTRA_BY_FEEL.clear()
+    api.EXTRA_BY_FEEL.update(orig_extra)
+    (out_dir / "counterfactuals.json").write_text(json.dumps(results, indent=1))
+    base = results["as built"]
+    L = ["", "## Which rule binds (each failing traveller's trip again, one rule relaxed at a time)", "",
+         "Diagnostic only: nothing here changes the planner. One run each; a time-limited search varies a little "
+         "between runs, so a single check appearing or going is weak evidence.", "",
+         "| Relaxed | Failing checks (G2b, G11, G12) | Gate failures, all checks | Removed | Added | Predicted utility, all trips |",
+         "|---|---|---|---|---|---|"]
+    bset = {(k, x) for k, v in base.items() for x in v["fails"]}
+    for name, rows in results.items():
+        sset = {(k, x) for k, v in rows.items() for x in v["fails"]}
+        L.append(f"| {name} | {len(sset)} | {sum(v['all'] for v in rows.values())} | "
+                 f"{'; '.join(f'{k} {x}' for k, x in sorted(bset - sset)) or '—'} | "
+                 f"{'; '.join(f'{k} {x}' for k, x in sorted(sset - bset)) or '—'} | "
+                 f"{sum(v['utility'] for v in rows.values()):.2f} |")
+    with open(out_dir / "report.md", "a", encoding="utf-8") as fh:
+        fh.write("\n".join(L) + "\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT.parent / "validation" / "gate-diagnosis"))
+    ap.add_argument("--counterfactuals", action="store_true", help="also re-plan with one rule relaxed at a time")
     a = ap.parse_args()
     run(Path(a.out))
+    if a.counterfactuals:
+        run_counterfactuals(Path(a.out))
 
 
 if __name__ == "__main__":
