@@ -11,6 +11,7 @@ import tempfile
 from datetime import date
 
 import pytest
+import yaml
 from fastapi.testclient import TestClient
 
 from brain import dayplan
@@ -38,6 +39,10 @@ def _open(cid: str, iso: str) -> bool:
     ("m_st_dunstan_garden", ["2026-12-25", "2026-12-26", "2027-01-01"], ["2026-12-24", "2026-12-27", "2027-01-02"]),
     ("m_bank_of_england_gold", ["2026-12-25", "2026-12-28", "2027-01-01"], ["2026-12-24", "2026-12-29"]),
     ("m_garden_at_120", ["2026-12-25", "2026-12-28", "2027-01-01"], ["2026-12-24", "2026-12-26", "2026-12-29"]),
+    # m373: the checked layer's official festive hours, and 2027's bank holidays
+    ("m_national_gallery", ["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"], ["2026-12-23", "2026-12-27"]),
+    ("m_courtauld_gallery", ["2026-12-25", "2026-12-26"], ["2026-12-24", "2026-12-27", "2027-01-01"]),
+    ("m_bank_of_england_gold", ["2027-03-26", "2027-03-29", "2027-05-31"], ["2027-03-25", "2027-03-30"]),
 ])
 def test_closed_dates_are_structured_and_neighbours_stay_open(cid, closed, open_):
     assert not any(_open(cid, d) for d in closed), cid
@@ -54,17 +59,26 @@ def _stated_closures(text: str) -> set[str]:
         out.add("2026-12-25")
     if re.search(r"closed[^.;]*\b1 Jan\b", text, re.I):
         out.add("2027-01-01")
-    if re.search(r"closed[^.;]*bank holidays", text, re.I):
-        out |= {"2026-12-25", "2026-12-28", "2027-01-01"}
+    if re.search(r"closed[^.;]*bank holidays", text, re.I) and not re.search(r"except", text, re.I):
+        out |= set(BANK_HOLIDAYS_2027)   # m373: the whole year a trip can be planned for, not only Christmas
     return out
+
+
+# m373 (scripts/catalogue_qc.py): GOV.UK's England and Wales bank holidays from 25 Dec 2026 to Nov 2027
+# (data/calendar/bank_holidays.json)
+BANK_HOLIDAYS_2027 = ("2026-12-25", "2026-12-28", "2027-01-01", "2027-03-26", "2027-03-29", "2027-05-03", "2027-05-31",
+                      "2027-08-30")
+CHECKED = yaml.safe_load((DATA_DIR / "catalogue" / "london_checked.yaml").read_text())["cards"]
 
 
 def test_every_closure_a_card_states_is_one_the_planner_reads():
     """The planner reads structured dates, never the text. So every festive closure the text states must be
-    structured (the scan that found the four cards above)."""
+    structured (the scan that found the four cards above). m373: the official page's hours in the checked layer too
+    (the National Gallery and the Courtauld were missed by reading the card alone), and every bank holiday."""
     missing = {}
     for m in READY:
-        text = " ".join(x for x in (m.best_time.opening_hours or "", m.best_time.hours or "") if x)
+        text = " ".join(x for x in (m.best_time.opening_hours or "", m.best_time.hours or "",
+                                    ((CHECKED.get(m.id) or {}).get("hours") or {}).get("text", "")) if x)
         bad = sorted(d for d in _stated_closures(text) if _open(m.id, d))
         if bad:
             missing[m.id] = bad

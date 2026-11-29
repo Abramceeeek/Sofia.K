@@ -50,6 +50,11 @@ best_time:
     "2027-01-02": []
     "2027-01-03": []
     "2027-01-04": []
+    "2027-03-26": []   # m373: closed bank holidays (official page); GOV.UK's 2027 date (gov.uk/bank-holidays.json, read 2026-11-07)
+    "2027-03-29": []   # m373: closed bank holidays (official page); GOV.UK's 2027 date (gov.uk/bank-holidays.json, read 2026-11-07)
+    "2027-05-03": []   # m373: closed bank holidays (official page); GOV.UK's 2027 date (gov.uk/bank-holidays.json, read 2026-11-07)
+    "2027-05-31": []   # m373: closed bank holidays (official page); GOV.UK's 2027 date (gov.uk/bank-holidays.json, read 2026-11-07)
+    "2027-08-30": []   # m373: closed bank holidays (official page); GOV.UK's 2027 date (gov.uk/bank-holidays.json, read 2026-11-07)
   light: null
   weather: ["any"]
   company: null

@@ -116,6 +116,16 @@ def test_a_gain_that_fixes_it_stops_there(monkeypatch):
     assert got[3] == 0 and [s["budget_s"] for s in rec.steps] == [2.0]
 
 
+def test_a_lower_excess_with_a_new_route_defect_is_not_kept():
+    """Measured (the family): a longer search cut the excess but brought a route back across London."""
+    clock = _Clock()
+    best = (("plan", 1.0), ["clean"], {}, 54, None, None)
+    rec = _rec()
+    got, _ = searchtime.escalate(rec, best, None, _tries([29], clock), 0.0, clock,
+                                 worse=lambda c, b: True)
+    assert got is best and rec.steps[0]["defect"] and not rec.steps[0]["kept"] and rec.stopped == "no gain"
+
+
 def test_the_request_stops_escalating_after_its_time():
     clock = _Clock()
     clock.t = searchtime.REQUEST_MAX_S + 1

@@ -129,11 +129,14 @@ class Record:
 
 
 def escalate(rec: Record, best: tuple, want, tries: Callable[[float], tuple], started: float,
-             clock: Callable[[], float] = time.perf_counter) -> tuple:
+             clock: Callable[[], float] = time.perf_counter,
+             worse: Callable[[tuple, tuple], bool] | None = None) -> tuple:
     """Search the stretch again at each of `steps(rec.base_s)`, if `rec.escalate`. `best` is the usual search's plan
     (its excess at index 3) and `tries(budget)` searches the stretch's stop counts at that budget, returning (plan or
     None, the loved place still asked for).
-    - A step's plan replaces `best` only if its excess is lower.
+    - A step's plan replaces `best` only if its excess is lower, and `worse(step, best)` (a defect the usual plan
+      didn't have, e.g. a route back across London) is false. Measured: the family's longer search cut their excess
+      from 54 to 29 minutes but brought a route back (G12), so that plan isn't kept.
     - No gain ends the escalation; so does an excess below MIN_EXCESS, and the request having run REQUEST_MAX_S since
       `started`.
     Returns (best, want), and fills in `rec`'s steps."""
@@ -143,9 +146,10 @@ def escalate(rec: Record, best: tuple, want, tries: Callable[[float], tuple], st
             break
         t1 = clock()
         cand, cand_want = tries(step)
-        gain = cand is not None and cand[3] < best[3]
+        defect = cand is not None and worse is not None and worse(cand, best)
+        gain = cand is not None and cand[3] < best[3] and not defect
         rec.steps.append({"budget_s": step, "excess": None if cand is None else int(cand[3]),
-                          "secs": round(clock() - t1, 2), "kept": gain})
+                          "secs": round(clock() - t1, 2), "kept": gain, "defect": defect})
         if not gain:
             rec.stopped = "no gain"
             break
