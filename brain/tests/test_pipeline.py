@@ -96,3 +96,15 @@ def test_a_page_never_read_supports_nothing(tmp_path):
 
 def test_normalising_quotes_dashes_and_spacing():
     assert norm("Open  10:00–18:00, ‘daily’") == norm("open 10:00-18:00, 'daily'")
+
+
+def test_a_venue_on_a_shared_site_reads_only_its_own_pages():
+    from brain.pipeline.fetch import visit_links
+    links = [("/visit/places/wellington-arch/prices-and-opening-times", "Prices and opening times"),
+             ("/visit/places/stonehenge/", "Visit Stonehenge"), ("/visit/", "Plan your visit")]
+    got = visit_links("http://www.english-heritage.org.uk/visit/places/wellington-arch",
+                      "https://www.english-heritage.org.uk/visit/places/wellington-arch", links)
+    assert got == ["https://www.english-heritage.org.uk/visit/places/wellington-arch/prices-and-opening-times"]
+    home = visit_links("https://www.thefanmuseum.org.uk/", "https://www.thefanmuseum.org.uk/",
+                       [("/visiting", "Visiting"), ("https://other.org/visit", "Visit")])
+    assert home == ["https://www.thefanmuseum.org.uk/visiting"]

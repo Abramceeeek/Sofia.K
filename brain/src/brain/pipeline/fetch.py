@@ -80,9 +80,24 @@ def fetch_site(url: str, cache_dir: Path, robots: dict | None = None) -> list[di
         (cache_dir / f"{sha}.txt").write_text(text, encoding="utf-8")
         out.append({**entry, "final_url": str(r.url), "status": "read", "sha256": sha, "chars": len(text)})
         if u == url:   # the home page's visit links, same site only
-            host = urlparse(str(r.url)).netloc
-            for href, label in links:
-                full = urljoin(str(r.url), href).split("#")[0]
-                if urlparse(full).netloc == host and (VISIT.search(label) or VISIT.search(href)) and full not in seen:
-                    todo.append(full)
+            todo += [x for x in visit_links(url, str(r.url), links) if x not in seen]
+    return out
+
+
+def visit_links(url: str, final_url: str, links: list[tuple[str, str]]) -> list[str]:
+    """The visit pages to read next: same site, a visit word in the link, and, when the venue's address is a page on a
+    shared site (English Heritage's /visit/places/wellington-arch), under that page's own path. Measured in the first
+    run: from Wellington Arch's page the crawler followed links to Stonehenge and Battle Abbey."""
+    base = urlparse(final_url)
+    prefix = base.path.rstrip("/") if base.path.strip("/") else ""
+    out = []
+    for href, label in links:
+        full = urljoin(final_url, href).split("#")[0]
+        f = urlparse(full)
+        if f.netloc != base.netloc or not (VISIT.search(label) or VISIT.search(href)):
+            continue
+        if prefix and not f.path.startswith(prefix):
+            continue
+        if full not in out:
+            out.append(full)
     return out
