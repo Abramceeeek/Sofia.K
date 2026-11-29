@@ -29,7 +29,7 @@ from collections.abc import Iterable, Mapping
 
 log = logging.getLogger("brain.experiments")
 
-KNOWN = frozenset({"anchor", "history", "recovery"})
+KNOWN = frozenset({"anchor", "anchor_soft", "history", "recovery"})
 
 # ---- anchor ---------------------------------------------------------------------------------------------------------
 ANCHOR_MIN = 20          # minutes from the day's start to the loved place above which the day is built around it
@@ -57,6 +57,28 @@ def anchor_pool(pool: list, anchor, start, travel) -> tuple[list, dict]:
         if len(near) >= ANCHOR_MIN_POOL:
             return near, {"anchored": True, "km": km, "pool": len(near), "from_start_min": round(mins)}
     return pool, {"anchored": False, "why": f"only {len(near)} places within {ANCHOR_WIDEN_KM} km"}
+
+
+ANCHOR_FREE_KM = 1.5     # anchor_soft: no cost within this of the anchor
+ANCHOR_PER_KM = 0.25     # then this much utility per km (a strong match 3 km away still competes)
+ANCHOR_MAX = 1.0         # and never more than this
+
+
+def anchor_penalty(pool: list, anchor, start, travel) -> tuple[dict[str, float] | None, dict]:
+    """The soft anchor (m376, after the hard anchor's first measurement emptied days): every place stays, but each km
+    beyond ANCHOR_FREE_KM from the loved place costs ANCHOR_PER_KM of utility, at most ANCHOR_MAX."""
+    p = anchor.start()
+    if p is None or start is None:
+        return None, {"anchored": False, "why": "no location"}
+    mins = travel.minutes(start, p)
+    if mins <= ANCHOR_MIN:
+        return None, {"anchored": False, "why": f"{mins:.0f} min from the start"}
+    pen = {}
+    for m in pool:
+        q = m.start()
+        if q is not None and m.id != anchor.id:
+            pen[m.id] = min(ANCHOR_MAX, ANCHOR_PER_KM * max(0.0, _km(p, q) - ANCHOR_FREE_KM))
+    return pen, {"anchored": True, "from_start_min": round(mins), "penalised": sum(1 for v in pen.values() if v > 0)}
 
 
 # ---- history --------------------------------------------------------------------------------------------------------

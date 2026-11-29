@@ -626,7 +626,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                      blind: bool = False, end_window: tuple[int, int] | None = None,
                      post: DeltaPosterior | None = None, feelings: list[str] | None = None,
                      fallback: bool = True, travel=None,
-                     children: tuple[int, ...] | None = None) -> tuple[dayplan.DayPlan, list[dict], dict]:
+                     children: tuple[int, ...] | None = None,
+                     geo_penalty: dict[str, float] | None = None) -> tuple[dayplan.DayPlan, list[dict], dict]:
         """The person's plan as the app shows it: (the solver's plan, the app's stops, the plan's header fields).
         Used by "plan a day" and by the Test B pair (Build 2). `travel`: the times to plan with (a TfL day view, or
         the estimate for the Test B pair); by default the app's."""
@@ -645,6 +646,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # m369: a place like one they didn't enjoy loses a little; the whole kind is never banned for one place
         penalty = dayplan.similar_penalties(ready, [(sw.item, sw.reaction) for sw in swipes], cards_at,
                                             place_knowledge(brief.date))
+        if geo_penalty:   # m376 (the anchor_soft experiment): distance from the day's loved anchor costs a little
+            penalty = {k: penalty.get(k, 0.0) + geo_penalty.get(k, 0.0) for k in set(penalty) | set(geo_penalty)}
         post = post or posterior(user, p)
 
         def run(keep: set[str], exclude: set[str]):
@@ -1640,6 +1643,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if "anchor" in xp and want0 and want0 in by_ready:   # m376: build the stretch around the loved place
                 pool, info = experiments.anchor_pool(pool, by_ready[want0], part.start, view)
                 xp_note({"date": day.isoformat(), "part": tag, "rule": "anchor", "card": want0, **info})
+            geo = None
+            if "anchor_soft" in xp and want0 and want0 in by_ready:   # m376: or keep every place, nearer ones favoured
+                geo, info = experiments.anchor_penalty(pool, by_ready[want0], part.start, view)
+                xp_note({"date": day.isoformat(), "part": tag, "rule": "anchor_soft", "card": want0, **info})
 
             def tries(base_s: float) -> tuple[tuple | None, str | None]:
                 """The stretch's stop counts, each searched for base_s (the extra tries for half): the best plan, and
@@ -1686,7 +1693,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 plan, stops, head = personal_day(s, user, p, brief, pool, familiar=False, exclude=sorted(used),
                                                  must_do=want if want in {m.id for m in pool} else None,
                                                  post=post, feelings=feelings or None, fallback=False, travel=view,
-                                                 children=kids)
+                                                 children=kids, geo_penalty=geo)
                 if want and want not in {st["moment_id"].split("#")[0] for st in stops}:
                     want = None   # it didn't fit: the day's other tries go without it
                 if outlook:
