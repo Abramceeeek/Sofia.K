@@ -48,17 +48,48 @@ def predicted(app, uid: str) -> dict:
 
 
 class _Records(logging.Handler):
-    """The search-time records (`brain.searchtime`), as logged."""
-    def __init__(self) -> None:
+    """The records a logger attaches under `attr` (search time, or the m376 experiments), as logged."""
+    def __init__(self, attr: str = "searchtime") -> None:
         super().__init__(logging.INFO)
+        self.attr = attr
         self.items: list[dict] = []
 
     def emit(self, record: logging.LogRecord) -> None:
-        if hasattr(record, "searchtime"):
-            self.items.append(record.searchtime)
+        if hasattr(record, self.attr):
+            self.items.append(getattr(record, self.attr))
 
 
-def run(budget: float | None, repeat: int, out: Path, probe: bool = False) -> None:
+REST_WORDS = ("Resting", "Calm", "Quiet")
+
+
+def day_quality(stops: list[dict], cards: dict, loved: set[str]) -> dict:
+    """m376: what a day is like beyond the gate's checks: diversity, history stops, the longest run of activity
+    without a break (the gate's own rule: a meal, a food or restful stop, or a gap of 20 min or more ends it), and
+    free time between stops."""
+    def m(x):
+        h, mm = x.split(":")
+        return int(h) * 60 + int(mm)
+    real = [s for s in stops if s.get("rateable")]
+    hist = sum(1 for s in real if (c := cards.get(s["moment_id"].split("#")[0])) and (c.tag("history_culture") or 0) >= 2)   # D127 counts tag 2 (candidate_for)
+    run, longest, gaps = 0, 0, []
+    for i, s in enumerate(stops):
+        gap = 0
+        if i:
+            gap = m(s["arrive"]) - m(stops[i - 1]["depart"]) - int(s.get("travel_min") or 0)
+            gaps.append(max(0, gap))
+        base = s["moment_id"].split("#")[0]
+        food = s.get("lunch") or base.startswith(("lunch@", "dinner@")) or s.get("cost_kind") == "food"
+        if gap >= 20 or food or s.get("mine") or (s.get("feel_word") in REST_WORDS):
+            run = 0
+            if food or s.get("mine") or s.get("feel_word") in REST_WORDS:
+                continue
+        run += m(s["depart"]) - m(s["arrive"]) + (int(s.get("travel_min") or 0) if run else 0)
+        longest = max(longest, run)
+    return {"history_stops": hist, "longest_run": longest, "free_total": sum(gaps),
+            "free_longest": max(gaps, default=0), "loved": sorted({s["moment_id"].split("#")[0] for s in real} & loved)}
+
+
+def run(budget: float | None, repeat: int, out: Path, probe: bool = False, experiments: str = "") -> None:
     import brain.ops as ops
     import brain.searchtime as searchtime
     import brain.planner as planner
@@ -73,6 +104,23 @@ def run(budget: float | None, repeat: int, out: Path, probe: bool = False) -> No
     lg = logging.getLogger("brain.searchtime")
     lg.addHandler(recs)
     lg.setLevel(logging.INFO)
+    xrecs = _Records("experiment")
+    xl = logging.getLogger("brain.experiments")
+    xl.addHandler(xrecs)
+    xl.setLevel(logging.INFO)
+    from brain.experiments import parse
+    from brain.moments import load_moments
+    import yaml as _yaml
+    xp = parse(experiments)
+    cards = {mm.id: mm for mm in load_moments(ROOT / "data" / "moments")}
+    swipe_cards = {int(k): v.get("cards") or [] for k, v in _yaml.safe_load(
+        (ROOT / "data" / "swipe_items.yaml").read_text())["items"].items()}
+    kinds_of = {}
+    try:
+        from brain import dayplan as _dp
+        kinds_of = _dp.load_card_kinds(ROOT / "data" / "catalogue" / "london.yaml")
+    except Exception:  # noqa: BLE001
+        pass
     calls: list[dict] = []
     orig = planner.plan_day
 
@@ -98,10 +146,14 @@ def run(budget: float | None, repeat: int, out: Path, probe: bool = False) -> No
         tmp = tempfile.mkdtemp()
         # a fixed budget searches every stretch for that long, with no escalation; adaptive is the app's own setting
         kw = {"planner_adaptive": True} if budget is None else {"planner_time_limit_s": budget, "planner_adaptive": False}
+        kw["planner_experiments"] = xp
         settings = Settings(database_url=f"sqlite:///{tmp}/s.db", data_dir=ROOT / "data", admin_token="x",
                             alert_webhook_url=None, **({"planner_time_limit_s": gate.TIME_LIMIT_S} | kw))
         with TestClient(create_app(settings)) as c:
-            for p in gate.travellers():
+            # m376: and an explicitly requested history-heavy day (only the `history` experiment reads it)
+            pri = next(x for x in gate.travellers() if x["key"] == "priya")
+            for p in gate.travellers() + [{**pri, "key": "priya+history_day",
+                                           "trip": {**pri["trip"], "history_day": True}}]:
                 r = c.post("/v1/installs", json={"channel": "stranger", "src": "solver-bench",
                                                  "consent": {"version": "2026-09", "research": True,
                                                              "ai_processing": False}})
@@ -111,6 +163,8 @@ def run(budget: float | None, repeat: int, out: Path, probe: bool = False) -> No
                        json={"items": [{"item": i, "reaction": x} for i, x in p["swipes"].items()]})
                 calls.clear()
                 recs.items.clear()
+                xrecs.items.clear()
+                loved = {c for i, rr in p["swipes"].items() if rr == "loved" for c in swipe_cards.get(int(i), [])}
                 t0 = time.perf_counter()
                 trip = c.post("/v1/me/trips/days", headers=h,
                               json={"start_date": ex.START.isoformat(), **p["trip"]}).json()
@@ -126,12 +180,17 @@ def run(budget: float | None, repeat: int, out: Path, probe: bool = False) -> No
                                  "utility": round(sum(pred.get((d["date"], gate.base(s["moment_id"])), 0.0)
                                                       for s in stops if s.get("rateable")), 3),
                                  "left_at_end_min": (gate.mins(p["trip"]["day_end"]) - end) if end else None,
-                                 "stops": [gate.base(s["moment_id"]) for s in stops]})
+                                 "stops": [gate.base(s["moment_id"]) for s in stops],
+                                 "kinds": len({kinds_of.get(gate.base(s["moment_id"]), "?") for s in stops
+                                               if s.get("rateable")}),
+                                 **day_quality(stops, cards, loved)})
                 rows.append({"repeat": rep, "key": p["key"], "wall_s": round(wall, 3), "calls": list(calls),
                              "fails": {g: len(v) for g, v in f.items() if g in gate.GATES},
                              "fail_text": {g: list(v) for g, v in f.items() if g in gate.GATES and v},
-                             "stretches": list(recs.items), "days": days})
+                             "stretches": list(recs.items), "experiments": list(xrecs.items), "days": days,
+                             "loved_any": bool(loved), "loved_planned": sorted({x for d in days for x in d["loved"]})})
     out.write_text(json.dumps({"commit": commit, "budget_s": budget, "adaptive": budget is None, "probe": probe,
+                               "experiments": sorted(xp),
                                "repeat": repeat, "rows": rows}, indent=1))
     print(f"{len(rows)} trips at {'adaptive' if budget is None else budget} s{' (probe)' if probe else ''}: {out}")
 
@@ -187,6 +246,63 @@ def report(files: list[Path], out: Path) -> None:
     print(f"written {out}")
 
 
+def compare(files: list[Path], out: Path) -> None:
+    """m376: the experiment configurations side by side (the same travellers, dates and inputs; 3 repeats each)."""
+    runs = [json.loads(f.read_text()) for f in files]
+    L = ["# Planner experiments: each rule alone and all three together (batch 13, m376)", "",
+         f"Generated by `brain/scripts/solver_budget_bench.py compare`. Every gate traveller, plus Priya and Dan asking "
+         "for a history-heavy day, through the real API at a fixed 1 s search; 3 repeats per configuration in a fresh "
+         "app each, identical inputs. The gate's own checks score each trip. Commit: "
+         f"{', '.join(sorted({r['commit'] for r in runs}))}.", "",
+         "| Configuration | Latency median / p95 (s) | Gate failures per repeat | G2b | G11 | G12 | Others | "
+         "Predicted utility a day | Loved place planned | Kinds a day | Longest run without a break (mean; days over "
+         "180 min) | Free time a day (total; longest gap) | Same stops every repeat |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in runs:
+        rows = r["rows"]
+        reps = max(x["repeat"] for x in rows) + 1
+        per = lambda g: sum(x["fails"].get(g, 0) for x in rows) / reps  # noqa: E731
+        tot = sum(sum(x["fails"].values()) for x in rows) / reps
+        days = [d for x in rows for d in x["days"]]
+        lov = [x for x in rows if x.get("loved_any")]
+        label = "+".join(r.get("experiments") or []) or "current planner (A)"
+        L.append(f"| {label} | {np.median([x['wall_s'] for x in rows]):.1f} / {np.percentile([x['wall_s'] for x in rows], 95):.1f} | "
+                 f"{tot:.1f} | {per('G2b'):.1f} | {per('G11'):.1f} | {per('G12'):.1f} | "
+                 f"{tot - per('G2b') - per('G11') - per('G12'):.1f} | {np.mean([d['utility'] for d in days]):.2f} | "
+                 f"{sum(1 for x in lov if x['loved_planned'])}/{len(lov)} | {np.mean([d.get('kinds', 0) for d in days]):.2f} | "
+                 f"{np.mean([d.get('longest_run', 0) for d in days]):.0f}; {sum(1 for d in days if d.get('longest_run', 0) > 180)} | "
+                 f"{np.mean([d.get('free_total', 0) for d in days]):.0f}; {np.mean([d.get('free_longest', 0) for d in days]):.0f} | "
+                 f"{_stability(rows)} |")
+    keys = list(dict.fromkeys(x["key"] for x in runs[0]["rows"]))
+    L += ["", "**By traveller** (gate failures per repeat · predicted utility over the trip, mean):", "",
+          "| Traveller | " + " | ".join("+".join(r.get("experiments") or []) or "A" for r in runs) + " |",
+          "|---|" + "---|" * len(runs)]
+    for k in keys:
+        cells = []
+        for r in runs:
+            xs = [x for x in r["rows"] if x["key"] == k]
+            cells.append(f"{sum(sum(x['fails'].values()) for x in xs) / len(xs):.1f} · "
+                         f"{np.mean([sum(d['utility'] for d in x['days']) for x in xs]):.2f}")
+        L.append(f"| {k} | " + " | ".join(cells) + " |")
+    L += ["", "**History stops a day** (Priya and Dan; the history-heavy request):", ""]
+    for r in runs:
+        h = {k: [d.get("history_stops", 0) for x in r["rows"] if x["key"] == k for d in x["days"]]
+             for k in ("priya", "priya+history_day")}
+        L.append(f"- {'+'.join(r.get('experiments') or []) or 'A'}: " + "; ".join(
+            f"{k} {np.mean(v):.1f} (max {max(v)})" for k, v in h.items() if v))
+    L += ["", "**What the experiments did** (logged, per repeat):", ""]
+    for r in runs:
+        ev = [e for x in r["rows"] for e in x.get("experiments", [])]
+        if ev:
+            from collections import Counter
+            c = Counter((e["rule"], bool(e.get("anchored", e.get("kept")))) for e in ev)
+            L.append(f"- {'+'.join(r.get('experiments') or [])}: " + "; ".join(
+                f"{rule} {'applied' if ok else 'not applied'} {n / (max(x['repeat'] for x in r['rows']) + 1):.1f}"
+                for (rule, ok), n in sorted(c.items())))
+    out.write_text("\n".join(L) + "\n")
+    print(f"written {out}")
+
+
 def _stability(rows: list[dict]) -> str:
     """How often a traveller's day had the same stops in every repeat (solver noise at that budget)."""
     by: dict = {}
@@ -205,14 +321,20 @@ def main() -> None:
     g.add_argument("--budget", type=float)
     g.add_argument("--adaptive", action="store_true", help="the app's own setting (adaptive search)")
     r.add_argument("--probe", action="store_true", help="with --adaptive: escalate every stretch with excess")
+    r.add_argument("--experiments", default="", help="m376: planner experiments, e.g. anchor,history,recovery")
     r.add_argument("--repeat", type=int, default=3)
     r.add_argument("--out", required=True)
     p = sub.add_parser("report")
     p.add_argument("files", nargs="+")
     p.add_argument("--out", required=True)
+    cp = sub.add_parser("compare")
+    cp.add_argument("files", nargs="+")
+    cp.add_argument("--out", required=True)
     a = ap.parse_args()
     if a.cmd == "run":
-        run(None if a.adaptive else a.budget, a.repeat, Path(a.out), probe=a.probe)
+        run(None if a.adaptive else a.budget, a.repeat, Path(a.out), probe=a.probe, experiments=a.experiments)
+    elif a.cmd == "compare":
+        compare([Path(f) for f in a.files], Path(a.out))
     else:
         report([Path(f) for f in a.files], Path(a.out))
 

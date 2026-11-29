@@ -423,6 +423,9 @@ class TripDaysIn(BaseModel):
     nights: int = Field(ge=0, le=30)
     feelings: list[Tag] = Field(default_factory=list, max_length=2)      # reasons.FEELINGS
     stay: StartPoint | None = None                                       # the chosen place to stay, if any
+    # m376 (batch 13, experimental): an explicitly requested history-heavy day. Read only by the `history` planner
+    # experiment (experiments.history_cap); ignored otherwise. No app sends it.
+    history_day: bool = False
     stay_name: str | None = Field(default=None, max_length=120)
     arrive_time: str | None = Field(default=None, pattern=HHMM)   # landing on day 1, local
     leave_time: str | None = Field(default=None, pattern=HHMM)    # the flight home on the last day

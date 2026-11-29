@@ -24,7 +24,7 @@ from fastapi.responses import HTMLResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import (backup, daybudget, dayplan, db, explain, food, fx, notify, ops, preview, reasons, searchtime, share, stayprices, summary, testb, travelcalendar, traveltiming, triplength,
+from . import (backup, daybudget, dayplan, db, explain, food, fx, notify, ops, preview, reasons, searchtime, experiments, share, stayprices, summary, testb, travelcalendar, traveltiming, triplength,
                trips, tripdays)
 from .categories import category_observation, cohort, load_categories
 from .aspiration import NONE, load_aspiration
@@ -1528,6 +1528,60 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                        b.kind == "plans" and b.meal)
                          for b in (d.mine if d else []) if tripdays.mins(b.start) < tripdays.mins(b.end))
 
+        def xp_note(entry: dict) -> None:   # m376: what each planner experiment did, counts and card ids only
+            experiments.log.info("experiment %s: %s", entry.get("rule"), entry, extra={"experiment": entry})
+
+        def excess_of(stops: list[dict], brief: dayplan.Brief, part: tripdays.Part) -> int:
+            early = tripdays.mins(part.end_time) - max(tripdays.mins(st["depart"]) for st in stops)
+            return max(0, early - dayplan.EARLY_MAX_MIN) + dayplan.avoidable_wait(
+                stops, brief.start_time, by_ready, brief.end_time, brief.weekday, brief.date) + \
+                dayplan.travel_over(stops, brief.pace)
+
+        def runs_of(stops: list[dict], brief: dayplan.Brief) -> list[int]:
+            import copy
+            trial = copy.deepcopy(stops)
+            dayplan.state_free_time(trial, brief.start_time, by_ready, brief.end_time, brief.weekday, brief.date)
+            return experiments.activity_runs(trial, by_ready, dayplan.feel_word)
+
+        def recover(best: tuple, want: str | None, part: tripdays.Part, pool: list[Moment], view, day: date) -> tuple:
+            """m376 (the `recovery` experiment): if the plan's longest run of activity passes the person's need, plan
+            a restful place into it (the one nearest the middle of the day's route), keeping the loved place. The new
+            plan is kept only if it meets the need, adds no route defect and is no more than BACK_EXCESS_MAX minutes
+            worse on what's wrong with it."""
+            need = experiments.recovery_need(user.profile, day_feel, kids)
+            if need is None:
+                return best
+            plan, stops, head, excess, brief, outlook = best
+            runs = runs_of(stops, brief)
+            if not runs or max(runs) <= need:
+                return best
+            planned = {st["moment_id"].split("#")[0] for st in stops}
+            mid = stops[len(stops) // 2].get("pin") or {}
+            def dist(m):
+                q = m.start()
+                return experiments._km(Point(**mid), q) if mid and q else 99.0
+            rec = {"date": day.isoformat(), "rule": "recovery", "need": need, "longest": max(runs)}
+            for brk in sorted(experiments.break_candidates(pool, used | planned, dayplan.feel_word), key=dist)[:3]:
+                plan2, stops2, head2 = personal_day(
+                    s, user, p, brief, pool, familiar=False, exclude=sorted(used), keep=[brk.id],
+                    must_do=want if want in {m.id for m in pool} else None, post=post, feelings=feelings or None,
+                    fallback=False, travel=view, children=kids)
+                if brk.id not in {st["moment_id"].split("#")[0] for st in stops2} or \
+                        not any(st["rateable"] for st in stops2):
+                    continue
+                runs2 = runs_of(stops2, brief)
+                ex2 = excess_of(stops2, brief, part)
+                defect = bool(dayplan.backtracks(stops2, loved_cards) or dayplan.on_ride_course(
+                    stops2, by_ready, loved_cards)) and not bool(dayplan.backtracks(stops, loved_cards) or
+                                                                 dayplan.on_ride_course(stops, by_ready, loved_cards))
+                if max(runs2, default=0) <= need and not defect and ex2 <= excess + BACK_EXCESS_MAX:
+                    if outlook:
+                        head2["weather"] = outlook.out()
+                    xp_note({**rec, "break": brk.id, "kept": True, "longest_after": max(runs2, default=0)})
+                    return (plan2, stops2, head2, ex2, brief, outlook)
+            xp_note({**rec, "kept": False})
+            return best
+
         def more_time(best: tuple, want: str | None, tag: str, part: tripdays.Part, extra_max: int, own: int,
                       want0: str | None, pool: list[Moment], tries) -> tuple[tuple, str | None]:
             """m372 (searchtime.py): a stretch whose plan still has searchtime.MIN_EXCESS minutes wrong after the usual
@@ -1582,6 +1636,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             view = est.for_day(day, part.start_time) if isinstance(est, TflTravel) else est
             pool = ready if part.toward is None else [   # D122: the place on the way really is on the way
                 m for m in ready if (pt := m.start()) and tripdays.on_the_way(pt, part.start, part.toward)]
+            xp = settings.planner_experiments
+            if "anchor" in xp and want0 and want0 in by_ready:   # m376: build the stretch around the loved place
+                pool, info = experiments.anchor_pool(pool, by_ready[want0], part.start, view)
+                xp_note({"date": day.isoformat(), "part": tag, "rule": "anchor", "card": want0, **info})
 
             def tries(base_s: float) -> tuple[tuple | None, str | None]:
                 """The stretch's stop counts, each searched for base_s (the extra tries for half): the best plan, and
@@ -1617,6 +1675,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       sunset=sunset(day, dest.lat, dest.lon, SUN_TZ.get(dest.country_code,
                                                                                         "Europe/London")),
                                       mine=mine, relaxed=relaxed,
+                                      # m376: the `history` experiment's personal cap (else D127's two)
+                                      max_theme=experiments.history_cap(user.profile, body.history_day)
+                                      if "history" in settings.planner_experiments else 2,
                                       # m201: plans they'll eat during take lunch's place, when they fall in this stretch
                                       lunch=part.lunch and not any(b.meal and dayplan.overlaps_lunch(b) for b in mine),
                                       temp_c=outlook.temp_c if outlook else None,
@@ -1652,6 +1713,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 best, want = more_time(best, want, tag, part, extra_max, len(mine), want0, pool, tries)
             if best is None:
                 return None
+            if "recovery" in xp and not mine:   # m376: a real break where activity runs past the person's need
+                best = recover(best, want, part, pool, view, day)
             # m353 (G12): a day that crosses London and comes back to where it was loses the place it comes back to,
             # when a day without it is nearly as full (no more than BACK_EXCESS_MAX minutes more of what's still wrong)
             # m353, m360: and a named substantial meal within three hours of another one goes too (dayplan.meals_close)

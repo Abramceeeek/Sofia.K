@@ -38,6 +38,9 @@ class Settings:
     # problem is complex (searchtime.py). m374 (Abram, batch 12: "Keep the experimental behaviour isolated until the
     # measurements justify enabling it"): off by default; BRAIN_PLANNER_ADAPTIVE=1 turns it on.
     planner_adaptive: bool = False
+    # m376 (batch 13): planner experiments, each off unless named (experiments.py): anchor, history, recovery.
+    # BRAIN_PLANNER_EXPERIMENTS=anchor,history turns two on. Never set in Render until Abram adopts one.
+    planner_experiments: frozenset = frozenset()
 
 
 def driver_url(raw: str) -> str:
@@ -75,6 +78,11 @@ def _file(path: Path) -> str | None:
         return None
 
 
+def _experiments(raw: str | None) -> frozenset:
+    from .experiments import parse
+    return parse(raw)
+
+
 def get_settings() -> Settings:
     return Settings(
         database_url=driver_url(os.environ.get("BRAIN_DATABASE_URL", "sqlite:///./brain.db")),
@@ -93,4 +101,5 @@ def get_settings() -> Settings:
         ops_webhook_url=_first("BRAIN_OPS_WEBHOOK_URL"),
         api_docs=os.environ.get("BRAIN_API_DOCS", "") == "1",
         planner_adaptive=os.environ.get("BRAIN_PLANNER_ADAPTIVE", "0") == "1",
+        planner_experiments=_experiments(os.environ.get("BRAIN_PLANNER_EXPERIMENTS")),
     )
