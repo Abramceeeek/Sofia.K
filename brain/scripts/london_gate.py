@@ -589,6 +589,11 @@ def quality(qual: list) -> list[str]:
     return out
 
 
+# m376 (batch 13): BRAIN_PLANNER_EXPERIMENTS runs the gate on an experimental planner. Its report goes to
+# validation/planner-experiments/, never over the official gate.md, and says it isn't the planner as it is.
+import os as _os  # noqa: E402
+from brain.experiments import parse as _parse_xp  # noqa: E402
+EXPERIMENTS = _parse_xp(_os.environ.get("BRAIN_PLANNER_EXPERIMENTS"))
 RUNS = 3              # m333 (Abram, 24 Nov: "consistent configuration, repeatable runs and exact commit identifiers")
 TIME_LIMIT_S = 1.0    # the solver's limit per search, as in production (BRAIN_PLANNER_TIME_LIMIT_S)
 
@@ -616,7 +621,8 @@ def one_run() -> dict:
     """Every traveller once, through a fresh app and database."""
     tmp = tempfile.mkdtemp()
     settings = Settings(database_url=f"sqlite:///{tmp}/gate.db", data_dir=DATA_DIR, admin_token="x",
-                        alert_webhook_url=None, planner_time_limit_s=TIME_LIMIT_S)
+                        alert_webhook_url=None, planner_time_limit_s=TIME_LIMIT_S,
+                        planner_experiments=EXPERIMENTS)
     rows, total, orig = [], {g: 0 for g in GATES}, {"six": 0, "all": 0}
     qual: list = []
     detail = []
@@ -688,6 +694,8 @@ def main(runs: int = RUNS) -> int:
                    f"| {r['over_min']} min | {r['places']} |")
     out = ["# The London gate (m326)", "",
            f"Run on {date.today():%-d %b %Y}, from {ex.built_from()}.", "",
+           *([f"**An experiment, not the planner as it is:** planner experiments {', '.join(sorted(EXPERIMENTS))} "
+              "on (m376). Nothing live changes.", ""] if EXPERIMENTS else []),
            f"**{'PASSED' if ok else 'NOT PASSED'}.** Six synthetic travellers, and two more Day Feel combinations, "
            "through the real planner (`scripts/london_gate.py`). London passes only when every check passes in every "
            "run.", "",
@@ -715,6 +723,9 @@ def main(runs: int = RUNS) -> int:
            "**The test measures a good trip; it doesn't define one.** Never make a traveller's day worse to turn a "
            "check green (Abram, 24 Nov).", "", "## Each failure (run 1)", "", *first["detail"]]
     path = HERE.parents[1] / "validation" / "london-examples" / "gate.md"
+    if EXPERIMENTS:
+        path = HERE.parents[1] / "validation" / "planner-experiments" / f"gate-{'+'.join(sorted(EXPERIMENTS))}.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out[:12] + rep))
     return 0 if ok else 1
