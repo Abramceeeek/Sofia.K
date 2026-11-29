@@ -1,0 +1,98 @@
+"""The London data pipeline (batch 12, m374): offline, quotes checked against stored pages, duplicates linked never
+merged, and nothing in a plan reads it."""
+import hashlib
+import subprocess
+import sys
+from pathlib import Path
+
+from brain.pipeline import dedup, discover
+from brain.pipeline.evidence import check_claims, norm, page_for, summary
+from brain.pipeline.fetch import page_text
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _cand(key, name, lat, lon, conf=0.95, cat="museum", web="https://example.org"):
+    return {"key": key, "name": name, "lat": lat, "lon": lon, "category": cat, "hierarchy": [cat], "basic": cat,
+            "confidence": conf, "website": web, "operating_status": "open",
+            "provenance": {"source": "overture_places", "id": key.split(":")[1], "licence": discover.OVERTURE_LICENCE}}
+
+
+def test_the_app_never_imports_the_pipeline():
+    code = ("import sys, tempfile; from brain.api import create_app; from brain.config import Settings, DATA_DIR; "
+            "t=tempfile.mkdtemp(); create_app(Settings(database_url=f'sqlite:///{t}/a.db', data_dir=DATA_DIR, "
+            "admin_token=None, alert_webhook_url=None, planner_time_limit_s=0.2)); "
+            "print(any(m.startswith('brain.pipeline') for m in sys.modules))")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=ROOT,
+                         env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"})
+    assert out.stdout.strip().endswith("False"), out.stderr[-500:]
+
+
+def test_select_keeps_only_the_gaps_categories_near_points_and_open_places():
+    cs = [_cand("ovt:1", "Quiet Garden", 51.5, -0.1, cat="garden"),
+          _cand("ovt:2", "Far Garden", 51.6, 0.2, cat="garden"),
+          _cand("ovt:3", "Busy Bar", 51.5, -0.1, cat="bar"),
+          {**_cand("ovt:4", "Closed Garden", 51.5, -0.1, cat="garden"), "operating_status": "permanently_closed"},
+          _cand("ovt:5", "Low Garden", 51.5, -0.1, conf=0.3, cat="garden")]
+    got = discover.select(cs, {"categories": ["garden"], "near": [{"lat": 51.5, "lon": -0.1, "km": 2}]})
+    assert [c["key"] for c in got] == ["ovt:1"]
+
+
+def test_duplicates_are_linked_and_ambiguous_pairs_queued():
+    cs = [_cand("ovt:1", "St Dunstan in the East Garden", 51.5097, -0.0833),
+          _cand("ovt:2", "St. Dunstan-in-the-East", 51.5098, -0.0834, conf=0.8),
+          _cand("ovt:3", "Leadenhall Market", 51.5128, -0.0834)]
+    res = dedup.run(cs, cards=[])
+    st = {e["key"]: e["status"] for e in res["entities"]}
+    assert st["ovt:1"] == "new" and st["ovt:2"] in ("duplicate", "ambiguous") and st["ovt:3"] == "new"
+    assert all("of" in e or "with" in e or e["status"] == "new" for e in res["entities"])   # linked, never merged
+
+
+def test_a_place_odys_already_has_is_matched_to_its_card():
+    from brain.config import DATA_DIR
+    from brain.moments import load_moments
+    cards = load_moments(DATA_DIR / "moments")
+    sky = next(m for m in cards if m.id == "m_sky_garden")
+    p = sky.start()
+    card, how = dedup.against_cards(_cand("ovt:9", "Sky Garden", p.lat, p.lon), cards)
+    assert card == "m_sky_garden" and how
+
+
+def test_page_text_drops_scripts_and_keeps_links():
+    text, links = page_text("<html><head><style>x{}</style><script>var a=1</script></head><body><p>Open daily "
+                            "10:00&ndash;18:00</p><a href='/visit'>Plan your visit</a></body></html>")
+    assert "var a" not in text and "Open daily 10:00–18:00" in text and ("/visit", "Plan your visit") in links
+
+
+def _place(quote, status="researched"):
+    from brain.experiences import parse_place
+    return parse_place({
+        "id": "p_test", "name": "Test Garden", "kind": "garden", "area": None, "official_url": "https://example.org",
+        "location": {"lat": 51.5, "lon": -0.1},
+        "facts": [{"id": "t_hours", "claim": "Open daily 08:00 to dusk", "fact_type": "hours", "status": status,
+                   "source": "https://example.org/visit", "source_type": "official", "checked": "2026-11-29",
+                   "confidence": "high", "quote": quote}],
+        "experiences": []})
+
+
+def test_a_quote_in_the_stored_page_stands_and_one_not_in_it_is_downgraded(tmp_path):
+    text = "Welcome. The garden is open daily from 8am until dusk. Free entry."
+    sha = hashlib.sha256(text.encode()).hexdigest()
+    (tmp_path / f"{sha}.txt").write_text(text)
+    man = {"https://example.org/visit": {"url": "https://example.org/visit", "status": "read", "sha256": sha}}
+    ok, res = check_claims(_place("open daily from 8am until dusk"), man, tmp_path)
+    assert res[0]["quote_found"] and ok.facts[0].status == "researched"
+    bad, res2 = check_claims(_place("open 24 hours"), man, tmp_path)
+    assert not res2[0]["quote_found"] and res2[0]["downgraded"] and bad.facts[0].status == "inferred"
+    assert summary(res + res2)["downgraded"] == 1
+
+
+def test_a_page_never_read_supports_nothing(tmp_path):
+    man = {"https://example.org/visit": {"url": "https://example.org/visit", "status": "not read: HTTP 403"}}
+    assert page_for("https://example.org/visit", man) is None
+    _, res = check_claims(_place("open daily from 8am until dusk"), man, tmp_path)
+    assert not res[0]["page_stored"] and res[0]["downgraded"]
+
+
+def test_normalising_quotes_dashes_and_spacing():
+    assert norm("Open  10:00–18:00, ‘daily’") == norm("open 10:00-18:00, 'daily'")
