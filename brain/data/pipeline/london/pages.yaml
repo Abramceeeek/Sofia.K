@@ -614,3 +614,278 @@ sites:
     - url: https://www.54thegallery.co.uk/
       fetched: '2026-11-29'
       status: 'not read: ProxyError'
+  ovt:550a369c-0309-45b4-9bbd-b502fb2f2f62:
+    name: Corpus Christi Catholic Church
+    website: https://corpuschristimaidenlane.org.uk/support/
+    pages:
+    - url: https://corpuschristimaidenlane.org.uk/support/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:8a4e3d88-cc91-4518-84fd-e414a190e23b:
+    name: St Paul's Church
+    website: http://www.actorschurch.org/
+    pages:
+    - url: http://www.actorschurch.org/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 429'
+  ovt:7b6214b6-2c79-4fa4-badb-1b5508f07861:
+    name: St Anne's Church
+    website: http://www.stannes-soho.org.uk
+    pages:
+    - url: http://www.stannes-soho.org.uk
+      fetched: '2026-11-29'
+      final_url: https://www.stannes-soho.org.uk/
+      status: read
+      sha256: e2a1ed15be4a80a0417e9bd4dab5c8504c929dab9c47d3b65ed00480e4948d18
+      chars: 424
+  ovt:a43af190-fbe3-4663-93a7-4d571ba6069d:
+    name: The King’s Chapel of the Savoy
+    website: http://royalchapelsavoy.org/
+    pages:
+    - url: http://royalchapelsavoy.org/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:4cfba81a-9756-4db9-ae1c-7619a9f503a6:
+    name: The Household Cavalry Museum
+    website: https://householdcavalrymuseum.co.uk/
+    pages:
+    - url: https://householdcavalrymuseum.co.uk/
+      fetched: '2026-11-29'
+      final_url: https://householdcavalrymuseum.co.uk/
+      status: read
+      sha256: e45aacc4a612a46f316ae2891a6b787a037a30510418d5dfa937016a868e98f7
+      chars: 8260
+    - url: https://householdcavalrymuseum.co.uk/visit/
+      fetched: '2026-11-29'
+      final_url: https://householdcavalrymuseum.co.uk/visit/
+      status: read
+      sha256: 899366f6ffd744cf9b458f2c83c3e3d6ebed2b1e72abfa4f6850cde90af87df0
+      chars: 13560
+    - url: https://householdcavalrymuseum.co.uk/tickets/
+      fetched: '2026-11-29'
+      final_url: https://householdcavalrymuseum.co.uk/tickets/
+      status: read
+      sha256: 45ca3fef04f72474d8d42aeaa205f54bb241aec871f4850ca3a305223892b6c3
+      chars: 11365
+    - url: https://householdcavalrymuseum.co.uk/visit/group-bookings/
+      fetched: '2026-11-29'
+      final_url: https://householdcavalrymuseum.co.uk/visit/group-bookings/
+      status: read
+      sha256: 051998739f679cd0b8a23f4033bae7c41b6d7f7ed735f132b9fe7629977b9ee2
+      chars: 9151
+  ovt:402b64e8-cfe7-4505-8d66-160946091250:
+    name: Notre Dame de France
+    website: http://www.ndfchurch.org/
+    pages:
+    - url: http://www.ndfchurch.org/
+      fetched: '2026-11-29'
+      final_url: https://www.ndfchurch.org/
+      status: read
+      sha256: 186ca9f3513d7c3d260718e043271ebf31df98430039cfc9b66d6534fb80c99a
+      chars: 1106
+  ovt:bb9fcba5-f68e-48c9-93e2-88e97ba0ae97:
+    name: Charing Cross Library
+    website: http://www.westminster.gov.uk/libraries
+    pages:
+    - url: http://www.westminster.gov.uk/libraries
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:198847f3-511f-44fc-9ec6-015226cf51ce:
+    name: Orange Street Congregational Church
+    website: https://trinitychurchcl.org/
+    pages:
+    - url: https://trinitychurchcl.org/
+      fetched: '2026-11-29'
+      final_url: https://trinitychurchcl.org/
+      status: read
+      sha256: d0889c4d894172f7f62c5e81d0d04f27330dfdb0af8434a626b2cd098e2111b0
+      chars: 2783
+  ovt:f3d3d7ce-c663-4333-a0a9-20fcab56b186:
+    name: Banqueting House
+    website: https://www.hrp.org.uk/banqueting-house/
+    pages:
+    - url: https://www.hrp.org.uk/banqueting-house/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:f6e0d13d-8f50-4001-ab94-d1f7fea359c0:
+    name: The Actors' Church
+    website: http://www.actorschurch.org/
+    pages:
+    - url: http://www.actorschurch.org/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 429'
+  ovt:e3adb2d2-bfcb-4916-becc-25f0bb413f8c:
+    name: Whitehall Gardens
+    website: www.londontown.com/LondonStreets/whitehall_gardens_dfe.html
+    pages:
+    - url: www.londontown.com/LondonStreets/whitehall_gardens_dfe.html
+      fetched: '2026-11-29'
+      status: 'not read: UnsupportedProtocol'
+  ovt:46f0a83c-64f2-4aad-bb2b-97da87bdf86a:
+    name: Benjamin Franklin House
+    website: http://www.benjaminfranklinhouse.org
+    pages:
+    - url: http://www.benjaminfranklinhouse.org
+      fetched: '2026-11-29'
+      final_url: https://benjaminfranklinhouse.org/
+      status: read
+      sha256: 3b5c3dda037d555a0f034b765f0828e5e4d0aefac96dc7bb30dce683095b943d
+      chars: 5148
+    - url: https://benjaminfranklinhouse.org/visit/buy-tickets/
+      fetched: '2026-11-29'
+      final_url: https://benjaminfranklinhouse.org/visit/buy-tickets/
+      status: read
+      sha256: ed2e6434effdb1da4e5c04100bb3991213b97c03b2f9ed8135a0b85d23fa049d
+      chars: 3280
+    - url: https://benjaminfranklinhouse.org/visit/
+      fetched: '2026-11-29'
+      final_url: https://benjaminfranklinhouse.org/visit/
+      status: read
+      sha256: 52f759385255f2490e35b7bf724dd11ebdfbbcbb003162d719b13f61c02adbd9
+      chars: 5772
+    - url: https://benjaminfranklinhouse.org/visit/historical-experience-architectural-tour/
+      fetched: '2026-11-29'
+      final_url: https://benjaminfranklinhouse.org/visit/historical-experience-architectural-tour/
+      status: read
+      sha256: 7b53e664b47895067dc59c8af91545e1d1e8055386ccd24fa53496a64b83724f
+      chars: 2939
+  ovt:d50e6810-d004-4849-a687-32a256090db9:
+    name: British Council
+    website: http://www.britishcouncil.org
+    pages:
+    - url: http://www.britishcouncil.org
+      fetched: '2026-11-29'
+      status: 'not read: ReadTimeout'
+  ovt:5e08114c-e123-47de-b2f7-85e754f35af4:
+    name: Rhenish Church
+    website: https://trinitychurchcl.org/
+    pages:
+    - url: https://trinitychurchcl.org/
+      fetched: '2026-11-29'
+      final_url: https://trinitychurchcl.org/
+      status: read
+      sha256: d0889c4d894172f7f62c5e81d0d04f27330dfdb0af8434a626b2cd098e2111b0
+      chars: 2783
+  ovt:83c10f8c-9fe5-4ed9-a24c-4375def56e4c:
+    name: Westminster Quaker Meeting House
+    website: http://westminster-meeting-society-of-friends.placestars.com
+    pages:
+    - url: http://westminster-meeting-society-of-friends.placestars.com
+      fetched: '2026-11-29'
+      status: 'not read: ConnectError'
+  ovt:1480bd9d-06b7-4694-9bfe-18bff9c3ecab:
+    name: British Optical Association Museum
+    website: https://www.college-optometrists.org/the-college/museum.html
+    pages:
+    - url: https://www.college-optometrists.org/the-college/museum.html
+      fetched: '2026-11-29'
+      final_url: https://www.college-optometrists.org/the-british-optical-association-museum
+      status: read
+      sha256: 177dea43276620e1191148a538146df6fec4d0ce0ad2a6f9b23d6f5cc39f93d8
+      chars: 9300
+    - url: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+      fetched: '2026-11-29'
+      final_url: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+      status: read
+      sha256: 7b9e6ffd95c8c3a5f6ebb63ce6c15256eeb54fbeeef178944d74155597c1b2e1
+      chars: 9842
+  ovt:b3bfdb62-489a-4e12-bdb6-36ae3fe10908:
+    name: Royal Victoria and Albert Museum, South Kensington, London, Sat 26th 2017
+    website: http://www.tate.org.uk/visit/tate-modern
+    pages:
+    - url: http://www.tate.org.uk/visit/tate-modern
+      fetched: '2026-11-29'
+      final_url: https://www.tate.org.uk/visit/tate-modern
+      status: read
+      sha256: 9ecd38e7b4d540e61b12b47640762b79ddf8ae322e48bf5c5b93423646c39178
+      chars: 18565
+    - url: https://www.tate.org.uk/visit/tate-modern
+      fetched: '2026-11-29'
+      final_url: https://www.tate.org.uk/visit/tate-modern
+      status: read
+      sha256: 9ecd38e7b4d540e61b12b47640762b79ddf8ae322e48bf5c5b93423646c39178
+      chars: 18565
+    - url: https://www.tate.org.uk/visit/tate-modern/highlights
+      fetched: '2026-11-29'
+      final_url: https://www.tate.org.uk/visit/tate-modern/highlights
+      status: read
+      sha256: 26fa5f8db03f0a66f2494d7c2b04eaa0f7cc6a44f5f1aa06a608845ab2385900
+      chars: 8069
+    - url: https://www.tate.org.uk/visit/tate-modern/5-free-things-to-do-at-tate-modern
+      fetched: '2026-11-29'
+      final_url: https://www.tate.org.uk/visit/tate-modern/5-free-things-to-do-at-tate-modern
+      status: read
+      sha256: e4326554808ac5851256562513f384b95118e8d346b3f0d5aab273622b8c253c
+      chars: 6346
+  ovt:5fef5ac1-be56-4697-9bf1-deadcf5038d8:
+    name: Londra St James's Park
+    website: https://www.royalparks.org.uk/parks/st-jamess-park
+    pages:
+    - url: https://www.royalparks.org.uk/parks/st-jamess-park
+      fetched: '2026-11-29'
+      final_url: https://www.royalparks.org.uk/visit/parks/st-jamess-park
+      status: read
+      sha256: df5c26ad76ed938ca47e06cc764655d076a5212997cff455afd6dc4d5a584d27
+      chars: 6670
+    - url: https://www.royalparks.org.uk/visit/parks/st-jamess-park
+      fetched: '2026-11-29'
+      final_url: https://www.royalparks.org.uk/visit/parks/st-jamess-park
+      status: read
+      sha256: df5c26ad76ed938ca47e06cc764655d076a5212997cff455afd6dc4d5a584d27
+      chars: 6670
+    - url: https://www.royalparks.org.uk/visit/parks/st-jamess-park/map
+      fetched: '2026-11-29'
+      final_url: https://www.royalparks.org.uk/visit/parks/st-jamess-park/map
+      status: read
+      sha256: c3321004181f1b7300612202e27b8d5331642528d8cebfb425aefeacd988160d
+      chars: 4001
+    - url: https://www.royalparks.org.uk/visit/parks/st-jamess-park/faqs
+      fetched: '2026-11-29'
+      final_url: https://www.royalparks.org.uk/visit/parks/st-jamess-park/faqs
+      status: read
+      sha256: 15472590074c59a3d473070b10abda55101d0259869e9163dee1ce478c8d14d8
+      chars: 13826
+  ovt:d592e733-2514-4dcc-92ee-172728bce3ac:
+    name: Crown Family Church
+    website: http://www.crownglobal.com/gathering
+    pages:
+    - url: http://www.crownglobal.com/gathering
+      fetched: '2026-11-29'
+      final_url: https://www.eventbrite.co.uk/e/the-gathering-awaken-london-tickets-1106994021919
+      status: read
+      sha256: 851e54e0a23c4e874db6321b9c6e69e8848dfe2efc10437b2b4521b5727a49cf
+      chars: 2501
+  ovt:273bdc46-b5e6-43d3-b361-d7fad5d3093a:
+    name: St. Jamess Piccadilly
+    website: http://www.st-james-piccadilly.org/
+    pages:
+    - url: http://www.st-james-piccadilly.org/
+      fetched: '2026-11-29'
+      final_url: https://www.hampshireweb.co.uk/st-james-piccadillyorg/
+      status: read
+      sha256: 561c3ec65b6bd69e91e61ae6e96a408f33c6cc121b74cac0f4e9166971b67627
+      chars: 26521
+  ovt:d66c4902-6839-4997-838c-2992e24e03d0:
+    name: Serpentine Gallery, Hyde Park, London
+    website: serpentinegallery.com
+    pages:
+    - url: serpentinegallery.com
+      fetched: '2026-11-29'
+      status: 'not read: UnsupportedProtocol'
+  ovt:16998a3b-a013-4d1e-a258-8861041e1ade:
+    name: Inn The Park
+    website: http://www.royalparks.gov.uk/parks/st_james_park
+    pages:
+    - url: http://www.royalparks.gov.uk/parks/st_james_park
+      fetched: '2026-11-29'
+      status: 'not read: ConnectError'
+  ovt:13d3ef38-0250-4446-8040-6c3a789362bc:
+    name: Library
+    website: http://www.lib-rary.com
+    pages:
+    - url: http://www.lib-rary.com
+      fetched: '2026-11-29'
+      final_url: https://www.top-hotels-london.com/en/lib-rary/
+      status: read
+      sha256: 6543b4dae96542b827c4e9568174d133c31fefe3542993f56f289c49eca7ecb0
+      chars: 27505

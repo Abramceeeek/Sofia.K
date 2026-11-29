@@ -58,7 +58,11 @@ NOT_VISITOR_CATS = {"residential_building", "apartment_building", "office", "cow
                     "b2b_marketing_consultant", "marketing_agency", "publisher", "public_relations", "music_production",
                     "real_estate", "hotel"}
 NOT_VISITOR_NAMES = re.compile(r"\b(residences?|apartments?|serviced|offices?|ltd|limited|llp|consult\w*|agency|"
-                               r"fine art|art dealers?)\b", re.I)
+                               r"fine art|art dealers?|medical|clinic|surgery|dental|pharmacy|"
+                               r"(?:underground|tube|railway|rail) station)\b", re.I)
+# m376, run 2: Overture's "website" is often a directory, an encyclopaedia or a social page, never the place's own
+NOT_OFFICIAL_HOSTS = ("wikipedia.org", "wikimedia.org", "londontown.com", "londononline.co.uk", "tripadvisor.",
+                      "facebook.com", "instagram.com", "yelp.", "foursquare.com", "tfl.gov.uk")
 
 
 def non_visitor(c: dict) -> str | None:
@@ -80,9 +84,16 @@ def doubtful(c: dict) -> list[str]:
     out = []
     if c.get("category") == "art_gallery":
         out.append("may be a commercial dealer (art_gallery covers both)")
-    host = urlparse(c.get("website") or "").netloc.lower().removeprefix("www.")
+    site = (c.get("website") or "").strip()
+    site = site if "://" in site or not site else "http://" + site   # Overture often omits the scheme
+    host = urlparse(site).netloc.lower().removeprefix("www.")
     if host in LINK_IN_BIO:
         out.append("no official site yet (a link-in-bio page): find it before research")
+    if any(h in host for h in NOT_OFFICIAL_HOSTS):
+        out.append("the website is a directory, encyclopaedia or social page: find the official site before research")
+    name = c.get("name") or ""
+    if name and sum(ch.isascii() for ch in name) < 0.7 * len(name):
+        out.append("a name in another language: probably a copy of an English-named record")
     return out
 
 
@@ -120,4 +131,24 @@ def select(cands: list[dict], spec: dict) -> list[dict]:
         if spec.get("drop_non_visitor", True) and non_visitor(c):
             continue
         out.append(c)
-    return sorted(out, key=lambda c: gap_score(c, spec))[: spec.get("limit", 50)]
+    out.sort(key=lambda c: gap_score(c, spec))
+    # m376, run 2: the gap's categories take turns, so one large category (Overture's "park") can't fill the limit
+    order = list(spec.get("categories") or [])
+    def cat(c):
+        tags = [c.get("category"), c.get("basic"), *c.get("hierarchy", [])]
+        return min((order.index(t) for t in tags if t in order), default=len(order))
+    if order:
+        lanes: dict[int, list[dict]] = {}
+        for c in out:
+            lanes.setdefault(cat(c), []).append(c)
+        mixed, i = [], 0
+        while any(lanes.values()):
+            for k in sorted(lanes):
+                if i < len(lanes[k]):
+                    mixed.append(lanes[k][i])
+            i += 1
+            if all(i >= len(v) for v in lanes.values()):
+                break
+        clean = [c for c in mixed if not doubtful(c)]
+        out = clean + [c for c in mixed if doubtful(c)]     # doubtful candidates last
+    return out[: spec.get("limit", 50)]

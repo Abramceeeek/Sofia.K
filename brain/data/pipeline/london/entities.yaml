@@ -52,6 +52,14 @@ entities:
 - key: ovt:90e579f1-74fe-4af4-a09d-cbfe499f3d3b
   name: Gallery Different
   status: new
+- key: ovt:2472a702-c0ee-4019-ac20-1404766a19e4
+  name: St Martin-in-the-Fields
+  status: existing card
+  card: m_st_martin_crypt_lunch
+  how: name words 1.00 alike, 46 m apart
+- key: ovt:550a369c-0309-45b4-9bbd-b502fb2f2f62
+  name: Corpus Christi Catholic Church
+  status: new
 - key: ovt:570075e2-c761-4658-a621-dd3676087735
   name: Kensington Palace
   status: new
@@ -99,6 +107,15 @@ entities:
 - key: ovt:9a15d49f-4054-495f-9951-60471379ce76
   name: Hayward Gallery
   status: new
+- key: ovt:8a4e3d88-cc91-4518-84fd-e414a190e23b
+  name: St Paul's Church
+  status: new
+- key: ovt:7b6214b6-2c79-4fa4-badb-1b5508f07861
+  name: St Anne's Church
+  status: new
+- key: ovt:a43af190-fbe3-4663-93a7-4d571ba6069d
+  name: The King’s Chapel of the Savoy
+  status: new
 - key: ovt:2272f8fb-7111-452f-af0c-01b9ff092c26
   name: Dorothy Circus Gallery
   status: new
@@ -115,6 +132,9 @@ entities:
   status: existing card
   card: m_painted_hall
   how: name words 1.00 alike, 8 m apart
+- key: ovt:4cfba81a-9756-4db9-ae1c-7619a9f503a6
+  name: The Household Cavalry Museum
+  status: new
 - key: ovt:e00fae2e-cdaa-40bd-bc35-bbf3fb3ba1d5
   name: Hamiltons Gallery
   status: new
@@ -123,6 +143,14 @@ entities:
   status: new
 - key: ovt:35d1168c-b324-49b9-a8f8-42615a1a652f
   name: Meridian Adventure Play Centre
+  status: new
+- key: ovt:77220148-7b0c-459b-b2a5-cf3a2eb689b2
+  name: National Gallery
+  status: existing card
+  card: m_national_gallery
+  how: name words 1.00 alike, 51 m apart
+- key: ovt:402b64e8-cfe7-4505-8d66-160946091250
+  name: Notre Dame de France
   status: new
 - key: ovt:81e47608-bc5c-4228-a85c-59471fd76418
   name: Thackeray Gallery
@@ -153,15 +181,81 @@ entities:
 - key: ovt:596ed0fb-926a-4f72-bbe0-69169ce264cf
   name: The Westcombe Woodlands
   status: new
+- key: ovt:bb9fcba5-f68e-48c9-93e2-88e97ba0ae97
+  name: Charing Cross Library
+  status: new
 - key: ovt:472749c9-68c8-431a-93c2-fcfaf5dde260
   name: Gallery 19
   status: new
 - key: ovt:5f0156b0-cc8f-44ca-8565-bb88c1190317
   name: 54 The Gallery
   status: new
+- key: ovt:198847f3-511f-44fc-9ec6-015226cf51ce
+  name: Orange Street Congregational Church
+  status: new
+- key: ovt:f3d3d7ce-c663-4333-a0a9-20fcab56b186
+  name: Banqueting House
+  status: new
+- key: ovt:f6e0d13d-8f50-4001-ab94-d1f7fea359c0
+  name: The Actors' Church
+  status: ambiguous
+  with: ovt:8a4e3d88-cc91-4518-84fd-e414a190e23b
+  how: 'name words 0.33 alike, 0 m apart: review'
+- key: ovt:46f0a83c-64f2-4aad-bb2b-97da87bdf86a
+  name: Benjamin Franklin House
+  status: new
+- key: ovt:d50e6810-d004-4849-a687-32a256090db9
+  name: British Council
+  status: new
+- key: ovt:5e08114c-e123-47de-b2f7-85e754f35af4
+  name: Rhenish Church
+  status: ambiguous
+  with: ovt:198847f3-511f-44fc-9ec6-015226cf51ce
+  how: 'name words 0.25 alike, 3 m apart: review'
+- key: ovt:83c10f8c-9fe5-4ed9-a24c-4375def56e4c
+  name: Westminster Quaker Meeting House
+  status: new
+- key: ovt:1480bd9d-06b7-4694-9bfe-18bff9c3ecab
+  name: British Optical Association Museum
+  status: new
+- key: ovt:12e1f071-aeef-42b0-8c60-ce9a440d84a8
+  name: Saint James's Park(London)
+  status: existing card
+  card: m_park_break_st_james
+  how: name words 1.00 alike, 126 m apart
+- key: ovt:b3bfdb62-489a-4e12-bdb6-36ae3fe10908
+  name: Royal Victoria and Albert Museum, South Kensington, London, Sat 26th 2017
+  status: new
+- key: ovt:5fef5ac1-be56-4697-9bf1-deadcf5038d8
+  name: Londra St James's Park
+  status: existing card
+  card: m_park_break_st_james
+  how: name words 1.00 alike, 656 m apart
+- key: ovt:d592e733-2514-4dcc-92ee-172728bce3ac
+  name: Crown Family Church
+  status: new
+- key: ovt:39ed7bf1-1d8b-4ca1-b4a0-02dc7b2f921e
+  name: Albert Memorial, Hyde Park, London
+  status: new
+- key: ovt:273bdc46-b5e6-43d3-b361-d7fad5d3093a
+  name: St. Jamess Piccadilly
+  status: new
+- key: ovt:d66c4902-6839-4997-838c-2992e24e03d0
+  name: Serpentine Gallery, Hyde Park, London
+  status: ambiguous
+  with: ovt:b3bfdb62-489a-4e12-bdb6-36ae3fe10908
+  how: 'name words 0.00 alike, 0 m apart: review'
+- key: ovt:16998a3b-a013-4d1e-a258-8861041e1ade
+  name: Inn The Park
+  status: ambiguous
+  with: m_park_break_st_james
+  how: 'name words 0.50 alike, 157 m apart: review against the card'
+- key: ovt:13d3ef38-0250-4446-8040-6c3a789362bc
+  name: Library
+  status: new
 counts:
-  new: 40
-  existing card: 6
+  new: 58
+  existing card: 10
   duplicate: 0
-  ambiguous: 2
-duplicate_rate: 0.125
+  ambiguous: 6
+duplicate_rate: 0.135

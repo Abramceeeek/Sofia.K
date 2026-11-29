@@ -49,13 +49,30 @@ def discover(parquet: Path, release: str, gaps_file: str = "gaps.yaml") -> None:
     rows = disc.load_overture(parquet)
     today = date.today().isoformat()
     allc = [disc.normalise(r, release, today) for r in rows if r.get("name") and r.get("lat") is not None]
-    out: dict[str, dict] = {}
+    # m376: a later run adds to the candidates, never replaces them (each keeps the gaps and the run it came from)
+    prev = _y(D / "candidates.yaml") or {"candidates": [], "runs": []}
+    # re-running a gaps file replaces that run's own candidates; other runs' stay (batch 12's had no `run`)
+    prev["candidates"] = [c for c in prev["candidates"] if c.get("run", "gaps.yaml") != gaps_file]
+    prev["runs"] = [r for r in prev.get("runs") or [] if r.get("gaps") != gaps_file]
+    seen = {t for c in allc for t in (c.get("category"), c.get("basic"), *c.get("hierarchy", [])) if t}
+    for g in gaps:
+        if missing := [x for x in g.get("categories") or [] if x not in seen]:
+            print(f"warning: gap {g['id']} names categories this extract never uses: {', '.join(missing)}")
+    out: dict[str, dict] = {c["key"]: c for c in prev["candidates"]}
+    added = 0
     for g in gaps:
         for c in disc.select(allc, g):
-            out.setdefault(c["key"], {**c, "gaps": []})["gaps"].append(g["id"])
+            if c["key"] not in out:
+                out[c["key"]] = {**c, "gaps": [], "run": gaps_file}
+                added += 1
+            if g["id"] not in out[c["key"]]["gaps"]:
+                out[c["key"]]["gaps"].append(g["id"])
+    runs = list(prev["runs"] or ([{"gaps": "gaps.yaml", "discovered": prev.get("discovered"),
+                                   "candidates": len(prev["candidates"])}] if prev["candidates"] else []))
+    runs.append({"gaps": gaps_file, "discovered": today, "candidates": added})
     _w(D / "candidates.yaml", {"source": "overture_places", "release": release, "extract_rows": len(rows),
-                               "discovered": today, "candidates": list(out.values())})
-    print(f"{len(rows)} Overture rows; {len(out)} candidates for {len(gaps)} gaps")
+                               "discovered": today, "runs": runs, "candidates": list(out.values())})
+    print(f"{len(rows)} Overture rows; {added} new candidates for {len(gaps)} gaps ({len(out)} in all)")
 
 
 def dedup() -> None:
@@ -69,6 +86,7 @@ def dedup() -> None:
 
 
 def fetch() -> None:
+    from brain.pipeline.discover import doubtful
     from brain.pipeline.fetch import fetch_site
     cands = {c["key"]: c for c in _y(D / "candidates.yaml")["candidates"]}
     ents = _y(D / "entities.yaml")["entities"]
@@ -78,8 +96,8 @@ def fetch() -> None:
         if e["status"] not in ("new", "ambiguous") or e["key"] in pages["sites"]:
             continue
         url = cands[e["key"]].get("website")
-        if not url:
-            continue
+        if not url or any("site" in why or "another language" in why for why in doubtful(cands[e["key"]])):
+            continue   # m376: no official site to read yet (a directory or link-in-bio page), or a likely copy
         pages["sites"][e["key"]] = {"name": e["name"], "website": url, "pages": fetch_site(url, CACHE, robots)}
         _w(D / "pages.yaml", pages)
     n = sum(1 for s in pages["sites"].values() for p in s["pages"] if p["status"] == "read")

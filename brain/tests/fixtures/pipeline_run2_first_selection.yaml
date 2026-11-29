@@ -1,0 +1,361 @@
+# Batch 13 (m376): run 2's first selection for Jonas, before the filter fixes: parks only, mostly not visitor
+# places or not official sites. Overture places, CDLA-Permissive-2.0, release 2026-11-18.0.
+candidates:
+- name: 攝政公園
+  lat: 51.507115
+  lon: -0.127318
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.96
+  website: http://pl.wikipedia.org/wiki/index.html?curid=1191800
+  operating_status: null
+  key: ovt:011783b7-1962-49ca-a8ea-4542d15b81a5
+- name: Serpentine Gallery, Hyde Park, London
+  lat: 51.507115
+  lon: -0.127318
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.832
+  website: serpentinegallery.com
+  operating_status: null
+  key: ovt:d66c4902-6839-4997-838c-2992e24e03d0
+- name: Whitehall Gardens
+  lat: 51.506355
+  lon: -0.122767
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.986
+  website: www.londontown.com/LondonStreets/whitehall_gardens_dfe.html
+  operating_status: null
+  key: ovt:e3adb2d2-bfcb-4916-becc-25f0bb413f8c
+- name: Saint James's Park(London)
+  lat: 51.503282
+  lon: -0.132561
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.942
+  website: http://www.royalparks.gov.uk/St-Jamess-Park.aspx
+  operating_status: null
+  key: ovt:12e1f071-aeef-42b0-8c60-ce9a440d84a8
+- name: Londra St James's Park
+  lat: 51.501051
+  lon: -0.124616
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.929
+  website: https://www.royalparks.org.uk/parks/st-jamess-park
+  operating_status: null
+  key: ovt:5fef5ac1-be56-4697-9bf1-deadcf5038d8
+- name: Inn The Park
+  lat: 51.501667
+  lon: -0.131944
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.826
+  website: http://www.royalparks.gov.uk/parks/st_james_park
+  operating_status: null
+  key: ovt:16998a3b-a013-4d1e-a258-8861041e1ade
+- name: セント・ジェームズ・パーク (ロンドン)
+  lat: 51.501667
+  lon: -0.131944
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.821
+  website: http://www.royalparks.gov.uk/parks/st_james_park
+  operating_status: null
+  key: ovt:2aeeafb7-1ea2-4ebe-bdfd-5e1deb2db855
+- name: St. James's Park London Underground Station
+  lat: 51.499823
+  lon: -0.134154
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.959
+  website: http://www.tfl.gov.uk/livetravelnews
+  operating_status: null
+  key: ovt:b4d895fb-d61a-4dd6-9c82-3d99c0676de0
+- name: Albert Memorial, Hyde Park, London
+  lat: 51.516665
+  lon: -0.124642
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.9
+  website: https://www.royalparks.org.uk/parks/kensington-gardens/things-to-see-and-do/memorials
+  operating_status: null
+  key: ovt:39ed7bf1-1d8b-4ca1-b4a0-02dc7b2f921e
+- name: Green Park
+  lat: 51.503929
+  lon: -0.143625
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.998
+  website: https://www.royalparks.org.uk/parks/green-park
+  operating_status: null
+  key: ovt:a6fac479-4658-4b1a-83f3-6e1ba355ef17
+- name: Victoria Tower Gardens South
+  lat: 51.496869
+  lon: -0.125023
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.996
+  website: https://www.royalparks.org.uk/parks/victoria-tower-gardens
+  operating_status: null
+  key: ovt:31585cc5-834b-4fb1-8a28-92880b90f21a
+- name: Canadian Memorial Green Park
+  lat: 51.502733
+  lon: -0.142451
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.92
+  website: http://dailybayonet.com/?p=2047
+  operating_status: null
+  key: ovt:8358c1dc-2c2c-4618-b508-2b822311b2d3
+- name: Regency Park, London
+  lat: 51.517376
+  lon: -0.129972
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.897
+  website: https://www.kingston.gov.uk/events/event/2099/kingston.gov.uk
+  operating_status: null
+  key: ovt:a79109f9-8f81-4016-b78b-be260e10f666
+- name: Great Lines Heritage Park
+  lat: 51.5042
+  lon: -0.143611
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.834
+  website: http://www.chathamworldheritage.org.uk/visiting/great-lines-heritage-park
+  operating_status: null
+  key: ovt:e5655faa-5d52-4fbd-9d2d-7f6ca57487cf
+- name: Westminster Palace Gardens
+  lat: 51.497117
+  lon: -0.13534
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.938
+  website: http://www.parliament.uk
+  operating_status: null
+  key: ovt:51cd7dbb-c643-4e90-ba59-c8a9b024e684
+- name: Archbishops Park Playground
+  lat: 51.497388
+  lon: -0.116644
+  category: playground
+  hierarchy:
+  - sports_and_recreation
+  - park
+  - playground
+  basic: playground
+  confidence: 0.98
+  website: https://www.zipworld.co.uk/adventure/detail/zip-world-london
+  operating_status: null
+  key: ovt:c93d7057-8d65-4bef-893c-8082b99250e9
+- name: Archbishop's Park
+  lat: 51.49712
+  lon: -0.116799
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.987
+  website: https://active.lambeth.gov.uk
+  operating_status: null
+  key: ovt:18e03e7b-09ef-4d11-9b2f-fc9e9e7a63c7
+- name: Buckingham Palace
+  lat: 51.500274
+  lon: -0.14507
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.971
+  website: https://www.royalcollection.org.uk/visit/the-state-rooms-buckingham-palace
+  operating_status: null
+  key: ovt:4eb570c3-2100-4c78-a798-1f8c5d631d55
+- name: Bresseden Place, Victoria
+  lat: 51.497938
+  lon: -0.142575
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.962
+  website: www.londontown.com/LondonStreets/bressenden_place_fb0.html
+  operating_status: null
+  key: ovt:fab5c395-377e-4f9c-ac55-b82e9b2658a7
+- name: Malet Street
+  lat: 51.521199
+  lon: -0.129784
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.83
+  website: http://www.londononline.co.uk/area/Malet_Street_WC1E/
+  operating_status: null
+  key: ovt:11999d81-73a5-4f1b-aed7-91126a8265be
+- name: St. James's Market
+  lat: 51.509282
+  lon: -0.133412
+  category: public_plaza
+  hierarchy:
+  - community_and_government
+  - public_facility
+  - public_plaza
+  basic: public_plaza
+  confidence: 0.985
+  website: http://sjmkt.com
+  operating_status: null
+  key: ovt:bd25709e-253d-491e-aa5e-0ba5ef2cdaa4
+- name: Parliament Square
+  lat: 51.500576
+  lon: -0.12669
+  category: public_plaza
+  hierarchy:
+  - community_and_government
+  - public_facility
+  - public_plaza
+  basic: public_plaza
+  confidence: 0.971
+  website: http://www.london.gov.uk/parliamentsquare
+  operating_status: null
+  key: ovt:c22f0913-d42c-479f-8701-29a97b8af528
+- name: Be At One - Berkeley Square
+  lat: 51.51
+  lon: -0.14
+  category: public_plaza
+  hierarchy:
+  - community_and_government
+  - public_facility
+  - public_plaza
+  basic: public_plaza
+  confidence: 0.966
+  website: https://www.beatone.co.uk/cocktail-bar/berkeley-square?utm_source=bing&utm_medium=organic&utm_campaign=homepage
+  operating_status: null
+  key: ovt:ef599750-2819-4df8-809c-6d57c78d8313
+- name: Forum Magnum Square
+  lat: 51.501895
+  lon: -0.117849
+  category: public_plaza
+  hierarchy:
+  - community_and_government
+  - public_facility
+  - public_plaza
+  basic: public_plaza
+  confidence: 0.982
+  website: www.londontown.com/LondonStreets/forum_magnum_square_1d1.html
+  operating_status: null
+  key: ovt:2cc285c0-ac3e-4bd3-a1bb-46728345dc48
+- name: Berkeley Street, Mayfair, W1
+  lat: 51.507787
+  lon: -0.142764
+  category: public_plaza
+  hierarchy:
+  - community_and_government
+  - public_facility
+  - public_plaza
+  basic: public_plaza
+  confidence: 0.952
+  website: http://www.mayfair-offices.org/
+  operating_status: open
+  key: ovt:d9366320-7b00-4787-b05d-b5a1d07f8dc5
+- name: Deans Yard
+  lat: 51.498585
+  lon: -0.129019
+  category: public_plaza
+  hierarchy:
+  - community_and_government
+  - public_facility
+  - public_plaza
+  basic: public_plaza
+  confidence: 0.838
+  website: http://www.churchhouseconf.co.uk/
+  operating_status: null
+  key: ovt:e3b4ce1a-b32c-44de-b0b6-cf6cd6a16f95
+- name: Coin Street
+  lat: 51.507885
+  lon: -0.110114
+  category: public_plaza
+  hierarchy:
+  - community_and_government
+  - public_facility
+  - public_plaza
+  basic: public_plaza
+  confidence: 0.999
+  website: https://coinstreet.org/
+  operating_status: null
+  key: ovt:ffc164c6-c0f2-4c4d-981b-97b8e4535d90
+- name: Berkeley Square Medical
+  lat: 51.509622
+  lon: -0.145048
+  category: public_plaza
+  hierarchy:
+  - community_and_government
+  - public_facility
+  - public_plaza
+  basic: public_plaza
+  confidence: 0.978
+  website: http://www.berkeleysquaremedical.com/
+  operating_status: null
+  key: ovt:d91d3441-4d57-4306-8fb6-fec10d63e520
+- name: Lancashire Court
+  lat: 51.512688
+  lon: -0.145424
+  category: public_plaza
+  hierarchy:
+  - community_and_government
+  - public_facility
+  - public_plaza
+  basic: public_plaza
+  confidence: 0.951
+  website: http://www.lancashirecourt.com
+  operating_status: null
+  key: ovt:00ad6542-6381-444f-8c5b-e0a06bf5a1ec

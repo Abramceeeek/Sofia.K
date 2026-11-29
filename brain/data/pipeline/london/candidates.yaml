@@ -2,6 +2,13 @@ source: overture_places
 release: 2026-11-18.0
 extract_rows: 363504
 discovered: '2026-11-29'
+runs:
+- gaps: gaps.yaml
+  discovered: '2026-11-29'
+  candidates: 48
+- gaps: gaps-run2.yaml
+  discovered: '2026-11-29'
+  candidates: 26
 candidates:
 - key: ovt:5d75dc67-e733-4594-abbc-4e800b73c537
   name: HackelBury Fine Art
@@ -924,6 +931,7 @@ candidates:
     attribution: © Overture Maps Foundation and its contributors
   gaps:
   - B_quiet_near_centre
+  - B2_quiet_free_central
 - key: ovt:f11ca2c3-219e-41d2-aac2-c50e7fe4cf2b
   name: St James's Park
   lat: 51.50271
@@ -953,6 +961,7 @@ candidates:
     attribution: © Overture Maps Foundation and its contributors
   gaps:
   - B_quiet_near_centre
+  - B2_quiet_free_central
 - key: ovt:7f383cd3-dea4-452a-8ae1-c0d4fd41f409
   name: Pace Gallery
   lat: 51.513897
@@ -1134,6 +1143,7 @@ candidates:
     attribution: © Overture Maps Foundation and its contributors
   gaps:
   - B_quiet_near_centre
+  - B2_quiet_free_central
 - key: ovt:90e579f1-74fe-4af4-a09d-cbfe499f3d3b
   name: Gallery Different
   lat: 51.518464
@@ -1402,6 +1412,7 @@ candidates:
     attribution: © Overture Maps Foundation and its contributors
   gaps:
   - B_quiet_near_centre
+  - B2_quiet_free_central
 - key: ovt:9a15d49f-4054-495f-9951-60471379ce76
   name: Hayward Gallery
   lat: 51.506222
@@ -1432,3 +1443,817 @@ candidates:
     attribution: © Overture Maps Foundation and its contributors
   gaps:
   - B_quiet_near_centre
+- key: ovt:2472a702-c0ee-4019-ac20-1404766a19e4
+  name: St Martin-in-the-Fields
+  lat: 51.508761
+  lon: -0.126719
+  category: anglican_or_episcopal_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  - protestant_place_of_worship
+  - anglican_or_episcopal_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 1.0
+  website: http://www.smitf.org/
+  address: Trafalgar Sq
+  postcode: WC2N 4JJ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 2472a702-c0ee-4019-ac20-1404766a19e4
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:198847f3-511f-44fc-9ec6-015226cf51ce
+  name: Orange Street Congregational Church
+  lat: 51.509569
+  lon: -0.12959
+  category: christian_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 0.994
+  website: https://trinitychurchcl.org/
+  address: Orange St
+  postcode: WC2H 7LH
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 198847f3-511f-44fc-9ec6-015226cf51ce
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:d66c4902-6839-4997-838c-2992e24e03d0
+  name: Serpentine Gallery, Hyde Park, London
+  lat: 51.507115
+  lon: -0.127318
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.832
+  website: serpentinegallery.com
+  address: null
+  postcode: null
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: d66c4902-6839-4997-838c-2992e24e03d0
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:b3bfdb62-489a-4e12-bdb6-36ae3fe10908
+  name: Royal Victoria and Albert Museum, South Kensington, London, Sat 26th 2017
+  lat: 51.507115
+  lon: -0.127318
+  category: modern_art_museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  - art_museum
+  - modern_art_museum
+  basic: museum
+  confidence: 0.939
+  website: http://www.tate.org.uk/visit/tate-modern
+  address: Tate Modern Museum
+  postcode: null
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: b3bfdb62-489a-4e12-bdb6-36ae3fe10908
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:d50e6810-d004-4849-a687-32a256090db9
+  name: British Council
+  lat: 51.50742
+  lon: -0.129034
+  category: library
+  hierarchy:
+  - education
+  - library
+  basic: library
+  confidence: 0.977
+  website: http://www.britishcouncil.org
+  address: 10 Spring Gardens
+  postcode: SW1 A2BN
+  operating_status: open
+  provenance:
+    source: overture_places
+    id: d50e6810-d004-4849-a687-32a256090db9
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - AllThePlaces
+    - BrightQuery
+    - Overture
+    licences:
+    - CC0-1.0
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:8a4e3d88-cc91-4518-84fd-e414a190e23b
+  name: St Paul's Church
+  lat: 51.51149
+  lon: -0.123863
+  category: anglican_or_episcopal_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  - protestant_place_of_worship
+  - anglican_or_episcopal_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 0.999
+  website: http://www.actorschurch.org/
+  address: Bedford St
+  postcode: WC2E 9ED
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 8a4e3d88-cc91-4518-84fd-e414a190e23b
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:5e08114c-e123-47de-b2f7-85e754f35af4
+  name: Rhenish Church
+  lat: 51.509552
+  lon: -0.129629
+  category: christian_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 0.976
+  website: https://trinitychurchcl.org/
+  address: 1 Orange St
+  postcode: WC2H 7HR
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 5e08114c-e123-47de-b2f7-85e754f35af4
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:12e1f071-aeef-42b0-8c60-ce9a440d84a8
+  name: Saint James's Park(London)
+  lat: 51.503282
+  lon: -0.132561
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.942
+  website: http://www.royalparks.gov.uk/St-Jamess-Park.aspx
+  address: null
+  postcode: null
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 12e1f071-aeef-42b0-8c60-ce9a440d84a8
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:77220148-7b0c-459b-b2a5-cf3a2eb689b2
+  name: National Gallery
+  lat: 51.508855
+  lon: -0.128279
+  category: art_museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  - art_museum
+  basic: museum
+  confidence: 0.997
+  website: http://www.nationalgallery.org.uk/
+  address: Trafalgar Square
+  postcode: WC2N 5DN
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 77220148-7b0c-459b-b2a5-cf3a2eb689b2
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:f6e0d13d-8f50-4001-ab94-d1f7fea359c0
+  name: The Actors' Church
+  lat: 51.51149
+  lon: -0.123863
+  category: anglican_or_episcopal_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  - protestant_place_of_worship
+  - anglican_or_episcopal_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 0.988
+  website: http://www.actorschurch.org/
+  address: 'Bedford Street, Covent Garden   '
+  postcode: WC2E 9ED
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: f6e0d13d-8f50-4001-ab94-d1f7fea359c0
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:83c10f8c-9fe5-4ed9-a24c-4375def56e4c
+  name: Westminster Quaker Meeting House
+  lat: 51.510762
+  lon: -0.126892
+  category: christian_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 0.956
+  website: http://westminster-meeting-society-of-friends.placestars.com
+  address: 52 St Martin's Ln
+  postcode: WC2N 4EA
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 83c10f8c-9fe5-4ed9-a24c-4375def56e4c
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:1480bd9d-06b7-4694-9bfe-18bff9c3ecab
+  name: British Optical Association Museum
+  lat: 51.507925
+  lon: -0.125617
+  category: museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  basic: museum
+  confidence: 0.955
+  website: https://www.college-optometrists.org/the-college/museum.html
+  address: 42 Craven St
+  postcode: WC2N 5NG
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 1480bd9d-06b7-4694-9bfe-18bff9c3ecab
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:bb9fcba5-f68e-48c9-93e2-88e97ba0ae97
+  name: Charing Cross Library
+  lat: 51.510221
+  lon: -0.128142
+  category: library
+  hierarchy:
+  - education
+  - library
+  basic: library
+  confidence: 0.996
+  website: http://www.westminster.gov.uk/libraries
+  address: 4-6 Charing Cross Rd
+  postcode: WC2H 0HF
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: bb9fcba5-f68e-48c9-93e2-88e97ba0ae97
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:7b6214b6-2c79-4fa4-badb-1b5508f07861
+  name: St Anne's Church
+  lat: 51.512389
+  lon: -0.132052
+  category: anglican_or_episcopal_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  - protestant_place_of_worship
+  - anglican_or_episcopal_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 0.999
+  website: http://www.stannes-soho.org.uk
+  address: 55 Dean St
+  postcode: W1D 6AF
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 7b6214b6-2c79-4fa4-badb-1b5508f07861
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:402b64e8-cfe7-4505-8d66-160946091250
+  name: Notre Dame de France
+  lat: 51.511419
+  lon: -0.130015
+  category: roman_catholic_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  - roman_catholic_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 0.997
+  website: http://www.ndfchurch.org/
+  address: 5 Leicester Pl
+  postcode: WC2H 7BX
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 402b64e8-cfe7-4505-8d66-160946091250
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:5fef5ac1-be56-4697-9bf1-deadcf5038d8
+  name: Londra St James's Park
+  lat: 51.501051
+  lon: -0.124616
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.929
+  website: https://www.royalparks.org.uk/parks/st-jamess-park
+  address: null
+  postcode: null
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 5fef5ac1-be56-4697-9bf1-deadcf5038d8
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:46f0a83c-64f2-4aad-bb2b-97da87bdf86a
+  name: Benjamin Franklin House
+  lat: 51.507617
+  lon: -0.124939
+  category: history_museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  - history_museum
+  basic: museum
+  confidence: 0.98
+  website: http://www.benjaminfranklinhouse.org
+  address: 36 Craven St
+  postcode: WC2N 5NF
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 46f0a83c-64f2-4aad-bb2b-97da87bdf86a
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:13d3ef38-0250-4446-8040-6c3a789362bc
+  name: Library
+  lat: 51.509392
+  lon: -0.127211
+  category: library
+  hierarchy:
+  - education
+  - library
+  basic: library
+  confidence: 0.821
+  website: http://www.lib-rary.com
+  address: 112 St Martin's Lane
+  postcode: WC2N 4BD
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 13d3ef38-0250-4446-8040-6c3a789362bc
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:a43af190-fbe3-4663-93a7-4d571ba6069d
+  name: The King’s Chapel of the Savoy
+  lat: 51.510431
+  lon: -0.119715
+  category: anglican_or_episcopal_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  - protestant_place_of_worship
+  - anglican_or_episcopal_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 0.999
+  website: http://royalchapelsavoy.org/
+  address: Savoy Hill
+  postcode: WC2R 0DA
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: a43af190-fbe3-4663-93a7-4d571ba6069d
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:550a369c-0309-45b4-9bbd-b502fb2f2f62
+  name: Corpus Christi Catholic Church
+  lat: 51.51093
+  lon: -0.122526
+  category: roman_catholic_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  - roman_catholic_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 1.0
+  website: https://corpuschristimaidenlane.org.uk/support/
+  address: 1-5 Maiden Ln
+  postcode: WC2E 7NB
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 550a369c-0309-45b4-9bbd-b502fb2f2f62
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:16998a3b-a013-4d1e-a258-8861041e1ade
+  name: Inn The Park
+  lat: 51.501667
+  lon: -0.131944
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.826
+  website: http://www.royalparks.gov.uk/parks/st_james_park
+  address: null
+  postcode: null
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 16998a3b-a013-4d1e-a258-8861041e1ade
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:4cfba81a-9756-4db9-ae1c-7619a9f503a6
+  name: The Household Cavalry Museum
+  lat: 51.504907
+  lon: -0.127111
+  category: history_museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  - history_museum
+  basic: museum
+  confidence: 0.998
+  website: https://householdcavalrymuseum.co.uk/
+  address: 66 Horse Guards Ave, Whitehall
+  postcode: SW1A 2AX
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 4cfba81a-9756-4db9-ae1c-7619a9f503a6
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:273bdc46-b5e6-43d3-b361-d7fad5d3093a
+  name: St. Jamess Piccadilly
+  lat: 51.509
+  lon: -0.136791
+  category: anglican_or_episcopal_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  - protestant_place_of_worship
+  - anglican_or_episcopal_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 0.85
+  website: http://www.st-james-piccadilly.org/
+  address: 197 Piccadilly
+  postcode: W1J 9LL
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 273bdc46-b5e6-43d3-b361-d7fad5d3093a
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - Microsoft
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:d592e733-2514-4dcc-92ee-172728bce3ac
+  name: Crown Family Church
+  lat: 51.50976
+  lon: -0.12209
+  category: christian_place_of_worship
+  hierarchy:
+  - cultural_and_historic
+  - place_of_worship
+  - christian_place_of_worship
+  basic: christian_place_of_worship
+  confidence: 0.907
+  website: http://www.crownglobal.com/gathering
+  address: null
+  postcode: null
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: d592e733-2514-4dcc-92ee-172728bce3ac
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:39ed7bf1-1d8b-4ca1-b4a0-02dc7b2f921e
+  name: Albert Memorial, Hyde Park, London
+  lat: 51.516665
+  lon: -0.124642
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.9
+  website: https://www.royalparks.org.uk/parks/kensington-gardens/things-to-see-and-do/memorials
+  address: null
+  postcode: null
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 39ed7bf1-1d8b-4ca1-b4a0-02dc7b2f921e
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml
+- key: ovt:f3d3d7ce-c663-4333-a0a9-20fcab56b186
+  name: Banqueting House
+  lat: 51.50459
+  lon: -0.126005
+  category: art_museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  - art_museum
+  basic: museum
+  confidence: 0.992
+  website: https://www.hrp.org.uk/banqueting-house/
+  address: Whitehall
+  postcode: SW1A 2ER
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: f3d3d7ce-c663-4333-a0a9-20fcab56b186
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - Microsoft
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B2_quiet_free_central
+  run: gaps-run2.yaml

@@ -13,8 +13,9 @@ import unicodedata
 from .discover import _km
 
 STOP = {"the", "london", "ltd", "limited", "of", "and", "at", "uk", "co", "cafe", "restaurant", "bar", "shop",
-        "store", "official", "a", "an", "in", "on", "st", "street"}
+        "store", "official", "a", "an", "in", "on", "st", "street", "londra", "londres", "londen", "saint"}
 SAME_M, NEAR_M, CARD_M, CARD_FAR_M = 60, 150, 200, 600
+CARD_PARK_M, BIG_PLACES = 1200, {"park", "garden", "botanical_garden", "nature_reserve"}
 
 
 def words(name: str) -> set[str]:
@@ -48,11 +49,23 @@ def against_cards(c: dict, cards: list) -> tuple[str | None, str]:
         d = min(_km((c["lat"], c["lon"]), (p.lat, p.lon)) for p in pts) * 1000
         j = max(contained(w, words(m.place.name)), contained(w, words(m.title)))
         near = CARD_FAR_M if j >= 0.8 else CARD_M   # the same name a little further off is still the same place
+        if j >= 1.0 and {c.get("category"), c.get("basic")} & BIG_PLACES:
+            near = CARD_PARK_M   # m376: a park's point can be at its far edge (St James's Park: 656 m from the card)
         if d <= near and j >= 0.5 and (best is None or j > best[1]):
             best = (m.id, j, d)
     if best:
         return best[0], f"name words {best[1]:.2f} alike, {best[2]:.0f} m apart"
     return None, ""
+
+
+def site_key(url: str | None) -> str | None:
+    """A website as host and path, without the scheme, www, a trailing slash or a query: two records with the same
+    one name the same page. A bare home page of a big organisation (royalparks.org.uk) isn't specific enough."""
+    if not url:
+        return None
+    u = re.sub(r"^[a-z]+://", "", url.strip().lower()).removeprefix("www.").split("?")[0].split("#")[0].rstrip("/")
+    u = re.sub(r"\.aspx$|\.html?$", "", u).replace("_", "-").replace("royalparks.gov.uk", "royalparks.org.uk")
+    return u if "/" in u else None
 
 
 def run(cands: list[dict], cards: list) -> dict:
@@ -69,7 +82,14 @@ def run(cands: list[dict], cards: list) -> dict:
             continue
         w = words(c["name"])
         dup, amb = None, None
+        site = site_key(c.get("website"))
         for k in kept:
+            # m376, run 2: one official page for two records close together is one place (Overture's other-language
+            # copies of St James's Park share the Royal Parks page)
+            if site and site == site_key(k.get("website")) and \
+                    _km((c["lat"], c["lon"]), (k["lat"], k["lon"])) * 1000 <= CARD_FAR_M:
+                dup = (k, jaccard(w, words(k["name"])), _km((c["lat"], c["lon"]), (k["lat"], k["lon"])) * 1000)
+                break
             d = _km((c["lat"], c["lon"]), (k["lat"], k["lon"])) * 1000
             j = jaccard(w, words(k["name"]))
             if (j >= 0.6 and d <= SAME_M) or (j == 1.0 and d <= NEAR_M):
@@ -78,8 +98,10 @@ def run(cands: list[dict], cards: list) -> dict:
             if (j >= 0.6 and d <= NEAR_M) or (d <= 15 and j < 0.6):
                 amb = amb or (k, j, d)
         if dup:
+            same = site and site == site_key(dup[0].get("website"))
             out.append({"key": c["key"], "name": c["name"], "status": "duplicate", "of": dup[0]["key"],
-                        "how": f"name words {dup[1]:.2f} alike, {dup[2]:.0f} m apart"})
+                        "how": (f"the same official page, {dup[2]:.0f} m apart" if same else
+                                f"name words {dup[1]:.2f} alike, {dup[2]:.0f} m apart")})
         elif amb:
             out.append({"key": c["key"], "name": c["name"], "status": "ambiguous", "with": amb[0]["key"],
                         "how": f"name words {amb[1]:.2f} alike, {amb[2]:.0f} m apart: review"})

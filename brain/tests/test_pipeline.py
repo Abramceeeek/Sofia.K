@@ -199,3 +199,46 @@ def test_a_family_price_is_not_an_adult_ticket():
                       "applies_to": "family", "quote": "Family bundle £21.50 per person"}]}
     ok, why = _safe(rec)
     assert not ok and any("unknown is never free" in w for w in why)
+
+
+# ---- m376, run 2 (Jonas's gap): what the first selection got wrong, kept as examples --------------------------------
+RUN2 = _yaml.safe_load((ROOT / "tests" / "fixtures" / "pipeline_run2_first_selection.yaml").read_text())["candidates"]
+
+
+def _named(name):
+    return next(c for c in RUN2 if c["name"] == name)
+
+
+def test_stations_and_clinics_are_not_visitor_places():
+    assert non_visitor(_named("St. James's Park London Underground Station"))
+    assert non_visitor(_named("Berkeley Square Medical"))
+    assert not non_visitor(_named("Green Park"))
+
+
+def test_directory_pages_and_other_language_copies_are_researched_last():
+    assert any("directory" in w for w in doubtful(_named("Whitehall Gardens")))
+    foreign = next(c for c in RUN2 if not c["name"].isascii() and "wikipedia" in (c["website"] or ""))
+    why = doubtful(foreign)
+    assert any("another language" in w for w in why) and any("encyclopaedia" in w for w in why)
+    assert doubtful(_named("Green Park")) == []
+
+
+def test_a_gaps_categories_take_turns():
+    parks = [_cand(f"ovt:p{i}", f"Park {i}", 51.5, -0.1, cat="park") for i in range(5)]
+    church = _cand("ovt:c", "Quiet Church", 51.5, -0.1, cat="christian_place_of_worship")
+    got = discover.select(parks + [church], {"categories": ["park", "christian_place_of_worship"], "limit": 3})
+    assert [c["key"] for c in got] == ["ovt:p0", "ovt:c", "ovt:p1"]   # not five parks before the church
+
+
+def test_one_official_page_is_one_place_and_a_park_matches_its_card_from_its_edge():
+    a = _cand("ovt:1", "Victoria Tower Gardens", 51.4960, -0.1250, cat="garden",
+              web="https://www.royalparks.org.uk/parks/victoria-tower-gardens")
+    b = _cand("ovt:2", "Victoria Tower Gardens South", 51.4950, -0.1252, conf=0.8, cat="garden",
+              web="http://royalparks.org.uk/parks/victoria-tower-gardens/")
+    st = {e["key"]: e for e in dedup.run([a, b], cards=[])["entities"]}
+    assert st["ovt:2"]["status"] == "duplicate" and "official page" in st["ovt:2"]["how"]
+    assert dedup.site_key("https://www.royalparks.org.uk/") is None     # a bare home page names no one place
+    from brain.config import DATA_DIR
+    from brain.moments import load_moments
+    sj = {**_named("Londra St James's Park"), "provenance": {"id": "x"}}
+    assert dedup.against_cards(sj, load_moments(DATA_DIR / "moments"))[0] == "m_park_break_st_james"
