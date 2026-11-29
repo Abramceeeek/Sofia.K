@@ -108,3 +108,94 @@ def test_a_venue_on_a_shared_site_reads_only_its_own_pages():
     home = visit_links("https://www.thefanmuseum.org.uk/", "https://www.thefanmuseum.org.uk/",
                        [("/visiting", "Visiting"), ("https://other.org/visit", "Visit")])
     assert home == ["https://www.thefanmuseum.org.uk/visiting"]
+
+
+# ---- m376 (batch 13): Batch 12's reviewed records as permanent regression examples ---------------------------------
+import yaml as _yaml  # noqa: E402
+
+from brain.pipeline.discover import doubtful, non_visitor  # noqa: E402
+from brain.pipeline.evidence import missed_facts, planner_safe, semantic_problems, _claims  # noqa: E402
+
+PLACES = ROOT / "data" / "pipeline" / "london" / "places"
+QC = _yaml.safe_load((ROOT / "data" / "pipeline" / "london" / "qc.yaml").read_text())
+LABELS = _yaml.safe_load((ROOT / "tests" / "fixtures" / "pipeline_batch12_labels.yaml").read_text())["candidates"]
+
+
+def _rec(rid):
+    return _yaml.safe_load((PLACES / f"{rid}.yaml").read_text())
+
+
+def _content(c):   # the record-only checks, leaving aside the fields batch 12 didn't have yet
+    return [p for p in semantic_problems(c) if "missing (" not in p]
+
+
+def test_the_filter_never_drops_a_place_worker_a_said_fits():
+    assert [r["name"] for r in LABELS if r["label"] == "fits" and non_visitor(r)] == []
+
+
+def test_the_filter_drops_or_defers_most_non_visitor_places():
+    nv = [r for r in LABELS if r["label"] == "not_visitor"]
+    handled = [r for r in nv if non_visitor(r) or doubtful(r)]
+    assert len(handled) >= 0.8 * len(nv)          # 19 of 21 at batch 13: 2 dropped, 17 researched last
+
+
+def test_the_family_bundle_price_is_caught():
+    fr = next(c for c in _claims(_rec("p_frameless")) if c["id"] == "fr_price")
+    assert any("'from' price" in p for p in _content(fr))
+
+
+def test_uncertain_dates_are_not_a_closure():
+    rh = next(c for c in _claims(_rec("p_rangers_house")) if c["id"] == "rh_closed")
+    assert any("uncertain dates" in p for p in _content(rh))
+
+
+def test_hours_listing_closed_weekdays_are_not_a_closure_and_shorthand_hours_read():
+    for rid in ("p_fan_museum", "p_wellington_arch", "p_frith_street_gallery"):
+        for c in _claims(_rec(rid)):
+            if c.get("fact_type") == "hours":
+                assert _content(c) == [], (rid, c["id"], _content(c))
+
+
+def test_the_keep_records_pass_the_content_checks():
+    for rid, v in QC.items():
+        if v == "keep":
+            assert all(_content(c) == [] for c in _claims(_rec(rid))), rid
+
+
+def test_facts_left_out_are_found_on_the_page():
+    """The Fan Museum's family ticket and the Hamiltons hours (short fact excerpts, not the stored pages)."""
+    fan = missed_facts(_rec("p_fan_museum"), ["Adults: £5.00 Children (age 7-16): £3.00 Family ticket: £10.00"])
+    assert any("£10.00" in m for m in fan) and not any("£5.00" in m for m in fan)
+    ham = missed_facts(_rec("p_hamiltons_gallery"), ["Monday - Friday: 10am - 6pm (September - May only)"])
+    assert any("10am - 6pm" in m for m in ham)
+
+
+def test_marketing_words_never_support_an_interpretation():
+    fpp = next(c for c in _claims(_rec("p_floating_pocket_park")) if c["id"] == "fpp_calm")
+    assert any("marketing" in p for p in _content(fpp))
+
+
+def _safe(rec):
+    return planner_safe(rec, {c["id"]: True for c in _claims(rec)})
+
+
+def test_an_unknown_price_is_never_free():
+    base = {"location": {"lat": 51.5, "lon": -0.1},
+            "facts": [{"id": "h", "fact_type": "hours", "claim": "Daily 10:00-17:00", "quote": "open daily 10am-5pm"}]}
+    ok, why = _safe(base)
+    assert not ok and any("unknown is never free" in w for w in why)
+    free = {**base, "facts": base["facts"] + [{"id": "p", "fact_type": "price", "claim": "Free", "price_kind": "free",
+                                              "quote": "Entry is free for everyone"}]}
+    assert _safe(free)[0]                     # a free garden needs no ticket price, only a quoted "free"
+    says_free = {**base, "facts": base["facts"] + [{"id": "p", "fact_type": "price", "claim": "Free",
+                                                   "price_kind": "free", "quote": "Tickets £12"}]}
+    assert not _safe(says_free)[0]
+
+
+def test_a_family_price_is_not_an_adult_ticket():
+    rec = {"location": {"lat": 51.5, "lon": -0.1},
+           "facts": [{"id": "h", "fact_type": "hours", "claim": "Daily 10:00-17:00", "quote": "open daily 10am-5pm"},
+                     {"id": "p", "fact_type": "price", "claim": "£21.50", "price_kind": "ticketed",
+                      "applies_to": "family", "quote": "Family bundle £21.50 per person"}]}
+    ok, why = _safe(rec)
+    assert not ok and any("unknown is never free" in w for w in why)

@@ -68,3 +68,121 @@ def summary(results: list[dict]) -> dict:
             "hard_found": sum(r["quote_found"] for r in results if r["hard"]),
             "hard_total": sum(r["hard"] for r in results),
             "share_found": round(sum(r["quote_found"] for r in results) / n, 3) if n else None}
+
+
+# ---- m376 (batch 13): a quote on the page isn't enough; it must support the exact claim ----------------------------
+# Batch 12's independent review: every quote was real, yet the Frameless family-bundle price became "from £21.50",
+# and Ranger's House's "open on select dates in 2027" became "not open now". These checks are deterministic.
+
+WHO = re.compile(r"\b(family|families|bundle|group|groups|concession|concessions|child|children|student|students|"
+                 r"senior|seniors|under[- ]?\d+s?|over[- ]?\d+s?|member|members|carer|carers)\b", re.I)
+CLOSED = re.compile(r"\b(closed|closure|closes|not open|shut|temporarily unavailable)\b", re.I)
+UNCERTAIN = re.compile(r"\b(select dates|selected dates|dates (?:to be )?released|tbc|to be confirmed|coming soon|"
+                       r"reopen\w*)\b", re.I)
+MARKETING = re.compile(r"\b(oasis|hidden gem|must[- ]see|world[- ]class|unmissable|perfect|iconic|stunning|"
+                       r"breathtaking|unique)\b", re.I)
+PRICE_KINDS = ("free", "ticketed", "donation", "unknown")
+APPLIES = ("adult", "child", "family", "group", "concession", "all")
+
+
+def _times(s: str) -> set[str]:
+    """Clock times in a text as HH:MM ("11am" → 11:00, "5pm" → 17:00, "10.30" → 10:30, "17:00" → 17:00)."""
+    out = set()
+    for h, m, ap in re.findall(r"\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\b", s.lower()):
+        hh, mm = int(h), int(m or 0)
+        if ap == "pm" and hh < 12:
+            hh += 12
+        if ap == "am" and hh == 12:
+            hh = 0
+        if (ap or m) and 0 <= hh < 24 and mm < 60:
+            out.add(f"{hh:02d}:{mm:02d}")
+    # a bare range, the galleries' shorthand ("11–6"): morning to afternoon
+    for a, b in re.findall(r"(?<![\d:.£])\b(\d{1,2})\s*[–—-]\s*(\d{1,2})\b(?![:.]\d|\s*(?:am|pm))", s.lower()):
+        ha, hb = int(a), int(b)
+        if 6 <= ha <= 12 and 1 <= hb <= 12:
+            out.update({f"{ha:02d}:00", f"{hb + 12 if hb <= ha or hb < 8 else hb:02d}:00"})
+    return out
+
+
+def semantic_problems(c: dict) -> list[str]:
+    """What's wrong between a claim and its own quote (raw record dict). Empty means the quote supports it."""
+    claim, quote, ft = c.get("claim") or "", c.get("quote") or "", c.get("fact_type")
+    out = []
+    if ft == "price":
+        nums = re.findall(r"£\s?(\d+(?:\.\d{1,2})?)", claim)
+        qnums = {float(x) for x in re.findall(r"£\s?(\d+(?:\.\d{1,2})?)", quote)}
+        if any(float(n) not in qnums for n in nums):
+            out.append("a price in the claim isn't in the quote")
+        kind = c.get("price_kind")
+        if kind not in PRICE_KINDS:
+            out.append("price_kind missing (free, ticketed, donation or unknown)")
+        if kind == "free" and not re.search(r"\bfree\b|no charge|no admission charge", quote, re.I):
+            out.append("claimed free, but the quote doesn't say free")
+        who = c.get("applies_to")
+        if kind == "ticketed" and who not in APPLIES:
+            out.append("applies_to missing (adult, child, family, group, concession or all)")
+        if nums and re.search(r"\bfrom\s*£", quote, re.I) and who not in ("family", "group", "concession", "child"):
+            out.append("a 'from' price is the lowest of several tickets, not necessarily an adult's")
+        hits = {w.lower().rstrip("s") for w in WHO.findall(quote)}
+        if nums and who in ("adult", "all", None) and hits & {"family", "bundle", "group", "concession"} and \
+                not re.search(r"\badult", quote, re.I):
+            out.append(f"the quote's price may apply to {', '.join(sorted(hits))}, not an adult")
+    # a closure claim (not an hours claim listing its closed weekdays: "Tue-Sat 11:00-17:00, closed Monday")
+    if ft == "closure" or re.search(r"\bnot open\b|\bclosed (?:until|from|for|now|temporarily)\b", claim, re.I):
+        if UNCERTAIN.search(quote) and not CLOSED.search(quote):
+            out.append("the quote gives uncertain dates, not a closure: record it as unknown hours")
+        elif not CLOSED.search(quote):
+            out.append("the claim says closed; the quote doesn't")
+    if ft == "hours":
+        missing = _times(claim) - _times(quote)
+        if missing:
+            out.append(f"times in the claim not in the quote: {', '.join(sorted(missing))}")
+    if c.get("kind") == "interpretation" and MARKETING.search(quote):
+        out.append("an interpretation resting on marketing words")
+    return out
+
+
+def missed_facts(record: dict, texts: list[str]) -> list[str]:
+    """Prices and opening times a stored page states that no claim quotes: a hint the research skipped a hard fact
+    (batch 12: the Hamiltons hours, the Fan Museum's family ticket)."""
+    quotes = " ".join(norm(c.get("quote") or "") for c in _claims(record))
+    out = []
+    for text in texts:
+        for m in re.finditer(r"£\s?\d+(?:\.\d{2})?", text):
+            price = norm(m.group(0)).replace(" ", "")
+            if price not in quotes.replace(" ", ""):
+                out.append(f"price {m.group(0).strip()} on the page, quoted by no claim")
+        for m in re.finditer(r"\b\d{1,2}(?:[:.]\d{2})?\s?(?:am|pm)\s?[-–—to]+\s?\d{1,2}(?:[:.]\d{2})?\s?(?:am|pm)\b",
+                             text, re.I):
+            if norm(m.group(0)) not in quotes:
+                out.append(f"opening times '{m.group(0)}' on the page, quoted by no claim")
+    return sorted(set(out))
+
+
+def _claims(record: dict) -> list[dict]:
+    return list(record.get("facts") or []) + [c for e in record.get("experiences") or [] for c in e.get("claims") or []]
+
+
+def planner_safe(record: dict, quote_ok: dict[str, bool]) -> tuple[bool, list[str]]:
+    """Stage 3 (Abram, batch 13): can this experience be scheduled? It needs:
+    - a location;
+    - opening hours quoted and supported (a confirmed closure is a reason, not a gap);
+    - a known price: free (quoted) or ticketed with an adult or all-visitor price quoted, or donation. An unknown
+      price never counts as free;
+    - no semantic problem in a hard fact.
+    `quote_ok` maps claim id → whether its quote was found in the stored page."""
+    why = []
+    loc = record.get("location") or {}
+    if loc.get("lat") is None:
+        why.append("no location")
+    good = [c for c in _claims(record) if quote_ok.get(c["id"]) and not semantic_problems(c)]
+    if not any(c.get("fact_type") == "hours" for c in good):
+        why.append("no supported opening hours")
+    prices = [c for c in good if c.get("fact_type") == "price"]
+    if not any(c.get("price_kind") in ("free", "donation") or
+               (c.get("price_kind") == "ticketed" and c.get("applies_to") in ("adult", "all")) for c in prices):
+        why.append("no known price (free, donation, or an adult ticket): unknown is never free")
+    hard_bad = [c["id"] for c in _claims(record) if c.get("fact_type") in HARD and semantic_problems(c)]
+    if hard_bad:
+        why.append(f"hard facts the quote doesn't support: {', '.join(hard_bad)}")
+    return not why, why

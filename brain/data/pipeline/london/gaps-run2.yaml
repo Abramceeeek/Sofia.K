@@ -1,0 +1,11 @@
+# The pipeline's second run (batch 13, m376): Jonas's gap only (validation/gate-diagnosis/summary.md, cause 4: four
+# plannable places within 20 min of the centre for a quiet, low-spend gentle day). Quiet, free or cheap, open on the
+# gate's dates (Fri 4 to Sun 6 Dec). art_gallery is left out (batch 12: mostly dealers).
+gaps:
+  - id: B2_quiet_free_central
+    why: "Jonas: a quiet, low-spend gentle day near the centre (summary.md, cause 4)"
+    categories: [park, garden, church_cathedral, chapel, botanical_garden, public_plaza, library, historic_site,
+                 monument, museum, history_museum, art_museum]
+    near: [{lat: 51.5074, lon: -0.1278, km: 1.6}]
+    min_confidence: 0.8
+    limit: 30

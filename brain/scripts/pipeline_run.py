@@ -43,9 +43,9 @@ def _w(path: Path, data) -> None:
     path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=120))
 
 
-def discover(parquet: Path, release: str) -> None:
+def discover(parquet: Path, release: str, gaps_file: str = "gaps.yaml") -> None:
     from brain.pipeline import discover as disc
-    gaps = _y(D / "gaps.yaml")["gaps"]
+    gaps = _y(D / gaps_file)["gaps"]
     rows = disc.load_overture(parquet)
     today = date.today().isoformat()
     allc = [disc.normalise(r, release, today) for r in rows if r.get("name") and r.get("lat") is not None]
@@ -94,8 +94,9 @@ def manifest() -> dict[str, dict]:
 def validate() -> None:
     from brain.experiences import parse_place, problems
     from brain.moments import load_moments
-    from brain.pipeline.evidence import check_claims, summary
+    from brain.pipeline.evidence import _claims, check_claims, missed_facts, planner_safe, semantic_problems, summary
     man = manifest()
+    sites = (_y(D / "pages.yaml") or {"sites": {}})["sites"]
     card_ids = {m.id for m in load_moments(ROOT / "data" / "moments")}
     results, queue = [], []
     qc = _y(D / "qc.yaml") or {}   # the independent reviewer's verdicts, carried into the queue (a person decides)
@@ -105,10 +106,22 @@ def validate() -> None:
         checked, claims = check_claims(place, man, CACHE)
         probs = problems(checked, card_ids=card_ids)
         s = summary(claims)
-        results.append({"record": place.id, "name": place.name, "key": raw.get("pipeline", {}).get("key"),
-                        "experiences": len(place.experiences), "problems": probs, "evidence": s, "claims": claims})
+        # m376: the quote must support the exact claim; facts a page states that no claim quotes; the three stages
+        sem = {c["id"]: semantic_problems(c) for c in _claims(raw)}
+        sem = {k: v for k, v in sem.items() if v}
+        key = raw.get("pipeline", {}).get("key")
+        texts = [(CACHE / f"{pg['sha256']}.txt").read_text(encoding="utf-8")
+                 for pg in (sites.get(key) or {}).get("pages", []) if pg.get("status") == "read"
+                 and (CACHE / f"{pg['sha256']}.txt").exists()]
+        missed = missed_facts(raw, texts)
+        safe, why_not = planner_safe(raw, {c["claim"]: c["quote_found"] for c in claims})
+        stage = "planner-safe" if safe and not probs else "research-ready" if place.experiences else "discovery"
+        results.append({"record": place.id, "name": place.name, "key": key, "stage": stage,
+                        "experiences": len(place.experiences), "problems": probs, "evidence": s, "claims": claims,
+                        "semantic": sem, "missed_facts": missed, "not_planner_safe": why_not})
         queue.append({"record": place.id, "name": place.name, "decision": "pending",
-                      "qc": qc.get(place.id, "not reviewed"),
+                      "qc": qc.get(place.id, "not reviewed"), "stage": stage,
+                      "semantic_problems": sem, "missed_facts": missed[:8], "not_planner_safe": why_not,
                       "for_gaps": raw.get("pipeline", {}).get("gaps", []),
                       "hard_facts_quoted": f"{s['hard_found']} of {s['hard_total']}",
                       "downgraded": [c["claim"] for c in claims if c.get("downgraded")],
@@ -145,7 +158,11 @@ def report() -> None:
          f"| Quoted, and the quote found in the stored page | {tot['quoted_and_found']} ({tot['share_found']}) |",
          f"| Hard facts (hours, closures, prices, access, age, booking) quoted and found | {tot['hard_found']} of {tot['hard_total']} |",
          f"| Claims downgraded (quote missing or not in the page) | {tot['downgraded']} |",
-         f"| Records with schema problems (`experiences.problems`) | {sum(1 for r in ev if r['problems'])} |", ""]
+         f"| Records with schema problems (`experiences.problems`) | {sum(1 for r in ev if r['problems'])} |",
+         f"| Records with a claim its quote doesn't support (m376) | {sum(1 for r in ev if r.get('semantic'))} |",
+         f"| Records with page facts no claim quotes (a hint) | {sum(1 for r in ev if r.get('missed_facts'))} |",
+         f"| Stage: research-ready / planner-safe | {sum(1 for r in ev if r.get('stage') == 'research-ready')} / "
+         f"{sum(1 for r in ev if r.get('stage') == 'planner-safe')} |", ""]
     nr = [f"- {s['name']}: {p['url']} ({p['status']})" for s in pages["sites"].values() for p in s["pages"]
           if p["status"] != "read"]
     if nr:
@@ -161,11 +178,12 @@ def main() -> None:
     d = sub.add_parser("discover")
     d.add_argument("--parquet", required=True)
     d.add_argument("--release", required=True)
+    d.add_argument("--gaps", default="gaps.yaml")
     for c in ("dedup", "fetch", "validate", "report"):
         sub.add_parser(c)
     a = ap.parse_args()
     if a.cmd == "discover":
-        discover(Path(a.parquet), a.release)
+        discover(Path(a.parquet), a.release, a.gaps)
     else:
         {"dedup": dedup, "fetch": fetch, "validate": validate, "report": report}[a.cmd]()
 

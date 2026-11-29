@@ -3,6 +3,7 @@
   "record": "p_fan_museum",
   "name": "The Fan Museum",
   "key": "ovt:5260798b-8852-4fb2-870d-444311f4a939",
+  "stage": "research-ready",
   "experiences": 2,
   "problems": [],
   "evidence": {
@@ -74,12 +75,25 @@
     "quote_found": true,
     "hard": false
    }
+  ],
+  "semantic": {
+   "fm_price": [
+    "price_kind missing (free, ticketed, donation or unknown)"
+   ]
+  },
+  "missed_facts": [
+   "price \u00a310.00 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free",
+   "hard facts the quote doesn't support: fm_price"
   ]
  },
  {
   "record": "p_floating_pocket_park",
   "name": "Floating Pocket Park",
   "key": "ovt:b2093a8f-9eda-48a9-bb46-b068f3a7ad0d",
+  "stage": "research-ready",
   "experiences": 1,
   "problems": [],
   "evidence": {
@@ -121,12 +135,30 @@
     "quote_found": true,
     "hard": false
    }
+  ],
+  "semantic": {
+   "fpp_calm": [
+    "an interpretation resting on marketing words"
+   ]
+  },
+  "missed_facts": [
+   "opening times '10.30am \u2013 12pm' on the page, quoted by no claim",
+   "opening times '10am \u2013 6pm' on the page, quoted by no claim",
+   "opening times '11.30am \u2013 3pm' on the page, quoted by no claim",
+   "opening times '2pm- 7pm' on the page, quoted by no claim",
+   "opening times '5:00pm - 8:00pm' on the page, quoted by no claim",
+   "opening times '7am \u2013 8.30am' on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
   ]
  },
  {
   "record": "p_frameless",
   "name": "Frameless Immersive Art Experience",
   "key": "ovt:aa51a924-27c9-44d9-b2be-f4b052427694",
+  "stage": "research-ready",
   "experiences": 1,
   "problems": [],
   "evidence": {
@@ -198,12 +230,35 @@
     "quote_found": true,
     "hard": false
    }
+  ],
+  "semantic": {
+   "fr_price": [
+    "price_kind missing (free, ticketed, donation or unknown)",
+    "a 'from' price is the lowest of several tickets, not necessarily an adult's"
+   ]
+  },
+  "missed_facts": [
+   "price \u00a30.00 on the page, quoted by no claim",
+   "price \u00a31.50 on the page, quoted by no claim",
+   "price \u00a310.50 on the page, quoted by no claim",
+   "price \u00a320.00 on the page, quoted by no claim",
+   "price \u00a321.00 on the page, quoted by no claim",
+   "price \u00a322 on the page, quoted by no claim",
+   "price \u00a326 on the page, quoted by no claim",
+   "price \u00a329.50 on the page, quoted by no claim",
+   "price \u00a35 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free",
+   "hard facts the quote doesn't support: fr_price"
   ]
  },
  {
   "record": "p_frith_street_gallery",
   "name": "Frith Street Gallery",
   "key": "ovt:50d16ab5-791c-45dd-a29f-e1d3eb9b633f",
+  "stage": "research-ready",
   "experiences": 1,
   "problems": [],
   "evidence": {
@@ -245,12 +300,18 @@
     "quote_found": true,
     "hard": false
    }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
   ]
  },
  {
   "record": "p_hamiltons_gallery",
   "name": "Hamiltons Gallery",
   "key": "ovt:e00fae2e-cdaa-40bd-bc35-bbf3fb3ba1d5",
+  "stage": "research-ready",
   "experiences": 1,
   "problems": [],
   "evidence": {
@@ -282,12 +343,27 @@
     "quote_found": true,
     "hard": true
    }
+  ],
+  "semantic": {
+   "hg_free": [
+    "price_kind missing (free, ticketed, donation or unknown)"
+   ]
+  },
+  "missed_facts": [
+   "opening times '10am - 6pm' on the page, quoted by no claim",
+   "opening times '11am - 4pm' on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free",
+   "hard facts the quote doesn't support: hg_free"
   ]
  },
  {
   "record": "p_mall_galleries",
   "name": "Mall Galleries",
   "key": "ovt:40ae3c47-3671-4c98-9f3a-be3869e6c09c",
+  "stage": "research-ready",
   "experiences": 1,
   "problems": [],
   "evidence": {
@@ -339,12 +415,27 @@
     "quote_found": true,
     "hard": false
    }
+  ],
+  "semantic": {
+   "mg_price": [
+    "price_kind missing (free, ticketed, donation or unknown)"
+   ]
+  },
+  "missed_facts": [
+   "opening times '10am to 5pm' on the page, quoted by no claim",
+   "price \u00a33.50 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free",
+   "hard facts the quote doesn't support: mg_price"
   ]
  },
  {
   "record": "p_national_maritime_museum",
   "name": "National Maritime Museum",
   "key": "ovt:ab7afd0a-ceee-41dc-bed2-9007415d72bf",
+  "stage": "research-ready",
   "experiences": 2,
   "problems": [],
   "evidence": {
@@ -426,12 +517,74 @@
     "quote_found": true,
     "hard": true
    }
+  ],
+  "semantic": {
+   "nmm_price": [
+    "price_kind missing (free, ticketed, donation or unknown)"
+   ],
+   "nmm_astro_price": [
+    "price_kind missing (free, ticketed, donation or unknown)"
+   ]
+  },
+  "missed_facts": [
+   "opening times '1.45pm-4.45pm' on the page, quoted by no claim",
+   "opening times '10.30am-12.30pm' on the page, quoted by no claim",
+   "opening times '10.30am-5pm' on the page, quoted by no claim",
+   "opening times '10.30am\u201312.30pm' on the page, quoted by no claim",
+   "opening times '10am-1pm' on the page, quoted by no claim",
+   "opening times '10am-3pm' on the page, quoted by no claim",
+   "opening times '10am-4pm' on the page, quoted by no claim",
+   "opening times '10am-9pm' on the page, quoted by no claim",
+   "opening times '11am-12.30pm' on the page, quoted by no claim",
+   "opening times '11am-1pm' on the page, quoted by no claim",
+   "opening times '11am-3pm' on the page, quoted by no claim",
+   "opening times '11am-4pm' on the page, quoted by no claim",
+   "opening times '2pm-4pm' on the page, quoted by no claim",
+   "opening times '9.30am - 4.45pm' on the page, quoted by no claim",
+   "opening times '9am-5pm' on the page, quoted by no claim",
+   "price \u00a310.00 on the page, quoted by no claim",
+   "price \u00a3106 on the page, quoted by no claim",
+   "price \u00a311 on the page, quoted by no claim",
+   "price \u00a312 on the page, quoted by no claim",
+   "price \u00a314 on the page, quoted by no claim",
+   "price \u00a315 on the page, quoted by no claim",
+   "price \u00a316.50 on the page, quoted by no claim",
+   "price \u00a319 on the page, quoted by no claim",
+   "price \u00a322 on the page, quoted by no claim",
+   "price \u00a3220 on the page, quoted by no claim",
+   "price \u00a3225 on the page, quoted by no claim",
+   "price \u00a325 on the page, quoted by no claim",
+   "price \u00a327 on the page, quoted by no claim",
+   "price \u00a33 on the page, quoted by no claim",
+   "price \u00a33.75 on the page, quoted by no claim",
+   "price \u00a330 on the page, quoted by no claim",
+   "price \u00a333 on the page, quoted by no claim",
+   "price \u00a336 on the page, quoted by no claim",
+   "price \u00a338 on the page, quoted by no claim",
+   "price \u00a341.50 on the page, quoted by no claim",
+   "price \u00a343 on the page, quoted by no claim",
+   "price \u00a347 on the page, quoted by no claim",
+   "price \u00a348 on the page, quoted by no claim",
+   "price \u00a35 on the page, quoted by no claim",
+   "price \u00a35.50 on the page, quoted by no claim",
+   "price \u00a356 on the page, quoted by no claim",
+   "price \u00a358 on the page, quoted by no claim",
+   "price \u00a36 on the page, quoted by no claim",
+   "price \u00a36.00 on the page, quoted by no claim",
+   "price \u00a366 on the page, quoted by no claim",
+   "price \u00a37.50 on the page, quoted by no claim",
+   "price \u00a39 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free",
+   "hard facts the quote doesn't support: nmm_price, nmm_astro_price"
   ]
  },
  {
   "record": "p_pace_gallery",
   "name": "Pace Gallery",
   "key": "ovt:7f383cd3-dea4-452a-8ae1-c0d4fd41f409",
+  "stage": "research-ready",
   "experiences": 1,
   "problems": [],
   "evidence": {
@@ -453,12 +606,19 @@
     "quote_found": true,
     "hard": false
    }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
   ]
  },
  {
   "record": "p_rangers_house",
   "name": "Ranger's House",
   "key": "ovt:70dde2e8-67b3-454b-8cb3-9163575b1bf4",
+  "stage": "research-ready",
   "experiences": 1,
   "problems": [],
   "evidence": {
@@ -510,12 +670,30 @@
     "quote_found": true,
     "hard": false
    }
+  ],
+  "semantic": {
+   "rh_closed": [
+    "the quote gives uncertain dates, not a closure: record it as unknown hours"
+   ]
+  },
+  "missed_facts": [
+   "opening times '10am-4pm' on the page, quoted by no claim",
+   "opening times '9.30am - 4.30pm' on the page, quoted by no claim",
+   "opening times '9.30am-5pm' on the page, quoted by no claim",
+   "price \u00a312.95 on the page, quoted by no claim",
+   "price \u00a344 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free",
+   "hard facts the quote doesn't support: rh_closed"
   ]
  },
  {
   "record": "p_wellington_arch",
   "name": "Wellington Arch",
   "key": "ovt:8215f655-3d50-4f29-bfce-0baff903e86d",
+  "stage": "research-ready",
   "experiences": 2,
   "problems": [],
   "evidence": {
@@ -577,6 +755,17 @@
     "quote_found": true,
     "hard": false
    }
+  ],
+  "semantic": {},
+  "missed_facts": [
+   "opening times '10am-4pm' on the page, quoted by no claim",
+   "opening times '9.30am - 4.30pm' on the page, quoted by no claim",
+   "opening times '9.30am-5pm' on the page, quoted by no claim",
+   "price \u00a312.95 on the page, quoted by no claim",
+   "price \u00a344 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
   ]
  }
 ]

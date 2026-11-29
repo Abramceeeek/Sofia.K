@@ -50,19 +50,26 @@ def shadow_cards() -> tuple[list[dict], list[dict]]:
         raw = yaml.safe_load(path.read_text())
         place, _ = check_claims(parse_place(raw, str(path)), man, CACHE)
         claims = list(place.claims().values())
-        ok = lambda c: c.status in ("verified", "researched") and c.quote  # noqa: E731
-        hours = next((c for c in claims if c.fact_type == "hours" and ok(c)), None)
-        price = next((c for c in claims if c.fact_type == "price" and ok(c)), None)
-        why = [w for w, bad in (("no location", place.lat is None), ("no quoted hours", hours is None),
-                                ("no quoted price", price is None)) if bad]
+        # m376: the planner-safe stage (evidence.planner_safe): supported hours, a known price (free, donation or an
+        # adult ticket; unknown is never free), no hard fact its quote doesn't support
+        from brain.pipeline.evidence import _claims, planner_safe, semantic_problems
+        rawc = {c["id"]: c for c in _claims(raw)}
+        _, res = check_claims(parse_place(raw, str(path)), man, CACHE)
+        found = {r["claim"]: r["quote_found"] for r in res}
+        safe, why = planner_safe(raw, found)
+        good = lambda c: found.get(c.id) and not semantic_problems(rawc.get(c.id, {}))  # noqa: E731
+        hours = next((c for c in claims if c.fact_type == "hours" and good(c)), None)
+        price = next((c for c in claims if c.fact_type == "price" and good(c) and (
+            rawc[c.id].get("price_kind") in ("free", "donation") or rawc[c.id].get("applies_to") in ("adult", "all"))),
+            None)
         table = parse_hours(hours.claim) if hours else None
         if hours and not table:
             why.append("hours not machine-readable")
         cost = None
         if price:
-            q = (price.claim + " " + (price.quote or "")).lower()
+            kind = rawc[price.id].get("price_kind")
             nums = re.findall(r"£\s?(\d+(?:\.\d{1,2})?)", price.claim)
-            cost = 0.0 if "free" in q and not nums else (float(nums[0]) if nums else None)
+            cost = 0.0 if kind in ("free", "donation") else (float(nums[0]) if nums else None)
             if cost is None:
                 why.append("price has no number")
         if why or not place.experiences:

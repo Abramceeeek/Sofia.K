@@ -4,6 +4,15 @@ items:
   name: The Fan Museum
   decision: pending
   qc: fix
+  stage: research-ready
+  semantic_problems:
+    fm_price:
+    - price_kind missing (free, ticketed, donation or unknown)
+  missed_facts:
+  - price £10.00 on the page, quoted by no claim
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  - 'hard facts the quote doesn''t support: fm_price'
   for_gaps:
   - A_near_greenwich
   hard_facts_quoted: 3 of 3
@@ -14,6 +23,20 @@ items:
   name: Floating Pocket Park
   decision: pending
   qc: reject
+  stage: research-ready
+  semantic_problems:
+    fpp_calm:
+    - an interpretation resting on marketing words
+  missed_facts:
+  - opening times '10.30am – 12pm' on the page, quoted by no claim
+  - opening times '10am – 6pm' on the page, quoted by no claim
+  - opening times '11.30am – 3pm' on the page, quoted by no claim
+  - opening times '2pm- 7pm' on the page, quoted by no claim
+  - opening times '5:00pm - 8:00pm' on the page, quoted by no claim
+  - opening times '7am – 8.30am' on the page, quoted by no claim
+  not_planner_safe:
+  - no supported opening hours
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
   for_gaps:
   - A_near_hyde_park
   hard_facts_quoted: 0 of 0
@@ -24,6 +47,24 @@ items:
   name: Frameless Immersive Art Experience
   decision: pending
   qc: fix
+  stage: research-ready
+  semantic_problems:
+    fr_price:
+    - price_kind missing (free, ticketed, donation or unknown)
+    - a 'from' price is the lowest of several tickets, not necessarily an adult's
+  missed_facts:
+  - price £0.00 on the page, quoted by no claim
+  - price £1.50 on the page, quoted by no claim
+  - price £10.50 on the page, quoted by no claim
+  - price £20.00 on the page, quoted by no claim
+  - price £21.00 on the page, quoted by no claim
+  - price £22 on the page, quoted by no claim
+  - price £26 on the page, quoted by no claim
+  - price £29.50 on the page, quoted by no claim
+  not_planner_safe:
+  - no supported opening hours
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  - 'hard facts the quote doesn''t support: fr_price'
   for_gaps:
   - A_near_hyde_park
   hard_facts_quoted: 3 of 3
@@ -34,6 +75,11 @@ items:
   name: Frith Street Gallery
   decision: pending
   qc: keep
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
   for_gaps:
   - B_quiet_near_centre
   hard_facts_quoted: 1 of 1
@@ -44,6 +90,17 @@ items:
   name: Hamiltons Gallery
   decision: pending
   qc: fix
+  stage: research-ready
+  semantic_problems:
+    hg_free:
+    - price_kind missing (free, ticketed, donation or unknown)
+  missed_facts:
+  - opening times '10am - 6pm' on the page, quoted by no claim
+  - opening times '11am - 4pm' on the page, quoted by no claim
+  not_planner_safe:
+  - no supported opening hours
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  - 'hard facts the quote doesn''t support: hg_free'
   for_gaps:
   - A_near_hyde_park
   hard_facts_quoted: 2 of 2
@@ -54,6 +111,17 @@ items:
   name: Mall Galleries
   decision: pending
   qc: keep
+  stage: research-ready
+  semantic_problems:
+    mg_price:
+    - price_kind missing (free, ticketed, donation or unknown)
+  missed_facts:
+  - opening times '10am to 5pm' on the page, quoted by no claim
+  - price £3.50 on the page, quoted by no claim
+  not_planner_safe:
+  - no supported opening hours
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  - 'hard facts the quote doesn''t support: mg_price'
   for_gaps:
   - B_quiet_near_centre
   hard_facts_quoted: 2 of 2
@@ -64,6 +132,24 @@ items:
   name: National Maritime Museum
   decision: pending
   qc: keep
+  stage: research-ready
+  semantic_problems:
+    nmm_price:
+    - price_kind missing (free, ticketed, donation or unknown)
+    nmm_astro_price:
+    - price_kind missing (free, ticketed, donation or unknown)
+  missed_facts:
+  - opening times '1.45pm-4.45pm' on the page, quoted by no claim
+  - opening times '10.30am-12.30pm' on the page, quoted by no claim
+  - opening times '10.30am-5pm' on the page, quoted by no claim
+  - opening times '10.30am–12.30pm' on the page, quoted by no claim
+  - opening times '10am-1pm' on the page, quoted by no claim
+  - opening times '10am-3pm' on the page, quoted by no claim
+  - opening times '10am-4pm' on the page, quoted by no claim
+  - opening times '10am-9pm' on the page, quoted by no claim
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  - 'hard facts the quote doesn''t support: nmm_price, nmm_astro_price'
   for_gaps:
   - A_near_greenwich
   hard_facts_quoted: 4 of 4
@@ -74,6 +160,12 @@ items:
   name: Pace Gallery
   decision: pending
   qc: reject
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - no supported opening hours
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
   for_gaps:
   - B_quiet_near_centre
   hard_facts_quoted: 0 of 0
@@ -84,6 +176,20 @@ items:
   name: Ranger's House
   decision: pending
   qc: fix
+  stage: research-ready
+  semantic_problems:
+    rh_closed:
+    - 'the quote gives uncertain dates, not a closure: record it as unknown hours'
+  missed_facts:
+  - opening times '10am-4pm' on the page, quoted by no claim
+  - opening times '9.30am - 4.30pm' on the page, quoted by no claim
+  - opening times '9.30am-5pm' on the page, quoted by no claim
+  - price £12.95 on the page, quoted by no claim
+  - price £44 on the page, quoted by no claim
+  not_planner_safe:
+  - no supported opening hours
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  - 'hard facts the quote doesn''t support: rh_closed'
   for_gaps:
   - A_near_greenwich
   hard_facts_quoted: 2 of 2
@@ -94,6 +200,16 @@ items:
   name: Wellington Arch
   decision: pending
   qc: keep
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts:
+  - opening times '10am-4pm' on the page, quoted by no claim
+  - opening times '9.30am - 4.30pm' on the page, quoted by no claim
+  - opening times '9.30am-5pm' on the page, quoted by no claim
+  - price £12.95 on the page, quoted by no claim
+  - price £44 on the page, quoted by no claim
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
   for_gaps:
   - A_near_hyde_park
   hard_facts_quoted: 2 of 2
