@@ -1,0 +1,1434 @@
+source: overture_places
+release: 2026-11-18.0
+extract_rows: 363504
+discovered: '2026-11-29'
+candidates:
+- key: ovt:5d75dc67-e733-4594-abbc-4e800b73c537
+  name: HackelBury Fine Art
+  lat: 51.499058
+  lon: -0.185181
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 1.0
+  website: https://hackelbury.co.uk/
+  address: 4 Launceston Pl
+  postcode: W8 5RL
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 5d75dc67-e733-4594-abbc-4e800b73c537
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:7e51de81-cd5b-4852-b530-c99d55c16984
+  name: Natural History Museum, London
+  lat: 51.496557
+  lon: -0.176377
+  category: history_museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  - history_museum
+  basic: museum
+  confidence: 1.0
+  website: https://www.nhm.ac.uk/
+  address: Cromwell Rd
+  postcode: SW7 5BD
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 7e51de81-cd5b-4852-b530-c99d55c16984
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:cd83871f-7b41-4633-9566-277e109b5df5
+  name: Apsley House
+  lat: 51.50343
+  lon: -0.15163
+  category: museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  basic: museum
+  confidence: 1.0
+  website: https://linktr.ee/apsleyhouse
+  address: 149 Piccadilly
+  postcode: W1J 7NT
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: cd83871f-7b41-4633-9566-277e109b5df5
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:8215f655-3d50-4f29-bfce-0baff903e86d
+  name: Wellington Arch
+  lat: 51.502597
+  lon: -0.150791
+  category: monument
+  hierarchy:
+  - cultural_and_historic
+  - memorial_site
+  - monument
+  basic: monument
+  confidence: 1.0
+  website: http://www.english-heritage.org.uk/visit/places/wellington-arch
+  address: Apsley Way
+  postcode: W1J 7JZ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 8215f655-3d50-4f29-bfce-0baff903e86d
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:570075e2-c761-4658-a621-dd3676087735
+  name: Kensington Palace
+  lat: 51.504973
+  lon: -0.187683
+  category: palace
+  hierarchy:
+  - cultural_and_historic
+  - historic_site
+  - palace
+  basic: historic_site
+  confidence: 0.999
+  website: http://www.hrp.org.uk/kensingtonpalace
+  address: Kensington Gardens
+  postcode: W8 4PX
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 570075e2-c761-4658-a621-dd3676087735
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:d3433aa4-d922-483e-9fc7-fd1f6760acbb
+  name: Cheval Residences - Thorney Court
+  lat: 51.501363
+  lon: -0.183637
+  category: historic_site
+  hierarchy:
+  - cultural_and_historic
+  - historic_site
+  basic: historic_site
+  confidence: 0.999
+  website: http://www.chevalresidences.com/
+  address: Palace Gate
+  postcode: W8 5NJ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: d3433aa4-d922-483e-9fc7-fd1f6760acbb
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:7f109368-d787-4119-bd94-2b3784c9879f
+  name: Science Museum Library
+  lat: 51.497352
+  lon: -0.174641
+  category: library
+  hierarchy:
+  - education
+  - library
+  basic: library
+  confidence: 0.999
+  website: http://www.sciencemuseum.org.uk/
+  address: Exhibition Rd
+  postcode: SW7 2DD
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 7f109368-d787-4119-bd94-2b3784c9879f
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:40238509-e257-4860-90f0-4cb0dd31c3e0
+  name: Gladwell & Patterson
+  lat: 51.498004
+  lon: -0.165403
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.999
+  website: http://www.gladwellpatterson.com/
+  address: 4 Beauchamp Place
+  postcode: SW3 1NG
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 40238509-e257-4860-90f0-4cb0dd31c3e0
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:2272f8fb-7111-452f-af0c-01b9ff092c26
+  name: Dorothy Circus Gallery
+  lat: 51.514476
+  lon: -0.165828
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.998
+  website: http://www.dorothycircusgallery.uk/
+  address: 35 Connaught St
+  postcode: W2 2AZ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 2272f8fb-7111-452f-af0c-01b9ff092c26
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:e00fae2e-cdaa-40bd-bc35-bbf3fb3ba1d5
+  name: Hamiltons Gallery
+  lat: 51.510636
+  lon: -0.149715
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.997
+  website: http://www.hamiltonsgallery.com/contact/
+  address: 13 Carlos Pl
+  postcode: W1K 2EU
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: e00fae2e-cdaa-40bd-bc35-bbf3fb3ba1d5
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:81e47608-bc5c-4228-a85c-59471fd76418
+  name: Thackeray Gallery
+  lat: 51.500514
+  lon: -0.188851
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.996
+  website: http://www.thackeraygallery.com
+  address: 18 Thackeray St
+  postcode: W8 5ET
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 81e47608-bc5c-4228-a85c-59471fd76418
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:e7fcd876-f837-4e9a-b47e-3f7ae332d542
+  name: Darwin Centre
+  lat: 51.496684
+  lon: -0.17777
+  category: museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  basic: museum
+  confidence: 0.996
+  website: http://www.nhm.ac.uk
+  address: ''
+  postcode: ''
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: e7fcd876-f837-4e9a-b47e-3f7ae332d542
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:c32caff2-34f1-4eec-95b7-e34b0db4c5fb
+  name: The Osborne Studio Gallery
+  lat: 51.499304
+  lon: -0.156598
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.996
+  website: http://www.osg.uk.com
+  address: 2 Motcomb St
+  postcode: SW1X 8JU
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: c32caff2-34f1-4eec-95b7-e34b0db4c5fb
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:aa51a924-27c9-44d9-b2be-f4b052427694
+  name: Frameless Immersive Art Experience
+  lat: 51.513656
+  lon: -0.160456
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.996
+  website: http://www.frameless.com/
+  address: 6 Marble Arch
+  postcode: W1H 7AP
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: aa51a924-27c9-44d9-b2be-f4b052427694
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:20b21dbb-1a87-4a4c-8171-7ae60dccd12d
+  name: Thompsons Gallery
+  lat: 51.514675
+  lon: -0.161131
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.996
+  website: http://www.thompsonsgallery.co.uk
+  address: 3 Seymour Pl
+  postcode: W1H 5AZ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 20b21dbb-1a87-4a4c-8171-7ae60dccd12d
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:b2093a8f-9eda-48a9-bb46-b068f3a7ad0d
+  name: Floating Pocket Park
+  lat: 51.51883
+  lon: -0.17124
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.996
+  website: http://merchantsquare.co.uk
+  address: ''
+  postcode: W2 1NS
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: b2093a8f-9eda-48a9-bb46-b068f3a7ad0d
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:472749c9-68c8-431a-93c2-fcfaf5dde260
+  name: Gallery 19
+  lat: 51.500251
+  lon: -0.187958
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.995
+  website: http://www.gallery19.com
+  address: 19 Kensington Ct Pl
+  postcode: W8 5BJ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 472749c9-68c8-431a-93c2-fcfaf5dde260
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:5f0156b0-cc8f-44ca-8565-bb88c1190317
+  name: 54 The Gallery
+  lat: 51.506494
+  lon: -0.147073
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.995
+  website: https://www.54thegallery.co.uk/
+  address: 54 Shepherd Market
+  postcode: W1J 7QX
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 5f0156b0-cc8f-44ca-8565-bb88c1190317
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_hyde_park
+- key: ovt:5260798b-8852-4fb2-870d-444311f4a939
+  name: The Fan Museum
+  lat: 51.479073
+  lon: -0.007869
+  category: museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  basic: museum
+  confidence: 1.0
+  website: http://www.thefanmuseum.org.uk/
+  address: 12 Crooms Hill
+  postcode: SE10 8ER
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 5260798b-8852-4fb2-870d-444311f4a939
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:7fa9c39c-32a7-4184-911c-52b5f82b73cf
+  name: The Greenwich Vintage Market
+  lat: 51.480356
+  lon: -0.009069
+  category: flea_market
+  hierarchy:
+  - shopping
+  - second_hand_store
+  - flea_market
+  basic: second_hand_store
+  confidence: 1.0
+  website: http://greenwichvintagemarket.co.uk/
+  address: 2 Greenwich Church St
+  postcode: SE10 9BQ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 7fa9c39c-32a7-4184-911c-52b5f82b73cf
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:70dde2e8-67b3-454b-8cb3-9163575b1bf4
+  name: Ranger's House
+  lat: 51.473447
+  lon: -0.001707
+  category: art_museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  - art_museum
+  basic: museum
+  confidence: 0.999
+  website: http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection
+  address: Chesterfield Walk
+  postcode: SE10 8QX
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 70dde2e8-67b3-454b-8cb3-9163575b1bf4
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:a8a3937e-9e14-4cb7-babb-ff75285213b4
+  name: The Flood Gallery
+  lat: 51.481661
+  lon: -0.009149
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.999
+  website: http://www.thefloodgallery.com
+  address: 6 Greenwich Market
+  postcode: SE10 9HZ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: a8a3937e-9e14-4cb7-babb-ff75285213b4
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:ab7afd0a-ceee-41dc-bed2-9007415d72bf
+  name: Royal Museums Greenwich
+  lat: 51.480815
+  lon: -0.005512
+  category: museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  basic: museum
+  confidence: 0.998
+  website: http://www.rmg.co.uk/
+  address: Romney Rd
+  postcode: SE10 9NF
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: ab7afd0a-ceee-41dc-bed2-9007415d72bf
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:73671633-8f0c-40e3-acfb-8d0e4c3b6e62
+  name: artfix Greenwich
+  lat: 51.481369
+  lon: -0.009596
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.998
+  website: https://www.artfix.org.uk/
+  address: 7 Durnford St
+  postcode: SE10 9BF
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 73671633-8f0c-40e3-acfb-8d0e4c3b6e62
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:6ad7c581-6f97-4d15-beeb-0b02c74bdc3f
+  name: Painted Hall
+  lat: 51.482952
+  lon: -0.00605
+  category: art_museum
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  - art_museum
+  basic: museum
+  confidence: 0.998
+  website: http://www.ornc.org/visit/attractions/painted-hall
+  address: 6 College Approach
+  postcode: SE10 9HY
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 6ad7c581-6f97-4d15-beeb-0b02c74bdc3f
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:7b3bbfaf-107a-44e0-bc30-61631cca4925
+  name: MMX Gallery
+  lat: 51.475373
+  lon: -0.029253
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.997
+  website: http://www.mmxgallery.com/
+  address: 448 New Cross Rd
+  postcode: SE14 6TY
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 7b3bbfaf-107a-44e0-bc30-61631cca4925
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:35d1168c-b324-49b9-a8f8-42615a1a652f
+  name: Meridian Adventure Play Centre
+  lat: 51.482378
+  lon: -0.01362
+  category: playground
+  hierarchy:
+  - sports_and_recreation
+  - park
+  - playground
+  basic: playground
+  confidence: 0.997
+  website: https://www.better.org.uk
+  address: Thames St
+  postcode: SE10 9BX
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 35d1168c-b324-49b9-a8f8-42615a1a652f
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:1fb9e888-c2ae-4f7e-8674-9ad13c9f30d9
+  name: Ben Oakley Gallery
+  lat: 51.48144
+  lon: -0.008516
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.996
+  website: http://www.benoakleygallery.com/
+  address: 9 Turnpin Lane
+  postcode: SE10 9JA
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 1fb9e888-c2ae-4f7e-8674-9ad13c9f30d9
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:0052d97f-669c-490f-9a39-31c65f4158c8
+  name: Greenwich Market
+  lat: 51.481578
+  lon: -0.009033
+  category: flea_market
+  hierarchy:
+  - shopping
+  - second_hand_store
+  - flea_market
+  basic: second_hand_store
+  confidence: 0.996
+  website: http://www.greenwichmarket.london/
+  address: 5b Greenwich Market
+  postcode: SE10 9HZ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 0052d97f-669c-490f-9a39-31c65f4158c8
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:596ed0fb-926a-4f72-bbe0-69169ce264cf
+  name: The Westcombe Woodlands
+  lat: 51.482435
+  lon: 0.004248
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.996
+  website: www.westcombewoodlands.org
+  address: Seren Park Gardens
+  postcode: SE3 7RR
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 596ed0fb-926a-4f72-bbe0-69169ce264cf
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - A_near_greenwich
+- key: ovt:5c95bfaa-208d-4562-b50d-68e67c1ef188
+  name: The London Library
+  lat: 51.507412
+  lon: -0.136574
+  category: library
+  hierarchy:
+  - education
+  - library
+  basic: library
+  confidence: 1.0
+  website: http://www.londonlibrary.co.uk/
+  address: 14 St James's Square
+  postcode: SW1Y 4LG
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 5c95bfaa-208d-4562-b50d-68e67c1ef188
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:f11ca2c3-219e-41d2-aac2-c50e7fe4cf2b
+  name: St James's Park
+  lat: 51.50271
+  lon: -0.134387
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 1.0
+  website: https://www.royalparks.org.uk/visit/parks/st-jamess-park
+  address: Birdcage Walk
+  postcode: SW1H 9EA
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: f11ca2c3-219e-41d2-aac2-c50e7fe4cf2b
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:7f383cd3-dea4-452a-8ae1-c0d4fd41f409
+  name: Pace Gallery
+  lat: 51.513897
+  lon: -0.143166
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 1.0
+  website: http://www.pacegallery.com/
+  address: 5 Hanover Square
+  postcode: W1S 1HQ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 7f383cd3-dea4-452a-8ae1-c0d4fd41f409
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:ee323598-36c3-4df7-8b5c-45d564e382ad
+  name: Eden Gallery
+  lat: 51.513698
+  lon: -0.14598
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 1.0
+  website: http://www.eden-gallery.com/
+  address: 103 New Bond St
+  postcode: W1S 1ST
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: ee323598-36c3-4df7-8b5c-45d564e382ad
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:b35f52df-54b1-48d5-bd7e-f00335d92bfe
+  name: The Photographers' Gallery
+  lat: 51.514948
+  lon: -0.138996
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 1.0
+  website: https://linktr.ee/thephotographersgallery
+  address: 16-18 Ramillies St
+  postcode: W1F 7LW
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: b35f52df-54b1-48d5-bd7e-f00335d92bfe
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:40ae3c47-3671-4c98-9f3a-be3869e6c09c
+  name: Mall Galleries
+  lat: 51.506602
+  lon: -0.130013
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 1.0
+  website: http://www.mallgalleries.org.uk/
+  address: The Mall
+  postcode: SW1Y 5AS
+  operating_status: open
+  provenance:
+    source: overture_places
+    id: 40ae3c47-3671-4c98-9f3a-be3869e6c09c
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - BrightQuery
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:0914a638-05ca-4e6b-85c4-b558674372d5
+  name: National Portrait Gallery
+  lat: 51.509434
+  lon: -0.127964
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 1.0
+  website: http://www.npg.org.uk/
+  address: St. Martin's Pl
+  postcode: WC2H 0HE
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 0914a638-05ca-4e6b-85c4-b558674372d5
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:3fbdb839-f87c-43e3-8dbd-48b111fc6fd6
+  name: Westminster Reference Library
+  lat: 51.50962
+  lon: -0.129881
+  category: library
+  hierarchy:
+  - education
+  - library
+  basic: library
+  confidence: 1.0
+  website: http://www.westminster.gov.uk/westminster-music-library
+  address: 35 St Martin's St
+  postcode: WC2H 7HP
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 3fbdb839-f87c-43e3-8dbd-48b111fc6fd6
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:90e579f1-74fe-4af4-a09d-cbfe499f3d3b
+  name: Gallery Different
+  lat: 51.518464
+  lon: -0.133049
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 1.0
+  website: http://www.gallerydifferent.co.uk/
+  address: 14 Percy St
+  postcode: W1T 1DR
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 90e579f1-74fe-4af4-a09d-cbfe499f3d3b
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:17e92161-b4d5-486d-8ca5-a5267aca8206
+  name: Willow Gallery
+  lat: 51.507416
+  lon: -0.137853
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.999
+  website: http://www.willowgallery.com
+  address: 40, 41 Duke Street St James's
+  postcode: SW1Y 6DF
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 17e92161-b4d5-486d-8ca5-a5267aca8206
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:be9c34dd-694a-46e7-a75e-0a6c1abc9f38
+  name: Gallery 8
+  lat: 51.507145
+  lon: -0.137473
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.999
+  website: http://www.galleryeight.com/
+  address: 8 Duke Street St James's
+  postcode: SW1Y 6BN
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: be9c34dd-694a-46e7-a75e-0a6c1abc9f38
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:b35fff3e-31df-49f2-b181-2183179abdc9
+  name: Shapero Modern
+  lat: 51.514161
+  lon: -0.146516
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.999
+  website: https://shaperomodern.com/?utm_source=local&utm_medium=organic&utm_campaign=gmb
+  address: 94 New Bond St
+  postcode: W1S 1SJ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: b35fff3e-31df-49f2-b181-2183179abdc9
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:daf6a264-2c4b-4563-a344-53bd87100949
+  name: Royal Academy of Arts
+  lat: 51.509297
+  lon: -0.139705
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.999
+  website: http://royalacademy.org.uk/
+  address: 48 Piccadilly
+  postcode: W1J 0
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: daf6a264-2c4b-4563-a344-53bd87100949
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:50d16ab5-791c-45dd-a29f-e1d3eb9b633f
+  name: Frith Street Gallery
+  lat: 51.511322
+  lon: -0.137052
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.999
+  website: http://www.frithstreetgallery.com/
+  address: 17-18 Golden Square
+  postcode: W1F 9JJ
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 50d16ab5-791c-45dd-a29f-e1d3eb9b633f
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:9c063775-559e-4ed3-b35a-9c1ead0982bf
+  name: Huxley Parlour
+  lat: 51.509208
+  lon: -0.137333
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.999
+  website: https://huxleyparlour.com/
+  address: 3-5 Swallow St
+  postcode: W1B 4DE
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 9c063775-559e-4ed3-b35a-9c1ead0982bf
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:1fd2f0bc-de8c-4e83-ad1e-f6f5868d994b
+  name: Jubilee Gardens
+  lat: 51.504009
+  lon: -0.118194
+  category: park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  confidence: 0.999
+  website: https://linktr.ee/jubileegardens
+  address: Belvedere Rd
+  postcode: SE1 7PG
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 1fd2f0bc-de8c-4e83-ad1e-f6f5868d994b
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:1cc51f94-ee0b-424d-8e4d-6b1b4e5317a5
+  name: National Poetry Library
+  lat: 51.505775
+  lon: -0.116691
+  category: library
+  hierarchy:
+  - education
+  - library
+  basic: library
+  confidence: 0.999
+  website: http://www.poetrylibrary.org.uk/
+  address: Level 5, Royal Festival Hall, Southbank Centre
+  postcode: SE1 8XX
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 1cc51f94-ee0b-424d-8e4d-6b1b4e5317a5
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre
+- key: ovt:9a15d49f-4054-495f-9951-60471379ce76
+  name: Hayward Gallery
+  lat: 51.506222
+  lon: -0.115436
+  category: art_gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  confidence: 0.999
+  website: https://www.southbankcentre.co.uk/venues/hayward-gallery
+  address: Hayward Gallery, South Bank Centre
+  postcode: SE1 8
+  operating_status: null
+  provenance:
+    source: overture_places
+    id: 9a15d49f-4054-495f-9951-60471379ce76
+    release: 2026-11-18.0
+    fetched: '2026-11-29'
+    datasets:
+    - meta
+    - Overture
+    licences:
+    - CDLA-Permissive-2.0
+    - CDLA-Permissive-2.0
+    licence: CDLA-Permissive-2.0 (Overture places theme; per-dataset licences in `licences`)
+    attribution: © Overture Maps Foundation and its contributors
+  gaps:
+  - B_quiet_near_centre

@@ -1,0 +1,428 @@
+{
+ "as built": {
+  "sam": {
+   "fails": [
+    "G11 2026-12-05"
+   ],
+   "all": 1,
+   "utility": 0.86
+  },
+  "priya": {
+   "fails": [
+    "G2b 2026-12-04",
+    "G2b 2026-12-06"
+   ],
+   "all": 2,
+   "utility": 7.2
+  },
+  "family": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 4.47
+  },
+  "jonas": {
+   "fails": [
+    "G11 2026-12-04"
+   ],
+   "all": 1,
+   "utility": 1.0
+  },
+  "friends": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05",
+    "G2b 2026-12-04",
+    "G2b 2026-12-05"
+   ],
+   "all": 4,
+   "utility": 2.67
+  },
+  "margaret": {
+   "fails": [],
+   "all": 0,
+   "utility": 3.53
+  },
+  "jonas+full": {
+   "fails": [
+    "G11 2026-12-04",
+    "G2b 2026-12-04"
+   ],
+   "all": 2,
+   "utility": -0.78
+  },
+  "friends+relaxed": {
+   "fails": [
+    "G11 2026-12-05",
+    "G2b 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 2.67
+  }
+ },
+ "no history cap (D127's two a day)": {
+  "sam": {
+   "fails": [
+    "G11 2026-12-05"
+   ],
+   "all": 1,
+   "utility": 0.86
+  },
+  "priya": {
+   "fails": [],
+   "all": 0,
+   "utility": 9.97
+  },
+  "family": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 4.47
+  },
+  "jonas": {
+   "fails": [
+    "G11 2026-12-04"
+   ],
+   "all": 1,
+   "utility": 1.0
+  },
+  "friends": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05",
+    "G2b 2026-12-04",
+    "G2b 2026-12-05"
+   ],
+   "all": 4,
+   "utility": 2.67
+  },
+  "margaret": {
+   "fails": [],
+   "all": 0,
+   "utility": 3.72
+  },
+  "jonas+full": {
+   "fails": [
+    "G11 2026-12-04",
+    "G2b 2026-12-04"
+   ],
+   "all": 2,
+   "utility": -0.78
+  },
+  "friends+relaxed": {
+   "fails": [
+    "G11 2026-12-05",
+    "G2b 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 2.67
+  }
+ },
+ "no travel budget in the solver (m333)": {
+  "sam": {
+   "fails": [
+    "G2b 2026-12-05"
+   ],
+   "all": 1,
+   "utility": 0.3
+  },
+  "priya": {
+   "fails": [
+    "G2b 2026-12-04",
+    "G2b 2026-12-06"
+   ],
+   "all": 2,
+   "utility": 7.2
+  },
+  "family": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 4.47
+  },
+  "jonas": {
+   "fails": [
+    "G11 2026-12-04"
+   ],
+   "all": 1,
+   "utility": 1.0
+  },
+  "friends": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05",
+    "G2b 2026-12-04"
+   ],
+   "all": 3,
+   "utility": 2.67
+  },
+  "margaret": {
+   "fails": [],
+   "all": 0,
+   "utility": 3.53
+  },
+  "jonas+full": {
+   "fails": [
+    "G11 2026-12-04",
+    "G2b 2026-12-04"
+   ],
+   "all": 2,
+   "utility": -0.78
+  },
+  "friends+relaxed": {
+   "fails": [
+    "G11 2026-12-05",
+    "G2b 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 2.67
+  }
+ },
+ "no strong-match bar for extra places (m333)": {
+  "sam": {
+   "fails": [
+    "G12 2026-12-05",
+    "G2b 2026-12-05"
+   ],
+   "all": 2,
+   "utility": -0.39
+  },
+  "priya": {
+   "fails": [
+    "G2b 2026-12-04",
+    "G2b 2026-12-06"
+   ],
+   "all": 2,
+   "utility": 7.2
+  },
+  "family": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 4.47
+  },
+  "jonas": {
+   "fails": [
+    "G11 2026-12-04"
+   ],
+   "all": 1,
+   "utility": 1.0
+  },
+  "friends": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05",
+    "G2b 2026-12-04",
+    "G2b 2026-12-05"
+   ],
+   "all": 4,
+   "utility": 2.67
+  },
+  "margaret": {
+   "fails": [],
+   "all": 0,
+   "utility": 3.53
+  },
+  "jonas+full": {
+   "fails": [
+    "G11 2026-12-04"
+   ],
+   "all": 1,
+   "utility": -1.15
+  },
+  "friends+relaxed": {
+   "fails": [
+    "G11 2026-12-05",
+    "G2b 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 2.67
+  }
+ },
+ "more extra places allowed (m346: +2 balanced, +2 full)": {
+  "sam": {
+   "fails": [
+    "G11 2026-12-05"
+   ],
+   "all": 1,
+   "utility": 0.86
+  },
+  "priya": {
+   "fails": [
+    "G2b 2026-12-06"
+   ],
+   "all": 1,
+   "utility": 6.61
+  },
+  "family": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 4.47
+  },
+  "jonas": {
+   "fails": [
+    "G11 2026-12-04"
+   ],
+   "all": 1,
+   "utility": 1.0
+  },
+  "friends": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05",
+    "G2b 2026-12-04",
+    "G2b 2026-12-05"
+   ],
+   "all": 4,
+   "utility": 2.67
+  },
+  "margaret": {
+   "fails": [],
+   "all": 0,
+   "utility": 3.53
+  },
+  "jonas+full": {
+   "fails": [
+    "G11 2026-12-04",
+    "G2b 2026-12-04"
+   ],
+   "all": 2,
+   "utility": -0.78
+  },
+  "friends+relaxed": {
+   "fails": [
+    "G11 2026-12-05",
+    "G2b 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 2.67
+  }
+ },
+ "no detour rule for extra places (m329)": {
+  "sam": {
+   "fails": [
+    "G11 2026-12-05"
+   ],
+   "all": 1,
+   "utility": 0.86
+  },
+  "priya": {
+   "fails": [
+    "G2b 2026-12-04",
+    "G2b 2026-12-06"
+   ],
+   "all": 2,
+   "utility": 7.2
+  },
+  "family": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 4.47
+  },
+  "jonas": {
+   "fails": [
+    "G11 2026-12-04"
+   ],
+   "all": 1,
+   "utility": 1.0
+  },
+  "friends": {
+   "fails": [
+    "G11 2026-12-04",
+    "G11 2026-12-05",
+    "G2b 2026-12-04"
+   ],
+   "all": 3,
+   "utility": 2.39
+  },
+  "margaret": {
+   "fails": [],
+   "all": 0,
+   "utility": 3.53
+  },
+  "jonas+full": {
+   "fails": [
+    "G11 2026-12-04",
+    "G2b 2026-12-04"
+   ],
+   "all": 2,
+   "utility": -0.78
+  },
+  "friends+relaxed": {
+   "fails": [
+    "G11 2026-12-05",
+    "G2b 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 2.67
+  }
+ },
+ "no pull from places they loved (m331)": {
+  "sam": {
+   "fails": [],
+   "all": 2,
+   "utility": 0.5
+  },
+  "priya": {
+   "fails": [
+    "G11 2026-12-05",
+    "G2b 2026-12-06"
+   ],
+   "all": 3,
+   "utility": 6.54
+  },
+  "family": {
+   "fails": [
+    "G11 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 5.44
+  },
+  "jonas": {
+   "fails": [],
+   "all": 2,
+   "utility": 1.0
+  },
+  "friends": {
+   "fails": [
+    "G11 2026-12-04",
+    "G2b 2026-12-05"
+   ],
+   "all": 2,
+   "utility": 1.44
+  },
+  "margaret": {
+   "fails": [],
+   "all": 2,
+   "utility": 3.61
+  },
+  "jonas+full": {
+   "fails": [
+    "G11 2026-12-04"
+   ],
+   "all": 3,
+   "utility": 0.55
+  },
+  "friends+relaxed": {
+   "fails": [
+    "G2b 2026-12-05"
+   ],
+   "all": 1,
+   "utility": 1.52
+  }
+ }
+}

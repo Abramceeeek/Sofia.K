@@ -1,0 +1,22 @@
+# The pipeline's first gaps (batch 12, m374), from validation/gate-diagnosis/summary.md. Each gap names Overture
+# categories (a lead, never a fact), points to search near and a limit. 30-50 candidates in all: a pipeline test,
+# not a launch catalogue.
+gaps:
+  - id: A_near_hyde_park
+    why: "Jonas and the family loved Hyde Park; their days cross London to reach it (summary.md, cause 1)"
+    categories: [park, garden, botanical_garden, playground, art_gallery, museum, library, public_plaza, historic_site, monument]
+    near: [{lat: 51.50528, lon: -0.16944, km: 1.6}]
+    min_confidence: 0.8
+    limit: 18
+  - id: A_near_greenwich
+    why: "The family loved the view from Greenwich Park and the Uber Boat (summary.md, cause 1)"
+    categories: [park, garden, playground, art_gallery, museum, historic_site, monument, farmers_market, flea_market, public_plaza]
+    near: [{lat: 51.481675, lon: -0.010802, km: 1.5}]
+    min_confidence: 0.8
+    limit: 12
+  - id: B_quiet_near_centre
+    why: "Jonas: only 4 plannable places within 20 min of the centre for a quiet, low-spend gentle day (cause 4)"
+    categories: [park, garden, library, art_gallery, historic_site, monument, public_plaza]
+    near: [{lat: 51.5074, lon: -0.1278, km: 1.5}]
+    min_confidence: 0.8
+    limit: 18

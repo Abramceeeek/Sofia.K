@@ -14,12 +14,18 @@ from .discover import _km
 
 STOP = {"the", "london", "ltd", "limited", "of", "and", "at", "uk", "co", "cafe", "restaurant", "bar", "shop",
         "store", "official", "a", "an", "in", "on", "st", "street"}
-SAME_M, NEAR_M, CARD_M = 60, 150, 200
+SAME_M, NEAR_M, CARD_M, CARD_FAR_M = 60, 150, 200, 600
 
 
 def words(name: str) -> set[str]:
     s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
     return {w for w in re.findall(r"[a-z0-9]+", s.replace("&", " and ")) if w not in STOP and len(w) > 1}
+
+
+def contained(a: set[str], b: set[str]) -> float:
+    """The share of the shorter name's words in the longer one (two words at least): a card's place name describes
+    the moment ("Natural History Museum: Mammals hall (blue whale model)"), so it holds the venue's name and more."""
+    return len(a & b) / min(len(a), len(b)) if min(len(a), len(b)) >= 2 else jaccard(a, b)
 
 
 def jaccard(a: set[str], b: set[str]) -> float:
@@ -35,12 +41,14 @@ def against_cards(c: dict, cards: list) -> tuple[str | None, str]:
     w = words(c["name"])
     best = None
     for m in cards:
-        p = m.start() or (m.place if m.place.lat is not None else None)
-        if p is None:
+        # a card's start can be a walk from the building (the NHM's starts at South Kensington station): every point
+        pts = [p for p in (m.start(), m.end(), m.place if m.place.lat is not None else None) if p is not None]
+        if not pts:
             continue
-        d = _km((c["lat"], c["lon"]), (p.lat, p.lon)) * 1000
-        j = max(jaccard(w, words(m.place.name)), jaccard(w, words(m.title)))
-        if d <= CARD_M and j >= 0.5 and (best is None or j > best[1]):
+        d = min(_km((c["lat"], c["lon"]), (p.lat, p.lon)) for p in pts) * 1000
+        j = max(contained(w, words(m.place.name)), contained(w, words(m.title)))
+        near = CARD_FAR_M if j >= 0.8 else CARD_M   # the same name a little further off is still the same place
+        if d <= near and j >= 0.5 and (best is None or j > best[1]):
             best = (m.id, j, d)
     if best:
         return best[0], f"name words {best[1]:.2f} alike, {best[2]:.0f} m apart"
@@ -52,8 +60,12 @@ def run(cands: list[dict], cards: list) -> dict:
     out, kept = [], []
     for c in sorted(cands, key=lambda c: -c["confidence"]):
         card, how = against_cards(c, cards)
-        if card:
+        if card and how.startswith(("the card's", "name words 1.00")):
             out.append({"key": c["key"], "name": c["name"], "status": "existing card", "card": card, "how": how})
+            continue
+        if card:   # part of the name only (artfix Greenwich and Greenwich Market): a person decides
+            out.append({"key": c["key"], "name": c["name"], "status": "ambiguous", "with": card,
+                        "how": how + ": review against the card"})
             continue
         w = words(c["name"])
         dup, amb = None, None

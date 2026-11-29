@@ -1,0 +1,167 @@
+entities:
+- key: ovt:5d75dc67-e733-4594-abbc-4e800b73c537
+  name: HackelBury Fine Art
+  status: new
+- key: ovt:7e51de81-cd5b-4852-b530-c99d55c16984
+  name: Natural History Museum, London
+  status: existing card
+  card: m_nhm_whale_hall
+  how: name words 1.00 alike, 27 m apart
+- key: ovt:cd83871f-7b41-4633-9566-277e109b5df5
+  name: Apsley House
+  status: new
+- key: ovt:8215f655-3d50-4f29-bfce-0baff903e86d
+  name: Wellington Arch
+  status: new
+- key: ovt:5260798b-8852-4fb2-870d-444311f4a939
+  name: The Fan Museum
+  status: new
+- key: ovt:7fa9c39c-32a7-4184-911c-52b5f82b73cf
+  name: The Greenwich Vintage Market
+  status: existing card
+  card: a_greenwich_market
+  how: name words 1.00 alike, 130 m apart
+- key: ovt:5c95bfaa-208d-4562-b50d-68e67c1ef188
+  name: The London Library
+  status: new
+- key: ovt:f11ca2c3-219e-41d2-aac2-c50e7fe4cf2b
+  name: St James's Park
+  status: existing card
+  card: m_park_break_st_james
+  how: name words 1.00 alike, 48 m apart
+- key: ovt:7f383cd3-dea4-452a-8ae1-c0d4fd41f409
+  name: Pace Gallery
+  status: new
+- key: ovt:ee323598-36c3-4df7-8b5c-45d564e382ad
+  name: Eden Gallery
+  status: new
+- key: ovt:b35f52df-54b1-48d5-bd7e-f00335d92bfe
+  name: The Photographers' Gallery
+  status: new
+- key: ovt:40ae3c47-3671-4c98-9f3a-be3869e6c09c
+  name: Mall Galleries
+  status: new
+- key: ovt:0914a638-05ca-4e6b-85c4-b558674372d5
+  name: National Portrait Gallery
+  status: existing card
+  card: m_national_portrait_gallery
+  how: name words 1.00 alike, 34 m apart
+- key: ovt:3fbdb839-f87c-43e3-8dbd-48b111fc6fd6
+  name: Westminster Reference Library
+  status: new
+- key: ovt:90e579f1-74fe-4af4-a09d-cbfe499f3d3b
+  name: Gallery Different
+  status: new
+- key: ovt:570075e2-c761-4658-a621-dd3676087735
+  name: Kensington Palace
+  status: new
+- key: ovt:d3433aa4-d922-483e-9fc7-fd1f6760acbb
+  name: Cheval Residences - Thorney Court
+  status: new
+- key: ovt:7f109368-d787-4119-bd94-2b3784c9879f
+  name: Science Museum Library
+  status: ambiguous
+  with: m_science_museum
+  how: 'name words 0.67 alike, 17 m apart: review against the card'
+- key: ovt:40238509-e257-4860-90f0-4cb0dd31c3e0
+  name: Gladwell & Patterson
+  status: new
+- key: ovt:70dde2e8-67b3-454b-8cb3-9163575b1bf4
+  name: Ranger's House
+  status: new
+- key: ovt:a8a3937e-9e14-4cb7-babb-ff75285213b4
+  name: The Flood Gallery
+  status: new
+- key: ovt:17e92161-b4d5-486d-8ca5-a5267aca8206
+  name: Willow Gallery
+  status: new
+- key: ovt:be9c34dd-694a-46e7-a75e-0a6c1abc9f38
+  name: Gallery 8
+  status: new
+- key: ovt:b35fff3e-31df-49f2-b181-2183179abdc9
+  name: Shapero Modern
+  status: new
+- key: ovt:daf6a264-2c4b-4563-a344-53bd87100949
+  name: Royal Academy of Arts
+  status: new
+- key: ovt:50d16ab5-791c-45dd-a29f-e1d3eb9b633f
+  name: Frith Street Gallery
+  status: new
+- key: ovt:9c063775-559e-4ed3-b35a-9c1ead0982bf
+  name: Huxley Parlour
+  status: new
+- key: ovt:1fd2f0bc-de8c-4e83-ad1e-f6f5868d994b
+  name: Jubilee Gardens
+  status: new
+- key: ovt:1cc51f94-ee0b-424d-8e4d-6b1b4e5317a5
+  name: National Poetry Library
+  status: new
+- key: ovt:9a15d49f-4054-495f-9951-60471379ce76
+  name: Hayward Gallery
+  status: new
+- key: ovt:2272f8fb-7111-452f-af0c-01b9ff092c26
+  name: Dorothy Circus Gallery
+  status: new
+- key: ovt:ab7afd0a-ceee-41dc-bed2-9007415d72bf
+  name: Royal Museums Greenwich
+  status: new
+- key: ovt:73671633-8f0c-40e3-acfb-8d0e4c3b6e62
+  name: artfix Greenwich
+  status: ambiguous
+  with: a_greenwich_market
+  how: 'name words 0.50 alike, 41 m apart: review against the card'
+- key: ovt:6ad7c581-6f97-4d15-beeb-0b02c74bdc3f
+  name: Painted Hall
+  status: existing card
+  card: m_painted_hall
+  how: name words 1.00 alike, 8 m apart
+- key: ovt:e00fae2e-cdaa-40bd-bc35-bbf3fb3ba1d5
+  name: Hamiltons Gallery
+  status: new
+- key: ovt:7b3bbfaf-107a-44e0-bc30-61631cca4925
+  name: MMX Gallery
+  status: new
+- key: ovt:35d1168c-b324-49b9-a8f8-42615a1a652f
+  name: Meridian Adventure Play Centre
+  status: new
+- key: ovt:81e47608-bc5c-4228-a85c-59471fd76418
+  name: Thackeray Gallery
+  status: new
+- key: ovt:e7fcd876-f837-4e9a-b47e-3f7ae332d542
+  name: Darwin Centre
+  status: new
+- key: ovt:c32caff2-34f1-4eec-95b7-e34b0db4c5fb
+  name: The Osborne Studio Gallery
+  status: new
+- key: ovt:aa51a924-27c9-44d9-b2be-f4b052427694
+  name: Frameless Immersive Art Experience
+  status: new
+- key: ovt:20b21dbb-1a87-4a4c-8171-7ae60dccd12d
+  name: Thompsons Gallery
+  status: new
+- key: ovt:b2093a8f-9eda-48a9-bb46-b068f3a7ad0d
+  name: Floating Pocket Park
+  status: new
+- key: ovt:1fb9e888-c2ae-4f7e-8674-9ad13c9f30d9
+  name: Ben Oakley Gallery
+  status: new
+- key: ovt:0052d97f-669c-490f-9a39-31c65f4158c8
+  name: Greenwich Market
+  status: existing card
+  card: a_greenwich_market
+  how: name words 1.00 alike, 6 m apart
+- key: ovt:596ed0fb-926a-4f72-bbe0-69169ce264cf
+  name: The Westcombe Woodlands
+  status: new
+- key: ovt:472749c9-68c8-431a-93c2-fcfaf5dde260
+  name: Gallery 19
+  status: new
+- key: ovt:5f0156b0-cc8f-44ca-8565-bb88c1190317
+  name: 54 The Gallery
+  status: new
+counts:
+  new: 40
+  existing card: 6
+  duplicate: 0
+  ambiguous: 2
+duplicate_rate: 0.125

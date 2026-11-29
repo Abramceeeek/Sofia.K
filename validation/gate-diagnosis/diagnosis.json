@@ -1,0 +1,4003 @@
+[
+ {
+  "traveller": "sam",
+  "who": "Sam, 29, travelling alone from Manchester for a weekend; loves food, on a budget",
+  "date": "2026-12-05",
+  "check": "G11",
+  "message": "2026-12-05 113 min of travel, budget 90 (medium): 54 min walking, 59 min by Tube or bus; mostly Tube or bus",
+  "verdict": "planner logic",
+  "why": "11 plannable places within 20 min of the start, but a longer route",
+  "profile": {
+   "based": "uk",
+   "home_city": "Manchester",
+   "company": "solo",
+   "budget_band": "20_40",
+   "activity": "medium",
+   "chronotype": "night",
+   "fields": [
+    "food"
+   ],
+   "why_travel": [
+    "excited",
+    "curious"
+   ]
+  },
+  "day_feel": "full",
+  "planned": [
+   "m_flat_iron_covent_garden",
+   "m_hunterian_museum",
+   "a_covent_garden_soho",
+   "m_wellcome_reading_room",
+   "m_beigel_bake_late",
+   "m_london_fields_lido"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "already used by the trip": 6,
+   "closed that date or weekday": 5,
+   "kept out: British Museum": 1,
+   "kept out: only with children": 1,
+   "over the day's budget": 2,
+   "a weak match for them (below their floor)": 21,
+   "could be planned": 36
+  },
+  "floor": -0.75,
+  "budget_gbp": 40.0,
+  "extra_bar": null,
+  "plan_end": 1200,
+  "day_end": 1200,
+  "near_start": 11,
+  "fit_end_unplanned": 0,
+  "fit_end_strong": 0,
+  "left": [
+   {
+    "card": "m_beigel_bake_late",
+    "kind": "bakery",
+    "utility": 0.78,
+    "from_start_min": 33,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_flat_iron_covent_garden",
+    "kind": "restaurant",
+    "utility": 0.49,
+    "from_start_min": 7,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_poppies_spitalfields",
+    "kind": "restaurant",
+    "utility": 0.37,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_padella_borough",
+    "kind": "restaurant",
+    "utility": 0.31,
+    "from_start_min": 26,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dishoom_covent_garden",
+    "kind": "restaurant",
+    "utility": 0.17,
+    "from_start_min": 9,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_greenwich_market",
+    "kind": "market",
+    "utility": 0.08,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_london_fields_lido",
+    "kind": "swimming",
+    "utility": 0.08,
+    "from_start_min": 41,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_old_spitalfields_market",
+    "kind": "market",
+    "utility": 0.02,
+    "from_start_min": 31,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dr_johnsons_house",
+    "kind": "historic_site",
+    "utility": -0.06,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": -0.08,
+    "from_start_min": 24,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_peninsula_walk",
+    "kind": "riverside_walk",
+    "utility": -0.11,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_soho_chinatown_evening",
+    "kind": "evening_area",
+    "utility": -0.13,
+    "from_start_min": 10,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_young_va",
+    "kind": "museum",
+    "utility": -0.13,
+    "from_start_min": 39,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_museum_docklands",
+    "kind": "museum",
+    "utility": -0.18,
+    "from_start_min": 46,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_hunterian_museum",
+    "kind": "museum",
+    "utility": -0.19,
+    "from_start_min": 20,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_covent_garden_soho",
+    "kind": "area_walk",
+    "utility": -0.25,
+    "from_start_min": 10,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wallace_collection",
+    "kind": "museum",
+    "utility": -0.29,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_bike_loop_hyde",
+    "kind": "cycling",
+    "utility": -0.32,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_st_dunstan_garden",
+    "kind": "historic_site",
+    "utility": -0.35,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dickens_museum",
+    "kind": "historic_site",
+    "utility": -0.41,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_portobello_saturday",
+    "kind": "market",
+    "utility": -0.46,
+    "from_start_min": 36,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_burlington_arcade",
+    "kind": "arcade",
+    "utility": -0.47,
+    "from_start_min": 18,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_alderman_stairs_sunset",
+    "kind": "riverside",
+    "utility": -0.51,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_foundling_museum",
+    "kind": "museum",
+    "utility": -0.55,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_garden_museum",
+    "kind": "museum",
+    "utility": -0.56,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_queens_house",
+    "kind": "historic_site",
+    "utility": -0.57,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_somerset",
+    "kind": "riverside",
+    "utility": -0.61,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_national_portrait_gallery",
+    "kind": "gallery",
+    "utility": -0.68,
+    "from_start_min": 4,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_villiers",
+    "kind": "riverside",
+    "utility": -0.71,
+    "from_start_min": 1,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_battersea",
+    "kind": "park",
+    "utility": -0.73,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_embankment",
+    "kind": "garden",
+    "utility": -0.73,
+    "from_start_min": 5,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_holland_kyoto",
+    "kind": "garden",
+    "utility": -0.73,
+    "from_start_min": 38,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_hyde",
+    "kind": "park",
+    "utility": -0.73,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_olympic",
+    "kind": "park",
+    "utility": -0.73,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_regents",
+    "kind": "park",
+    "utility": -0.73,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_st_james",
+    "kind": "park",
+    "utility": -0.73,
+    "from_start_min": 14,
+    "planned": false,
+    "fits_the_end": false
+   }
+  ]
+ },
+ {
+  "traveller": "priya",
+  "who": "Priya and Dan, a couple in their 30s from Leeds; history and museums, mid budget",
+  "date": "2026-12-04",
+  "check": "G2b",
+  "message": "2026-12-04 balanced, but ends 107 min early",
+  "verdict": "planner logic",
+  "why": "16 strong place(s) fit the end and weren't added",
+  "profile": {
+   "based": "uk",
+   "home_city": "Leeds",
+   "company": "partner",
+   "budget_band": "40_70",
+   "activity": "medium",
+   "chronotype": "morning",
+   "fields": [
+    "history_culture"
+   ],
+   "why_travel": [
+    "curious",
+    "connected"
+   ]
+  },
+  "day_feel": "balanced",
+  "planned": [
+   "m_bm_great_court",
+   "m_burlington_arcade",
+   "m_national_gallery",
+   "m_rfh_foyers_rest",
+   "m_waterloo_bridge_sunset"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "closed that date or weekday": 1,
+   "kept out: only with children": 1,
+   "a weak match for them (below their floor)": 28,
+   "no time window in the stretch": 1,
+   "could be planned": 41
+  },
+  "floor": -0.75,
+  "budget_gbp": 70.0,
+  "extra_bar": null,
+  "plan_end": 973,
+  "day_end": 1080,
+  "near_start": 10,
+  "fit_end_unplanned": 16,
+  "fit_end_strong": 16,
+  "left": [
+   {
+    "card": "m_queens_house",
+    "kind": "historic_site",
+    "utility": 1.41,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_national_gallery",
+    "kind": "gallery",
+    "utility": 1.3,
+    "from_start_min": 3,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_bm_great_court",
+    "kind": "museum",
+    "utility": 1.28,
+    "from_start_min": 23,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_millennium_bridge_dome",
+    "kind": "bridge",
+    "utility": 1.26,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_va_south_kensington",
+    "kind": "museum",
+    "utility": 1.17,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_somerset",
+    "kind": "riverside",
+    "utility": 1.15,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_nhm_whale_hall",
+    "kind": "museum",
+    "utility": 1.06,
+    "from_start_min": 31,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_leadenhall_market",
+    "kind": "market_hall",
+    "utility": 0.98,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_british_library_treasures",
+    "kind": "gallery",
+    "utility": 0.96,
+    "from_start_min": 25,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_evensong_st_pauls",
+    "kind": "performance",
+    "utility": 0.9,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_painted_hall",
+    "kind": "historic_site",
+    "utility": 0.87,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_tate_modern",
+    "kind": "gallery",
+    "utility": 0.7,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_courtauld_gallery",
+    "kind": "gallery",
+    "utility": 0.69,
+    "from_start_min": 13,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_national_portrait_gallery",
+    "kind": "gallery",
+    "utility": 0.68,
+    "from_start_min": 4,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_national_maritime_museum",
+    "kind": "museum",
+    "utility": 0.67,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_museum_docklands",
+    "kind": "museum",
+    "utility": 0.65,
+    "from_start_min": 46,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_cutty_sark",
+    "kind": "historic_site",
+    "utility": 0.59,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_bank_of_england_gold",
+    "kind": "museum",
+    "utility": 0.55,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_soane_museum",
+    "kind": "museum",
+    "utility": 0.53,
+    "from_start_min": 21,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dickens_museum",
+    "kind": "historic_site",
+    "utility": 0.48,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_hunterian_museum",
+    "kind": "museum",
+    "utility": 0.47,
+    "from_start_min": 20,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wallace_collection",
+    "kind": "museum",
+    "utility": 0.36,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_st_dunstan_garden",
+    "kind": "historic_site",
+    "utility": 0.34,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_foundling_museum",
+    "kind": "museum",
+    "utility": 0.29,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_science_museum",
+    "kind": "museum",
+    "utility": 0.27,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_burlington_arcade",
+    "kind": "arcade",
+    "utility": 0.18,
+    "from_start_min": 18,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_waterloo_bridge_sunset",
+    "kind": "bridge",
+    "utility": 0.17,
+    "from_start_min": 12,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_sky_garden",
+    "kind": "roof_garden",
+    "utility": 0.14,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_dr_johnsons_house",
+    "kind": "historic_site",
+    "utility": 0.13,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_rfh_foyers_rest",
+    "kind": "arts_centre",
+    "utility": 0.12,
+    "from_start_min": 12,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_liberty_timber_galleries",
+    "kind": "department_store",
+    "utility": 0.03,
+    "from_start_min": 21,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_horizon_22",
+    "kind": "tower",
+    "utility": -0.04,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_city_towers_walk",
+    "kind": "architecture_walk",
+    "utility": -0.11,
+    "from_start_min": 26,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_young_va",
+    "kind": "museum",
+    "utility": -0.15,
+    "from_start_min": 39,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": -0.23,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_alderman_stairs_sunset",
+    "kind": "riverside",
+    "utility": -0.25,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_transport_museum",
+    "kind": "museum",
+    "utility": -0.32,
+    "from_start_min": 11,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_canary_wharf_towers",
+    "kind": "architecture_walk",
+    "utility": -0.48,
+    "from_start_min": 48,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_to_river_villiers",
+    "kind": "riverside",
+    "utility": -0.48,
+    "from_start_min": 1,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_uber_boat_west_day",
+    "kind": "river_bus",
+    "utility": -0.6,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": -0.72,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   }
+  ]
+ },
+ {
+  "traveller": "priya",
+  "who": "Priya and Dan, a couple in their 30s from Leeds; history and museums, mid budget",
+  "date": "2026-12-06",
+  "check": "G2b",
+  "message": "2026-12-06 balanced, but ends 117 min early",
+  "verdict": "planner logic",
+  "why": "7 strong place(s) fit the end and weren't added",
+  "profile": {
+   "based": "uk",
+   "home_city": "Leeds",
+   "company": "partner",
+   "budget_band": "40_70",
+   "activity": "medium",
+   "chronotype": "morning",
+   "fields": [
+    "history_culture"
+   ],
+   "why_travel": [
+    "curious",
+    "connected"
+   ]
+  },
+  "day_feel": "balanced",
+  "planned": [
+   "m_wellcome_reading_room",
+   "m_british_library_treasures",
+   "m_millennium_bridge_dome",
+   "m_alderman_stairs_sunset"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "closed that date or weekday": 8,
+   "already used by the trip": 9,
+   "kept out: only with children": 1,
+   "a weak match for them (below their floor)": 28,
+   "no time window in the stretch": 1,
+   "could be planned": 25
+  },
+  "floor": -0.75,
+  "budget_gbp": 70.0,
+  "extra_bar": null,
+  "plan_end": 963,
+  "day_end": 1080,
+  "near_start": 5,
+  "fit_end_unplanned": 7,
+  "fit_end_strong": 7,
+  "left": [
+   {
+    "card": "m_queens_house",
+    "kind": "historic_site",
+    "utility": 1.41,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_millennium_bridge_dome",
+    "kind": "bridge",
+    "utility": 1.26,
+    "from_start_min": 23,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_to_river_somerset",
+    "kind": "riverside",
+    "utility": 1.15,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_british_library_treasures",
+    "kind": "gallery",
+    "utility": 0.96,
+    "from_start_min": 25,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_painted_hall",
+    "kind": "historic_site",
+    "utility": 0.87,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_tate_modern",
+    "kind": "gallery",
+    "utility": 0.7,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_courtauld_gallery",
+    "kind": "gallery",
+    "utility": 0.69,
+    "from_start_min": 13,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_national_portrait_gallery",
+    "kind": "gallery",
+    "utility": 0.68,
+    "from_start_min": 4,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_national_maritime_museum",
+    "kind": "museum",
+    "utility": 0.67,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_museum_docklands",
+    "kind": "museum",
+    "utility": 0.65,
+    "from_start_min": 46,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_cutty_sark",
+    "kind": "historic_site",
+    "utility": 0.59,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_soane_museum",
+    "kind": "museum",
+    "utility": 0.53,
+    "from_start_min": 21,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dickens_museum",
+    "kind": "historic_site",
+    "utility": 0.48,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_wallace_collection",
+    "kind": "museum",
+    "utility": 0.36,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_st_dunstan_garden",
+    "kind": "historic_site",
+    "utility": 0.34,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_foundling_museum",
+    "kind": "museum",
+    "utility": 0.29,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_science_museum",
+    "kind": "museum",
+    "utility": 0.27,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dr_johnsons_house",
+    "kind": "historic_site",
+    "utility": 0.13,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_young_va",
+    "kind": "museum",
+    "utility": -0.15,
+    "from_start_min": 39,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": -0.23,
+    "from_start_min": 24,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_alderman_stairs_sunset",
+    "kind": "riverside",
+    "utility": -0.25,
+    "from_start_min": 32,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_transport_museum",
+    "kind": "museum",
+    "utility": -0.32,
+    "from_start_min": 11,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_to_river_villiers",
+    "kind": "riverside",
+    "utility": -0.48,
+    "from_start_min": 1,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_uber_boat_west_day",
+    "kind": "river_bus",
+    "utility": -0.6,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": -0.72,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   }
+  ]
+ },
+ {
+  "traveller": "family",
+  "who": "A family of four (two children, 8 and 11) from Bristol; parks and boats, a gentle pace",
+  "date": "2026-12-04",
+  "check": "G11",
+  "message": "2026-12-04 102 min of travel, budget 60 (gentle): 31 min walking, 71 min by Tube or bus; mostly Tube or bus",
+  "verdict": "planner logic",
+  "why": "11 plannable places within 20 min of the start, but a longer route",
+  "profile": {
+   "based": "uk",
+   "home_city": "Bristol",
+   "company": "family",
+   "budget_band": "20_40",
+   "activity": "gentle",
+   "chronotype": "morning",
+   "fields": [
+    "nature"
+   ],
+   "why_travel": [
+    "connected",
+    "restored"
+   ]
+  },
+  "day_feel": "balanced",
+  "planned": [
+   "m_garden_at_120",
+   "m_st_dunstan_garden",
+   "m_park_break_hyde",
+   "m_diana_playground"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "closed that date or weekday": 1,
+   "kept out: a gentle pace": 2,
+   "kept out: a minimum age, with children": 1,
+   "a weak match for them (below their floor)": 19,
+   "no time window in the stretch": 2,
+   "could be planned": 47
+  },
+  "floor": -0.75,
+  "budget_gbp": 40.0,
+  "extra_bar": null,
+  "plan_end": 945,
+  "day_end": 1020,
+  "near_start": 11,
+  "fit_end_unplanned": 31,
+  "fit_end_strong": 31,
+  "left": [
+   {
+    "card": "m_garden_at_120",
+    "kind": "roof_garden",
+    "utility": 1.57,
+    "from_start_min": 29,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_richmond_park_view",
+    "kind": "wild_park",
+    "utility": 1.47,
+    "from_start_min": 73,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_st_dunstan_garden",
+    "kind": "historic_site",
+    "utility": 1.31,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": 1.29,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_greenwich_peninsula_walk",
+    "kind": "riverside_walk",
+    "utility": 0.78,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_somerset",
+    "kind": "riverside",
+    "utility": 0.63,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_alderman_stairs_sunset",
+    "kind": "riverside",
+    "utility": 0.52,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_park_break_battersea",
+    "kind": "park",
+    "utility": 0.5,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_embankment",
+    "kind": "garden",
+    "utility": 0.5,
+    "from_start_min": 5,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_holland_kyoto",
+    "kind": "garden",
+    "utility": 0.5,
+    "from_start_min": 38,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_hyde",
+    "kind": "park",
+    "utility": 0.5,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_olympic",
+    "kind": "park",
+    "utility": 0.5,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_regents",
+    "kind": "park",
+    "utility": 0.5,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_st_james",
+    "kind": "park",
+    "utility": 0.5,
+    "from_start_min": 14,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_diana_playground",
+    "kind": "park",
+    "utility": 0.45,
+    "from_start_min": 34,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_sky_garden",
+    "kind": "roof_garden",
+    "utility": 0.42,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_horizon_22",
+    "kind": "tower",
+    "utility": 0.36,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_waterloo_bridge_sunset",
+    "kind": "bridge",
+    "utility": 0.19,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_canary_wharf_towers",
+    "kind": "architecture_walk",
+    "utility": 0.12,
+    "from_start_min": 48,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_city_towers_walk",
+    "kind": "architecture_walk",
+    "utility": 0.12,
+    "from_start_min": 26,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_to_river_villiers",
+    "kind": "riverside",
+    "utility": 0.12,
+    "from_start_min": 1,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_queens_house",
+    "kind": "historic_site",
+    "utility": 0.11,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_millennium_bridge_dome",
+    "kind": "bridge",
+    "utility": 0.1,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_rfh_foyers_rest",
+    "kind": "arts_centre",
+    "utility": 0.06,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_uber_boat_west_day",
+    "kind": "river_bus",
+    "utility": -0.05,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "a_kings_cross_canal",
+    "kind": "waterfront",
+    "utility": -0.07,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_hunterian_museum",
+    "kind": "museum",
+    "utility": -0.18,
+    "from_start_min": 20,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_british_library_treasures",
+    "kind": "gallery",
+    "utility": -0.21,
+    "from_start_min": 25,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_museum_docklands",
+    "kind": "museum",
+    "utility": -0.21,
+    "from_start_min": 46,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": -0.21,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_burlington_arcade",
+    "kind": "arcade",
+    "utility": -0.25,
+    "from_start_min": 18,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_soane_museum",
+    "kind": "museum",
+    "utility": -0.31,
+    "from_start_min": 21,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_liberty_timber_galleries",
+    "kind": "department_store",
+    "utility": -0.36,
+    "from_start_min": 21,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_bank_of_england_gold",
+    "kind": "museum",
+    "utility": -0.37,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_garden_museum",
+    "kind": "museum",
+    "utility": -0.39,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_leadenhall_market",
+    "kind": "market_hall",
+    "utility": -0.41,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_courtauld_gallery",
+    "kind": "gallery",
+    "utility": -0.42,
+    "from_start_min": 13,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_wallace_collection",
+    "kind": "museum",
+    "utility": -0.44,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_national_gallery",
+    "kind": "gallery",
+    "utility": -0.52,
+    "from_start_min": 3,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_dr_johnsons_house",
+    "kind": "historic_site",
+    "utility": -0.54,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_foundling_museum",
+    "kind": "museum",
+    "utility": -0.57,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_national_portrait_gallery",
+    "kind": "gallery",
+    "utility": -0.58,
+    "from_start_min": 4,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_va_south_kensington",
+    "kind": "museum",
+    "utility": -0.61,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dickens_museum",
+    "kind": "historic_site",
+    "utility": -0.63,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_national_maritime_museum",
+    "kind": "museum",
+    "utility": -0.63,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_nhm_whale_hall",
+    "kind": "museum",
+    "utility": -0.68,
+    "from_start_min": 31,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_young_va",
+    "kind": "museum",
+    "utility": -0.71,
+    "from_start_min": 39,
+    "planned": false,
+    "fits_the_end": true
+   }
+  ]
+ },
+ {
+  "traveller": "family",
+  "who": "A family of four (two children, 8 and 11) from Bristol; parks and boats, a gentle pace",
+  "date": "2026-12-05",
+  "check": "G11",
+  "message": "2026-12-05 96 min of travel, budget 60 (gentle): 16 min walking, 80 min by Tube or bus; mostly Tube or bus",
+  "verdict": "planner logic",
+  "why": "9 plannable places within 20 min of the start, but a longer route",
+  "profile": {
+   "based": "uk",
+   "home_city": "Bristol",
+   "company": "family",
+   "budget_band": "20_40",
+   "activity": "gentle",
+   "chronotype": "morning",
+   "fields": [
+    "nature"
+   ],
+   "why_travel": [
+    "connected",
+    "restored"
+   ]
+  },
+  "day_feel": "balanced",
+  "planned": [
+   "m_greenwich_wolfe_view",
+   "m_uber_boat_west_day",
+   "m_burlington_arcade",
+   "m_liberty_timber_galleries"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "closed that date or weekday": 5,
+   "already used by the trip": 10,
+   "kept out: a gentle pace": 2,
+   "kept out: a minimum age, with children": 1,
+   "a weak match for them (below their floor)": 20,
+   "no time window in the stretch": 2,
+   "could be planned": 32
+  },
+  "floor": -0.75,
+  "budget_gbp": 40.0,
+  "extra_bar": null,
+  "plan_end": 972,
+  "day_end": 1020,
+  "near_start": 9,
+  "fit_end_unplanned": 8,
+  "fit_end_strong": 8,
+  "left": [
+   {
+    "card": "m_richmond_park_view",
+    "kind": "wild_park",
+    "utility": 1.47,
+    "from_start_min": 73,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": 1.29,
+    "from_start_min": 52,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_peninsula_walk",
+    "kind": "riverside_walk",
+    "utility": 0.78,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_somerset",
+    "kind": "riverside",
+    "utility": 0.63,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_alderman_stairs_sunset",
+    "kind": "riverside",
+    "utility": 0.52,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_sky_garden",
+    "kind": "roof_garden",
+    "utility": 0.42,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_waterloo_bridge_sunset",
+    "kind": "bridge",
+    "utility": 0.19,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_to_river_villiers",
+    "kind": "riverside",
+    "utility": 0.12,
+    "from_start_min": 1,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_queens_house",
+    "kind": "historic_site",
+    "utility": 0.11,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_millennium_bridge_dome",
+    "kind": "bridge",
+    "utility": 0.1,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_rfh_foyers_rest",
+    "kind": "arts_centre",
+    "utility": 0.06,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_uber_boat_west_day",
+    "kind": "river_bus",
+    "utility": -0.05,
+    "from_start_min": 52,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_kings_cross_canal",
+    "kind": "waterfront",
+    "utility": -0.07,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_hunterian_museum",
+    "kind": "museum",
+    "utility": -0.18,
+    "from_start_min": 20,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_british_library_treasures",
+    "kind": "gallery",
+    "utility": -0.21,
+    "from_start_min": 25,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_museum_docklands",
+    "kind": "museum",
+    "utility": -0.21,
+    "from_start_min": 46,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": -0.21,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_burlington_arcade",
+    "kind": "arcade",
+    "utility": -0.25,
+    "from_start_min": 18,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_soane_museum",
+    "kind": "museum",
+    "utility": -0.31,
+    "from_start_min": 21,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_liberty_timber_galleries",
+    "kind": "department_store",
+    "utility": -0.36,
+    "from_start_min": 21,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_garden_museum",
+    "kind": "museum",
+    "utility": -0.39,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_courtauld_gallery",
+    "kind": "gallery",
+    "utility": -0.42,
+    "from_start_min": 13,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wallace_collection",
+    "kind": "museum",
+    "utility": -0.44,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_national_gallery",
+    "kind": "gallery",
+    "utility": -0.52,
+    "from_start_min": 3,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dr_johnsons_house",
+    "kind": "historic_site",
+    "utility": -0.54,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_foundling_museum",
+    "kind": "museum",
+    "utility": -0.57,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_national_portrait_gallery",
+    "kind": "gallery",
+    "utility": -0.58,
+    "from_start_min": 4,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_va_south_kensington",
+    "kind": "museum",
+    "utility": -0.61,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dickens_museum",
+    "kind": "historic_site",
+    "utility": -0.63,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_national_maritime_museum",
+    "kind": "museum",
+    "utility": -0.63,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_nhm_whale_hall",
+    "kind": "museum",
+    "utility": -0.68,
+    "from_start_min": 31,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_young_va",
+    "kind": "museum",
+    "utility": -0.71,
+    "from_start_min": 39,
+    "planned": false,
+    "fits_the_end": false
+   }
+  ]
+ },
+ {
+  "traveller": "jonas",
+  "who": "Jonas, who lives in London and needs a quiet day to recharge; no plans to spend much",
+  "date": "2026-12-04",
+  "check": "G11",
+  "message": "2026-12-04 87 min of travel, budget 60 (gentle): 19 min walking, 68 min by Tube or bus; mostly Tube or bus",
+  "verdict": "planner logic",
+  "why": "4 plannable places within 20 min of the start, but a longer route",
+  "profile": {
+   "based": "london",
+   "company": "solo",
+   "budget_band": "under_20",
+   "activity": "gentle",
+   "chronotype": "morning",
+   "fields": [
+    "nature"
+   ],
+   "why_travel": [
+    "peaceful",
+    "restored"
+   ]
+  },
+  "day_feel": "relaxed",
+  "planned": [
+   "m_garden_at_120",
+   "m_st_dunstan_garden",
+   "m_park_break_hyde"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "closed that date or weekday": 1,
+   "kept out: only with children": 1,
+   "kept out: a gentle pace": 3,
+   "kept out: Sky Garden": 1,
+   "a weak match for them (below their floor)": 43,
+   "could be planned": 23
+  },
+  "floor": -0.75,
+  "budget_gbp": 20.0,
+  "extra_bar": null,
+  "plan_end": 920,
+  "day_end": 1080,
+  "near_start": 4,
+  "fit_end_unplanned": 4,
+  "fit_end_strong": 4,
+  "left": [
+   {
+    "card": "m_garden_at_120",
+    "kind": "roof_garden",
+    "utility": 0.51,
+    "from_start_min": 29,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_richmond_park_view",
+    "kind": "wild_park",
+    "utility": 0.46,
+    "from_start_min": 73,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_st_dunstan_garden",
+    "kind": "historic_site",
+    "utility": 0.4,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_peninsula_walk",
+    "kind": "riverside_walk",
+    "utility": 0.18,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_battersea",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_embankment",
+    "kind": "garden",
+    "utility": 0.1,
+    "from_start_min": 5,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_holland_kyoto",
+    "kind": "garden",
+    "utility": 0.1,
+    "from_start_min": 38,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_hyde",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_olympic",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_regents",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_st_james",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 14,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": 0.03,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": 0.0,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_garden_museum",
+    "kind": "museum",
+    "utility": -0.12,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_museum_docklands",
+    "kind": "museum",
+    "utility": -0.19,
+    "from_start_min": 46,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_hunterian_museum",
+    "kind": "museum",
+    "utility": -0.21,
+    "from_start_min": 20,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_rfh_foyers_rest",
+    "kind": "arts_centre",
+    "utility": -0.25,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "a_kings_cross_canal",
+    "kind": "waterfront",
+    "utility": -0.36,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_dr_johnsons_house",
+    "kind": "historic_site",
+    "utility": -0.42,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wallace_collection",
+    "kind": "museum",
+    "utility": -0.48,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_foundling_museum",
+    "kind": "museum",
+    "utility": -0.55,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_young_va",
+    "kind": "museum",
+    "utility": -0.56,
+    "from_start_min": 39,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_british_library_treasures",
+    "kind": "gallery",
+    "utility": -0.68,
+    "from_start_min": 25,
+    "planned": false,
+    "fits_the_end": true
+   }
+  ]
+ },
+ {
+  "traveller": "friends",
+  "who": "Four friends in their 20s from Glasgow; views, markets and a lively evening",
+  "date": "2026-12-04",
+  "check": "G2b",
+  "message": "2026-12-04 full, but ends 58 min early",
+  "verdict": "planner logic",
+  "why": "5 strong place(s) fit the end and weren't added",
+  "profile": {
+   "based": "uk",
+   "home_city": "Glasgow",
+   "company": "friends",
+   "budget_band": "40_70",
+   "activity": "full_on",
+   "chronotype": "night",
+   "fields": [
+    "food"
+   ],
+   "why_travel": [
+    "excited",
+    "connected"
+   ]
+  },
+  "day_feel": "full",
+  "planned": [
+   "m_park_bike_loop_hyde",
+   "m_wahaca_southbank",
+   "m_st_dunstan_garden",
+   "m_alderman_stairs_sunset",
+   "m_sky_garden",
+   "m_flat_iron_covent_garden",
+   "m_to_river_villiers"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "closed that date or weekday": 1,
+   "kept out: British Museum": 1,
+   "kept out: only with children": 1,
+   "a weak match for them (below their floor)": 30,
+   "could be planned": 39
+  },
+  "floor": -0.75,
+  "budget_gbp": 70.0,
+  "extra_bar": null,
+  "plan_end": 1202,
+  "day_end": 1260,
+  "near_start": 12,
+  "fit_end_unplanned": 5,
+  "fit_end_strong": 5,
+  "left": [
+   {
+    "card": "m_garden_at_120",
+    "kind": "roof_garden",
+    "utility": 0.92,
+    "from_start_min": 29,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_peninsula_walk",
+    "kind": "riverside_walk",
+    "utility": 0.77,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_richmond_park_view",
+    "kind": "wild_park",
+    "utility": 0.66,
+    "from_start_min": 73,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_bike_loop_hyde",
+    "kind": "cycling",
+    "utility": 0.61,
+    "from_start_min": 23,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_london_fields_lido",
+    "kind": "swimming",
+    "utility": 0.42,
+    "from_start_min": 41,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": 0.26,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_kings_cross_canal",
+    "kind": "waterfront",
+    "utility": 0.21,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_horizon_22",
+    "kind": "tower",
+    "utility": 0.13,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_alderman_stairs_sunset",
+    "kind": "riverside",
+    "utility": 0.1,
+    "from_start_min": 32,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_st_dunstan_garden",
+    "kind": "historic_site",
+    "utility": 0.03,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_canary_wharf_towers",
+    "kind": "architecture_walk",
+    "utility": -0.0,
+    "from_start_min": 48,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_villiers",
+    "kind": "riverside",
+    "utility": -0.0,
+    "from_start_min": 1,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_wahaca_southbank",
+    "kind": "restaurant",
+    "utility": -0.07,
+    "from_start_min": 13,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_sky_garden",
+    "kind": "roof_garden",
+    "utility": -0.14,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_beigel_bake_late",
+    "kind": "bakery",
+    "utility": -0.17,
+    "from_start_min": 33,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_flat_iron_covent_garden",
+    "kind": "restaurant",
+    "utility": -0.18,
+    "from_start_min": 7,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_somerset",
+    "kind": "riverside",
+    "utility": -0.21,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_rfh_foyers_rest",
+    "kind": "arts_centre",
+    "utility": -0.27,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_park_break_battersea",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_embankment",
+    "kind": "garden",
+    "utility": -0.28,
+    "from_start_min": 5,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_holland_kyoto",
+    "kind": "garden",
+    "utility": -0.28,
+    "from_start_min": 38,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_hyde",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_olympic",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_regents",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_st_james",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 14,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_city_towers_walk",
+    "kind": "architecture_walk",
+    "utility": -0.33,
+    "from_start_min": 26,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_soho_chinatown_evening",
+    "kind": "evening_area",
+    "utility": -0.44,
+    "from_start_min": 10,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_waterloo_bridge_sunset",
+    "kind": "bridge",
+    "utility": -0.44,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_go_karting_canary_wharf",
+    "kind": "karting",
+    "utility": -0.49,
+    "from_start_min": 47,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "a_old_spitalfields_market",
+    "kind": "market",
+    "utility": -0.5,
+    "from_start_min": 31,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_west_end_outdoor_dining",
+    "kind": "food_street",
+    "utility": -0.53,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_burlington_arcade",
+    "kind": "arcade",
+    "utility": -0.56,
+    "from_start_min": 18,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_poppies_spitalfields",
+    "kind": "restaurant",
+    "utility": -0.58,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": -0.59,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_uber_boat_west_night",
+    "kind": "river_bus",
+    "utility": -0.62,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_uber_boat_west_day",
+    "kind": "river_bus",
+    "utility": -0.63,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_greenwich_market",
+    "kind": "market",
+    "utility": -0.65,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_covent_garden_soho",
+    "kind": "area_walk",
+    "utility": -0.66,
+    "from_start_min": 10,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dishoom_covent_garden",
+    "kind": "restaurant",
+    "utility": -0.73,
+    "from_start_min": 9,
+    "planned": false,
+    "fits_the_end": false
+   }
+  ]
+ },
+ {
+  "traveller": "friends",
+  "who": "Four friends in their 20s from Glasgow; views, markets and a lively evening",
+  "date": "2026-12-04",
+  "check": "G11",
+  "message": "2026-12-04 149 min of travel, budget 120 (full_on): 46 min walking, 103 min by Tube or bus; mostly Tube or bus",
+  "verdict": "planner logic",
+  "why": "12 plannable places within 20 min of the start, but a longer route",
+  "profile": {
+   "based": "uk",
+   "home_city": "Glasgow",
+   "company": "friends",
+   "budget_band": "40_70",
+   "activity": "full_on",
+   "chronotype": "night",
+   "fields": [
+    "food"
+   ],
+   "why_travel": [
+    "excited",
+    "connected"
+   ]
+  },
+  "day_feel": "full",
+  "planned": [
+   "m_park_bike_loop_hyde",
+   "m_wahaca_southbank",
+   "m_st_dunstan_garden",
+   "m_alderman_stairs_sunset",
+   "m_sky_garden",
+   "m_flat_iron_covent_garden",
+   "m_to_river_villiers"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "closed that date or weekday": 1,
+   "kept out: British Museum": 1,
+   "kept out: only with children": 1,
+   "a weak match for them (below their floor)": 30,
+   "could be planned": 39
+  },
+  "floor": -0.75,
+  "budget_gbp": 70.0,
+  "extra_bar": null,
+  "plan_end": 1202,
+  "day_end": 1260,
+  "near_start": 12,
+  "fit_end_unplanned": 5,
+  "fit_end_strong": 5,
+  "left": [
+   {
+    "card": "m_garden_at_120",
+    "kind": "roof_garden",
+    "utility": 0.92,
+    "from_start_min": 29,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_peninsula_walk",
+    "kind": "riverside_walk",
+    "utility": 0.77,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_richmond_park_view",
+    "kind": "wild_park",
+    "utility": 0.66,
+    "from_start_min": 73,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_bike_loop_hyde",
+    "kind": "cycling",
+    "utility": 0.61,
+    "from_start_min": 23,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_london_fields_lido",
+    "kind": "swimming",
+    "utility": 0.42,
+    "from_start_min": 41,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": 0.26,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_kings_cross_canal",
+    "kind": "waterfront",
+    "utility": 0.21,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_horizon_22",
+    "kind": "tower",
+    "utility": 0.13,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_alderman_stairs_sunset",
+    "kind": "riverside",
+    "utility": 0.1,
+    "from_start_min": 32,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_st_dunstan_garden",
+    "kind": "historic_site",
+    "utility": 0.03,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_canary_wharf_towers",
+    "kind": "architecture_walk",
+    "utility": -0.0,
+    "from_start_min": 48,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_villiers",
+    "kind": "riverside",
+    "utility": -0.0,
+    "from_start_min": 1,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_wahaca_southbank",
+    "kind": "restaurant",
+    "utility": -0.07,
+    "from_start_min": 13,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_sky_garden",
+    "kind": "roof_garden",
+    "utility": -0.14,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_beigel_bake_late",
+    "kind": "bakery",
+    "utility": -0.17,
+    "from_start_min": 33,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_flat_iron_covent_garden",
+    "kind": "restaurant",
+    "utility": -0.18,
+    "from_start_min": 7,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_somerset",
+    "kind": "riverside",
+    "utility": -0.21,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_rfh_foyers_rest",
+    "kind": "arts_centre",
+    "utility": -0.27,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_park_break_battersea",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_embankment",
+    "kind": "garden",
+    "utility": -0.28,
+    "from_start_min": 5,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_holland_kyoto",
+    "kind": "garden",
+    "utility": -0.28,
+    "from_start_min": 38,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_hyde",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_olympic",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_regents",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_st_james",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 14,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_city_towers_walk",
+    "kind": "architecture_walk",
+    "utility": -0.33,
+    "from_start_min": 26,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_soho_chinatown_evening",
+    "kind": "evening_area",
+    "utility": -0.44,
+    "from_start_min": 10,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_waterloo_bridge_sunset",
+    "kind": "bridge",
+    "utility": -0.44,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_go_karting_canary_wharf",
+    "kind": "karting",
+    "utility": -0.49,
+    "from_start_min": 47,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "a_old_spitalfields_market",
+    "kind": "market",
+    "utility": -0.5,
+    "from_start_min": 31,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_west_end_outdoor_dining",
+    "kind": "food_street",
+    "utility": -0.53,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_burlington_arcade",
+    "kind": "arcade",
+    "utility": -0.56,
+    "from_start_min": 18,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_poppies_spitalfields",
+    "kind": "restaurant",
+    "utility": -0.58,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": -0.59,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_uber_boat_west_night",
+    "kind": "river_bus",
+    "utility": -0.62,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_uber_boat_west_day",
+    "kind": "river_bus",
+    "utility": -0.63,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_greenwich_market",
+    "kind": "market",
+    "utility": -0.65,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_covent_garden_soho",
+    "kind": "area_walk",
+    "utility": -0.66,
+    "from_start_min": 10,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dishoom_covent_garden",
+    "kind": "restaurant",
+    "utility": -0.73,
+    "from_start_min": 9,
+    "planned": false,
+    "fits_the_end": false
+   }
+  ]
+ },
+ {
+  "traveller": "friends",
+  "who": "Four friends in their 20s from Glasgow; views, markets and a lively evening",
+  "date": "2026-12-05",
+  "check": "G11",
+  "message": "2026-12-05 154 min of travel, budget 120 (full_on): 5 min walking, 149 min by Tube or bus; mostly Tube or bus",
+  "verdict": "planner logic",
+  "why": "8 plannable places within 20 min of the start, but a longer route",
+  "profile": {
+   "based": "uk",
+   "home_city": "Glasgow",
+   "company": "friends",
+   "budget_band": "40_70",
+   "activity": "full_on",
+   "chronotype": "night",
+   "fields": [
+    "food"
+   ],
+   "why_travel": [
+    "excited",
+    "connected"
+   ]
+  },
+  "day_feel": "full",
+  "planned": [
+   "m_park_break_embankment",
+   "m_garden_at_120",
+   "m_greenwich_peninsula_walk",
+   "m_london_fields_lido",
+   "a_kings_cross_canal"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "already used by the trip": 8,
+   "closed that date or weekday": 5,
+   "kept out: British Museum": 1,
+   "kept out: only with children": 1,
+   "a weak match for them (below their floor)": 29,
+   "could be planned": 28
+  },
+  "floor": -0.75,
+  "budget_gbp": 70.0,
+  "extra_bar": null,
+  "plan_end": 1245,
+  "day_end": 1260,
+  "near_start": 8,
+  "fit_end_unplanned": 0,
+  "fit_end_strong": 0,
+  "left": [
+   {
+    "card": "m_garden_at_120",
+    "kind": "roof_garden",
+    "utility": 0.92,
+    "from_start_min": 29,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_peninsula_walk",
+    "kind": "riverside_walk",
+    "utility": 0.77,
+    "from_start_min": 54,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_richmond_park_view",
+    "kind": "wild_park",
+    "utility": 0.66,
+    "from_start_min": 73,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_london_fields_lido",
+    "kind": "swimming",
+    "utility": 0.42,
+    "from_start_min": 41,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": 0.26,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_kings_cross_canal",
+    "kind": "waterfront",
+    "utility": 0.21,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_beigel_bake_late",
+    "kind": "bakery",
+    "utility": -0.17,
+    "from_start_min": 33,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_rfh_foyers_rest",
+    "kind": "arts_centre",
+    "utility": -0.27,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_battersea",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_embankment",
+    "kind": "garden",
+    "utility": -0.28,
+    "from_start_min": 5,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_holland_kyoto",
+    "kind": "garden",
+    "utility": -0.28,
+    "from_start_min": 38,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_hyde",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_olympic",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_regents",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_st_james",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 14,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_soho_chinatown_evening",
+    "kind": "evening_area",
+    "utility": -0.44,
+    "from_start_min": 10,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_waterloo_bridge_sunset",
+    "kind": "bridge",
+    "utility": -0.44,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_go_karting_canary_wharf",
+    "kind": "karting",
+    "utility": -0.49,
+    "from_start_min": 47,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_old_spitalfields_market",
+    "kind": "market",
+    "utility": -0.5,
+    "from_start_min": 31,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_west_end_outdoor_dining",
+    "kind": "food_street",
+    "utility": -0.53,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_burlington_arcade",
+    "kind": "arcade",
+    "utility": -0.56,
+    "from_start_min": 18,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_poppies_spitalfields",
+    "kind": "restaurant",
+    "utility": -0.58,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": -0.59,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_uber_boat_west_night",
+    "kind": "river_bus",
+    "utility": -0.62,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_uber_boat_west_day",
+    "kind": "river_bus",
+    "utility": -0.63,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_greenwich_market",
+    "kind": "market",
+    "utility": -0.65,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_covent_garden_soho",
+    "kind": "area_walk",
+    "utility": -0.66,
+    "from_start_min": 10,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dishoom_covent_garden",
+    "kind": "restaurant",
+    "utility": -0.73,
+    "from_start_min": 9,
+    "planned": false,
+    "fits_the_end": false
+   }
+  ]
+ },
+ {
+  "traveller": "jonas+full",
+  "who": "Jonas, who lives in London and needs a quiet day to recharge; no plans to spend much",
+  "date": "2026-12-04",
+  "check": "G2b",
+  "message": "2026-12-04 full, but ends 81 min early",
+  "verdict": "planner logic",
+  "why": "2 strong place(s) fit the end and weren't added",
+  "profile": {
+   "based": "london",
+   "company": "solo",
+   "budget_band": "under_20",
+   "activity": "gentle",
+   "chronotype": "morning",
+   "fields": [
+    "nature"
+   ],
+   "why_travel": [
+    "peaceful",
+    "restored"
+   ]
+  },
+  "day_feel": "full",
+  "planned": [
+   "m_hunterian_museum",
+   "m_park_break_hyde",
+   "m_wellcome_reading_room",
+   "m_british_library_treasures"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "closed that date or weekday": 1,
+   "kept out: only with children": 1,
+   "kept out: a gentle pace": 3,
+   "kept out: Sky Garden": 1,
+   "a weak match for them (below their floor)": 43,
+   "could be planned": 23
+  },
+  "floor": -0.75,
+  "budget_gbp": 20.0,
+  "extra_bar": null,
+  "plan_end": 999,
+  "day_end": 1080,
+  "near_start": 4,
+  "fit_end_unplanned": 2,
+  "fit_end_strong": 2,
+  "left": [
+   {
+    "card": "m_garden_at_120",
+    "kind": "roof_garden",
+    "utility": 0.51,
+    "from_start_min": 29,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_richmond_park_view",
+    "kind": "wild_park",
+    "utility": 0.46,
+    "from_start_min": 73,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_st_dunstan_garden",
+    "kind": "historic_site",
+    "utility": 0.4,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_peninsula_walk",
+    "kind": "riverside_walk",
+    "utility": 0.18,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_battersea",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_embankment",
+    "kind": "garden",
+    "utility": 0.1,
+    "from_start_min": 5,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_holland_kyoto",
+    "kind": "garden",
+    "utility": 0.1,
+    "from_start_min": 38,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_hyde",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_olympic",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_regents",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_st_james",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 14,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": 0.03,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": 0.0,
+    "from_start_min": 24,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_garden_museum",
+    "kind": "museum",
+    "utility": -0.12,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_museum_docklands",
+    "kind": "museum",
+    "utility": -0.19,
+    "from_start_min": 46,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_hunterian_museum",
+    "kind": "museum",
+    "utility": -0.21,
+    "from_start_min": 20,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_rfh_foyers_rest",
+    "kind": "arts_centre",
+    "utility": -0.25,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "a_kings_cross_canal",
+    "kind": "waterfront",
+    "utility": -0.36,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_dr_johnsons_house",
+    "kind": "historic_site",
+    "utility": -0.42,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wallace_collection",
+    "kind": "museum",
+    "utility": -0.48,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_foundling_museum",
+    "kind": "museum",
+    "utility": -0.55,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_young_va",
+    "kind": "museum",
+    "utility": -0.56,
+    "from_start_min": 39,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_british_library_treasures",
+    "kind": "gallery",
+    "utility": -0.68,
+    "from_start_min": 25,
+    "planned": true,
+    "fits_the_end": true
+   }
+  ]
+ },
+ {
+  "traveller": "jonas+full",
+  "who": "Jonas, who lives in London and needs a quiet day to recharge; no plans to spend much",
+  "date": "2026-12-04",
+  "check": "G11",
+  "message": "2026-12-04 105 min of travel, budget 60 (gentle): 46 min walking, 59 min by Tube or bus; mostly Tube or bus",
+  "verdict": "planner logic",
+  "why": "4 plannable places within 20 min of the start, but a longer route",
+  "profile": {
+   "based": "london",
+   "company": "solo",
+   "budget_band": "under_20",
+   "activity": "gentle",
+   "chronotype": "morning",
+   "fields": [
+    "nature"
+   ],
+   "why_travel": [
+    "peaceful",
+    "restored"
+   ]
+  },
+  "day_feel": "full",
+  "planned": [
+   "m_hunterian_museum",
+   "m_park_break_hyde",
+   "m_wellcome_reading_room",
+   "m_british_library_treasures"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "closed that date or weekday": 1,
+   "kept out: only with children": 1,
+   "kept out: a gentle pace": 3,
+   "kept out: Sky Garden": 1,
+   "a weak match for them (below their floor)": 43,
+   "could be planned": 23
+  },
+  "floor": -0.75,
+  "budget_gbp": 20.0,
+  "extra_bar": null,
+  "plan_end": 999,
+  "day_end": 1080,
+  "near_start": 4,
+  "fit_end_unplanned": 2,
+  "fit_end_strong": 2,
+  "left": [
+   {
+    "card": "m_garden_at_120",
+    "kind": "roof_garden",
+    "utility": 0.51,
+    "from_start_min": 29,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_richmond_park_view",
+    "kind": "wild_park",
+    "utility": 0.46,
+    "from_start_min": 73,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_st_dunstan_garden",
+    "kind": "historic_site",
+    "utility": 0.4,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_peninsula_walk",
+    "kind": "riverside_walk",
+    "utility": 0.18,
+    "from_start_min": 54,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_battersea",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_embankment",
+    "kind": "garden",
+    "utility": 0.1,
+    "from_start_min": 5,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_holland_kyoto",
+    "kind": "garden",
+    "utility": 0.1,
+    "from_start_min": 38,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_hyde",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_olympic",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_regents",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_st_james",
+    "kind": "park",
+    "utility": 0.1,
+    "from_start_min": 14,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": 0.03,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": 0.0,
+    "from_start_min": 24,
+    "planned": true,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_garden_museum",
+    "kind": "museum",
+    "utility": -0.12,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_museum_docklands",
+    "kind": "museum",
+    "utility": -0.19,
+    "from_start_min": 46,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_hunterian_museum",
+    "kind": "museum",
+    "utility": -0.21,
+    "from_start_min": 20,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_rfh_foyers_rest",
+    "kind": "arts_centre",
+    "utility": -0.25,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "a_kings_cross_canal",
+    "kind": "waterfront",
+    "utility": -0.36,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": true
+   },
+   {
+    "card": "m_dr_johnsons_house",
+    "kind": "historic_site",
+    "utility": -0.42,
+    "from_start_min": 27,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wallace_collection",
+    "kind": "museum",
+    "utility": -0.48,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_foundling_museum",
+    "kind": "museum",
+    "utility": -0.55,
+    "from_start_min": 23,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_young_va",
+    "kind": "museum",
+    "utility": -0.56,
+    "from_start_min": 39,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_british_library_treasures",
+    "kind": "gallery",
+    "utility": -0.68,
+    "from_start_min": 25,
+    "planned": true,
+    "fits_the_end": true
+   }
+  ]
+ },
+ {
+  "traveller": "friends+relaxed",
+  "who": "Four friends in their 20s from Glasgow; views, markets and a lively evening",
+  "date": "2026-12-05",
+  "check": "G2b",
+  "message": "2026-12-05 relaxed, but 397 min of visits without a break",
+  "verdict": "planner logic",
+  "why": "the day's shape (a meal, a break, a change of pace), not the places",
+  "profile": {
+   "based": "uk",
+   "home_city": "Glasgow",
+   "company": "friends",
+   "budget_band": "40_70",
+   "activity": "full_on",
+   "chronotype": "night",
+   "fields": [
+    "food"
+   ],
+   "why_travel": [
+    "excited",
+    "connected"
+   ]
+  },
+  "day_feel": "relaxed",
+  "planned": [
+   "m_flat_iron_covent_garden",
+   "m_garden_at_120",
+   "m_greenwich_peninsula_walk",
+   "m_london_fields_lido",
+   "a_kings_cross_canal"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "already used by the trip": 5,
+   "closed that date or weekday": 5,
+   "kept out: British Museum": 1,
+   "kept out: only with children": 1,
+   "a weak match for them (below their floor)": 29,
+   "could be planned": 31
+  },
+  "floor": -0.75,
+  "budget_gbp": 70.0,
+  "extra_bar": null,
+  "plan_end": 1260,
+  "day_end": 1260,
+  "near_start": 11,
+  "fit_end_unplanned": 0,
+  "fit_end_strong": 0,
+  "left": [
+   {
+    "card": "m_garden_at_120",
+    "kind": "roof_garden",
+    "utility": 0.92,
+    "from_start_min": 29,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_peninsula_walk",
+    "kind": "riverside_walk",
+    "utility": 0.77,
+    "from_start_min": 54,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_richmond_park_view",
+    "kind": "wild_park",
+    "utility": 0.66,
+    "from_start_min": 73,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_london_fields_lido",
+    "kind": "swimming",
+    "utility": 0.42,
+    "from_start_min": 41,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": 0.26,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_kings_cross_canal",
+    "kind": "waterfront",
+    "utility": 0.21,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_villiers",
+    "kind": "riverside",
+    "utility": -0.0,
+    "from_start_min": 1,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_beigel_bake_late",
+    "kind": "bakery",
+    "utility": -0.17,
+    "from_start_min": 33,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_flat_iron_covent_garden",
+    "kind": "restaurant",
+    "utility": -0.18,
+    "from_start_min": 7,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_somerset",
+    "kind": "riverside",
+    "utility": -0.21,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_rfh_foyers_rest",
+    "kind": "arts_centre",
+    "utility": -0.27,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_battersea",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_embankment",
+    "kind": "garden",
+    "utility": -0.28,
+    "from_start_min": 5,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_holland_kyoto",
+    "kind": "garden",
+    "utility": -0.28,
+    "from_start_min": 38,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_hyde",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_olympic",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_regents",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_st_james",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 14,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_soho_chinatown_evening",
+    "kind": "evening_area",
+    "utility": -0.44,
+    "from_start_min": 10,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_waterloo_bridge_sunset",
+    "kind": "bridge",
+    "utility": -0.44,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_go_karting_canary_wharf",
+    "kind": "karting",
+    "utility": -0.49,
+    "from_start_min": 47,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_old_spitalfields_market",
+    "kind": "market",
+    "utility": -0.5,
+    "from_start_min": 31,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_west_end_outdoor_dining",
+    "kind": "food_street",
+    "utility": -0.53,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_burlington_arcade",
+    "kind": "arcade",
+    "utility": -0.56,
+    "from_start_min": 18,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_poppies_spitalfields",
+    "kind": "restaurant",
+    "utility": -0.58,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": -0.59,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_uber_boat_west_night",
+    "kind": "river_bus",
+    "utility": -0.62,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_uber_boat_west_day",
+    "kind": "river_bus",
+    "utility": -0.63,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_greenwich_market",
+    "kind": "market",
+    "utility": -0.65,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_covent_garden_soho",
+    "kind": "area_walk",
+    "utility": -0.66,
+    "from_start_min": 10,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dishoom_covent_garden",
+    "kind": "restaurant",
+    "utility": -0.73,
+    "from_start_min": 9,
+    "planned": false,
+    "fits_the_end": false
+   }
+  ]
+ },
+ {
+  "traveller": "friends+relaxed",
+  "who": "Four friends in their 20s from Glasgow; views, markets and a lively evening",
+  "date": "2026-12-05",
+  "check": "G11",
+  "message": "2026-12-05 156 min of travel, budget 120 (full_on): 7 min walking, 149 min by Tube or bus; mostly Tube or bus",
+  "verdict": "planner logic",
+  "why": "11 plannable places within 20 min of the start, but a longer route",
+  "profile": {
+   "based": "uk",
+   "home_city": "Glasgow",
+   "company": "friends",
+   "budget_band": "40_70",
+   "activity": "full_on",
+   "chronotype": "night",
+   "fields": [
+    "food"
+   ],
+   "why_travel": [
+    "excited",
+    "connected"
+   ]
+  },
+  "day_feel": "relaxed",
+  "planned": [
+   "m_flat_iron_covent_garden",
+   "m_garden_at_120",
+   "m_greenwich_peninsula_walk",
+   "m_london_fields_lido",
+   "a_kings_cross_canal"
+  ],
+  "stages": {
+   "ready in the pool": 74,
+   "already used by the trip": 5,
+   "closed that date or weekday": 5,
+   "kept out: British Museum": 1,
+   "kept out: only with children": 1,
+   "a weak match for them (below their floor)": 29,
+   "could be planned": 31
+  },
+  "floor": -0.75,
+  "budget_gbp": 70.0,
+  "extra_bar": null,
+  "plan_end": 1260,
+  "day_end": 1260,
+  "near_start": 11,
+  "fit_end_unplanned": 0,
+  "fit_end_strong": 0,
+  "left": [
+   {
+    "card": "m_garden_at_120",
+    "kind": "roof_garden",
+    "utility": 0.92,
+    "from_start_min": 29,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_peninsula_walk",
+    "kind": "riverside_walk",
+    "utility": 0.77,
+    "from_start_min": 54,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_richmond_park_view",
+    "kind": "wild_park",
+    "utility": 0.66,
+    "from_start_min": 73,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_london_fields_lido",
+    "kind": "swimming",
+    "utility": 0.42,
+    "from_start_min": 41,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_greenwich_wolfe_view",
+    "kind": "viewpoint",
+    "utility": 0.26,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_kings_cross_canal",
+    "kind": "waterfront",
+    "utility": 0.21,
+    "from_start_min": 28,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_villiers",
+    "kind": "riverside",
+    "utility": -0.0,
+    "from_start_min": 1,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_beigel_bake_late",
+    "kind": "bakery",
+    "utility": -0.17,
+    "from_start_min": 33,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_flat_iron_covent_garden",
+    "kind": "restaurant",
+    "utility": -0.18,
+    "from_start_min": 7,
+    "planned": true,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_to_river_somerset",
+    "kind": "riverside",
+    "utility": -0.21,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_rfh_foyers_rest",
+    "kind": "arts_centre",
+    "utility": -0.27,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_battersea",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_embankment",
+    "kind": "garden",
+    "utility": -0.28,
+    "from_start_min": 5,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_holland_kyoto",
+    "kind": "garden",
+    "utility": -0.28,
+    "from_start_min": 38,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_hyde",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 28,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_olympic",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 53,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_regents",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 30,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_park_break_st_james",
+    "kind": "park",
+    "utility": -0.28,
+    "from_start_min": 14,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_soho_chinatown_evening",
+    "kind": "evening_area",
+    "utility": -0.44,
+    "from_start_min": 10,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_waterloo_bridge_sunset",
+    "kind": "bridge",
+    "utility": -0.44,
+    "from_start_min": 12,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_go_karting_canary_wharf",
+    "kind": "karting",
+    "utility": -0.49,
+    "from_start_min": 47,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_old_spitalfields_market",
+    "kind": "market",
+    "utility": -0.5,
+    "from_start_min": 31,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_west_end_outdoor_dining",
+    "kind": "food_street",
+    "utility": -0.53,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_burlington_arcade",
+    "kind": "arcade",
+    "utility": -0.56,
+    "from_start_min": 18,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_poppies_spitalfields",
+    "kind": "restaurant",
+    "utility": -0.58,
+    "from_start_min": 32,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_wellcome_reading_room",
+    "kind": "museum",
+    "utility": -0.59,
+    "from_start_min": 24,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_uber_boat_west_night",
+    "kind": "river_bus",
+    "utility": -0.62,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_uber_boat_west_day",
+    "kind": "river_bus",
+    "utility": -0.63,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_greenwich_market",
+    "kind": "market",
+    "utility": -0.65,
+    "from_start_min": 52,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "a_covent_garden_soho",
+    "kind": "area_walk",
+    "utility": -0.66,
+    "from_start_min": 10,
+    "planned": false,
+    "fits_the_end": false
+   },
+   {
+    "card": "m_dishoom_covent_garden",
+    "kind": "restaurant",
+    "utility": -0.73,
+    "from_start_min": 9,
+    "planned": false,
+    "fits_the_end": false
+   }
+  ]
+ }
+]
