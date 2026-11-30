@@ -189,7 +189,10 @@ def test_through_the_planner_steps_follow_the_rules_and_carry_no_personal_data(c
         best = r["excess"]
         for k, s in enumerate(r["steps"]):
             assert s["budget_s"] in searchtime.steps(0.2) and s["budget_s"] <= searchtime.MAX_SEARCH_S
-            assert s["kept"] == (s["excess"] is not None and s["excess"] < best)
+            # m374's rule: a step is kept if it lowers what's wrong, unless it adds a route defect or lowers
+            # predicted enjoyment (`defect`); a step flagged that way is never kept
+            assert s["kept"] == (s["excess"] is not None and s["excess"] < best and not s["defect"])
+            assert not (s["defect"] and s["kept"])
             if s["kept"]:
                 best = s["excess"]
             else:

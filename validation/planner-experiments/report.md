@@ -87,6 +87,13 @@ not accepted. Only the history cap improves both. A loved place was planned in e
     - **Cost:** her trip's predicted enjoyment is 0.2 lower (9.97 → 9.77), still +36% on today.
     - **Gate failures:** unchanged (12.0).
     - **Kinds a day:** 4.04 (was 3.84).
+  - **The official gate, 3 runs at `b9e8bb5`** (`gate-history+history_kinds.md`; the planner code is the same as
+    `89798cc` with no experiment on):
+    - **Day Feel:** 3 / 5 / 4, against the baseline's 6 / 6 / 6.
+    - **Travel:** 6 / 6 / 7, against 7 / 7 / 7.
+    - **Route defects:** 0 / 1 / 1, against 1 / 0 / 1.
+    - Every other check passes in every run. NOT PASSED: Day Feel and travel failures remain. Nothing is worse than
+      the baseline.
   - **Route defects 1.0:** all three are the friends' (back to dinner near the river). The friends are untouched by
     the rule. Their trip flips between two solver outcomes in every configuration (1.44 or 2.39), and only the 1.44
     plan has the defect.
