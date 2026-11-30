@@ -205,7 +205,8 @@ def sheet(records: list[str], out: str | None = None) -> None:
     would enter the planner"): one review sheet per record, for a person to approve or reject. Nothing is marked
     ready here (D91)."""
     import pipeline_shadow as ps
-    from brain.pipeline.evidence import (_claims, check_claims, closure_dates, missed_facts, planner_safe,
+    import re
+    from brain.pipeline.evidence import (_claims, check_claims, closure_dates, missed_facts, norm, planner_safe,
                                          semantic_problems, unquoted_words)
     from brain.experiences import parse_place
     man = manifest()
@@ -247,6 +248,37 @@ def sheet(records: list[str], out: str | None = None) -> None:
             claim = c["claim"] + (f" ({'; '.join(extra)})" if extra else "")
             L.append(f"| {c['fact_type']} | {claim} | “{(c.get('quote') or '').replace('|', '/')}” | "
                      f"{c.get('source')} | {c.get('checked')} |")
+        # m380 (Abram): the four checks, against the planner's fields
+        checks = []
+        bk = [c for c in _claims(raw) if c.get("fact_type") == "booking"]
+        for c in bk:
+            extra = unquoted_words(c)
+            checks.append(f"**Booking scope** `{c['id']}`: " + (f"the claim uses words its quote doesn't ({', '.join(extra)}): "
+                          "check it isn't broader than the source" if len(extra) >= 2 else "the claim keeps to its quote"))
+        if not bk:
+            checks.append("**Booking scope:** no booking claim; the planner would say nothing about booking")
+        quoted = " ".join(norm(c.get("quote") or "") for c in _claims(raw))
+        aud = sorted({m.group(0).strip() for t in texts for m in re.finditer(
+            r"[^.]{0,60}\b(under[- ]\d{1,2}s?\b(?! years)|aged? \d{1,2}\b|must be accompanied|accompanied by an adult|"
+            r"adults? only|only (?:with|admitted with) a child|members? only|over[- ]1[2-8]s?\b|(?:no|not) suitable for|"
+            r"age (?:limit|restriction))[^.]{0,60}", t, re.I)
+            if norm(m.group(1)) not in quoted})   # the rule itself, quoted somewhere, is covered
+        checks.append("**Audience:** " + ("; ".join(f"“{x[:120]}”" for x in aud[:4]) + " on the pages, quoted by no claim: "
+                      "check who may enter" if aud else "nothing on the pages about who may enter that the record leaves out"))
+        for c in [c for c in _claims(raw) if c.get("fact_type") == "price"]:
+            checks.append(f"**Price** `{c['id']}`: {c.get('price_kind') or 'NO KIND'}"
+                          + (f", applies to {c['applies_to']}" if c.get("applies_to") else
+                             (" (needs who it applies to)" if c.get("price_kind") == "ticketed" else "")))
+        unknown = []
+        if not [c for c in _claims(raw) if c.get("fact_type") == "price"]:
+            unknown.append("price (unknown, never free)")
+        if not [c for c in _claims(raw) if c.get("fact_type") == "closure"]:
+            unknown.append("closures (none recorded: unknown, not confirmed open)")
+        if not [c for c in _claims(raw) if c.get("fact_type") == "access"]:
+            unknown.append("step-free access")
+        checks.append("**Unknown, not verified:** " + (", ".join(unknown) or "nothing among price, closures and access")
+                      + f". Claim status: {', '.join(sorted({c.get('status', '?') for c in _claims(raw)}))}")
+        L += ["**Checks against the planner's fields (m380):**", "", *[f"- {x}" for x in checks], ""]
         hints = {c["id"]: w for c in _claims(raw) if len(w := unquoted_words(c)) >= 2}
         miss = missed_facts(raw, texts)
         L += ["", "**Uncertainty, for the reviewer:**", ""]

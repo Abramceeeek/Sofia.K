@@ -19,8 +19,20 @@ Mark each record **approve**, **reject** or **change** in `brain/data/pipeline/l
 | booking | The museum's contact hours for arranging visits are Monday-Friday 10am-5.30pm | “#musEYEumMonday-Friday 10am-5.30pm” | https://www.college-optometrists.org/the-british-optical-association-museum/visiting | 2026-11-29 |
 | booking | The museum's contact hours are Monday-Friday 10.00am-5.30pm | “#musEYEumMonday-Friday 10.00am-5.30pm” | https://www.college-optometrists.org/the-british-optical-association-museum | 2026-11-29 |
 | booking | The College of Optometrists' switchboard hours are 9am to 5pm, Monday to Friday except bank holidays | “9am to 5pm, Monday to Friday (except bank holidays)” | https://www.college-optometrists.org/the-british-optical-association-museum | 2026-11-29 |
+| age | Children under 16 must be accompanied | “Children under 16 must be accompanied” | https://www.college-optometrists.org/the-british-optical-association-museum/visiting | 2026-12-01 |
 | price | Standard Tour admission is free, donations welcome (price: free) | “Admission: Free, but donations welcome” | https://www.college-optometrists.org/the-british-optical-association-museum/visiting | 2026-11-29 |
 | price | Meeting Room Tour (1.5 to 2 hours) costs £10 per person, payable on the day (price: ticketed, all) | “Admission: £10 per person (payable on the day)” | https://www.college-optometrists.org/the-british-optical-association-museum/visiting | 2026-11-29 |
+**Checks against the planner's fields (m380):**
+
+- **Booking scope** `boa_booking`: the claim keeps to its quote
+- **Booking scope** `boa_contact_visiting`: the claim uses words its quote doesn't (museum, contact, hours, arranging, visits): check it isn't broader than the source
+- **Booking scope** `boa_contact_home`: the claim uses words its quote doesn't (museum, contact, hours): check it isn't broader than the source
+- **Booking scope** `boa_college_hours`: the claim uses words its quote doesn't (college, optometrists, switchboard, hours): check it isn't broader than the source
+- **Audience:** nothing on the pages about who may enter that the record leaves out
+- **Price** `boa_price_standard`: free
+- **Price** `boa_price_meeting`: ticketed, applies to all
+- **Unknown, not verified:** step-free access. Claim status: researched
+
 
 **Uncertainty, for the reviewer:**
 
@@ -60,6 +72,18 @@ Mark each record **approve**, **reject** or **change** in `brain/data/pipeline/l
 | access | The museum is fully wheelchair and pushchair accessible | “The Museum is fully wheelchair and pushchair accessible, though visitors are free to leave such by the front desk (at their own risk).” | https://householdcavalrymuseum.co.uk/tickets/ | 2026-11-29 |
 | access | There are no stairs within the museum | “There are no stairs within the Museum” | https://householdcavalrymuseum.co.uk/tickets/ | 2026-11-29 |
 | access | The first gallery's floor is historic cobblestones and somewhat uneven | “The floor of the first gallery in the Museum is historic cobblestones and somewhat uneven.” | https://householdcavalrymuseum.co.uk/tickets/ | 2026-11-29 |
+**Checks against the planner's fields (m380):**
+
+- **Booking scope:** no booking claim; the planner would say nothing about booking
+- **Audience:** nothing on the pages about who may enter that the record leaves out
+- **Price** `hc_price_adult`: ticketed, applies to adult
+- **Price** `hc_price_conc`: ticketed, applies to concession
+- **Price** `hc_price_family`: ticketed, applies to family
+- **Price** `hc_price_mil`: ticketed, applies to concession
+- **Price** `hc_price_group`: ticketed, applies to group
+- **Price** `hc_price_tour`: ticketed, applies to group
+- **Unknown, not verified:** nothing among price, closures and access. Claim status: researched
+
 
 **Uncertainty, for the reviewer:**
 
@@ -90,6 +114,14 @@ Mark each record **approve**, **reject** or **change** in `brain/data/pipeline/l
 | price | Free entry; paid exhibitions are not included (price: free) | “National Maritime Museum Includes entry to all galleries, plus daily events and activities. Paid exhibitions not included Book now Free entry” | https://www.rmg.co.uk/plan-your-visit/tickets-prices | 2026-11-29 |
 | booking | Free, but booking online in advance is suggested | “The National Maritime Museum and Queen's House are free, but we still suggest booking online in advance.” | http://www.rmg.co.uk/ | 2026-11-29 |
 | price | Experience only £8; experience plus planetarium £18 (adult) (price: ticketed, adult) | “Astronomers Take Over Experience + planetarium Adult: £18 / Child: £16 / Experience only: £8 / Discounts for Members” | https://www.rmg.co.uk/plan-your-visit/tickets-prices | 2026-11-29 |
+**Checks against the planner's fields (m380):**
+
+- **Booking scope** `nmm_booking`: the claim keeps to its quote
+- **Audience:** “50 | Child: £11 | Under 4s: Free | Members: Free Book now Free entry National Maritime”; “Children under 4 go free to all our sites”; “Please be aware that age restrictions may apply for specific attractions”; “a safe space for foster and adoptive families with children under 13 Last Saturday of the month | 12” on the pages, quoted by no claim: check who may enter
+- **Price** `nmm_price`: free
+- **Price** `nmm_astro_price`: ticketed, applies to adult
+- **Unknown, not verified:** closures (none recorded: unknown, not confirmed open), step-free access. Claim status: researched
+
 
 **Uncertainty, for the reviewer:**
 
@@ -105,6 +137,47 @@ Mark each record **approve**, **reject** or **change** in `brain/data/pipeline/l
 - Booking said on the stop: Free, but booking online in advance is suggested
 - Visit length: 60 min (a default guess: the record gives none)
 - Feature tags (from the record's scored claims; unknown as 0): history_culture 1
+
+**Decision:** approve / reject / change: ______
+
+## The Green Park (`p_green_park`)
+
+- **Where:** 51.503929, -0.143625 · official site https://www.royalparks.org.uk/visit/parks/green-park · Overture `ovt:a6fac479-4658-4b1a-83f3-6e1ba355ef17`
+- **Stage:** planner-safe
+
+| Fact | Claim | Exact quote | Source | Checked |
+|---|---|---|---|---|
+| price | General admission is free (any Royal Park); toilets (20p) and refreshments cost extra (price: free, all) | “You can explore any Royal Park for free” | https://www.royalparks.org.uk/visit/parks | 2026-12-01 |
+| access | Temporary closures, for park events or maintenance, are announced in public notices | “Any public notices relating to temporary closures (due to park events or maintenance, for example)” | https://www.royalparks.org.uk/visit/parks/green-park/faqs | 2026-12-01 |
+| hours | Some pedestrian gates open 5am to midnight | “Some pedestrian gates 5am - midnight” | https://www.royalparks.org.uk/visit/parks/green-park | 2026-11-30 |
+| hours | Some gates daily 05:00-24:00 (not every entrance) | “Some pedestrian and vehicle gates open from 5am and close at midnight each day throughout the year.” | https://www.royalparks.org.uk/visit/parks/green-park/faqs | 2026-11-30 |
+| access | Public toilets in the parks cost 20p, paid contactless only (no cash) | “There is a 20p charge to use the public toilets in the parks. We have recently installed a contactless system which accepts credit/debit cards, prepaid cards and mobile wallet payments like Apple Pay and Samsung Pay. Cash is no longer accepted.” | https://www.royalparks.org.uk/visit/parks/green-park/faqs | 2026-11-30 |
+| access | Dogs generally need not be on a lead, but the owner must keep them under control; the Memorial Gardens in front of Buckingham Palace are an exception | “Generally, dogs do not need to be kept on a lead in The Green Park but it is the owner's responsibility to keep the dog under control. However there is one exception to this - the Memorial Gardens in front of Buckingham Palace.” | https://www.royalparks.org.uk/visit/parks/green-park/faqs | 2026-11-30 |
+| access | Cycling is only permitted along the roads which surround the main park | “Cycling is only permitted along the roads which surround the main park.” | https://www.royalparks.org.uk/visit/parks/green-park/faqs | 2026-11-30 |
+| access | There are no cafés, but two refreshment kiosks, at Ritz Corner and Canada Gate | “The Green Park doesn't have any cafés, but there are two refreshment kiosks at Ritz Corner and Canada Gate.” | https://www.royalparks.org.uk/visit/parks/green-park/faqs | 2026-11-30 |
+**Checks against the planner's fields (m380):**
+
+- **Booking scope:** no booking claim; the planner would say nothing about booking
+- **Audience:** nothing on the pages about who may enter that the record leaves out
+- **Price** `gp_price`: free, applies to all
+- **Unknown, not verified:** closures (none recorded: unknown, not confirmed open). Claim status: researched, verified
+
+
+**Uncertainty, for the reviewer:**
+
+- Researcher's notes: The £1 and £25 on the pages are the Royal Parks Nature Lottery advert (play for £1 a week, win £25,000), not an admission price. The pages are about The Green Park (Royal Parks). Entry price: free, from the Royal Parks' own directory (gp_price, m380); it was not stated on the park's own pages. The only charge stated is 20p for the public toilets in the parks (contactless only), recorded under access. No benches or deckchairs are mentioned on the pages read, so no seating claim; the pages mention picnickers and sunbathers, which is not a seating claim. Two refreshment kiosks (Ritz Corner and Canada Gate) are named but no opening times are given. The gates are described as "some" gates, so a person should check which gates are open.
+- Claims using words their quote doesn't (often paraphrase; check): `gp_price` (general,admission,toilets,refreshments), `gp_hours_plan` (every,entrance)
+- Prices or times on the pages that no claim quotes: price £1 on the page, quoted by no claim; price £25 on the page, quoted by no claim
+
+**What would enter the planner** (the shadow card; a draft, never live):
+
+- Title: A walk through the park's trees and grassland
+- Hours as planned: ['05:00-24:00'] on every day
+- Closed on: none recorded (the stored pages give none: unknown, not confirmed open)
+- Price used: £0.00
+- Booking said on the stop: nothing
+- Visit length: 60 min (a default guess: the record gives none)
+- Feature tags (from the record's scored claims; unknown as 0): green_nature 2
 
 **Decision:** approve / reject / change: ______
 

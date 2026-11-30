@@ -254,11 +254,11 @@
   "experiences": 1,
   "problems": [],
   "evidence": {
-   "claims_on_pages": 15,
-   "quoted_and_found": 15,
+   "claims_on_pages": 16,
+   "quoted_and_found": 16,
    "downgraded": 0,
-   "hard_found": 11,
-   "hard_total": 11,
+   "hard_found": 12,
+   "hard_total": 12,
    "share_found": 1.0
   },
   "claims": [
@@ -347,6 +347,16 @@
     "fact_type": "booking",
     "status": "researched",
     "source": "https://www.college-optometrists.org/the-british-optical-association-museum",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_age",
+    "fact_type": "age",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
     "page_stored": true,
     "quote": true,
     "quote_found": true,

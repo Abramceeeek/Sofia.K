@@ -87,7 +87,7 @@ items:
     - lasts
   for_gaps:
   - B2_quiet_free_central
-  hard_facts_quoted: 11 of 11
+  hard_facts_quoted: 12 of 12
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.

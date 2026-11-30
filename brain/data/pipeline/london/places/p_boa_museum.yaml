@@ -102,6 +102,16 @@ facts:
   confidence: medium
   quote: 9am to 5pm, Monday to Friday (except bank holidays)
   note: The College's phone hours, not museum visiting hours.
+- id: boa_age
+  claim: Children under 16 must be accompanied
+  fact_type: age
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Children under 16 must be accompanied
+  note: Added in review (m380); the page's "Suitable for anyone" sits beside it.
 - id: boa_price_standard
   claim: Standard Tour admission is free, donations welcome
   fact_type: price
