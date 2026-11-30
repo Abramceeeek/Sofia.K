@@ -36,7 +36,7 @@ Mark each record **approve**, **reject** or **change** in `brain/data/pipeline/l
 - Price used: £0.00
 - Booking said on the stop: Visits are by guided tour, by appointment made in advance
 - Visit length: [50, 60] min
-- Feature tags (from the record's scored claims; unknown as 0): **none**: every tag is 0, so the model sees the visit as neutral and would choose it only for its price, place and timing (the record's scores of 1 don't reach a tag of 2)
+- Feature tags (from the record's scored claims; unknown as 0): history_culture 1
 
 **Decision:** approve / reject / change: ______
 
@@ -75,7 +75,7 @@ Mark each record **approve**, **reject** or **change** in `brain/data/pipeline/l
 - Price used: £11.00
 - Booking said on the stop: nothing
 - Visit length: 60 min (a default guess: the record gives none)
-- Feature tags (from the record's scored claims; unknown as 0): **none**: every tag is 0, so the model sees the visit as neutral and would choose it only for its price, place and timing (the record's scores of 1 don't reach a tag of 2)
+- Feature tags (from the record's scored claims; unknown as 0): history_culture 2
 
 **Decision:** approve / reject / change: ______
 
@@ -104,7 +104,7 @@ Mark each record **approve**, **reject** or **change** in `brain/data/pipeline/l
 - Price used: £0.00
 - Booking said on the stop: Free, but booking online in advance is suggested
 - Visit length: 60 min (a default guess: the record gives none)
-- Feature tags (from the record's scored claims; unknown as 0): **none**: every tag is 0, so the model sees the visit as neutral and would choose it only for its price, place and timing (the record's scores of 1 don't reach a tag of 2)
+- Feature tags (from the record's scored claims; unknown as 0): history_culture 1
 
 **Decision:** approve / reject / change: ______
 

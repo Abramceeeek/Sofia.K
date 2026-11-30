@@ -38,8 +38,14 @@ def _hhmm(m: int) -> str:
     return f"{m // 60:02d}:{m % 60:02d}"
 
 
-def shadow_cards() -> tuple[list[dict], list[dict]]:
-    """(cards, skipped with the reason) from the validated records."""
+def shadow_cards(assume_free: frozenset[str] = frozenset()) -> tuple[list[dict], list[dict]]:
+    """(cards, skipped with the reason) from the validated records.
+
+    m378: a shadow card's tags come from the record's first experience even while it's a draft. The live rule
+    (`legacy_tags`) reads only ready experiences, and every pipeline record's experiences wait for review, so until
+    batch 14 every shadow card had no tags at all and the planner could only see its price and place.
+    `assume_free` (a what-if, never planner-safe): records whose only gap is an unstated price, planned as if a
+    person had confirmed free entry; the report says so on every row."""
     import pipeline_run as pr
     from brain.catalogue import parse_hours
     from brain.experiences import legacy_tags, parse_place
@@ -57,6 +63,9 @@ def shadow_cards() -> tuple[list[dict], list[dict]]:
         _, res = check_claims(parse_place(raw, str(path)), man, CACHE)
         found = {r["claim"]: r["quote_found"] for r in res}
         safe, why = planner_safe(raw, found)
+        whatif = place.id in assume_free and why == [w for w in why if w.startswith("no known price")] and why
+        if whatif:
+            why = []
         good = lambda c: found.get(c.id) and not semantic_problems(rawc.get(c.id, {}))  # noqa: E731
         from brain.pipeline.evidence import closure_dates, planner_hours
         hours = next((c for c in claims if c.fact_type == "hours" and good(c) and planner_hours(rawc.get(c.id, {}))),
@@ -64,13 +73,13 @@ def shadow_cards() -> tuple[list[dict], list[dict]]:
         closed = sorted({d for c in claims if c.fact_type == "closure" and good(c)
                          for d in closure_dates(rawc.get(c.id, {}))})
         booking = next((c.claim for c in claims if c.fact_type == "booking" and good(c)), None)
-        price = next((c for c in claims if c.fact_type == "price" and good(c) and (
+        price = None if whatif else next((c for c in claims if c.fact_type == "price" and good(c) and (
             rawc[c.id].get("price_kind") in ("free", "donation") or rawc[c.id].get("applies_to") in ("adult", "all"))),
             None)
         table = parse_hours(hours.claim) if hours else None
         if hours and not table:
             why.append("hours not machine-readable")
-        cost = None
+        cost = 0.0 if whatif else None
         if price:
             kind = rawc[price.id].get("price_kind")
             nums = re.findall(r"£\s?(\d+(?:\.\d{1,2})?)", price.claim)
@@ -80,7 +89,9 @@ def shadow_cards() -> tuple[list[dict], list[dict]]:
         if why or not place.experiences:
             skipped.append({"record": place.id, "why": why or ["no experience"]})
             continue
-        tags = {k: (v or 0) for k, v in legacy_tags(place).items()}
+        from dataclasses import replace as _replace
+        draft = _replace(place, legacy_from=(place.experiences[0].id,))   # m378: the draft experience, shadow only
+        tags = {k: (v or 0) for k, v in legacy_tags(draft).items()}
         e = place.experiences[0]
         days = [d for d in DAYS if table.get(d)]
         windows = {d: [f"{_hhmm(a)}-{_hhmm(b)}" for a, b in table[d]] for d in days}
@@ -102,7 +113,7 @@ def shadow_cards() -> tuple[list[dict], list[dict]]:
                          "moment": {t: int(tags.get(t, 0)) for t in ("contrast_reveal", "absorption", "awe",
                                                                     "social_pull")}},
             "cost_gbp": cost, "source": "pipeline-shadow", "last_checked": str(hours.checked),
-            "_default_duration": e.duration_min is None})
+            "_default_duration": e.duration_min is None, "_what_if": bool(whatif)})
     return cards, skipped
 
 
@@ -140,15 +151,22 @@ def plan_all(data_dir: Path) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT.parent / "validation" / "pipeline" / "shadow.md"))
+    ap.add_argument("--assume-free", default="", help="m378 what-if: records planned as if free entry were confirmed")
     a = ap.parse_args()
-    cards, skipped = shadow_cards()
+    cards, skipped = shadow_cards(frozenset(x for x in a.assume_free.split(",") if x))
     shadow = Path(tempfile.mkdtemp()) / "data"
     shutil.copytree(ROOT / "data", shadow)
     for c in cards:
         body = {k: v for k, v in c.items() if not k.startswith("_")}
         (shadow / "moments" / f"{c['id']}.yaml").write_text(yaml.safe_dump(body, sort_keys=False, allow_unicode=True))
     base, shad = plan_all(ROOT / "data"), plan_all(shadow)
-    L = ["# Shadow evaluation: would the researched records help? (batch 12, m374; run 2, batch 13, m376)", "",
+    wi = [c["id"] for c in cards if c.get("_what_if")]
+    L = ["# Shadow evaluation: would the researched records help? (batch 12, m374; batch 13, m376; batch 14, m378)",
+         "",
+         *([f"**A what-if, not planner-safe:** {', '.join(wi)} planned as if a person had confirmed free entry, which "
+            "their pages don't state. Unknown is never free in anything real.", ""] if wi else []),
+         "m378: shadow cards take their tags from the record's draft experience (before batch 14 they had none, so the "
+         "planner saw only a card's price and place).", "",
          "Generated by `brain/scripts/pipeline_shadow.py`. Every gate traveller's trip, planned through the real API once "
          "with today's cards and once with the pipeline's records added as temporary cards in a copy of the data. **Nothing "
          "live changed.** One run each: a time-limited search varies a little between runs.", "",
@@ -160,6 +178,14 @@ def main() -> None:
         b, s = base[k], shad[k]
         L.append(f"| {k} | {sum(b['fails'].values())} {b['fails'] or ''} | {sum(s['fails'].values())} {s['fails'] or ''} | "
                  f"{b['utility']} → {s['utility']} | {', '.join(s['shadow_used']) or '—'} |")
+    L += ["", "**The shadow cards** (tags from the record's draft experience; a person reviews them before anything is "
+          "ready):", "", "| Card | Tags | Price used | Hours | Closed | What-if |", "|---|---|---|---|---|---|"]
+    for c in cards:
+        bt = c["best_time"]
+        tags = ", ".join(f"{k} {v}" for k, v in {**c["features"]["place"], **c["features"]["moment"]}.items() if v)
+        L.append(f"| {c['id']} | {tags or 'none'} | £{c['cost_gbp']:.2f} | {', '.join(bt['time_of_day'])} "
+                 f"{'/'.join(bt['days']) or 'daily'} | {len(bt.get('time_of_day_dates') or {})} dates | "
+                 f"{'yes: price assumed' if c.get('_what_if') else '—'} |")
     L += ["", "**Skipped records** (why a record couldn't become a safe card):", ""]
     L += [f"- `{x['record']}`: {', '.join(x['why'])}" for x in skipped]
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
