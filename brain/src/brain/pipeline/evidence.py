@@ -142,6 +142,20 @@ def semantic_problems(c: dict) -> list[str]:
     return out
 
 
+# m378 (batch 14): a claim can quote a real sentence and still say more than it (run 3: "the park holds memorials,
+# including the Pankhurst statue…" on a quote naming one sculpture). A hint for the reviewer, deterministic: the
+# claim's own content words that its quote never uses. Paraphrase also shows up, so it never blocks a record alone.
+_COMMON = set("there their which where about these those with from that this have does into only also than other "
+              "visitor visitors people place places space open opens daily public stated mentioned".split())
+
+
+def unquoted_words(c: dict) -> list[str]:
+    """Content words (5+ letters) in a claim that its quote doesn't contain."""
+    quote = norm(c.get("quote") or "")
+    words = re.findall(r"[a-z]{5,}", norm(c.get("claim") or ""))
+    return [w for w in dict.fromkeys(words) if w not in _COMMON and w not in quote and w.rstrip("s") not in quote]
+
+
 def missed_facts(record: dict, texts: list[str]) -> list[str]:
     """Prices and opening times a stored page states that no claim quotes: a hint the research skipped a hard fact
     (batch 12: the Hamiltons hours, the Fan Museum's family ticket)."""

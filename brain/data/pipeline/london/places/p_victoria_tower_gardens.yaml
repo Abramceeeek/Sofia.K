@@ -1,0 +1,123 @@
+id: p_victoria_tower_gardens
+name: Victoria Tower Gardens
+kind: park
+area: Westminster, by the Thames
+official_url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens
+location:
+  lat: 51.496869
+  lon: -0.125023
+pipeline:
+  key: ovt:31585cc5-834b-4fb1-8a28-92880b90f21a
+  gaps:
+  - B3_central_gardens
+  source: overture_places
+notes: 'The £1 and £25 on the pages are the Royal Parks Nature Lottery advert (play for £1 a week, win £25,000), not an admission price. The pages are about Victoria Tower Gardens (Royal Parks). The closing time is stated two ways: the key information says pedestrian gates 7am - 8:30pm, while the FAQ says the gates open from 7am and close at dusk, which varies through the year. These disagree for most of the year, so no machine-readable hours claim is written: a person must write the times from the 2026 opening-times list, which is linked but not stored. Never guess dusk. Entry price not stated: unknown, never free. Toilets cost 20p (access claim). No benches or deckchairs are mentioned on the pages read, only sitting on the grass, so no seating claim. Guided tours and seasonal events are mentioned with no dates or prices. The gardens hold memorials and a playground for children, so a quiet visit may meet families.'
+facts:
+- id: vtg_hours
+  claim: Pedestrian gates open 7am to 8:30pm (key information)
+  fact_type: hours
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens
+  source_type: official
+  checked: '2026-11-30'
+  confidence: low
+  quote: Pedestrian gates 7am - 8:30pm
+  note: The FAQ says closing is at dusk, which varies through the year, so this is not used as a daily hours claim. A person must write the times.
+- id: vtg_hours_dusk
+  claim: The pedestrian gates open from 7am and close at dusk, which varies through the year
+  fact_type: hours
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs
+  source_type: official
+  checked: '2026-11-30'
+  confidence: low
+  quote: The pedestrian gates open from 7am and close at dusk each day, which varies throughout the year.
+  note: Closing time is dusk, no clock times are given on the page; a person must write the times.
+- id: vtg_toilets
+  claim: Public toilets in the parks cost 20p, paid contactless only (no cash)
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: There is a 20p charge to use the public toilets in the parks.
+  note: The page does not say where in the gardens the toilets are.
+- id: vtg_cycling
+  claim: Cycling is not permitted in the gardens
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: No. Cycling is not permitted within Victoria Tower Gardens.
+- id: vtg_dogs
+  claim: Dogs generally need not be on a lead, but the owner must keep them under control
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: Generally, dogs do not need to be kept on a lead in Victoria Tower Gardens but it is the owner's responsibility to keep the dog under control.
+- id: vtg_kiosk
+  claim: There is one kiosk at the southern end of the park
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: Victoria Tower Gardens has one kiosk at the park's southern end.
+experiences:
+- id: e_vtg_walk
+  title: A walk and sit on the grass by the Thames
+  what_you_do: Walk the tree-lined path along the Thames past the memorials, and sit on the grass by the Victoria Tower
+  activity: walk
+  status: draft
+  primary:
+  - views
+  secondary:
+  - history
+  scores:
+    views:
+      value: 2
+      claims:
+      - vtg_views
+    history:
+      value: 1
+      claims:
+      - vtg_memorials
+  claims:
+  - id: vtg_views
+    claim: The tree-lined walkway along the Thames bank has views across to the Albert Embankment, framed by Westminster Bridge and Lambeth Bridge
+    fact_type: contents
+    status: researched
+    source: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: The tree-lined walkway along the bank of the Thames offers stunning views across to the Albert Embankment, framed by Westminster Bridge on one side and Lambeth Bridge on the other.
+    central: true
+  - id: vtg_memorials
+    claim: Rodin's sculpture The Burghers of Calais is nearby
+    fact_type: history
+    status: researched
+    source: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: 'Nearby, you’ll discover a famous sculpture celebrating freedom: The Burghers of Calais by celebrated French sculptor, Auguste Rodin.'
+  - id: vtg_grass
+    claim: Visitors can sit on the grass and look at the architecture; benches are not mentioned
+    fact_type: contents
+    status: researched
+    source: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: kick back on the grass and admire the architecture!
+  needs:
+  - Written opening times (dusk is not a time)
+  - Whether there are benches

@@ -277,3 +277,21 @@ def test_run2s_planner_safe_records_stay_safe():
     for rid in ("p_household_cavalry_museum", "p_boa_museum"):
         ok, why = _safe(_rec(rid))
         assert ok, (rid, why)
+
+
+# ---- m378, run 3: a claim that says more than its quote is shown to the reviewer ----------------------------------
+def test_a_claim_saying_more_than_its_quote_is_flagged():
+    from brain.pipeline.evidence import unquoted_words
+    stretched = {"claim": "The park holds memorials, including the Pankhurst statue and the Buxton Memorial",
+                 "quote": "Nearby, you'll discover a famous sculpture: The Burghers of Calais by Auguste Rodin."}
+    assert {"pankhurst", "buxton"} <= set(unquoted_words(stretched))
+    exact = {"claim": "There are no stairs within the museum", "quote": "There are no stairs within the Museum"}
+    assert unquoted_words(exact) == []
+
+
+def test_run3s_gardens_are_not_planner_safe_without_a_stated_price_or_hours():
+    for rid in ("p_green_park", "p_victoria_tower_gardens", "p_mount_street_gardens", "p_bazalgette_embankment"):
+        ok, why = _safe(_rec(rid))
+        assert not ok, rid
+    ok, why = _safe(_rec("p_green_park"))
+    assert why == ["no known price (free, donation, or an adult ticket): unknown is never free"]   # hours are fine

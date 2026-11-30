@@ -131,7 +131,7 @@ facts:
   quote: 1 hr Guided Tour for 8-25 guests £26.00 per person
   note: Group booking only, confirmed in writing; not an individual ticket.
 - id: hc_access
-  claim: The museum is fully wheelchair and pushchair accessible, with no stairs; the first gallery's cobblestone floor is uneven
+  claim: The museum is fully wheelchair and pushchair accessible
   fact_type: access
   status: researched
   source: https://householdcavalrymuseum.co.uk/tickets/
@@ -140,6 +140,24 @@ facts:
   confidence: medium
   quote: The Museum is fully wheelchair and pushchair accessible, though visitors are free to leave such by the front desk (at their own risk).
   note: The no-stairs and uneven-cobblestone statements are on the same page; only the first sentence is quoted.
+- id: hc_access_stairs
+  claim: There are no stairs within the museum
+  fact_type: access
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: There are no stairs within the Museum
+- id: hc_access_floor
+  claim: The first gallery's floor is historic cobblestones and somewhat uneven
+  fact_type: access
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: The floor of the first gallery in the Museum is historic cobblestones and somewhat uneven.
 - id: hc_busy
   claim: The museum can get busy on weekends, after the Changing of the Guard, or when school groups visit
   fact_type: crowding

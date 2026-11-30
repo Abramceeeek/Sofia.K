@@ -115,7 +115,8 @@ def manifest() -> dict[str, dict]:
 def validate() -> None:
     from brain.experiences import parse_place, problems
     from brain.moments import load_moments
-    from brain.pipeline.evidence import _claims, check_claims, missed_facts, planner_safe, semantic_problems, summary
+    from brain.pipeline.evidence import (_claims, check_claims, missed_facts, planner_safe, semantic_problems, summary,
+                                         unquoted_words)
     man = manifest()
     sites = (_y(D / "pages.yaml") or {"sites": {}})["sites"]
     card_ids = {m.id for m in load_moments(ROOT / "data" / "moments")}
@@ -135,14 +136,17 @@ def validate() -> None:
                  for pg in (sites.get(key) or {}).get("pages", []) if pg.get("status") == "read"
                  and (CACHE / f"{pg['sha256']}.txt").exists()]
         missed = missed_facts(raw, texts)
+        # m378: claims using two or more content words their quote doesn't (a hint: the claim may say more than it)
+        stretched = {c["id"]: w for c in _claims(raw) if len(w := unquoted_words(c)) >= 2}
         safe, why_not = planner_safe(raw, {c["claim"]: c["quote_found"] for c in claims})
         stage = "planner-safe" if safe and not probs else "research-ready" if place.experiences else "discovery"
         results.append({"record": place.id, "name": place.name, "key": key, "stage": stage,
                         "experiences": len(place.experiences), "problems": probs, "evidence": s, "claims": claims,
-                        "semantic": sem, "missed_facts": missed, "not_planner_safe": why_not})
+                        "semantic": sem, "missed_facts": missed, "not_planner_safe": why_not, "stretched": stretched})
         queue.append({"record": place.id, "name": place.name, "decision": "pending",
                       "qc": qc.get(place.id, "not reviewed"), "stage": stage,
                       "semantic_problems": sem, "missed_facts": missed[:8], "not_planner_safe": why_not,
+                      "claim_words_not_in_quote": stretched,
                       "for_gaps": raw.get("pipeline", {}).get("gaps", []),
                       "hard_facts_quoted": f"{s['hard_found']} of {s['hard_total']}",
                       "downgraded": [c["claim"] for c in claims if c.get("downgraded")],
@@ -182,6 +186,7 @@ def report() -> None:
          f"| Records with schema problems (`experiences.problems`) | {sum(1 for r in ev if r['problems'])} |",
          f"| Records with a claim its quote doesn't support (m376) | {sum(1 for r in ev if r.get('semantic'))} |",
          f"| Records with page facts no claim quotes (a hint) | {sum(1 for r in ev if r.get('missed_facts'))} |",
+         f"| Claims using words their quote doesn't (a hint, m378) | {sum(len(r.get('stretched') or {}) for r in ev)} |",
          f"| Stage: research-ready / planner-safe | {sum(1 for r in ev if r.get('stage') == 'research-ready')} / "
          f"{sum(1 for r in ev if r.get('stage') == 'planner-safe')} |", ""]
     nr = [f"- {s['name']}: {p['url']} ({p['status']})" for s in pages["sites"].values() for p in s["pages"]

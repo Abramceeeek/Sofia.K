@@ -14,7 +14,7 @@ pipeline:
 notes: 'Visits are by pre-booked guided tour only, so this is not a drop-in place. The Annual General Meeting (Sun 23 May 2027, 11am-5pm) is for members only and not a visit. The Open House Festival day (Sun 19 September 2027, 12pm-5pm, free, no booking) is a single future date. The Research visit slot (Mon-Fri 10am-4pm) is for researchers, not general visitors. The museum is inside the College of Optometrists'' working building.'
 facts:
 - id: boa_booking
-  claim: Anyone may visit, but only by guided tour booked in advance
+  claim: Visits are by guided tour, by appointment made in advance
   fact_type: booking
   status: researched
   source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
@@ -22,6 +22,7 @@ facts:
   checked: '2026-11-29'
   confidence: medium
   quote: To visit us you must make an appointment in advance and please note that all visits are by guided tour.
+  note: 'The home page also says: "Anyone may visit but to come and see us you need to book a guided tour in advance."'
 - id: boa_hours
   claim: Standard Tour by appointment, Monday-Friday 10am-4pm (last appointment)
   fact_type: hours
@@ -165,7 +166,7 @@ experiences:
     quote: Founded in 1901, it is the oldest museum of ophthalmic optics (optometry) in the world
     central: true
   - id: boa_rooms
-    claim: The Giles Room shows sight-testing equipment, lenses, ocular anatomy and contact lenses; the Sutcliffe Room shows antique spectacles and other vision aids
+    claim: The Giles Room shows sight-testing equipment, lenses, ocular anatomy and contact lenses
     fact_type: contents
     status: researched
     source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
@@ -173,6 +174,15 @@ experiences:
     checked: '2026-11-29'
     confidence: medium
     quote: 'The Giles Room: sight-testing equipment, ophthalmic lenses, symbolism of the eye, ocular anatomy, disease and hygiene, prosthetics and contact lenses.'
+  - id: boa_rooms_sutcliffe
+    claim: The Sutcliffe Room shows antique spectacles and other vision aids
+    fact_type: contents
+    status: researched
+    source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: 'The Sutcliffe Room: antique spectacles and other vision aids'
   - id: boa_duration
     claim: The standard tour lasts approximately 50-60 minutes
     fact_type: contents

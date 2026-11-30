@@ -1,0 +1,109 @@
+id: p_green_park
+name: The Green Park
+kind: park
+area: Piccadilly, St James's
+official_url: https://www.royalparks.org.uk/visit/parks/green-park
+location:
+  lat: 51.503929
+  lon: -0.143625
+pipeline:
+  key: ovt:a6fac479-4658-4b1a-83f3-6e1ba355ef17
+  gaps:
+  - B3_central_gardens
+  source: overture_places
+notes: 'The £1 and £25 on the pages are the Royal Parks Nature Lottery advert (play for £1 a week, win £25,000), not an admission price. The pages are about The Green Park (Royal Parks). Entry price not stated: unknown, never free. The only charge stated is 20p for the public toilets in the parks (contactless only), recorded under access. No benches or deckchairs are mentioned on the pages read, so no seating claim; the pages mention picnickers and sunbathers, which is not a seating claim. Two refreshment kiosks (Ritz Corner and Canada Gate) are named but no opening times are given. The gates are described as "some" gates, so a person should check which gates are open.'
+facts:
+- id: gp_hours
+  claim: Some pedestrian gates open 5am to midnight
+  fact_type: hours
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/green-park
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: Some pedestrian gates 5am - midnight
+  note: The FAQ says some pedestrian and vehicle gates open from 5am and close at midnight each day throughout the year, and that notices of temporary closures are on the park web page.
+- id: gp_hours_plan
+  claim: Daily 05:00-24:00
+  fact_type: hours
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: Some pedestrian and vehicle gates open from 5am and close at midnight each day throughout the year.
+  note: gp_hours as days and times. The quote says midnight, written 24:00.
+- id: gp_toilets
+  claim: Public toilets in the parks cost 20p, paid contactless only (no cash)
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: There is a 20p charge to use the public toilets in the parks. We have recently installed a contactless system which accepts credit/debit cards, prepaid cards and mobile wallet payments like Apple Pay and Samsung Pay. Cash is no longer accepted.
+  note: The page does not say where in The Green Park the toilets are.
+- id: gp_dogs
+  claim: Dogs generally need not be on a lead, but the owner must keep them under control; the Memorial Gardens in front of Buckingham Palace are an exception
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: Generally, dogs do not need to be kept on a lead in The Green Park but it is the owner's responsibility to keep the dog under control. However there is one exception to this - the Memorial Gardens in front of Buckingham Palace.
+- id: gp_cycling
+  claim: Cycling is only permitted along the roads which surround the main park
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: Cycling is only permitted along the roads which surround the main park.
+- id: gp_kiosks
+  claim: There are no cafés, but two refreshment kiosks, at Ritz Corner and Canada Gate
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: The Green Park doesn't have any cafés, but there are two refreshment kiosks at Ritz Corner and Canada Gate.
+experiences:
+- id: e_gp_walk
+  title: A walk through the park's trees and grassland
+  what_you_do: Walk the paths through mature trees and grassland between Piccadilly and Constitution Hill
+  activity: walk
+  status: draft
+  primary:
+  - nature
+  secondary: []
+  scores:
+    nature:
+      value: 2
+      claims:
+      - gp_trees
+  claims:
+  - id: gp_trees
+    claim: The park has shaded avenues of mature trees and stretches of grassland
+    fact_type: contents
+    status: researched
+    source: https://www.royalparks.org.uk/visit/parks/green-park
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: With its shaded avenues of mature trees and stretches of picturesque grassland
+    central: true
+  - id: gp_nobeds
+    claim: There are no formal beds of flowers
+    fact_type: contents
+    status: researched
+    source: https://www.royalparks.org.uk/visit/parks/green-park
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: There are no formal beds of flowers here.
+  needs:
+  - Where a visitor can sit (benches or deckchairs are not stated on the pages)
+  - Opening times of the kiosks

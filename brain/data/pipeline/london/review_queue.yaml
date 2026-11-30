@@ -1,5 +1,22 @@
 generated: '2026-11-30'
 items:
+- record: p_bazalgette_embankment
+  name: Bazalgette Embankment
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - no supported opening hours
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B3_central_gardens
+  hard_facts_quoted: 3 of 3
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
 - record: p_benjamin_franklin_house
   name: Benjamin Franklin House
   decision: pending
@@ -11,6 +28,19 @@ items:
   - 'hours not machine-readable: a person writes them as days and times, quoted'
   - 'the official pages disagree on hours (bfh_friday_tickets, bfh_hours_tickets): a person decides which is right'
   - a closure without machine-readable dates (bfh_closed)
+  claim_words_not_in_quote:
+    bfh_prize:
+    - literary
+    - admission
+    - prices
+    bfh_price_arch:
+    - friday
+    - architectural
+    bfh_access:
+    - floors
+    - stairs
+    - uneven
+    - sloping
   for_gaps:
   - B2_quiet_free_central
   hard_facts_quoted: 7 of 7
@@ -25,9 +55,59 @@ items:
   semantic_problems: {}
   missed_facts: []
   not_planner_safe: []
+  claim_words_not_in_quote:
+    boa_hours_plan:
+    - standard
+    - booked
+    - ahead
+    boa_closed:
+    - possibly
+    - afternoon
+    boa_contact_visiting:
+    - museum
+    - contact
+    - hours
+    - arranging
+    - visits
+    boa_contact_home:
+    - museum
+    - contact
+    - hours
+    boa_college_hours:
+    - college
+    - optometrists
+    - switchboard
+    - hours
+    boa_price_meeting:
+    - meeting
+    - hours
+    - costs
+    boa_duration:
+    - standard
+    - lasts
   for_gaps:
   - B2_quiet_free_central
   hard_facts_quoted: 11 of 11
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_corams_fields
+  name: Coram's Fields
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts:
+  - opening times '9 AM to 7PM' on the page, quoted by no claim
+  not_planner_safe:
+  - 'hours not machine-readable: a person writes them as days and times, quoted'
+  claim_words_not_in_quote:
+    cf_hours_home_5:
+    - another
+    - banner
+  for_gaps:
+  - B3_central_gardens
+  hard_facts_quoted: 9 of 9
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
@@ -44,6 +124,14 @@ items:
   not_planner_safe:
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
   - 'hard facts the quote doesn''t support: fm_price'
+  claim_words_not_in_quote:
+    fm_hours:
+    - closed
+    - sunday
+    - monday
+    fm_booking:
+    - booked
+    - bought
   for_gaps:
   - A_near_greenwich
   hard_facts_quoted: 3 of 3
@@ -68,6 +156,22 @@ items:
   not_planner_safe:
   - no supported opening hours
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote:
+    fpp_park:
+    - merchant
+    - square
+    - describes
+    - canal
+    - paddington
+    - basin
+    fpp_calm:
+    - estate
+    - calls
+    fpp_listed:
+    - listed
+    - among
+    - merchant
+    - square
   for_gaps:
   - A_near_hyde_park
   hard_facts_quoted: 0 of 0
@@ -96,6 +200,7 @@ items:
   - no supported opening hours
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
   - 'hard facts the quote doesn''t support: fr_price'
+  claim_words_not_in_quote: {}
   for_gaps:
   - A_near_hyde_park
   hard_facts_quoted: 3 of 3
@@ -111,9 +216,28 @@ items:
   missed_facts: []
   not_planner_safe:
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
   for_gaps:
   - B_quiet_near_centre
   hard_facts_quoted: 1 of 1
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_green_park
+  name: The Green Park
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts:
+  - price £1 on the page, quoted by no claim
+  - price £25 on the page, quoted by no claim
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B3_central_gardens
+  hard_facts_quoted: 6 of 6
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
@@ -132,6 +256,7 @@ items:
   - no supported opening hours
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
   - 'hard facts the quote doesn''t support: hg_free'
+  claim_words_not_in_quote: {}
   for_gaps:
   - A_near_hyde_park
   hard_facts_quoted: 2 of 2
@@ -146,9 +271,10 @@ items:
   semantic_problems: {}
   missed_facts: []
   not_planner_safe: []
+  claim_words_not_in_quote: {}
   for_gaps:
   - B2_quiet_free_central
-  hard_facts_quoted: 11 of 11
+  hard_facts_quoted: 13 of 13
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
@@ -164,9 +290,39 @@ items:
   not_planner_safe:
   - no supported opening hours
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote:
+    mg_price:
+    - charge
+    - general
   for_gaps:
   - B_quiet_near_centre
   hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_mount_street_gardens
+  name: Mount Street Gardens
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - no supported opening hours
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote:
+    msg_identity:
+    - gardens
+    - mayfair
+    msg_features:
+    - gardens
+    - along
+    msg_quiet:
+    - council
+    - describes
+  for_gaps:
+  - B3_central_gardens
+  hard_facts_quoted: 0 of 0
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
@@ -186,6 +342,10 @@ items:
   - opening times '10am-4pm' on the page, quoted by no claim
   - opening times '10am-9pm' on the page, quoted by no claim
   not_planner_safe: []
+  claim_words_not_in_quote:
+    nmm_astro:
+    - described
+    - giving
   for_gaps:
   - A_near_greenwich
   hard_facts_quoted: 4 of 4
@@ -202,6 +362,13 @@ items:
   not_planner_safe:
   - 'hours not machine-readable: a person writes them as days and times, quoted'
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote:
+    ndf_french:
+    - french
+    - speaking
+    - catholic
+    - church
+    - london
   for_gaps:
   - B2_quiet_free_central
   hard_facts_quoted: 1 of 1
@@ -218,6 +385,11 @@ items:
   not_planner_safe:
   - no supported opening hours
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote:
+    pace_now:
+    - homepage
+    - lists
+    - exhibition
   for_gaps:
   - B_quiet_near_centre
   hard_facts_quoted: 0 of 0
@@ -242,6 +414,13 @@ items:
   - no supported opening hours
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
   - 'hard facts the quote doesn''t support: rh_closed'
+  claim_words_not_in_quote:
+    rh_collection:
+    - house
+    - displays
+    - wernher
+    - collection
+    - paintings
   for_gaps:
   - A_near_greenwich
   hard_facts_quoted: 2 of 2
@@ -258,6 +437,10 @@ items:
   not_planner_safe:
   - no supported opening hours
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote:
+    sas_since:
+    - church
+    - served
   for_gaps:
   - B2_quiet_free_central
   hard_facts_quoted: 0 of 0
@@ -274,9 +457,29 @@ items:
   not_planner_safe:
   - no supported opening hours
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
   for_gaps:
   - B2_quiet_free_central
   hard_facts_quoted: 0 of 0
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_victoria_tower_gardens
+  name: Victoria Tower Gardens
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts:
+  - price £1 on the page, quoted by no claim
+  - price £25 on the page, quoted by no claim
+  not_planner_safe:
+  - 'hours not machine-readable: a person writes them as days and times, quoted'
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B3_central_gardens
+  hard_facts_quoted: 6 of 6
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
@@ -294,6 +497,16 @@ items:
   - price £44 on the page, quoted by no claim
   not_planner_safe:
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote:
+    wa_hours:
+    - closed
+    - monday
+    - tuesday
+    wa_displays:
+    - royal
+    - regiment
+    - artillery
+    - second
   for_gaps:
   - A_near_hyde_park
   hard_facts_quoted: 2 of 2
