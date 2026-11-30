@@ -88,7 +88,10 @@ APPLIES = ("adult", "child", "family", "group", "concession", "all")
 def _times(s: str) -> set[str]:
     """Clock times in a text as HH:MM ("11am" → 11:00, "5pm" → 17:00, "10.30" → 10:30, "17:00" → 17:00)."""
     out = set()
-    for h, m, ap in re.findall(r"\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\b", s.lower()):
+    # m380: a stored page can run a time into the next word ("8amClosing times"); am/pm then counts when what follows
+    # isn't a lowercase letter, so "10 amendments" never reads as 10am
+    for h, m, ap in re.findall(r"\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|AM|PM|Am|Pm)?(?![a-z])", s):
+        ap = ap.lower()
         hh, mm = int(h), int(m or 0)
         if ap == "pm" and hh < 12:
             hh += 12

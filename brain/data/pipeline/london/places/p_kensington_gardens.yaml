@@ -1,0 +1,198 @@
+id: p_kensington_gardens
+name: Kensington Gardens
+kind: park
+area: Kensington
+official_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+location:
+  lat: 51.506659
+  lon: -0.180373
+pipeline:
+  key: rp:kensington-gardens
+  gaps:
+  - B4_central_gardens_official
+  source: royal_parks
+notes: 'Location: Overture ovt:796803e2-ed70-4443-9e94-19d5cd577e90 (''Kensington Gardens''). No postcode in run4.yaml.
+  Price: free, from the Royal Parks'' own directory ("You can explore any Royal Park for free"), with the same directory
+  naming Kensington Gardens as one of the eight Royal Parks; admission only, toilets (20p) and cafés are extra.
+  Hours: the key information shows the pedestrian gates 6am - 4:30pm as currently shown and may change by season;
+  the FAQ says the park closes at dusk. Seating: a place to sit on the flower walks is quoted, benches are not named.
+  Restrictions: dogs have exceptions on the flower walks; cycling is permitted on named paths; the park is large
+  (265 acres) so a short rest needs a chosen area. Words such as "majestic" and "tranquil" appear inside quotes
+  only and are not used as judgements.'
+facts:
+- id: kg_gates
+  claim: Pedestrian gates 6am to 4:30pm
+  fact_type: hours
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Pedestrian gates 6am - 4:30pm
+  note: The page's key information shows the current hours and may change by season; the FAQ says the park closes
+    at dusk, which varies through the year.
+- id: kg_gates_plan
+  claim: Pedestrian gates daily 06:00-16:30 (as currently shown)
+  fact_type: hours
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Pedestrian gates 6am - 4:30pm
+  scope: pedestrian gates
+  note: The key information shows the current hours and may change by season. Only the pedestrian gates are covered,
+    not vehicle gates.
+- id: kg_dusk
+  claim: The park opens from 6am and closes at dusk each day, which varies throughout the year
+  fact_type: hours
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: The park opens from 6am and closes at dusk each day, which varies throughout the year.
+- id: kg_royal
+  claim: Kensington Gardens is one of London's eight Royal Parks
+  fact_type: contents
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Kensington Gardens is one of London’s eight Royal Parks
+- id: kg_price
+  claim: You can explore any Royal Park for free (admission only)
+  fact_type: price
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: You can explore any Royal Park for free
+  price_kind: free
+  applies_to: all
+  note: 'Admission only: the 20p toilets and the cafés are separate. Applies to Kensington Gardens because the same
+    directory names it one of the eight Royal Parks (kg_royal).'
+- id: kg_toilets
+  claim: There is a 20p charge to use the public toilets in the parks
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: There is a 20p charge to use the public toilets in the parks.
+  note: The page does not say where in Kensington Gardens the toilets are.
+- id: kg_dogs
+  claim: Dogs generally need not be on a lead, with exceptions including the North and South Flower Walks
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Generally, dogs do not need to be kept on a lead in Kensington Gardens but it is the owner's responsibility
+    to keep the dog under control. However there are several exceptions to this, such as the edge of Round Pond
+    and Long Water, around the Italian Gardens fountains and the North and South Flower Walks.
+- id: kg_cycling
+  claim: Cycling is permitted only where stated, for example the Broad Walk, Mount Walk, Studio Walk and the Albert
+    Approach Road
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Yes, cycling is permitted within Kensington Gardens, but only where stated (e.g. The Broad Walk, Mount
+    Walk, Studio Walk and the Albert Approach Road).
+- id: kg_closures
+  claim: Public notices of temporary closures (for events or maintenance) are on the park's web page
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: any public notices relating to temporary closures (due to park events or maintenance, for example)
+  note: No dated closure is known; a plan should still say a part of the park may close for an event.
+- id: kg_playground
+  claim: A pirate ship at the Diana Princess of Wales Memorial Playground is described as best of all if you are
+    under 12
+  fact_type: age
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: best of all (if you’re under 12), a huge pirate ship, complete with its own beach, at the Diana Princess
+    of Wales Memorial Playground
+- id: kg_cafes
+  claim: Kensington Gardens has two main cafés, Italian Gardens Café and Broad Walk Café, and several smaller refreshment
+    kiosks
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Kensington Gardens has two main cafés - Italian Gardens Café and Broad Walk Café. There are also several
+    smaller refreshment kiosks dotted throughout the park.
+- id: kg_size
+  claim: The park is approximately 107 hectares (265 acres)
+  fact_type: contents
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Kensington Gardens is approximately 107 hectares (265 acres) in size
+experiences:
+- id: e_kg_walk
+  title: A walk along the flower walks and tree avenues
+  what_you_do: Walk the flower walks and tree avenues, sitting at a place to sit on the flower walks
+  activity: walk
+  status: draft
+  primary:
+  - nature
+  secondary: []
+  scores:
+    nature:
+      value: 2
+      claims:
+      - kg_flowerwalks
+      - kg_avenues
+  claims:
+  - id: kg_flowerwalks
+    claim: The flower walks on each side of the park offer a place to sit and admire horticulture
+    fact_type: contents
+    status: researched
+    source: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: The meandering flower walks on each side of the park offer a tranquil place to sit and admire fine horticulture.
+    central: true
+    note: A place to sit is quoted; benches are not named. Dogs have exceptions on the North and South Flower Walks
+      (kg_dogs).
+  - id: kg_meadows
+    claim: The park has meadows alongside veteran trees
+    fact_type: contents
+    status: researched
+    source: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: the park’s biodiversity flourishes in meadows alongside veteran trees
+  - id: kg_avenues
+    claim: The park has tree avenues and flower walks
+    fact_type: contents
+    status: researched
+    source: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: historic tree avenues, majestic vistas and blossoming flower walks
+  needs:
+  - Whether the flower walks have benches (not stated)
+  - Gate hours across the year (the page shows the current period only)

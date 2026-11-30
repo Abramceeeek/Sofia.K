@@ -325,3 +325,11 @@ def test_green_park_is_free_by_its_official_source_and_its_hours_stay_some_gates
     hours = next(c for c in _claims(rec) if c["id"] == "gp_hours_plan")
     assert "Some gates" in hours["claim"] and hours.get("scope") == "some gates"   # never every entrance
     assert _safe(rec)[0]
+
+
+def test_times_run_into_the_next_word_are_read():
+    """m380: Westminster's stored page reads "… open spaces - 8amClosing times … 15 February - 4:30pm16 February"."""
+    from brain.pipeline.evidence import _times
+    assert _times("All other parks, gardens and open spaces - 8amClosing times") == {"08:00"}
+    assert "16:30" in _times("end of British Summer Time to 15 February - 4:30pm16 February")
+    assert _times("10 amendments in 2026") == set()

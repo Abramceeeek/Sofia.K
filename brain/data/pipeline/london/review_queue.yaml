@@ -47,6 +47,22 @@ items:
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_berkeley_square_gardens
+  name: Berkeley Square Gardens
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 4 of 4
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
 - record: p_boa_museum
   name: British Optical Association Museum
   decision: pending
@@ -91,6 +107,39 @@ items:
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_cavendish_square_gardens
+  name: Cavendish Square Gardens
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - no location
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 4 of 4
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_christchurch_gardens
+  name: Christchurch Gardens
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
 - record: p_corams_fields
   name: Coram's Fields
   decision: pending
@@ -108,6 +157,38 @@ items:
   for_gaps:
   - B3_central_gardens
   hard_facts_quoted: 9 of 9
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_covent_garden_inigo_jones
+  name: Covent Garden/Inigo Jones Fountain
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_drury_lane_gardens
+  name: Drury Lane Gardens
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 4 of 4
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
@@ -223,6 +304,22 @@ items:
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_golden_square_gardens
+  name: Golden Square Gardens
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
 - record: p_green_park
   name: The Green Park
   decision: pending
@@ -249,6 +346,22 @@ items:
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_grosvenor_gardens
+  name: Grosvenor Gardens (Lower)
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
 - record: p_hamiltons_gallery
   name: Hamiltons Gallery
   decision: pending
@@ -271,6 +384,22 @@ items:
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_hanover_square
+  name: Hanover Square
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
 - record: p_household_cavalry_museum
   name: The Household Cavalry Museum
   decision: pending
@@ -283,6 +412,47 @@ items:
   for_gaps:
   - B2_quiet_free_central
   hard_facts_quoted: 13 of 13
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_kensington_gardens
+  name: Kensington Gardens
+  decision: pending
+  qc: not reviewed
+  stage: planner-safe
+  semantic_problems: {}
+  missed_facts:
+  - opening times '8:30am to 6:30pm' on the page, quoted by no claim
+  - price £1 on the page, quoted by no claim
+  - price £11.20 on the page, quoted by no claim
+  - price £2.00 on the page, quoted by no claim
+  - price £2.80 on the page, quoted by no claim
+  - price £20.00 on the page, quoted by no claim
+  - price £25 on the page, quoted by no claim
+  not_planner_safe: []
+  claim_words_not_in_quote:
+    kg_gates_plan:
+    - currently
+    - shown
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 10 of 10
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_leicester_square_gardens
+  name: Leicester Square Gardens
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 4 of 4
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
@@ -304,6 +474,22 @@ items:
     - general
   for_gaps:
   - B_quiet_near_centre
+  hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_millbank_gardens
+  name: Millbank Gardens
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
   hard_facts_quoted: 2 of 2
   downgraded: []
   problems: []
@@ -432,6 +618,38 @@ items:
   for_gaps:
   - A_near_greenwich
   hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_soho_square_gardens
+  name: Soho Square Gardens
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 4 of 4
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_st_annes_churchyard
+  name: St Anne's Churchyard
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  claim_words_not_in_quote: {}
+  for_gaps:
+  - B4_central_gardens_official
+  hard_facts_quoted: 4 of 4
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.

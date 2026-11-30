@@ -1,0 +1,103 @@
+id: p_drury_lane_gardens
+name: Drury Lane Gardens
+kind: park
+area: Covent Garden
+official_url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+location:
+  lat: 51.513776
+  lon: -0.120419
+pipeline:
+  key: wcc:drury-lane-gardens
+  gaps:
+  - B4_central_gardens_official
+  source: westminster_council
+notes: 'Only this garden''s part of the council''s listing pages is used; the pages describe many gardens. Location:
+  the centre of postcode WC2B 5SN (postcodes.io, ONS data; licence UNVERIFIED); approximate. The position is a postcode
+  centre, not the garden''s entrance or centre. Price not stated: unknown, never free (none of the council pages
+  read says entry is free or gives a charge). The garden has no page of its own among the pages read. Seating is
+  quoted (a small seating area, described as the quiet area). The park also holds a raised play area and a multi-sport
+  court, and dogs are not allowed (council list): the council describes the play areas as more active and lively.
+  Marketing wording ("attractive") is not used. Likely a partial fit for Jonas: a small seating area is quoted,
+  but the site is shared with play and sport.'
+facts:
+- id: dlg_hours_winter
+  claim: Daily 08:00-16:30 (end of British Summer Time to 15 February)
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: All other parks, gardens and open spaces - 8amClosing timesThe closing times for all our parks, gardens
+    and open spaces vary by the time of year:end of British Summer Time to 15 February - 4:30pm
+  valid: end of British Summer Time to 15 February
+  note: The council's general page gives opening times by park; this garden is not one of the named exceptions (Paddington
+    Recreation Ground 7am, Victoria Embankment Gardens 7:30am, Lower Grosvenor Gardens 10am), so "All other parks,
+    gardens and open spaces - 8am" applies. Closing times change by date range; only the winter period is written
+    as days and times.
+- id: dlg_access
+  claim: The council says this park has disabled access
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: 'This park has disabled access. Address: Drury Lane, WC2B 5SN'
+- id: dlg_toilets
+  claim: Drury Lane Gardens has toilets with limited public access
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Drury Lane Gardens (toilets with limited public access)
+- id: dlg_dogs
+  claim: All parks are dog friendly except for Broadley Street Gardens, Causton Street Enclosed Playground, Chelsea
+    Bridge Shubbery (enclosed areas), Drury Lane Gardens
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: All our parks are dog friendly, except for:Broadley Street GardensCauston Street Enclosed PlaygroundChelsea
+    Bridge Shubbery (enclosed areas)Drury Lane Gardens
+- id: dlg_facilities
+  claim: The park has a small seating area, a raised play area and a multi-sport court
+  fact_type: contents
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: A small seating area, a raised play area and a multi-sport court.
+experiences:
+- id: e_dlg_sit
+  title: Sitting in the quiet seating area by the arbour
+  what_you_do: Sit in the small seating area behind the arbour with climbing plants
+  activity: rest
+  status: draft
+  primary: []
+  secondary:
+  - nature
+  scores:
+    nature:
+      value: 1
+      claims:
+      - dlg_arbour
+  claims:
+  - id: dlg_arbour
+    claim: An arbour with climbing plants divides the quiet seating area from the more active and lively play areas
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: arbour with climbing plants divides the quiet seating area from the more active and lively play areas
+    central: true
+  needs:
+  - Entry price (not stated)
+  - Whether the seating area has benches or other seats (not stated)

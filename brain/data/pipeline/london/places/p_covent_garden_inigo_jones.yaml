@@ -1,0 +1,82 @@
+id: p_covent_garden_inigo_jones
+name: Covent Garden/Inigo Jones Fountain
+kind: park
+area: Covent Garden
+official_url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+location:
+  lat: 51.51165
+  lon: -0.12448
+pipeline:
+  key: wcc:covent-garden-inigo-jones-fountain
+  gaps:
+  - B4_central_gardens_official
+  source: westminster_council
+notes: 'Only this garden''s part of the council''s listing pages is used; the pages describe many gardens. Location:
+  Overture ovt:4affe656-24ce-41e2-b0bb-1358485def3a (''Inigo Jones Garden''). Price not stated: unknown, never free
+  (none of the council pages read says entry is free or gives a charge). The garden has no page of its own among
+  the pages read, so no opening-line claim. Benches are quoted (lines of benches). Dogs: not named among the council''s
+  non-dog-friendly parks, but no dog statement is made for this garden. The page describes a small paved churchyard
+  garden with small grass areas; nature content is slight.'
+facts:
+- id: cgi_hours_winter
+  claim: Daily 08:00-16:30 (end of British Summer Time to 15 February)
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: All other parks, gardens and open spaces - 8amClosing timesThe closing times for all our parks, gardens
+    and open spaces vary by the time of year:end of British Summer Time to 15 February - 4:30pm
+  valid: end of British Summer Time to 15 February
+  note: The council's general page gives opening times by park; this garden is not one of the named exceptions (Paddington
+    Recreation Ground 7am, Victoria Embankment Gardens 7:30am, Lower Grosvenor Gardens 10am), so "All other parks,
+    gardens and open spaces - 8am" applies. Closing times change by date range; only the winter period is written
+    as days and times.
+- id: cgi_toilets
+  claim: Toilets at Inigo Jones Garden are accessed from Covent Garden piazza
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Inigo Jones Garden (toilets accessed from Covent Garden piazza)
+  note: The council's general page lists Inigo Jones Garden under "Parks with disabled access".
+experiences:
+- id: e_cgi_sit
+  title: Sitting on a bench in a small churchyard garden
+  what_you_do: Sit on one of the lines of benches along the central path
+  activity: rest
+  status: draft
+  primary: []
+  secondary:
+  - nature
+  scores:
+    nature:
+      value: 1
+      claims:
+      - cgi_grass
+  claims:
+  - id: cgi_benches
+    claim: The small churchyard garden consists of lines of benches
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: This small churchyard garden consists of lines of benches
+    central: true
+  - id: cgi_grass
+    claim: The space is paved with small, raised grass areas on either side of the central path
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: The space is paved with small, raised grass areas on either side of the central path.
+  needs:
+  - Entry price (not stated)
+  - Dog rules (not stated for this garden)

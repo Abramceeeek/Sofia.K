@@ -1,0 +1,106 @@
+id: p_st_annes_churchyard
+name: St Anne's Churchyard
+kind: park
+area: Soho
+official_url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+location:
+  lat: 51.512371
+  lon: -0.133289
+pipeline:
+  key: wcc:st-anne-s-churchyard
+  gaps:
+  - B4_central_gardens_official
+  source: westminster_council
+notes: 'Only this garden''s part of the council''s listing pages is used; the pages describe many gardens. Location:
+  the centre of postcode W1D 6QB (postcodes.io, ONS data; licence UNVERIFIED); approximate. The position is a postcode
+  centre, not the garden''s entrance or centre. Price not stated: unknown, never free (none of the council pages
+  read says entry is free or gives a charge). Not wheelchair accessible: a restriction for anyone who needs step-free
+  access. No seating (benches or seats) is mentioned on the pages read, so no seating claim; the page suggests reading
+  a book or the paper but that is not a seating claim. Marketing wording ("hidden pocket") is not used. The page
+  says it is the only green space serving lower Soho. Pages for the churchyard may differ in the apostrophe from
+  the parks listing.'
+facts:
+- id: sac_hours_line
+  claim: Open every day from 8am; closing times vary by the time of year
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Open everyday, from 8am. Park closing times vary by the time of year.
+  note: The garden's own page. The closing times by date range are on the council's general page (see the machine-readable
+    winter claim).
+- id: sac_hours_winter
+  claim: Daily 08:00-16:30 (end of British Summer Time to 15 February)
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: All other parks, gardens and open spaces - 8amClosing timesThe closing times for all our parks, gardens
+    and open spaces vary by the time of year:end of British Summer Time to 15 February - 4:30pm
+  valid: end of British Summer Time to 15 February
+  note: The council's general page gives opening times by park; this garden is not one of the named exceptions (Paddington
+    Recreation Ground 7am, Victoria Embankment Gardens 7:30am, Lower Grosvenor Gardens 10am), so "All other parks,
+    gardens and open spaces - 8am" applies. Closing times change by date range; only the winter period is written
+    as days and times.
+- id: sac_access
+  claim: The council says St Anne's Churchyard is not wheelchair accessible
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: St Anne's Churchyard is not wheelchair accessible.
+  note: 'The council''s parks page agrees: "St Anne''s Churchyard does not have disabled access."'
+- id: sac_dogs
+  claim: The council says dogs are welcome at this park
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Dogs are welcome at this park.
+experiences:
+- id: e_sac_walk
+  title: A walk round the churchyard garden
+  what_you_do: Walk the paths round the central grass area, shrubberies and potted plants
+  activity: walk
+  status: draft
+  primary: []
+  secondary:
+  - nature
+  scores:
+    nature:
+      value: 1
+      claims:
+      - sac_grass
+  claims:
+  - id: sac_grass
+    claim: The site has a central grass area bordered by paths and shrubberies
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: contains a central grass area, bordered by paths and shrubberies
+    central: true
+  - id: sac_plants
+    claim: The site is noted for pots and containers and a collection of plants including Japanese Maples
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: The site is noted for its abundance of pots and containers and its fine collection of plants including
+      Japanese Maples.
+  needs:
+  - Where a visitor can sit (not stated)
+  - Step-free access (council says there is none)
+  - Entry price (not stated)

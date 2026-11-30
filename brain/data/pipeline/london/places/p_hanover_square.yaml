@@ -1,0 +1,81 @@
+id: p_hanover_square
+name: Hanover Square
+kind: park
+area: Mayfair
+official_url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+location:
+  lat: 51.51326
+  lon: -0.143946
+pipeline:
+  key: wcc:hanover-square
+  gaps:
+  - B4_central_gardens_official
+  source: westminster_council
+notes: 'Only this garden''s part of the council''s listing pages is used; the pages describe many gardens. Location:
+  the centre of postcode W1S 1JD (postcodes.io, ONS data; licence UNVERIFIED); approximate. The position is a postcode
+  centre, not the garden''s entrance or centre. Price not stated: unknown, never free (none of the council pages
+  read says entry is free or gives a charge). The garden has no page of its own among the pages read. No seating
+  (benches or seats) is mentioned on the pages read, so no seating claim. The page describes planting and hedges,
+  and statues; no lawns or trees are named. Likely a weak fit for Jonas on this evidence.'
+facts:
+- id: hsq_hours_winter
+  claim: Daily 08:00-16:30 (end of British Summer Time to 15 February)
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: All other parks, gardens and open spaces - 8amClosing timesThe closing times for all our parks, gardens
+    and open spaces vary by the time of year:end of British Summer Time to 15 February - 4:30pm
+  valid: end of British Summer Time to 15 February
+  note: The council's general page gives opening times by park; this garden is not one of the named exceptions (Paddington
+    Recreation Ground 7am, Victoria Embankment Gardens 7:30am, Lower Grosvenor Gardens 10am), so "All other parks,
+    gardens and open spaces - 8am" applies. Closing times change by date range; only the winter period is written
+    as days and times.
+- id: hsq_access
+  claim: The council says this park has disabled access
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: 'This park has disabled access. Address: Hanover Square, W1S 1JD'
+experiences:
+- id: e_hsq_walk
+  title: A walk round a hedged formal square with statues
+  what_you_do: Walk round the planted formal square and look at the statues
+  activity: walk
+  status: draft
+  primary: []
+  secondary:
+  - nature
+  scores:
+    nature:
+      value: 1
+      claims:
+      - hsq_planted
+  claims:
+  - id: hsq_planted
+    claim: The square is planted and formal, with established hedges surrounding it
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: A planted formal square with established hedges surrounding the Square
+    central: true
+  - id: hsq_statues
+    claim: The square contains various statues, the most notable of William Pitt the Younger
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: The Square contains various statues, the most notable being one of William Pitt the Younger
+  needs:
+  - Where a visitor can sit (not stated)
+  - Entry price (not stated)

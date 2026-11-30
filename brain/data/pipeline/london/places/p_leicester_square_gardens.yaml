@@ -1,0 +1,125 @@
+id: p_leicester_square_gardens
+name: Leicester Square Gardens
+kind: park
+area: Leicester Square
+official_url: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+location:
+  lat: 51.511198
+  lon: -0.129604
+pipeline:
+  key: wcc:leicester-square-gardens
+  gaps:
+  - B4_central_gardens_official
+  source: westminster_council
+notes: 'Only this garden''s part of the council''s listing pages is used; the pages describe many gardens. Location:
+  the centre of postcode WC2H 7AJ (postcodes.io, ONS data; licence UNVERIFIED); approximate. The position is a postcode
+  centre, not the garden''s entrance or centre. Price not stated: unknown, never free (none of the council pages
+  read says entry is free or gives a charge). No seating (benches or seats) is mentioned on the pages read, so no
+  seating claim. The council calls the Square a hub of entertainment and activity and says it hosts film premieres
+  and celebrity events: a likely mismatch with a gentle, quiet day, though no crowd figure is stated. Likely a weak
+  fit for Jonas on this evidence.'
+facts:
+- id: lsg_hours_line
+  claim: Open every day from 8am; closing times vary by the time of year
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Open everyday, from 8am. Park closing times vary by the time of year.
+  note: The garden's own page. The closing times by date range are on the council's general page (see the machine-readable
+    winter claim).
+- id: lsg_hours_winter
+  claim: Daily 08:00-16:30 (end of British Summer Time to 15 February)
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: All other parks, gardens and open spaces - 8amClosing timesThe closing times for all our parks, gardens
+    and open spaces vary by the time of year:end of British Summer Time to 15 February - 4:30pm
+  valid: end of British Summer Time to 15 February
+  note: The council's general page gives opening times by park; this garden is not one of the named exceptions (Paddington
+    Recreation Ground 7am, Victoria Embankment Gardens 7:30am, Lower Grosvenor Gardens 10am), so "All other parks,
+    gardens and open spaces - 8am" applies. Closing times change by date range; only the winter period is written
+    as days and times.
+- id: lsg_access
+  claim: The council says Leicester Square Gardens is wheelchair accessible
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Leicester Square Gardens is wheelchair accessible.
+- id: lsg_dogs
+  claim: The council says dogs are welcome at this park
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Dogs are welcome at this park.
+- id: lsg_events
+  claim: The Square hosts film premieres and celebrity events
+  fact_type: contents
+  status: researched
+  source: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: The Square has become the capitals’ prime location for hosting film premieres and hosts various celebrity
+    events.
+  note: No dated closure or event is stated, so no closure claim; a plan should still say a part of the square may
+    be affected by an event.
+- id: lsg_hub
+  claim: A hub of entertainment and activity
+  fact_type: crowding
+  status: researched
+  source: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: hub of entertainment and activity
+  note: The sentence is about the Square as a public square; it is not a crowd count for the gardens.
+experiences:
+- id: e_lsg_walk
+  title: A walk under the plane trees by the fountain
+  what_you_do: Walk through the gardens past the central fountain, plane trees and floral displays
+  activity: walk
+  status: draft
+  primary: []
+  secondary:
+  - nature
+  scores:
+    nature:
+      value: 1
+      claims:
+      - lsg_trees
+  claims:
+  - id: lsg_trees
+    claim: The Square has a central marble fountain and mature London plane trees creating a tree canopy overhead
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: The Square has a central marble fountain which contains a 19th-century statue of Shakespeare, surrounded
+      by mature London plane trees creating a significant tree canopy overhead.
+    central: true
+  - id: lsg_floral
+    claim: The Square features a splash water feature and floral displays
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: The Square features a splash water feature and an abundance of floral displays.
+  needs:
+  - Where a visitor can sit (not stated)
+  - Entry price (not stated)
