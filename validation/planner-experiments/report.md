@@ -1,5 +1,13 @@
 # Planner rule conflicts: the experiments (batch 13, m376)
 
+> **Correction (batch 14, m378):** this report's comparison counted nine travellers: the gate's eight plus a second
+> Priya asking for a history-heavy day. Her results were therefore counted twice.
+> - On the gate's eight travellers, today's planner has 13.3 failures (as the frozen Batch 11 baseline), not 15.3.
+> - The history cap is +15% predicted enjoyment, not +21%.
+> - The fewest-failures combination is −32%, not −18%.
+>
+> The conclusions stand. See `baseline-reconciled.md`. The text below is unchanged.
+
 **Recommendation (for Abram's approval; nothing is adopted):**
 - **Adopt the personalised history cap of three** for a stated history-and-culture interest, together with
   `history_kinds` (no two history stops of the same kind in a day) — see §3 for the kinds result.
