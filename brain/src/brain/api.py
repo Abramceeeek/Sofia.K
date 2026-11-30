@@ -1569,8 +1569,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             u0, ok, tried = util(stops), [], []
             for brk in sorted(experiments.break_candidates(pool, used | planned, dayplan.feel_word),
                               key=dist)[:experiments.RECOVERY_TRIES]:
+                # m380: with RECOVERY_EXTRA_SLOT, the break is an extra stop (a rest isn't one of the places asked)
+                b2 = (replace(brief, stops=brief.stops + 1) if experiments.RECOVERY_EXTRA_SLOT else brief)
                 plan2, stops2, head2 = personal_day(
-                    s, user, p, brief, pool, familiar=False, exclude=sorted(used), keep=[brk.id],
+                    s, user, p, b2, pool, familiar=False, exclude=sorted(used), keep=[brk.id],
                     must_do=want if want in {m.id for m in pool} else None, post=post, feelings=feelings or None,
                     fallback=False, travel=view, children=kids)
                 if brk.id not in {st["moment_id"].split("#")[0] for st in stops2} or \

@@ -118,6 +118,7 @@ BREAK_MIN = 20                       # a break is at least this long (the London
 REST_WORDS = ("Resting", "Calm")   # batch 13 only; m378 reads breaks.py (a seated rest, never a walk or a visit)
 RECOVERY_LOSS_MAX = 0.1              # D113's tolerance (dayplan.NUDGE_CAP): 0.1 utility ≈ £4
 RECOVERY_TRIES = 3
+RECOVERY_EXTRA_SLOT = False          # m380 (probe): try the break as an extra stop, not in place of a place asked
 RELAXED_RUN, GENTLE_RUN, CHILD_RUN = 120, 150, 120   # minutes of continuous activity before a break is due
 
 
