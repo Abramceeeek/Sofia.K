@@ -66,7 +66,16 @@ request).
   failures. Its predicted enjoyment is **12.52**, against 9.77 with the cap of three and 7.20 today. For example:
   > National Gallery [paintings] → lunch near Covent Garden → British Museum [antiquities] → Soane Museum [houses] →
   > Somerset House terrace [streets] → Waterloo Bridge at sunset
-- **The gate's travellers never ask for it,** so it changes nothing for them. GATE_HEAVY
+- **The gate's travellers never ask for it,** so it changes nothing for them.
+- **The official gate, 3 runs at `6d294c2`** (`gate-history+history_heavy+history_kinds.md`), against the corrected
+  baseline (`gate-baseline-b14.md`):
+  - **Day Feel:** 5 / 3 / 5, against 7 / 6 / 8.
+  - **Travel:** 7 / 6 / 8, against 7 / 7 / 6.
+  - **Route defects:** 1 / 0 / 0, against 1 / 2 / 1.
+  - **Priya** passes every check in every run.
+  - **NOT PASSED:** the remaining failures are travellers the history rules don't touch (the friends' early ends and
+    Relaxed runs, travel over budget for the gentle and full-on paces). The one run with 8 travel failures is solver
+    variance on Sam, whose cap stays at two.
 
 ## 4. The corrected break measure (approved; permanent in the gate)
 
