@@ -140,11 +140,17 @@ def plan_all(data_dir: Path) -> dict:
             trip = c.post("/v1/me/trips/days", headers=h, json={"start_date": ex.START.isoformat(), **p["trip"]}).json()
             f = gate.check(p, trip, gate.chances(c.app, uid))
             with c.app.state.Session() as ss:
-                util = sum(float(st["predicted"]) for pl in ss.query(db.Plan).filter(db.Plan.user_id == uid)
+                plans = ss.query(db.Plan).filter(db.Plan.user_id == uid, db.Plan.kind == "personal").all()
+                util = sum(float(st["predicted"]) for pl in plans
                            for st in pl.stops if st.get("predicted") is not None and st.get("rateable"))
+                # m380 (Abram: "use the full planner objective, including the traveller's journey costs"): each day's
+                # stored value is the planner's own: the person's predicted enjoyment of each stop above their floor,
+                # less every journey's cost by their own weights and pace
+                value = sum(float(pl.value) for pl in plans if pl.value is not None)
             used = [st["moment_id"].split("#")[0] for d in trip["days"] for st in (d.get("plan") or {}).get("stops", [])]
             out[p["key"]] = {"fails": {g: len(v) for g, v in f.items() if g in gate.GATES and v},
-                             "utility": round(util, 2), "shadow_used": [u for u in used if u.startswith("pl_")]}
+                             "utility": round(util, 2), "value": round(value, 2),
+                             "shadow_used": [u for u in used if u.startswith("pl_")]}
     return out
 
 
@@ -152,6 +158,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT.parent / "validation" / "pipeline" / "shadow.md"))
     ap.add_argument("--assume-free", default="", help="m378 what-if: records planned as if free entry were confirmed")
+    ap.add_argument("--repeat", type=int, default=3, help="m380: repeated runs, to tell a change from solver noise")
     a = ap.parse_args()
     cards, skipped = shadow_cards(frozenset(x for x in a.assume_free.split(",") if x))
     shadow = Path(tempfile.mkdtemp()) / "data"
@@ -159,7 +166,13 @@ def main() -> None:
     for c in cards:
         body = {k: v for k, v in c.items() if not k.startswith("_")}
         (shadow / "moments" / f"{c['id']}.yaml").write_text(yaml.safe_dump(body, sort_keys=False, allow_unicode=True))
-    base, shad = plan_all(ROOT / "data"), plan_all(shadow)
+    bases = [plan_all(ROOT / "data") for _ in range(a.repeat)]
+    shads = [plan_all(shadow) for _ in range(a.repeat)]
+    base, shad = bases[0], shads[0]
+
+    def stat(runs, k, f):
+        xs = [f(r[k]) for r in runs]
+        return sum(xs) / len(xs), min(xs), max(xs)
     wi = [c["id"] for c in cards if c.get("_what_if")]
     L = ["# Shadow evaluation: would the researched records help? (batch 12, m374; batch 13, m376; batch 14, m378)",
          "",
@@ -172,12 +185,24 @@ def main() -> None:
          "live changed.** One run each: a time-limited search varies a little between runs.", "",
          f"Shadow cards built: **{len(cards)}** (with a default 60-min duration: "
          f"{sum(1 for c in cards if c['_default_duration'])}); records skipped: {len(skipped)}.", "",
-         "| Traveller | Gate failures today | With the shadow cards | Predicted utility today → shadow | Shadow cards planned |",
-         "|---|---|---|---|---|"]
+         f"m380: **{a.repeat} runs each**, and the comparison is the **planner's full value** for the trip: the person's "
+         "predicted enjoyment of each stop above their floor, less every journey's cost by their own weights and pace "
+         "(what the planner maximises). Stop enjoyment alone is shown too; a change inside the runs' own range is noise.",
+         "",
+         "| Traveller | Planner value today (mean, range) | With the shadow cards | Change | Stop enjoyment today → "
+         "shadow | Gate failures today → shadow (mean) | Shadow cards planned (runs) |",
+         "|---|---|---|---|---|---|---|"]
     for k in base:
-        b, s = base[k], shad[k]
-        L.append(f"| {k} | {sum(b['fails'].values())} {b['fails'] or ''} | {sum(s['fails'].values())} {s['fails'] or ''} | "
-                 f"{b['utility']} → {s['utility']} | {', '.join(s['shadow_used']) or '—'} |")
+        bv, sv = stat(bases, k, lambda r: r["value"]), stat(shads, k, lambda r: r["value"])
+        bu, su = stat(bases, k, lambda r: r["utility"]), stat(shads, k, lambda r: r["utility"])
+        bf, sf = stat(bases, k, lambda r: sum(r["fails"].values())), stat(shads, k, lambda r: sum(r["fails"].values()))
+        used = sorted({u for r in shads for u in r[k]["shadow_used"]})
+        n_used = {u: sum(u in r[k]["shadow_used"] for r in shads) for u in used}
+        d = sv[0] - bv[0]
+        noise = sv[1] <= bv[2] and bv[1] <= sv[2]   # the two runs' ranges overlap: not told apart from noise
+        L.append(f"| {k} | {bv[0]:.2f} ({bv[1]:.2f} to {bv[2]:.2f}) | {sv[0]:.2f} ({sv[1]:.2f} to {sv[2]:.2f}) | "
+                 f"{d:+.2f}{' (within noise)' if noise else ''} | {bu[0]:.2f} → {su[0]:.2f} | {bf[0]:.1f} → {sf[0]:.1f} | "
+                 f"{', '.join(f'{u} ({n}/{a.repeat})' for u, n in n_used.items()) or '—'} |")
     L += ["", "**The shadow cards** (tags from the record's draft experience; a person reviews them before anything is "
           "ready):", "", "| Card | Tags | Price used | Hours | Closed | What-if |", "|---|---|---|---|---|---|"]
     for c in cards:
@@ -190,7 +215,7 @@ def main() -> None:
     L += [f"- `{x['record']}`: {', '.join(x['why'])}" for x in skipped]
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text("\n".join(L) + "\n")
-    Path(a.out).with_suffix(".json").write_text(json.dumps({"base": base, "shadow": shad, "cards": cards,
+    Path(a.out).with_suffix(".json").write_text(json.dumps({"base": bases, "shadow": shads, "cards": cards,
                                                             "skipped": skipped}, indent=1, default=str))
     print(f"written {a.out}: {len(cards)} shadow cards")
 
