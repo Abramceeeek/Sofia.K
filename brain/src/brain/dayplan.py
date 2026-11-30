@@ -847,10 +847,9 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     cands = [replace(c, group="views:from-above") if c.moment_id in highs and not c.group and not c.lunch else c
              for c in cands]
     cands = [replace(c, ride=True) if c.moment_id in ride_ids and not c.lunch else c for c in cands]
-    if brief.history_groups:   # m376 experiment: one history stop of a kind a day (a variant keeps its own group)
+    if brief.history_groups:   # m376 experiment: one history stop of a kind a day; m378: a variant card too
         hg = dict(brief.history_groups)
-        cands = [replace(c, group=hg[c.moment_id]) if c.moment_id in hg and not c.group and not c.lunch else c
-                 for c in cands]
+        cands = [replace(c, kind_group=hg[c.moment_id]) if c.moment_id in hg and not c.lunch else c for c in cands]
     by_cand = {c.moment_id: c for c in cands}
     legs = LegWeights(b[idx["transfer_15_30"]], b[idx["transfer_30_plus"]], b[idx["packed_pace"]],
                       *PACE_TRAVEL.get(brief.pace or "", (1.0, 0.0)))   # m331: journeys cost more at a gentle pace

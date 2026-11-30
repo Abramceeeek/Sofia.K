@@ -61,6 +61,9 @@ class Candidate:
     ride: bool = False                      # m333: a ride (the river bus): reached from somewhere near its start
     dinner: bool = False                    # m334: a dinner (a "dinner near X" slot or a food card): one a plan
     route: tuple[Point, ...] = ()           # m353: a ride's course (its stops), start to end
+    # m378 history_kinds: a kind of experience, at most one a day, apart from `group` so a day-and-night variant is held
+    # to both. Last, so no positional construction (candidate_for passes kind by position) can shift into it.
+    kind_group: str | None = None
 
 
 ALONG_M, ENDS_M = 700, 1500   # m353: within 700 m of a ride's course, and more than 1.5 km from where it starts and ends
@@ -307,6 +310,8 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
     for j, c in enumerate(cands, start=1):
         if c.group:
             groups.setdefault(c.group, []).append(manager.NodeToIndex(j))
+        if c.kind_group:
+            groups.setdefault(f"kind::{c.kind_group}", []).append(manager.NodeToIndex(j))
     for members in groups.values():
         if len(members) > 1:
             solver.Add(solver.Sum([routing.ActiveVar(i) for i in members]) <= 1)
@@ -461,7 +466,8 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
         best = None
         for j in range(1, n + 1):
             c = cands[j - 1]
-            if j in used or (c.group and c.group in groups) or (c.mine and c.mine in done_blocks):
+            if j in used or (c.group and c.group in groups) or (c.mine and c.mine in done_blocks) or \
+                    (c.kind_group and f"kind::{c.kind_group}" in groups):
                 continue
             if (c.lunch and (meals or (lunch_not_first and not route))) or (c.rest and not route):
                 continue
@@ -508,6 +514,8 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
         prev, ready = j, end
         if c.group:
             groups.add(c.group)
+        if c.kind_group:
+            groups.add(f"kind::{c.kind_group}")
         if c.mine:
             done_blocks.add(c.mine)
         elif not c.dinner:   # m346: dinner is on top of the places asked for

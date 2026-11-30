@@ -99,15 +99,15 @@ def _hist_day(theme_adjacent, cands, **kw):
                     time_limit_s=0.5, max_theme=4, theme_adjacent=theme_adjacent, **kw)
 
 
-def _c(k, u, group=None, window=((600, 1080),), theme="history"):
+def _c(k, u, kind=None, window=((600, 1080),), theme="history", group=None):
     from brain.planner import Candidate
     from brain.moments import Point
     p = Point(lat=51.5081, lon=-0.1281)
-    return Candidate(k, p, p, 30, window, u, group=group, theme=theme)
+    return Candidate(k, p, p, 30, window, u, group=group, kind_group=kind, theme=theme)
 
 
 def test_a_history_heavy_day_may_run_four_in_a_row_of_different_kinds():
-    cands = [_c(f"h{i}", 2.0, group=f"history:k{i}") for i in range(4)] + [_c("o1", 0.2, theme=None)]
+    cands = [_c(f"h{i}", 2.0, kind=f"history:k{i}") for i in range(4)] + [_c("o1", 0.2, theme=None)]
     ids = [s.moment_id for s in _hist_day(True, cands).stops]
     assert sum(i.startswith("h") for i in ids) == 4                  # no other kind of stop needed between them
     usual = [s.moment_id for s in _hist_day(False, cands, ).stops]
@@ -124,7 +124,19 @@ def test_a_history_heavy_day_never_repeats_a_kind():
 
 def test_a_history_heavy_day_keeps_the_hard_rules():
     shut = _c("closed_today", 9.0, "history:k9", window=((1200, 1260),))   # opens after the day ends
-    cands = [_c(f"h{i}", 2.0, group=f"history:k{i}") for i in range(4)] + [shut]
+    cands = [_c(f"h{i}", 2.0, kind=f"history:k{i}") for i in range(4)] + [shut]
     ids = [s.moment_id for s in _hist_day(True, cands).stops]
     assert "closed_today" not in ids and len(ids) == 4
     assert xp.parse("history,history_heavy") == {"history", "history_heavy"}
+
+
+def test_a_variant_card_is_held_to_its_kind_too():
+    """m378: the Somerset House terrace is a day-and-night variant (its own group) and a street-and-landmark walk;
+    a history-heavy day once planned it beside the Millennium Bridge walk, the same kind."""
+    cands = [_c("bridge", 2.0, "history:streets_landmarks"),
+             _c("terrace_day", 2.0, "history:streets_landmarks", group="to_the_river"),
+             _c("terrace_night", 2.0, "history:streets_landmarks", group="to_the_river"),
+             _c("books", 1.5, "history:books_archives"), _c("ships", 1.5, "history:ships_transport"),
+             _c("o1", 0.2, theme=None), _c("o2", 0.2, theme=None)]
+    ids = [s.moment_id for s in _hist_day(True, cands).stops]
+    assert sum(i in ("bridge", "terrace_day", "terrace_night") for i in ids) <= 1
