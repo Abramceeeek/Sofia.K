@@ -30,6 +30,69 @@
   },
   "friends": {
    "fails": {
+    "G2b": 1,
+    "G11": 2
+   },
+   "utility": 2.39,
+   "shadow_used": []
+  },
+  "margaret": {
+   "fails": {},
+   "utility": 3.53,
+   "shadow_used": []
+  },
+  "jonas+full": {
+   "fails": {
+    "G2b": 1,
+    "G11": 1
+   },
+   "utility": -0.78,
+   "shadow_used": []
+  },
+  "friends+relaxed": {
+   "fails": {
+    "G2b": 2,
+    "G11": 1
+   },
+   "utility": 2.67,
+   "shadow_used": []
+  }
+ },
+ "shadow": {
+  "sam": {
+   "fails": {
+    "G2b": 1
+   },
+   "utility": 0.59,
+   "shadow_used": []
+  },
+  "priya": {
+   "fails": {
+    "G2b": 1
+   },
+   "utility": 7.56,
+   "shadow_used": [
+    "pl_boa_museum"
+   ]
+  },
+  "family": {
+   "fails": {
+    "G11": 2
+   },
+   "utility": 4.84,
+   "shadow_used": [
+    "pl_boa_museum"
+   ]
+  },
+  "jonas": {
+   "fails": {},
+   "utility": -0.3,
+   "shadow_used": [
+    "pl_boa_museum"
+   ]
+  },
+  "friends": {
+   "fails": {
     "G2b": 2,
     "G11": 1,
     "G12": 1
@@ -47,82 +110,18 @@
     "G2b": 1,
     "G11": 1
    },
-   "utility": -0.78,
-   "shadow_used": []
+   "utility": -1.02,
+   "shadow_used": [
+    "pl_boa_museum"
+   ]
   },
   "friends+relaxed": {
    "fails": {
-    "G2b": 1,
+    "G2b": 2,
     "G11": 1
    },
    "utility": 2.67,
    "shadow_used": []
-  }
- },
- "shadow": {
-  "sam": {
-   "fails": {
-    "G2b": 1
-   },
-   "utility": -0.28,
-   "shadow_used": [
-    "pl_boa_museum"
-   ]
-  },
-  "priya": {
-   "fails": {
-    "G2b": 1
-   },
-   "utility": 7.2,
-   "shadow_used": [
-    "pl_boa_museum"
-   ]
-  },
-  "family": {
-   "fails": {
-    "G11": 2
-   },
-   "utility": 4.33,
-   "shadow_used": [
-    "pl_boa_museum"
-   ]
-  },
-  "jonas": {
-   "fails": {},
-   "utility": -0.11,
-   "shadow_used": [
-    "pl_boa_museum"
-   ]
-  },
-  "friends": {
-   "fails": {
-    "G11": 1
-   },
-   "utility": 0.78,
-   "shadow_used": []
-  },
-  "margaret": {
-   "fails": {},
-   "utility": 3.72,
-   "shadow_used": []
-  },
-  "jonas+full": {
-   "fails": {
-    "G11": 1
-   },
-   "utility": -0.94,
-   "shadow_used": [
-    "pl_boa_museum"
-   ]
-  },
-  "friends+relaxed": {
-   "fails": {
-    "G2b": 2
-   },
-   "utility": 1.8,
-   "shadow_used": [
-    "pl_boa_museum"
-   ]
   }
  },
  "cards": [
@@ -167,9 +166,19 @@
      "2026-12-08": [],
      "2026-12-16": [],
      "2026-12-24": [],
+     "2026-12-25": [],
+     "2026-12-26": [],
+     "2026-12-27": [],
+     "2026-12-28": [],
+     "2026-12-29": [],
+     "2026-12-30": [],
+     "2026-12-31": [],
+     "2027-01-01": [],
+     "2027-01-02": [],
+     "2027-01-03": [],
      "2027-01-04": []
     },
-    "book_ahead": "Anyone may visit, but only by guided tour booked in advance",
+    "book_ahead": "Visits are by guided tour, by appointment made in advance",
     "weather": [
      "any"
     ],
@@ -180,7 +189,7 @@
      "movement_views": 0,
      "food": 0,
      "green_nature": 0,
-     "history_culture": 0,
+     "history_culture": 1,
      "iconic": 0,
      "local_novel": 0,
      "crowds": 0,
@@ -199,7 +208,8 @@
    "cost_gbp": 0.0,
    "source": "pipeline-shadow",
    "last_checked": "2026-11-29",
-   "_default_duration": false
+   "_default_duration": false,
+   "_what_if": false
   },
   {
    "id": "pl_household_cavalry_museum",
@@ -247,7 +257,7 @@
      "movement_views": 0,
      "food": 0,
      "green_nature": 0,
-     "history_culture": 0,
+     "history_culture": 2,
      "iconic": 0,
      "local_novel": 0,
      "crowds": 0,
@@ -266,7 +276,8 @@
    "cost_gbp": 11.0,
    "source": "pipeline-shadow",
    "last_checked": "2026-11-29",
-   "_default_duration": true
+   "_default_duration": true,
+   "_what_if": false
   },
   {
    "id": "pl_national_maritime_museum",
@@ -307,7 +318,7 @@
      "movement_views": 0,
      "food": 0,
      "green_nature": 0,
-     "history_culture": 0,
+     "history_culture": 1,
      "iconic": 0,
      "local_novel": 0,
      "crowds": 0,
@@ -326,16 +337,30 @@
    "cost_gbp": 0.0,
    "source": "pipeline-shadow",
    "last_checked": "2026-11-29",
-   "_default_duration": true
+   "_default_duration": true,
+   "_what_if": false
   }
  ],
  "skipped": [
+  {
+   "record": "p_bazalgette_embankment",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
   {
    "record": "p_benjamin_franklin_house",
    "why": [
     "hours not machine-readable: a person writes them as days and times, quoted",
     "the official pages disagree on hours (bfh_friday_tickets, bfh_hours_tickets): a person decides which is right",
     "a closure without machine-readable dates (bfh_closed)"
+   ]
+  },
+  {
+   "record": "p_corams_fields",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted"
    ]
   },
   {
@@ -367,6 +392,12 @@
    ]
   },
   {
+   "record": "p_green_park",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
    "record": "p_hamiltons_gallery",
    "why": [
     "no supported opening hours",
@@ -376,6 +407,13 @@
   },
   {
    "record": "p_mall_galleries",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_mount_street_gardens",
    "why": [
     "no supported opening hours",
     "no known price (free, donation, or an adult ticket): unknown is never free"
@@ -414,6 +452,13 @@
    "record": "p_st_james_piccadilly",
    "why": [
     "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_victoria_tower_gardens",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted",
     "no known price (free, donation, or an adult ticket): unknown is never free"
    ]
   },
