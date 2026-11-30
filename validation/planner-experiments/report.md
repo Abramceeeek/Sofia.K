@@ -46,7 +46,7 @@ The friends' round build, `main` and `render.yaml` are untouched.
 | history + revised recovery | 11.3 (11.3) | 3.3 | 7.7 | 0.3 | 0 | 1.78 | 12.8 / 32.9 |
 | history + soft anchor | 7.0 (7.0) | 6.0 | 1.0 | 0 | 0 | 1.21 | 10.1 / 20.7 |
 | history + soft anchor + revised recovery | 7.3 (7.3) | 6.3 | 1.0 | 0 | 0 | 1.22 | 13.1 / 40.5 |
-| history + kinds | KINDS_ROW |
+| **history + kinds** (`59c5d9c`) | 12.0 (12.0) | 4.3 | 6.7 | 1.0 | 0 | **1.72** | 10.3 / 20.2 |
 
 **The fewest gate failures (7.0, history plus the soft anchor) come with 18% less predicted enjoyment than today.**
 By Abram's rule ("No configuration should be accepted simply because it reduces the number of gate failures"), it is
@@ -79,7 +79,17 @@ not accepted. Only the history cap improves both. A loved place was planned in e
   - `history_kinds` (`brain/data/history_kinds.yaml`) puts the 28 history cards into 11 kinds of experience, and the
     experiment allows one of a kind a day. The classification is Claude's, from each card's own text: Abram reviews
     it.
-  - KINDS_RESULT
+  - **Result, 3 repeats:**
+    - **Repeated kinds:** days where Priya or Margaret had two history stops of one kind fall from 7 of 27 to
+      0 of 27.
+    - **Priya's Sunday:** Dickens's house, British Library Treasures and the Courtauld, in place of two painting
+      galleries.
+    - **Cost:** her trip's predicted enjoyment is 0.2 lower (9.97 → 9.77), still +36% on today.
+    - **Gate failures:** unchanged (12.0).
+    - **Kinds a day:** 4.04 (was 3.84).
+  - **Route defects 1.0:** all three are the friends' (back to dinner near the river). The friends are untouched by
+    the rule. Their trip flips between two solver outcomes in every configuration (1.44 or 2.39), and only the 1.44
+    plan has the defect.
 - **The history-heavy request (a cap of four) never takes effect.** With D127's "never two in a row", a five- or
   six-place day holds at most three history stops. Priya's history-heavy day was the same as her ordinary one in
   every repeat. Making four possible means relaxing D127's adjacency rule for that request: Abram's decision.
