@@ -30,15 +30,16 @@
   },
   "friends": {
    "fails": {
-    "G2b": 1,
-    "G11": 2
+    "G2b": 2,
+    "G11": 1,
+    "G12": 1
    },
-   "utility": 2.39,
+   "utility": 1.44,
    "shadow_used": []
   },
   "margaret": {
    "fails": {},
-   "utility": 3.53,
+   "utility": 3.72,
    "shadow_used": []
   },
   "jonas+full": {
@@ -61,101 +62,118 @@
  "shadow": {
   "sam": {
    "fails": {
-    "G11": 1
+    "G2b": 1
    },
-   "utility": 0.86,
-   "shadow_used": []
+   "utility": -0.28,
+   "shadow_used": [
+    "pl_boa_museum"
+   ]
   },
   "priya": {
    "fails": {
-    "G2b": 2
+    "G2b": 1
    },
    "utility": 7.2,
-   "shadow_used": []
+   "shadow_used": [
+    "pl_boa_museum"
+   ]
   },
   "family": {
    "fails": {
     "G11": 2
    },
-   "utility": 4.47,
-   "shadow_used": []
+   "utility": 4.33,
+   "shadow_used": [
+    "pl_boa_museum"
+   ]
   },
   "jonas": {
-   "fails": {
-    "G11": 1
-   },
-   "utility": 1.0,
-   "shadow_used": []
+   "fails": {},
+   "utility": -0.11,
+   "shadow_used": [
+    "pl_boa_museum"
+   ]
   },
   "friends": {
    "fails": {
-    "G2b": 2,
-    "G11": 1,
-    "G12": 1
+    "G11": 1
    },
-   "utility": 1.44,
+   "utility": 0.78,
    "shadow_used": []
   },
   "margaret": {
    "fails": {},
-   "utility": 3.53,
+   "utility": 3.72,
    "shadow_used": []
   },
   "jonas+full": {
    "fails": {
-    "G2b": 1,
     "G11": 1
    },
-   "utility": -0.78,
-   "shadow_used": []
+   "utility": -0.94,
+   "shadow_used": [
+    "pl_boa_museum"
+   ]
   },
   "friends+relaxed": {
    "fails": {
-    "G2b": 1,
-    "G11": 1
+    "G2b": 2
    },
-   "utility": 2.67,
-   "shadow_used": []
+   "utility": 1.8,
+   "shadow_used": [
+    "pl_boa_museum"
+   ]
   }
  },
  "cards": [
   {
-   "id": "pl_fan_museum",
-   "title": "A small museum devoted to fans",
+   "id": "pl_boa_museum",
+   "title": "The standard guided tour of the optical museum",
    "status": "ready",
    "kind": "moment",
    "place": {
-    "name": "The Fan Museum",
-    "lat": 51.479073,
-    "lon": -0.007869
+    "name": "British Optical Association Museum",
+    "lat": 51.507925,
+    "lon": -0.125617
    },
    "approach": {
     "start_point": {
-     "lat": 51.479073,
-     "lon": -0.007869
+     "lat": 51.507925,
+     "lon": -0.125617
     },
     "duration_min": 2
    },
    "experience": {
-    "what_happens": "Look at fans and fan-making history in two restored Georgian townhouses",
-    "duration_min": 60
+    "what_happens": "Take a 50 to 60 minute guided tour of two rooms of historic optical and sight-testing objects",
+    "duration_min": [
+     50,
+     60
+    ]
    },
    "best_time": {
     "time_of_day": [
-     "11:00-17:00"
+     "10:00-16:00"
     ],
     "days": [
+     "mon",
      "tue",
      "wed",
      "thu",
-     "fri",
-     "sat"
+     "fri"
     ],
     "time_of_day_days": {},
+    "time_of_day_dates": {
+     "2026-12-03": [],
+     "2026-12-08": [],
+     "2026-12-16": [],
+     "2026-12-24": [],
+     "2027-01-04": []
+    },
+    "book_ahead": "Anyone may visit, but only by guided tour booked in advance",
     "weather": [
      "any"
     ],
-    "opening_hours": "Tue-Sat 11:00-17:00, last admission 16:30, closed Sunday and Monday"
+    "opening_hours": "Mon-Fri 10:00-16:00 (Standard Tour appointments, booked ahead)"
    },
    "features": {
     "place": {
@@ -178,7 +196,74 @@
      "social_pull": 0
     }
    },
-   "cost_gbp": 5.0,
+   "cost_gbp": 0.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-11-29",
+   "_default_duration": false
+  },
+  {
+   "id": "pl_household_cavalry_museum",
+   "title": "The museum and the working stables",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "The Household Cavalry Museum",
+    "lat": 51.504907,
+    "lon": -0.127111
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.504907,
+     "lon": -0.127111
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Walk the galleries about the Household Cavalry and watch the working stables through a glass partition",
+    "duration_min": 60
+   },
+   "best_time": {
+    "time_of_day": [
+     "10:00-17:00"
+    ],
+    "days": [],
+    "time_of_day_days": {},
+    "time_of_day_dates": {
+     "2026-12-05": [],
+     "2026-12-06": [],
+     "2026-12-24": [],
+     "2026-12-25": [],
+     "2026-12-26": [],
+     "2026-12-31": [],
+     "2027-01-01": []
+    },
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Mon-Sun 10:00-17:00 (November to March)"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 0,
+     "history_culture": 0,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 11.0,
    "source": "pipeline-shadow",
    "last_checked": "2026-11-29",
    "_default_duration": true
@@ -210,6 +295,8 @@
     ],
     "days": [],
     "time_of_day_days": {},
+    "time_of_day_dates": {},
+    "book_ahead": "Free, but booking online in advance is suggested",
     "weather": [
      "any"
     ],
@@ -244,54 +331,96 @@
  ],
  "skipped": [
   {
+   "record": "p_benjamin_franklin_house",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted",
+    "the official pages disagree on hours (bfh_friday_tickets, bfh_hours_tickets): a person decides which is right",
+    "a closure without machine-readable dates (bfh_closed)"
+   ]
+  },
+  {
+   "record": "p_fan_museum",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: fm_price"
+   ]
+  },
+  {
    "record": "p_floating_pocket_park",
    "why": [
-    "no quoted hours",
-    "no quoted price"
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
    ]
   },
   {
    "record": "p_frameless",
    "why": [
-    "no quoted hours"
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: fr_price"
    ]
   },
   {
    "record": "p_frith_street_gallery",
    "why": [
-    "no quoted price"
+    "no known price (free, donation, or an adult ticket): unknown is never free"
    ]
   },
   {
    "record": "p_hamiltons_gallery",
    "why": [
-    "no quoted hours"
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: hg_free"
    ]
   },
   {
    "record": "p_mall_galleries",
    "why": [
-    "no quoted hours"
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_notre_dame_de_france",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
    ]
   },
   {
    "record": "p_pace_gallery",
    "why": [
-    "no quoted hours",
-    "no quoted price"
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
    ]
   },
   {
    "record": "p_rangers_house",
    "why": [
-    "no quoted hours",
-    "no quoted price"
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: rh_closed"
+   ]
+  },
+  {
+   "record": "p_st_annes_soho",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_st_james_piccadilly",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
    ]
   },
   {
    "record": "p_wellington_arch",
    "why": [
-    "no quoted price"
+    "no known price (free, donation, or an adult ticket): unknown is never free"
    ]
   }
  ]

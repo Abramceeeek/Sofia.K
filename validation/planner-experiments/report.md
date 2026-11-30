@@ -178,7 +178,25 @@ See `validation/pipeline/pilot-report.md` (runs 1 and 2) and `shadow.md`.
   out, as Abram ruled.
 - **Planner-safe: 3 of 16** (the Household Cavalry Museum, the British Optical Association Museum, the National
   Maritime Museum).
-- SHADOW_RESULT
+- **Did the new places help? Not yet.** Shadow evaluation (`validation/pipeline/shadow.md`): every gate traveller
+  planned once with today's cards and once with the 3 planner-safe records added, in a copy of the data, with one run
+  each.
+  - **Only the British Optical Association Museum was planned:** it went into 6 of 8 trips, because it is free and
+    central.
+  - **Gate failures:** fewer for Jonas (1 → 0) and Jonas on a Full day (2 → 1).
+  - **Predicted enjoyment:** lower in 5 of those 6 trips (Jonas 1.00 → −0.11, Sam 0.86 → −0.28, the friends'
+    Relaxed trip 2.67 → 1.80).
+  - **Why:** the same conflict as the anchor. A central place cuts travel, so the planner takes it over farther
+    places the person would enjoy more.
+  - **Two caveats:**
+    - the museum's tags are derived from its record, with unknown as 0, and its 60-minute visit is a default
+      guess;
+    - it is booking-only, and the shadow card doesn't model tour times.
+  - The friends' trip, which planned no new card, moved 4 → 1 failures in the same single run: one shadow run is
+    within the solver's noise.
+- **What Jonas actually lacks:** central **green** places. His stated interest is nature; quiet churches and small
+  museums aren't it. Run 3 should target central gardens with official pages (the Royal Parks, the City of London's
+  gardens), not Overture's noisy "park" category.
 
 ## 5. Blockers and what needs Abram
 
