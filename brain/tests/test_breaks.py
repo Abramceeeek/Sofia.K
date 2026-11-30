@@ -87,3 +87,29 @@ def test_the_gate_reads_the_same_definition():
     fails = {g: [] for g in gate.GATES}
     gate.feel_day(d, t, quiet, ["visit", "rest", "visit"], [0, 0, 0], 0, fails, {"free": [], "feel": []})
     assert any("without a scheduled break" in f for f in fails["G2b"])   # the quiet gallery no longer hides the run
+
+
+# ---- m380 (Abram, batch 15): own time is not a confirmed break; near-limit runs are recorded ----------------------
+def test_own_time_interrupts_the_run_but_is_never_recovery():
+    st = _st("mine:0", "12:00", "13:00")
+    assert breaks.classify(st) == "own time" and not breaks.is_break("own time")
+    day = [_st("m_national_gallery", "10:00", "12:00"), st, _st("m_courtauld_gallery", "13:15", "15:00", 15)]
+    assert breaks.longest_run(day) == 120                                   # the planned run is interrupted
+    b = breaks.breakdown(day)
+    assert b["own time"] == 60 and b["seated rest"] == 0 and b["seated meal or café"] == 0
+
+
+def test_a_days_time_is_sorted_into_abrams_categories():
+    day = [_st("m_national_gallery", "10:00", "11:00"),
+           {**_st("m_park_break_regents", "11:30", "12:15", 20), "feel_word": "Calm"},
+           _st("m_rfh_foyers_rest", "12:40", "13:20", 15),
+           _st("lunch@a_covent_garden_soho", "13:30", "14:20", 10),
+           _st("m_evensong_st_pauls", "17:00", "17:45", 20)]
+    b = breaks.breakdown(day)
+    assert b == {"seated rest": 40, "seated meal or café": 50, "own time": 0, "walking or outdoors": 45,
+                 "visiting": 60 + 45, "waiting": 10 + 10 + 0 + 140, "travel": 20 + 15 + 10 + 20}
+    assert breaks.classify(day[-1]) == "activity"                          # evensong: seated, but an experience
+
+
+def test_near_limit_runs_are_flagged_either_side():
+    assert breaks.near_limit(182, 180) and breaks.near_limit(170, 180) and not breaks.near_limit(150, 180)

@@ -7,9 +7,13 @@
 | a seated rest or a seated café break (a card in `data/breaks.yaml`) | yes |
 | a substantial seated meal (the plan's lunch or dinner slot, or a sit-down restaurant card) | yes |
 | unplanned waiting or a gap between stops | no |
-| the person's own time (a block they asked for) | it ends the run: ODYS plans nothing in it |
+| choral evensong (seated, but an experience) | no |
+| the person's own time (a block they asked for) | not a confirmed break: it interrupts the run of planned
+activity (ODYS plans nothing in it), and is counted apart, never as recovery (m380) |
 
-Every break lasts at least BREAK_MIN minutes. The London gate (G2b, Relaxed days: no more than 3 h of visits without
+Every break lasts at least BREAK_MIN minutes. `breakdown` sorts a day's time into Abram's categories (m380):
+confirmed seated rest, a seated meal or café, the person's own time, walking or outdoor exploration, visiting,
+waiting, and travel. The London gate (G2b, Relaxed days: no more than 3 h of visits without
 a break), the solver bench and the recovery experiment all read this one definition. Nothing in a live plan does.
 """
 
@@ -20,6 +24,8 @@ from functools import lru_cache
 
 BREAK_MIN = 20   # the London gate's own measure (minutes)
 BREAK_KINDS = ("seated meal", "café", "seated rest")
+OUTDOOR_WORDS = ("Wandering", "Calm", "Drifting")   # walking or outdoor exploration (an area wander, a park, a drift)
+NEAR_MIN = 15    # m380: a run within this of a limit is recorded apart, so a two-minute difference is looked at
 
 
 @lru_cache(maxsize=4)
@@ -57,21 +63,54 @@ def classify(stop: Mapping, seated: Mapping[str, str] | None = None) -> str:
 
 
 def is_break(kind: str) -> bool:
-    return kind in BREAK_KINDS or kind == "own time"
+    """A confirmed recovery break (m380: the person's own time isn't one)."""
+    return kind in BREAK_KINDS
 
 
 def longest_run(stops: Iterable[Mapping], seated: Mapping[str, str] | None = None) -> int:
-    """The longest stretch of activity without a break, in minutes, as the gate counts it: each stop's stay, plus the
-    journey to it once a run has started. A break (or the person's own time) ends the run; waiting neither adds to a
-    run nor ends it."""
+    """The longest stretch of activity without a confirmed break, in minutes, as the gate counts it: each stop's
+    stay, plus the journey to it once a run has started. A confirmed break ends the run. The person's own time
+    interrupts the planned run too (ODYS plans nothing in it) but is never counted as recovery (`breakdown`, m380);
+    waiting neither adds to a run nor ends it."""
     run = longest = 0
     for st in stops:
-        if is_break(classify(st, seated)):
+        k = classify(st, seated)
+        if is_break(k) or k == "own time":
             run = 0
             continue
         run += _m(st["depart"]) - _m(st["arrive"]) + (int(st.get("travel_min") or 0) if run else 0)
         longest = max(longest, run)
     return longest
+
+
+def breakdown(stops: list[Mapping], seated: Mapping[str, str] | None = None) -> dict[str, int]:
+    """m380: a day's minutes by what the person is doing: confirmed seated rest, a seated meal or café, their own
+    time, walking or outdoor exploration, visiting, waiting (an unplanned gap), and travel."""
+    out = {"seated rest": 0, "seated meal or café": 0, "own time": 0, "walking or outdoors": 0, "visiting": 0,
+           "waiting": 0, "travel": 0}
+    for i, st in enumerate(stops):
+        stay = _m(st["depart"]) - _m(st["arrive"])
+        travel = int(st.get("travel_min") or 0)
+        out["travel"] += travel
+        if i:
+            out["waiting"] += max(0, _m(st["arrive"]) - _m(stops[i - 1]["depart"]) - travel)
+        k = classify(st, seated)
+        if k == "seated rest":
+            out["seated rest"] += stay
+        elif k in ("seated meal", "café"):
+            out["seated meal or café"] += stay
+        elif k == "own time":
+            out["own time"] += stay
+        elif (st.get("feel_word") or "") in OUTDOOR_WORDS or str(st.get("moment_id") or "").startswith("a_"):
+            out["walking or outdoors"] += stay
+        else:
+            out["visiting"] += stay
+    return out
+
+
+def near_limit(longest: int, limit: int) -> bool:
+    """m380: within NEAR_MIN of a limit, either side (182 against 180 is looked at, not waved through)."""
+    return abs(longest - limit) <= NEAR_MIN
 
 
 def count(stops: Iterable[Mapping], seated: Mapping[str, str] | None = None) -> dict[str, int]:

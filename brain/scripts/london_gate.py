@@ -435,6 +435,11 @@ def feel_day(d: dict, t: dict, stops: list, kinds: list, gaps: list, early: int,
         longest = breaks.longest_run(stops)
         if longest > RUN_MAX:
             fails["G2b"].append(f"{day} relaxed, but {longest} min of visits without a scheduled break")
+        if breaks.near_limit(longest, RUN_MAX):   # m380: a near miss either side is recorded, never silently passed
+            q.setdefault("near", []).append((day, longest, "fails" if longest > RUN_MAX else "passes"))
+        if not any(breaks.is_break(breaks.classify(st)) for st in stops) and any(
+                breaks.classify(st) == "own time" for st in stops):
+            q.setdefault("own_only", []).append(day)   # m380: own time isn't confirmed recovery
     elif feel == "balanced":
         if spans_lunch(mins(win["start"]), mins(win["end"])) and "meal" not in kinds:
             fails["G2b"].append(f"{day} balanced, but no meal")
@@ -582,6 +587,14 @@ def quality(qual: list) -> list[str]:
     out += ["", "**The largest waits, and what they wait for:**", *notes, "",
             "**The same stop for 3 or more of the 6 travellers** (variety; fewer is better): "
             + (", ".join(f"{k} ({n})" for n, k in common) or "none"), ""]
+    # m380: Relaxed runs near the 3 h limit, either side, recorded apart; and Relaxed days whose only relief is the
+    # person's own time (not confirmed recovery)
+    near = [f"{p['key']} {d} {m} min ({v})" for p, q in qual for d, m, v in q.get("near", [])]
+    own = [f"{p['key']} {d}" for p, q in qual for d in q.get("own_only", [])]
+    out += [f"**Relaxed runs within {breaks.NEAR_MIN} min of the 3 h limit** (looked at, either side): "
+            + ("; ".join(near) or "none"),
+            "", "**Relaxed days whose only pause is the person's own time** (not counted as recovery): "
+            + ("; ".join(own) or "none"), ""]
     return out
 
 

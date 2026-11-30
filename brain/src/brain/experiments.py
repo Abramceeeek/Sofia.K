@@ -146,7 +146,7 @@ def activity_runs(stops: list[dict], by_id: Mapping, feel_word) -> list[int]:
     runs, run = [], 0
     for st in stops:
         stay = _m(st["depart"]) - _m(st["arrive"])
-        if breaks.is_break(breaks.classify(st)):
+        if breaks.is_break(k := breaks.classify(st)) or k == "own time":   # m380: own time interrupts, not recovery
             runs.append(run)
             run = 0
             continue
