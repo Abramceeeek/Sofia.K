@@ -290,11 +290,14 @@ def test_a_claim_saying_more_than_its_quote_is_flagged():
 
 
 def test_run3s_gardens_are_not_planner_safe_without_a_stated_price_or_hours():
-    for rid in ("p_green_park", "p_victoria_tower_gardens", "p_mount_street_gardens", "p_bazalgette_embankment"):
+    for rid in ("p_victoria_tower_gardens", "p_mount_street_gardens", "p_bazalgette_embankment"):
         ok, why = _safe(_rec(rid))
         assert not ok, rid
-    ok, why = _safe(_rec("p_green_park"))
-    assert why == ["no known price (free, donation, or an adult ticket): unknown is never free"]   # hours are fine
+    # m380: Green Park became safe only by its quoted, verified free admission; without that claim it isn't
+    rec = _rec("p_green_park")
+    rec = {**rec, "facts": [c for c in rec["facts"] if c["id"] != "gp_price"]}
+    ok, why = _safe(rec)
+    assert not ok and why == ["no known price (free, donation, or an adult ticket): unknown is never free"]
 
 
 def test_no_record_has_duplicate_keys_and_ranges_read_in_full():
