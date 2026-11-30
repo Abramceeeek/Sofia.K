@@ -53,10 +53,6 @@ facts:
   checked: '2026-11-29'
   confidence: medium
   quote: 'We will be closed, and no appointments will be available, or we may already be fully booked on the following dates: 3 December 20268 December 202616 December 2026 (pm)'
-  dates:
-  - '2026-12-03'
-  - '2026-12-08'
-  - '2026-12-16'
 - id: boa_closed_xmas
   claim: Closed for Christmas and New Year, 24 December 2026 to 4 January 2027 inclusive
   fact_type: closure
@@ -67,9 +63,6 @@ facts:
   checked: '2026-11-29'
   confidence: medium
   quote: 'Christmas and New Year closure: 24 December 2026 to 4 January 2027 inclusive'
-  dates:
-  - '2026-12-24'
-  - '2027-01-04'
 - id: boa_hours_meeting
   claim: Meeting Room Tour by appointment, Monday-Friday 10am-3pm (last appointment)
   fact_type: hours

@@ -43,9 +43,6 @@ facts:
   checked: '2026-11-29'
   confidence: medium
   quote: Sat 5th December 2026 All day Closed to General Admissions due to Santa in the Stables event Sun 6th December 2026 All day Closed to General Admissions due to Santa in the Stables event
-  dates:
-  - '2026-12-05'
-  - '2026-12-06'
 - id: hc_closed_xmas
   claim: Closed all day on 24, 25, 26 and 31 December 2026 and 1 January 2027
   fact_type: closure
@@ -56,12 +53,6 @@ facts:
   checked: '2026-11-29'
   confidence: medium
   quote: Thu 24th December 2026 All day Closed all day - Christmas Eve Fri 25th December 2026 All day Closed all day - Christmas Day Sat 26th December 2026 All day Closed all day - Boxing Day Thu 31st December 2026 All day Closed all day - New Years Eve Fri 1st January 2027 All day Closed all day - New Years Day
-  dates:
-  - '2026-12-24'
-  - '2026-12-25'
-  - '2026-12-26'
-  - '2026-12-31'
-  - '2027-01-01'
 - id: hc_price_adult
   claim: Adult (16+) ticket £11.00
   fact_type: price

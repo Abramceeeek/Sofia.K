@@ -173,6 +173,26 @@ def missed_facts(record: dict, texts: list[str]) -> list[str]:
     return sorted(set(out))
 
 
+def load_record(path) -> dict:
+    """A place record, refusing duplicate keys (m378: a claim with two `dates:` keys kept only the last, so a 12-day
+    closure read as its two end dates)."""
+    import yaml
+
+    class Strict(yaml.SafeLoader):
+        pass
+
+    def mapping(loader, node, deep=False):
+        keys = [loader.construct_object(k, deep=deep) for k, _ in node.value]
+        dup = sorted({k for k in keys if keys.count(k) > 1}, key=str)
+        if dup:
+            raise ValueError(f"{path}: duplicate keys {dup} (line {node.start_mark.line + 1})")
+        return yaml.SafeLoader.construct_mapping(loader, node, deep=deep)
+
+    Strict.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
+    with open(path, encoding="utf-8") as f:
+        return yaml.load(f, Loader=Strict)
+
+
 def _claims(record: dict) -> list[dict]:
     return list(record.get("facts") or []) + [c for e in record.get("experiences") or [] for c in e.get("claims") or []]
 

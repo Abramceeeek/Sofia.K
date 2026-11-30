@@ -295,3 +295,20 @@ def test_run3s_gardens_are_not_planner_safe_without_a_stated_price_or_hours():
         assert not ok, rid
     ok, why = _safe(_rec("p_green_park"))
     assert why == ["no known price (free, donation, or an adult ticket): unknown is never free"]   # hours are fine
+
+
+def test_no_record_has_duplicate_keys_and_ranges_read_in_full():
+    from brain.pipeline.evidence import closure_dates, load_record
+    for path in sorted(PLACES.glob("*.yaml")):
+        load_record(path)                                           # raises on a duplicate key
+    xmas = next(c for c in _claims(_rec("p_boa_museum")) if c["id"] == "boa_closed_xmas")
+    assert len(closure_dates(xmas)) == 12                           # 24 Dec to 4 Jan inclusive
+
+
+def test_a_duplicate_key_is_refused(tmp_path):
+    import pytest
+    from brain.pipeline.evidence import load_record
+    bad = tmp_path / "p_bad.yaml"
+    bad.write_text("id: p_bad\nfacts:\n- id: c\n  dates: ['2026-12-24..2027-01-04']\n  dates:\n  - '2026-12-24'\n")
+    with pytest.raises(ValueError, match="duplicate keys"):
+        load_record(bad)
