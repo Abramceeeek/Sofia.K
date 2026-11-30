@@ -917,7 +917,8 @@ sites:
       status: read
       sha256: e1cafb3aa112d4d900aa2215935170daf74772a23ab845d09c6154ebb9d568ce
       chars: 13137
-    - url: https://www.royalparks.org.uk/visit/parks
+    - &id006
+      url: https://www.royalparks.org.uk/visit/parks
       fetched: '2026-11-30'
       final_url: https://www.royalparks.org.uk/visit/parks
       status: read
@@ -1020,3 +1021,166 @@ sites:
       status: read
       sha256: b582c6e2e0505c0cfa1efbcb5c1b3faa7316c8de5c282f210d9e4816019bf992
       chars: 9976
+  wcc:soho-square-gardens:
+    name: Soho Square Gardens
+    website: https://www.westminster.gov.uk/parks-and-open-spaces/soho-square-gardens
+    pages:
+    - &id001
+      url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/green-spaces-historic-interest
+      status: read
+      sha256: 25a048c02c68bc60d245b1e2cbda73e19b4c3ac0896519c70d9b31ee02ac74c3
+      chars: 13095
+    - &id002
+      url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/additional-information
+      status: read
+      sha256: 52f45fe966c62f79e7fd7eda5b86e27e9e66a8c53997f15f07f637affed8fe7d
+      chars: 4036
+    - url: https://www.westminster.gov.uk/parks-and-open-spaces/soho-square-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/parks-and-open-spaces/soho-square-gardens
+      status: read
+      sha256: a6436e87bd4af18edb50ac186311bd07e657740733637e66894d07b16550097a
+      chars: 1891
+  wcc:leicester-square-gardens:
+    name: Leicester Square Gardens
+    website: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+    pages:
+    - *id001
+    - *id002
+    - url: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+      status: read
+      sha256: fe9445a6d3742b494d715107127dc763b80c147484f488f3a1e2110520bad498
+      chars: 2289
+  wcc:golden-square-gardens:
+    name: Golden Square Gardens
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+    pages:
+    - *id001
+    - *id002
+  wcc:st-anne-s-churchyard:
+    name: St Anne's Churchyard
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+    pages:
+    - &id005
+      url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks
+      status: read
+      sha256: b582c6e2e0505c0cfa1efbcb5c1b3faa7316c8de5c282f210d9e4816019bf992
+      chars: 9976
+    - *id002
+    - url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+      status: read
+      sha256: b0ee287caf90e0d53f1436f9456fb0c072d5d9c00d4f102bba186e666e9eb009
+      chars: 2388
+  wcc:covent-garden-inigo-jones-fountain:
+    name: Covent Garden/Inigo Jones Fountain
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+    pages:
+    - *id001
+    - &id003
+      url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/pocket-parks
+      status: read
+      sha256: 313525c07222e154e6734f6a9c03e4ad1707e12aa1b53e963cdd7663a7ca0368
+      chars: 5268
+    - *id002
+  wcc:drury-lane-gardens:
+    name: Drury Lane Gardens
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+    pages:
+    - *id003
+    - *id002
+  wcc:christchurch-gardens:
+    name: Christchurch Gardens
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+    pages:
+    - &id004
+      url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/square-gardens
+      status: read
+      sha256: 2d059afe2df5cb62ebb1280432d21430e4e64b5a93f59fd781ce1e7309bb4b99
+      chars: 11351
+    - *id002
+  wcc:hanover-square:
+    name: Hanover Square
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+    pages:
+    - *id004
+    - *id002
+  wcc:berkeley-square-gardens:
+    name: Berkeley Square Gardens
+    website: https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square
+    pages:
+    - *id001
+    - *id004
+    - *id002
+    - url: https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square
+      status: read
+      sha256: b1190697b3994791607e7f03fefb542061f8036a3710b5bafab6b4cbcf910220
+      chars: 1924
+  wcc:cavendish-square-gardens:
+    name: Cavendish Square Gardens
+    website: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+    pages:
+    - *id004
+    - *id002
+    - url: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+      status: read
+      sha256: 54a0e033f130e867a163760e7bf9f0ff96c811ee26ef7f799c366e8c6761db57
+      chars: 1945
+  wcc:millbank-gardens:
+    name: Millbank Gardens
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+    pages:
+    - *id005
+    - *id002
+  wcc:grosvenor-gardens:
+    name: Grosvenor Gardens
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+    pages:
+    - *id004
+    - *id002
+  rp:kensington-gardens:
+    name: Kensington Gardens
+    website: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+    pages:
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+      status: read
+      sha256: 3cf07638e361af112a43d2480aded67241ce75548f136b171ed1ee297052e745
+      chars: 6442
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/map
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/map
+      status: read
+      sha256: c13178df3bc5394087e5d91add9f06046f0c32967d9720ccf95dbd7b196d7777
+      chars: 4005
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+      status: read
+      sha256: a811273b308467f4dd6788e1f34157f528c01bf0c64c208290b3828a7fb84d81
+      chars: 14668
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do
+      status: read
+      sha256: 0b7f8180f0c75e9270e0c76a5eab35999c30f894f608909ea2495dd6135cefa8
+      chars: 7039
+    - *id006

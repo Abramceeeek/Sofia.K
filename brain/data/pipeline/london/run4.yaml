@@ -1,0 +1,154 @@
+run: run4
+built: '2026-11-30'
+why: 'Jonas: central gardens from the directories of the organisations that manage them (m380)'
+gardens:
+- key: wcc:soho-square-gardens
+  name: Soho Square Gardens
+  postcode: W1D 3QR
+  location:
+    lat: 51.515161
+    lon: -0.131128
+    from: the centre of postcode W1D 3QR (postcodes.io, ONS data; licence UNVERIFIED); approximate
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  - https://www.westminster.gov.uk/parks-and-open-spaces/soho-square-gardens
+- key: wcc:leicester-square-gardens
+  name: Leicester Square Gardens
+  postcode: WC2H 7AJ
+  location:
+    lat: 51.511198
+    lon: -0.129604
+    from: the centre of postcode WC2H 7AJ (postcodes.io, ONS data; licence UNVERIFIED); approximate
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  - https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+- key: wcc:golden-square-gardens
+  name: Golden Square Gardens
+  postcode: W1R 3AD
+  location:
+    lat: 51.511411
+    lon: -0.137589
+    from: Overture ovt:1e842e97-eed4-4252-8fd9-01e0b23f3f71 ('Golden Square')
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+- key: wcc:st-anne-s-churchyard
+  name: St Anne's Churchyard
+  postcode: W1D 6QB
+  location:
+    lat: 51.512371
+    lon: -0.133289
+    from: the centre of postcode W1D 6QB (postcodes.io, ONS data; licence UNVERIFIED); approximate
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+- key: wcc:covent-garden-inigo-jones-fountain
+  name: Covent Garden/Inigo Jones Fountain
+  postcode: WC2E 9ED
+  location:
+    lat: 51.51165
+    lon: -0.12448
+    from: Overture ovt:4affe656-24ce-41e2-b0bb-1358485def3a ('Inigo Jones Garden')
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+- key: wcc:drury-lane-gardens
+  name: Drury Lane Gardens
+  postcode: WC2B 5SN
+  location:
+    lat: 51.513776
+    lon: -0.120419
+    from: the centre of postcode WC2B 5SN (postcodes.io, ONS data; licence UNVERIFIED); approximate
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+- key: wcc:christchurch-gardens
+  name: Christchurch Gardens
+  postcode: SW1H 0AX
+  location:
+    lat: 51.498386
+    lon: -0.134279
+    from: the centre of postcode SW1H 0AX (postcodes.io, ONS data; licence UNVERIFIED); approximate
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+- key: wcc:hanover-square
+  name: Hanover Square
+  postcode: W1S 1JD
+  location:
+    lat: 51.51326
+    lon: -0.143946
+    from: the centre of postcode W1S 1JD (postcodes.io, ONS data; licence UNVERIFIED); approximate
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+- key: wcc:berkeley-square-gardens
+  name: Berkeley Square Gardens
+  postcode: W1J 5FJ
+  location:
+    lat: 51.509381
+    lon: -0.146597
+    from: the centre of postcode W1J 5FJ (postcodes.io, ONS data; licence UNVERIFIED); approximate
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  - https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square
+- key: wcc:cavendish-square-gardens
+  name: Cavendish Square Gardens
+  postcode: W1G 0DB
+  location: null
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  - https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+- key: wcc:millbank-gardens
+  name: Millbank Gardens
+  postcode: SW1P 4RG
+  location:
+    lat: 51.491532
+    lon: -0.128988
+    from: Overture ovt:cedacf18-e485-47d9-88dc-d47d66b282ae ('Millbank Gardens')
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+- key: wcc:grosvenor-gardens
+  name: Grosvenor Gardens
+  postcode: SW1W 0DH
+  location:
+    lat: 51.49749
+    lon: -0.14666
+    from: Overture ovt:bdc37cad-3f39-42bd-b6fa-362d30b60978 ('Grosvenor Gardens')
+  directory: Westminster City Council
+  pages:
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+  - https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+- key: rp:kensington-gardens
+  name: Kensington Gardens
+  postcode: null
+  directory: The Royal Parks
+  location:
+    lat: 51.506659
+    lon: -0.180373
+    from: Overture ovt:796803e2-ed70-4443-9e94-19d5cd577e90 ('Kensington Gardens')
+  pages:
+  - https://www.royalparks.org.uk/visit/parks/kensington-gardens
+  - https://www.royalparks.org.uk/visit/parks/kensington-gardens/map
+  - https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+  - https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do
+  - https://www.royalparks.org.uk/visit/parks
