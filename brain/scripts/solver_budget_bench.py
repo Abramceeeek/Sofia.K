@@ -59,33 +59,20 @@ class _Records(logging.Handler):
             self.items.append(getattr(record, self.attr))
 
 
-REST_WORDS = ("Resting", "Calm", "Quiet")
-
-
 def day_quality(stops: list[dict], cards: dict, loved: set[str]) -> dict:
     """m376: what a day is like beyond the gate's checks: diversity, history stops, the longest run of activity
-    without a break (the gate's own rule: a meal, a food or restful stop, or a gap of 20 min or more ends it), and
-    free time between stops."""
+    without a break (m378: the gate's own measure, brain/breaks.py: a seated meal, café or rest; never a quiet visit,
+    a walk in a park or waiting), the scheduled breaks, and free time between stops."""
     def m(x):
         h, mm = x.split(":")
         return int(h) * 60 + int(mm)
     real = [s for s in stops if s.get("rateable")]
     hist = sum(1 for s in real if (c := cards.get(s["moment_id"].split("#")[0])) and (c.tag("history_culture") or 0) >= 2)   # D127 counts tag 2 (candidate_for)
-    run, longest, gaps = 0, 0, []
-    for i, s in enumerate(stops):
-        gap = 0
-        if i:
-            gap = m(s["arrive"]) - m(stops[i - 1]["depart"]) - int(s.get("travel_min") or 0)
-            gaps.append(max(0, gap))
-        base = s["moment_id"].split("#")[0]
-        food = s.get("lunch") or base.startswith(("lunch@", "dinner@")) or s.get("cost_kind") == "food"
-        if gap >= 20 or food or s.get("mine") or (s.get("feel_word") in REST_WORDS):
-            run = 0
-            if food or s.get("mine") or s.get("feel_word") in REST_WORDS:
-                continue
-        run += m(s["depart"]) - m(s["arrive"]) + (int(s.get("travel_min") or 0) if run else 0)
-        longest = max(longest, run)
-    return {"history_stops": hist, "longest_run": longest, "free_total": sum(gaps),
+    from brain import breaks
+    gaps = [max(0, m(s["arrive"]) - m(stops[i - 1]["depart"]) - int(s.get("travel_min") or 0))
+            for i, s in enumerate(stops) if i]
+    longest = breaks.longest_run(stops)   # m378: the gate's own measure (scheduled breaks only)
+    return {"history_stops": hist, "longest_run": longest, "breaks": breaks.count(stops), "free_total": sum(gaps),
             "free_longest": max(gaps, default=0), "loved": sorted({s["moment_id"].split("#")[0] for s in real} & loved)}
 
 
@@ -262,15 +249,16 @@ def compare(files: list[Path], out: Path, gate_only: bool = False) -> None:
         keys = {t["key"] for t in gate.travellers()}
         runs = [{**r, "rows": [x for x in r["rows"] if x["key"] in keys]} for r in runs]
     from brain.config import DATA_DIR
-    from brain.dayplan import feel_word
     from brain.moments import load_moments
     cards = {m.id: m for m in load_moments(DATA_DIR / "moments")}
 
-    def breaks(d):   # meals, and places to rest (Resting, Calm), from the day's stop ids
+    from brain import breaks as brk
+    seated = brk.seated_cards()
+
+    def breaks(d):   # m378: scheduled breaks from the day's stop ids (seated meals and cafés; seated rests)
         ids = [i.split("#")[0] for i in d.get("stops", [])]
-        meals = sum(1 for i in ids if i.startswith(("lunch@", "dinner@")) or (i in cards and (
-            cards[i].cost_kind == "food" or cards[i].meal)))
-        rest = sum(1 for i in ids if i in cards and feel_word(cards[i]) in ("Resting", "Calm"))
+        meals = sum(1 for i in ids if i.startswith(("lunch@", "dinner@")) or seated.get(i) in ("seated meal", "café"))
+        rest = sum(1 for i in ids if seated.get(i) == "seated rest")
         return meals, rest
 
     def name(r):

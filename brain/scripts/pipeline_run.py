@@ -85,11 +85,14 @@ def dedup() -> None:
     print(res["counts"], "duplicate rate", res["duplicate_rate"])
 
 
-def fetch() -> None:
+def fetch(triage: str | None = None) -> None:
     from brain.pipeline.discover import doubtful
     from brain.pipeline.fetch import fetch_site
     cands = {c["key"]: c for c in _y(D / "candidates.yaml")["candidates"]}
     ents = _y(D / "entities.yaml")["entities"]
+    if triage:   # m378: only what a recorded triage sent to research (Overture's noisy rows are never crawled)
+        keep = {x["key"] for x in (_y(D / triage) or {}).get("research", [])}
+        ents = [e for e in ents if e["key"] in keep]
     pages = _y(D / "pages.yaml") or {"sites": {}}
     robots: dict = {}
     for e in ents:
@@ -197,13 +200,15 @@ def main() -> None:
     d.add_argument("--parquet", required=True)
     d.add_argument("--release", required=True)
     d.add_argument("--gaps", default="gaps.yaml")
-    for c in ("dedup", "fetch", "validate", "report"):
+    for c in ("dedup", "validate", "report"):
         sub.add_parser(c)
+    f = sub.add_parser("fetch")
+    f.add_argument("--triage", help="m378: a triage file; fetch only the candidates it sends to research")
     a = ap.parse_args()
     if a.cmd == "discover":
         discover(Path(a.parquet), a.release, a.gaps)
     else:
-        {"dedup": dedup, "fetch": fetch, "validate": validate, "report": report}[a.cmd]()
+        fetch(a.triage) if a.cmd == "fetch" else {"dedup": dedup, "validate": validate, "report": report}[a.cmd]()
 
 
 if __name__ == "__main__":

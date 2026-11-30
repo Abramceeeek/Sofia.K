@@ -111,7 +111,7 @@ def history_cap(profile: Mapping | None, history_day: bool = False) -> int:
 
 # ---- recovery -------------------------------------------------------------------------------------------------------
 BREAK_MIN = 20                       # a break is at least this long (the London gate's own measure)
-REST_WORDS = ("Resting", "Calm")   # resting, not visiting (the gate also counts Quiet; this is stricter)
+REST_WORDS = ("Resting", "Calm")   # batch 13 only; m378 reads breaks.py (a seated rest, never a walk or a visit)
 RECOVERY_LOSS_MAX = 0.1              # D113's tolerance (dayplan.NUDGE_CAP): 0.1 utility ≈ £4
 RECOVERY_TRIES = 3
 RELAXED_RUN, GENTLE_RUN, CHILD_RUN = 120, 150, 120   # minutes of continuous activity before a break is due
@@ -135,20 +135,14 @@ def _m(hhmm: str) -> int:
 
 
 def activity_runs(stops: list[dict], by_id: Mapping, feel_word) -> list[int]:
-    """The day's runs of continuous activity, in minutes: visits plus the walking between them. A run ends at a meal,
-    a food stop, a place to rest (Resting, Calm) or free time of BREAK_MIN or more. A seated journey and
-    waiting neither add to a run nor end it."""
+    """The day's runs of continuous activity, in minutes: visits plus the walking between them. A run ends only at a
+    scheduled break (brain/breaks.py, m378: a seated meal, café or rest, or the person's own time). A seated journey
+    and waiting neither add to a run nor end it. `by_id` and `feel_word` are kept for the callers' signature."""
+    from . import breaks
     runs, run = [], 0
     for st in stops:
-        base = st["moment_id"].split("#")[0]
-        m = by_id.get(base)
-        if st.get("free_before_min", 0) >= BREAK_MIN and st.get("free_before_kind") == "free":
-            runs.append(run)
-            run = 0
-        meal = base.startswith(("lunch@", "dinner@")) or (m is not None and (m.cost_kind == "food" or m.meal))
-        rest = m is not None and feel_word(m) in REST_WORDS
         stay = _m(st["depart"]) - _m(st["arrive"])
-        if meal or (rest and stay >= BREAK_MIN) or st.get("mine"):
+        if breaks.is_break(breaks.classify(st)):
             runs.append(run)
             run = 0
             continue
@@ -160,9 +154,10 @@ def activity_runs(stops: list[dict], by_id: Mapping, feel_word) -> list[int]:
 
 
 def break_candidates(pool: list, used: set[str], feel_word) -> list:
-    """Places to rest that can be a real break: Resting or Calm, little walking, nothing active."""
-    return [m for m in pool if m.id not in used and feel_word(m) in REST_WORDS and (m.tag("walking_effort") or 0) <= 1
-            and (m.tag("active") or 0) < 2]
+    """Places that schedule a seated rest or a café break (data/breaks.yaml, m378): never a visit or a walk."""
+    from . import breaks
+    seated = breaks.seated_cards()
+    return [m for m in pool if m.id not in used and seated.get(m.id) in ("seated rest", "café")]
 
 
 def parse(raw: str | None) -> frozenset[str]:

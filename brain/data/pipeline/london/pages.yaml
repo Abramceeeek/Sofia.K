@@ -889,3 +889,128 @@ sites:
       status: read
       sha256: 6543b4dae96542b827c4e9568174d133c31fefe3542993f56f289c49eca7ecb0
       chars: 27505
+  ovt:a6fac479-4658-4b1a-83f3-6e1ba355ef17:
+    name: Green Park
+    website: https://www.royalparks.org.uk/parks/green-park
+    pages:
+    - url: https://www.royalparks.org.uk/parks/green-park
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park
+      status: read
+      sha256: 011e7aff7ab61ce3c9e049e9c6436074485aa8612e8c238283bfd66c3baac01c
+      chars: 6420
+    - url: https://www.royalparks.org.uk/visit/parks/green-park
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park
+      status: read
+      sha256: 011e7aff7ab61ce3c9e049e9c6436074485aa8612e8c238283bfd66c3baac01c
+      chars: 6420
+    - url: https://www.royalparks.org.uk/visit/parks/green-park/map
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park/map
+      status: read
+      sha256: 8aa95cee21e05f413b70c885620b5968765c78c223c31c5ae9ccdf072aa308b3
+      chars: 3977
+    - url: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+      status: read
+      sha256: e1cafb3aa112d4d900aa2215935170daf74772a23ab845d09c6154ebb9d568ce
+      chars: 13137
+  ovt:a159565a-43b7-4fbe-a5f1-f3e2e3dd0942:
+    name: Coram's Fields
+    website: http://www.coramsfields.org/
+    pages:
+    - url: http://www.coramsfields.org/
+      fetched: '2026-11-30'
+      final_url: https://coramsfields.org/
+      status: read
+      sha256: 1e9b4bd8ef491c9c119f709b73bf040c32f270b24eb4c5618a5e638479aea535
+      chars: 3243
+    - url: https://coramsfields.org/plan-your-visit/
+      fetched: '2026-11-30'
+      final_url: https://coramsfields.org/plan-your-visit/
+      status: read
+      sha256: 09e91b0e565cf2a9ee60c9234b716b667a423ba6869ca3319375b425b40dff1d
+      chars: 5777
+    - url: https://coramsfields.org/plan-your-visit/park-and-playgrounds/
+      fetched: '2026-11-30'
+      final_url: https://coramsfields.org/plan-your-visit/park-and-playgrounds/
+      status: read
+      sha256: 45828c6ffec4c8fbafe84cd4d9c95414faeaf4ac3eb1473dd9221a1ec0fa93c6
+      chars: 2063
+    - url: https://coramsfields.org/plan-your-visit/sports/
+      fetched: '2026-11-30'
+      final_url: https://coramsfields.org/plan-your-visit/sports/
+      status: read
+      sha256: 7efc193cad2686ab9f7b84ff18b85e258f60f1b23e828aa17f1015bc1e37b8d1
+      chars: 2484
+  ovt:31585cc5-834b-4fb1-8a28-92880b90f21a:
+    name: Victoria Tower Gardens South
+    website: https://www.royalparks.org.uk/parks/victoria-tower-gardens
+    pages:
+    - url: https://www.royalparks.org.uk/parks/victoria-tower-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens
+      status: read
+      sha256: 24166473da9140eb0d3eddce3adb5ec60ea1c2ec5b95a8561e1542c4fcc6d319
+      chars: 6712
+    - url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens
+      status: read
+      sha256: 24166473da9140eb0d3eddce3adb5ec60ea1c2ec5b95a8561e1542c4fcc6d319
+      chars: 6712
+    - url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/map
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/map
+      status: read
+      sha256: 07723906d2b114f3d78290ff847c601250bb151791635536624e866064885ffe
+      chars: 3996
+    - url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs
+      status: read
+      sha256: 7018395da410c9d62b6a6bda01770f2f89c6c9be34205db123ddff3b34dfabcd
+      chars: 12331
+  ovt:18e03e7b-09ef-4d11-9b2f-fc9e9e7a63c7:
+    name: Archbishop's Park
+    website: https://active.lambeth.gov.uk
+    pages:
+    - url: https://active.lambeth.gov.uk
+      fetched: '2026-11-30'
+      status: 'not read: HTTP 403'
+  ovt:341f5135-37a2-40f8-bd4d-91b58dcfbeea:
+    name: Tibetan Peace Garden
+    website: http://www.tibet-foundation.org/ac/tpg.php
+    pages:
+    - url: http://www.tibet-foundation.org/ac/tpg.php
+      fetched: '2026-11-30'
+      status: 'not read: HTTP 403'
+  ovt:cc324b0d-f230-49b8-a818-15ae27771a49:
+    name: Emma Cons Gardens
+    website: https://emmaconsgardens.com/
+    pages:
+    - url: https://emmaconsgardens.com/
+      fetched: '2026-11-30'
+      status: 'not read: HTTP 403'
+  ovt:da0dfbeb-004e-4106-80e9-473a6b1a9195:
+    name: Bazalgette Embankment
+    website: https://www.tideway.london/locations/bazalgette-embankment
+    pages:
+    - url: https://www.tideway.london/locations/bazalgette-embankment
+      fetched: '2026-11-30'
+      final_url: https://www.tideway.london/locations/bazalgette-embankment
+      status: read
+      sha256: 7ccbf305dd50a6e08dbecb8b4981773a824c0d2bab305ee3a2b76d792d0eb561
+      chars: 5856
+  ovt:1769e601-ef63-49ba-9c77-fdf0ec4facdf:
+    name: Mount Street Gardens
+    website: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens
+    pages:
+    - url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens
+      status: read
+      sha256: b582c6e2e0505c0cfa1efbcb5c1b3faa7316c8de5c282f210d9e4816019bf992
+      chars: 9976

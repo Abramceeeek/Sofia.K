@@ -1,0 +1,17 @@
+# m378 (Abram, batch 14: "A quiet museum visit is not automatically a rest break"): the cards whose own description
+# schedules a seated rest, read by brain/src/brain/breaks.py for the London gate's break measure (G2b, Relaxed days).
+#   museum visit: no · walking through a park: not automatically · sitting in a park or garden: yes, when scheduled ·
+#   seated café break: yes · substantial seated meal: yes, when it gives enough rest · unplanned waiting: no
+# A card is listed only when its own `what_happens` says the person sits (quoted below); Claude's reading of the card
+# text, for Abram to review. A card not listed is an activity. The seven park-break cards and St Dunstan's garden are
+# walks ("Walk into…", "Wander…", "A slow loop…"), so they aren't breaks until a card schedules a sit.
+seated:
+  m_rfh_foyers_rest: {kind: seated rest, text: "You find a seat in the big, open foyers… and rest"}
+  m_chinatown_dim_sum: {kind: seated meal, text: "You share small plates… in a busy Cantonese dining room"}
+  m_dishoom_covent_garden: {kind: seated meal, text: "You eat… in a busy, old-style dining room"}
+  m_flat_iron_covent_garden: {kind: seated meal, text: "You sit down to a flat iron steak"}
+  m_padella_borough: {kind: seated meal, text: "then sit down to a plate of fresh pasta"}
+  m_poppies_spitalfields: {kind: seated meal, text: "You sit down to fish and chips"}
+  m_wahaca_southbank: {kind: seated meal, text: "You eat Mexican street food in a… restaurant"}
+  m_st_martin_crypt_lunch: {kind: café, text: "Under brick-vaulted ceilings… you eat a simple lunch",
+                            note: "a café lunch; the card doesn't say 'sit' in so many words"}

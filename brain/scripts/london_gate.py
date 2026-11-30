@@ -6,7 +6,8 @@
       also don't want us simply weakening the gate") three checks in its place:
   G2a requested places: the main places a day (meals, rests and the person's own time apart) are the number they asked
       for, never fewer, and no more than their day feel adds (relaxed 0, balanced 2, full 4)
-  G2b day feel: Relaxed adds nothing and leaves breathing room (no more than 3 h of visits without a break); Balanced
+  G2b day feel: Relaxed adds nothing and leaves breathing room (no more than 3 h of visits without a scheduled break:
+      a seated meal, a seated café break or a seated rest, never a quiet visit or waiting; m378, brain/breaks.py); Balanced
       has a meal, a change of pace, and ends no more than 90 min early; Full ends no more than 45 min early (the
       original G2) with dinner when the day runs to 19:30 or later, or says why not
   G2c remaining time: time left at the end of a day (over 45 min) is said on the plan, from the last stop's end to
@@ -78,6 +79,7 @@ sys.path.insert(0, str(HERE.parent / "src"))
 import yaml  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
+from brain import breaks  # noqa: E402
 from brain.api import create_app  # noqa: E402
 from brain.config import DATA_DIR, Settings  # noqa: E402
 
@@ -116,6 +118,8 @@ from brain.dayplan import party_cost as _party  # noqa: E402
 from brain.moments import load_moments as _load  # noqa: E402
 MOMENTS = {m.id: m for m in _load(DATA_DIR / "moments")}
 BREAK_MIN, RUN_MAX = 20, 180          # G2b relaxed: a break is 20 min or more; at most 3 h of visits without one
+# m378 (Abram, batch 14: "A quiet museum visit is not automatically a rest break"): what counts as a break is
+# brain/breaks.py's one definition (a seated meal, café or rest; never a visit, a walk in a park or waiting)
 BALANCED_EARLY_MAX, DINNER_FROM = 90, 19 * 60 + 30
 VARIANTS = [("jonas", "full", "Jonas (gentle) choosing Full"),
             ("friends", "relaxed", "The four friends (full-on) choosing Relaxed")]
@@ -427,18 +431,10 @@ def feel_day(d: dict, t: dict, stops: list, kinds: list, gaps: list, early: int,
     if feel == "relaxed":
         if n > asked:
             fails["G2b"].append(f"{day} relaxed, but {n - asked} place(s) added")
-        run, longest = 0, 0
-        for st, k, gap in zip(stops, kinds, gaps):
-            food = (CARDS.get(base(st["moment_id"]), {}).get("cost_kind") == "food")   # eating somewhere is a pause too
-            if gap >= BREAK_MIN or k in ("meal", "rest", "mine") or food:
-                run = 0
-                if food:
-                    continue
-            if k in ("visit", "explore"):   # from arriving at the first place of the run: the journey there is apart
-                run += mins(st["depart"]) - mins(st["arrive"]) + ((st.get("travel_min") or 0) if run else 0)
-                longest = max(longest, run)
+        # m378: a run ends only at a scheduled break (breaks.py); a quiet visit, a walk in a park or waiting doesn't
+        longest = breaks.longest_run(stops)
         if longest > RUN_MAX:
-            fails["G2b"].append(f"{day} relaxed, but {longest} min of visits without a break")
+            fails["G2b"].append(f"{day} relaxed, but {longest} min of visits without a scheduled break")
     elif feel == "balanced":
         if spans_lunch(mins(win["start"]), mins(win["end"])) and "meal" not in kinds:
             fails["G2b"].append(f"{day} balanced, but no meal")

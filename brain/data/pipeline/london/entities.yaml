@@ -135,6 +135,9 @@ entities:
 - key: ovt:4cfba81a-9756-4db9-ae1c-7619a9f503a6
   name: The Household Cavalry Museum
   status: new
+- key: ovt:a6fac479-4658-4b1a-83f3-6e1ba355ef17
+  name: Green Park
+  status: new
 - key: ovt:e00fae2e-cdaa-40bd-bc35-bbf3fb3ba1d5
   name: Hamiltons Gallery
   status: new
@@ -151,6 +154,9 @@ entities:
   how: name words 1.00 alike, 51 m apart
 - key: ovt:402b64e8-cfe7-4505-8d66-160946091250
   name: Notre Dame de France
+  status: new
+- key: ovt:a159565a-43b7-4fbe-a5f1-f3e2e3dd0942
+  name: Coram's Fields
   status: new
 - key: ovt:81e47608-bc5c-4228-a85c-59471fd76418
   name: Thackeray Gallery
@@ -184,11 +190,17 @@ entities:
 - key: ovt:bb9fcba5-f68e-48c9-93e2-88e97ba0ae97
   name: Charing Cross Library
   status: new
+- key: ovt:31585cc5-834b-4fb1-8a28-92880b90f21a
+  name: Victoria Tower Gardens South
+  status: new
 - key: ovt:472749c9-68c8-431a-93c2-fcfaf5dde260
   name: Gallery 19
   status: new
 - key: ovt:5f0156b0-cc8f-44ca-8565-bb88c1190317
   name: 54 The Gallery
+  status: new
+- key: ovt:401b5701-0a75-4cca-9fae-7ca61c24644a
+  name: Studio Octopi
   status: new
 - key: ovt:198847f3-511f-44fc-9ec6-015226cf51ce
   name: Orange Street Congregational Church
@@ -196,13 +208,33 @@ entities:
 - key: ovt:f3d3d7ce-c663-4333-a0a9-20fcab56b186
   name: Banqueting House
   status: new
+- key: ovt:bdc37cad-3f39-42bd-b6fa-362d30b60978
+  name: Grosvenor Gardens
+  status: new
 - key: ovt:f6e0d13d-8f50-4001-ab94-d1f7fea359c0
   name: The Actors' Church
   status: ambiguous
   with: ovt:8a4e3d88-cc91-4518-84fd-e414a190e23b
   how: 'name words 0.33 alike, 0 m apart: review'
+- key: ovt:18e03e7b-09ef-4d11-9b2f-fc9e9e7a63c7
+  name: Archbishop's Park
+  status: new
+- key: ovt:73220594-2188-4f7e-963c-c615553f7a9e
+  name: Vincent Square
+  status: new
+- key: ovt:e3adb2d2-bfcb-4916-becc-25f0bb413f8c
+  name: Whitehall Gardens
+  status: ambiguous
+  with: m_park_break_embankment
+  how: 'name words 0.50 alike, 78 m apart: review against the card'
+- key: ovt:cedacf18-e485-47d9-88dc-d47d66b282ae
+  name: Millbank Gardens
+  status: new
 - key: ovt:46f0a83c-64f2-4aad-bb2b-97da87bdf86a
   name: Benjamin Franklin House
+  status: new
+- key: ovt:c93d7057-8d65-4bef-893c-8082b99250e9
+  name: Archbishops Park Playground
   status: new
 - key: ovt:d50e6810-d004-4849-a687-32a256090db9
   name: British Council
@@ -212,6 +244,15 @@ entities:
   status: ambiguous
   with: ovt:198847f3-511f-44fc-9ec6-015226cf51ce
   how: 'name words 0.25 alike, 3 m apart: review'
+- key: ovt:4eb570c3-2100-4c78-a798-1f8c5d631d55
+  name: Buckingham Palace
+  status: new
+- key: ovt:fab5c395-377e-4f9c-ac55-b82e9b2658a7
+  name: Bresseden Place, Victoria
+  status: new
+- key: ovt:011783b7-1962-49ca-a8ea-4542d15b81a5
+  name: 攝政公園
+  status: new
 - key: ovt:83c10f8c-9fe5-4ed9-a24c-4375def56e4c
   name: Westminster Quaker Meeting House
   status: new
@@ -225,26 +266,60 @@ entities:
   how: name words 1.00 alike, 126 m apart
 - key: ovt:b3bfdb62-489a-4e12-bdb6-36ae3fe10908
   name: Royal Victoria and Albert Museum, South Kensington, London, Sat 26th 2017
+  status: ambiguous
+  with: ovt:011783b7-1962-49ca-a8ea-4542d15b81a5
+  how: 'name words 0.00 alike, 0 m apart: review'
+- key: ovt:51cd7dbb-c643-4e90-ba59-c8a9b024e684
+  name: Westminster Palace Gardens
   status: new
 - key: ovt:5fef5ac1-be56-4697-9bf1-deadcf5038d8
   name: Londra St James's Park
   status: existing card
   card: m_park_break_st_james
   how: name words 1.00 alike, 656 m apart
+- key: ovt:8358c1dc-2c2c-4618-b508-2b822311b2d3
+  name: Canadian Memorial Green Park
+  status: new
 - key: ovt:d592e733-2514-4dcc-92ee-172728bce3ac
   name: Crown Family Church
   status: new
 - key: ovt:39ed7bf1-1d8b-4ca1-b4a0-02dc7b2f921e
   name: Albert Memorial, Hyde Park, London
   status: new
+- key: ovt:a79109f9-8f81-4016-b78b-be260e10f666
+  name: Regency Park, London
+  status: new
+- key: ovt:3222d7b3-4ec0-46d8-bbfe-70d0cbce91da
+  name: Hyde Park Boating Lake
+  status: new
+- key: ovt:93e568ea-6667-4ca2-92e6-720ca0bb44dd
+  name: Fitzrovia Square
+  status: new
+- key: ovt:6a17755e-bd82-4116-bf2b-13f4a9c4ba40
+  name: Hyde Park
+  status: existing card
+  card: m_park_bike_loop_hyde
+  how: name words 1.00 alike, 307 m apart
 - key: ovt:273bdc46-b5e6-43d3-b361-d7fad5d3093a
   name: St. Jamess Piccadilly
+  status: new
+- key: ovt:341f5135-37a2-40f8-bd4d-91b58dcfbeea
+  name: Tibetan Peace Garden
+  status: new
+- key: ovt:e5655faa-5d52-4fbd-9d2d-7f6ca57487cf
+  name: Great Lines Heritage Park
+  status: new
+- key: ovt:8625d956-53ab-437b-9820-ed3d906f3f5a
+  name: London Victoria Park
   status: new
 - key: ovt:d66c4902-6839-4997-838c-2992e24e03d0
   name: Serpentine Gallery, Hyde Park, London
   status: ambiguous
-  with: ovt:b3bfdb62-489a-4e12-bdb6-36ae3fe10908
+  with: ovt:011783b7-1962-49ca-a8ea-4542d15b81a5
   how: 'name words 0.00 alike, 0 m apart: review'
+- key: ovt:11999d81-73a5-4f1b-aed7-91126a8265be
+  name: Malet Street
+  status: new
 - key: ovt:16998a3b-a013-4d1e-a258-8861041e1ade
   name: Inn The Park
   status: ambiguous
@@ -253,9 +328,76 @@ entities:
 - key: ovt:13d3ef38-0250-4446-8040-6c3a789362bc
   name: Library
   status: new
+- key: ovt:2aeeafb7-1ea2-4ebe-bdfd-5e1deb2db855
+  name: セント・ジェームズ・パーク (ロンドン)
+  status: new
+- key: ovt:70237238-6509-438c-9d66-52f6d971a7a5
+  name: St. James Park, London.
+  status: new
+- key: ovt:7d47ea64-0e80-44ee-ad95-e6b944661456
+  name: Ascot Hyde Park Hotel (**½)
+  status: new
+- key: ovt:cb9ede2d-40ef-49b0-bdad-2ae713bd5cb7
+  name: Embankment Gardens- Bandstand Deckchairs!
+  status: ambiguous
+  with: m_park_break_embankment
+  how: 'name words 0.50 alike, 96 m apart: review against the card'
+- key: ovt:f355bfbf-3a1c-437f-a15d-631128488fc3
+  name: Duck Island
+  status: new
+- key: ovt:1f9a22d4-dc6c-4331-92d5-79db5f6f98a9
+  name: Hyde Park
+  status: existing card
+  card: m_park_bike_loop_hyde
+  how: name words 1.00 alike, 1032 m apart
+- key: ovt:e515985c-f4fa-446e-aad2-a63c2c971765
+  name: London, St. James Park
+  status: new
+- key: ovt:ee9e6797-935e-4e14-8cb0-4fd4f6cc57dd
+  name: Olympic Park
+  status: new
+- key: ovt:d32a69ef-d954-4e78-93f4-e901f668fcce
+  name: Chessington Adventure Park
+  status: new
+- key: ovt:edbf7888-8f55-4009-97ae-5b8ddc8138c5
+  name: Strand Lane 'Roman' Bath, London
+  status: ambiguous
+  with: ovt:550a369c-0309-45b4-9bbd-b502fb2f2f62
+  how: 'name words 0.00 alike, 12 m apart: review'
+- key: ovt:e715e2c5-841c-4752-ae7d-36bed48f0795
+  name: Seven Sisters Country Park, Brighton
+  status: new
+- key: ovt:44cc8781-8ebf-40ee-8476-0b3ba0355bfc
+  name: Olympic Park
+  status: new
+- key: ovt:cc324b0d-f230-49b8-a818-15ae27771a49
+  name: Emma Cons Gardens
+  status: new
+- key: ovt:e015ef6a-cac9-4984-8b63-6d5dc97d9b94
+  name: St. James Park, London.
+  status: duplicate
+  of: ovt:70237238-6509-438c-9d66-52f6d971a7a5
+  how: the same official page, 146 m apart
+- key: ovt:308c448e-d1c7-464c-8a57-c73c29648911
+  name: Green Park
+  status: duplicate
+  of: ovt:a6fac479-4658-4b1a-83f3-6e1ba355ef17
+  how: the same official page, 197 m apart
+- key: ovt:da0dfbeb-004e-4106-80e9-473a6b1a9195
+  name: Bazalgette Embankment
+  status: new
+- key: ovt:1769e601-ef63-49ba-9c77-fdf0ec4facdf
+  name: Mount Street Gardens
+  status: new
+- key: ovt:a9fff4c5-eef3-44aa-8f7f-ed011639fdf6
+  name: Monnickendam Diamonds
+  status: new
+- key: ovt:c97b95b6-e067-407f-a326-8e55904f2152
+  name: Queens Park
+  status: new
 counts:
-  new: 58
-  existing card: 10
-  duplicate: 0
-  ambiguous: 6
-duplicate_rate: 0.135
+  new: 92
+  existing card: 12
+  duplicate: 2
+  ambiguous: 10
+duplicate_rate: 0.121

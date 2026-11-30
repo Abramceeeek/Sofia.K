@@ -35,14 +35,19 @@ def _st(mid, arrive, depart, travel=0, mode="walk", **kw):
     return {"moment_id": mid, "arrive": arrive, "depart": depart, "travel_min": travel, "travel_mode": mode, **kw}
 
 
-def test_a_quiet_visit_is_visiting_and_a_park_is_a_rest():
-    cards = {"museum": NS(cost_kind="ticket", meal=False, w="Quiet"), "park": NS(cost_kind="free", meal=False, w="Calm"),
-             "view": NS(cost_kind="ticket", meal=False, w="Awe")}
-    fw = lambda m: m.w  # noqa: E731
-    day = [_st("view", "10:00", "11:00"), _st("museum", "11:10", "12:10", 10), _st("view", "12:20", "13:00", 10)]
-    assert xp.activity_runs(day, cards, fw) == [60 + 10 + 60 + 10 + 40]
-    rested = [_st("view", "10:00", "11:00"), _st("park", "11:10", "11:40", 10), _st("view", "11:50", "12:30", 10)]
-    assert xp.activity_runs(rested, cards, fw) == [60, 40]     # the walk out of a break starts nothing
+def test_a_quiet_visit_is_visiting_and_a_park_walk_is_not_a_rest():
+    """m378: the experiment reads breaks.py, the gate's own definition: a seated rest ends a run; a quiet visit and a
+    walk in a park don't."""
+    fw = lambda m: None  # noqa: E731
+    day = [_st("m_national_gallery", "10:00", "11:00"), _st("m_british_library_treasures", "11:10", "12:10", 10),
+           _st("m_courtauld_gallery", "12:20", "13:00", 10)]
+    assert xp.activity_runs(day, {}, fw) == [60 + 10 + 60 + 10 + 40]
+    walk = [_st("m_national_gallery", "10:00", "11:00"), _st("m_park_break_regents", "11:10", "11:40", 10),
+            _st("m_courtauld_gallery", "11:50", "12:30", 10)]
+    assert xp.activity_runs(walk, {}, fw) == [60 + 10 + 30 + 10 + 40]
+    rested = [_st("m_national_gallery", "10:00", "11:00"), _st("m_rfh_foyers_rest", "11:10", "11:40", 10),
+              _st("m_courtauld_gallery", "11:50", "12:30", 10)]
+    assert xp.activity_runs(rested, {}, fw) == [60, 40]     # the walk out of a break starts nothing
 
 
 def test_a_seated_journey_neither_adds_nor_rests_and_lunch_resets():
@@ -57,8 +62,8 @@ def test_breaks_are_places_to_rest_never_museum_visits():
     ready = [m for m in load_moments(DATA_DIR / "moments") if m.status == "ready"]
     ids = {m.id for m in xp.break_candidates(ready, set(), feel_word)}
     assert "m_british_library_treasures" not in ids and "m_wallace_collection" not in ids   # Quiet visits
-    assert {"m_park_break_regents", "m_park_break_st_james"} <= ids
-    assert all(feel_word(m) in xp.REST_WORDS for m in ready if m.id in ids)
+    assert not {i for i in ids if i.startswith("m_park_break_")}       # m378: the park breaks are walks
+    assert ids == {"m_rfh_foyers_rest", "m_st_martin_crypt_lunch"}     # a seated rest, a café (data/breaks.yaml)
 
 
 def test_the_soft_anchor_keeps_every_place_and_caps_its_cost():
