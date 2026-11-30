@@ -11,6 +11,10 @@ Three rules, each off unless named in `settings.planner_experiments` (BRAIN_PLAN
 - `history_kinds` (with `history`): when the cap rises above two, no two history stops of the same kind of
   experience in a day (`data/history_kinds.yaml`: two painting galleries are one kind), so a third stop is a
   different experience, not a near-copy.
+- `history_heavy` (with `history`, m378): on a day the person explicitly asks to be history-heavy
+  (`TripDaysIn.history_day`), up to four history stops, with no other kind of stop required between them (D127's
+  "never two in a row" is lifted for that day only), and never two of the same kind (`history_kinds`' rule, on for
+  that day). Every other rule (hours, journeys, budget, the places asked for) is unchanged.
 - `recovery`: a day whose continuous activity runs past the person's own threshold gets a real break. The break is
   a place to rest (Resting or Calm: a park, a garden, a seated foyer) planned into the run; never waiting, and never
   a visit. A quiet museum is visiting, not resting (Abram: travel, walking, visiting, resting and waiting are
@@ -36,7 +40,7 @@ from collections.abc import Iterable, Mapping
 
 log = logging.getLogger("brain.experiments")
 
-KNOWN = frozenset({"anchor", "anchor_soft", "history", "history_kinds", "recovery"})
+KNOWN = frozenset({"anchor", "anchor_soft", "history", "history_heavy", "history_kinds", "recovery"})
 
 # ---- anchor ---------------------------------------------------------------------------------------------------------
 ANCHOR_MIN = 20          # minutes from the day's start to the loved place above which the day is built around it

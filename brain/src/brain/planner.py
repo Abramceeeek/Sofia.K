@@ -194,6 +194,7 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
            must_include: frozenset[str] = frozenset(), stop_bonus: float = 0.0,
            max_areas: int = 1, buffer_walk_min: int = 0, buffer_transit_min: int = 0,
            lunch_bonus: float = 0.0, lunch_not_first: bool = False, max_theme: int = 2,
+           theme_adjacent: bool = False,
            max_places: int | None = None, fixed_count: bool = False,
            strategy: str = "PARALLEL_CHEAPEST_INSERTION", seeded: bool = False,
            travel_budget_min: int | None = None, weak_below: float | None = None,
@@ -373,7 +374,7 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
     themed = [manager.NodeToIndex(j) for j, c in enumerate(cands, start=1) if c.theme == "history" and not c.lunch]
     if len(themed) > max_theme:
         solver.Add(solver.Sum([routing.ActiveVar(i) for i in themed]) <= max_theme)
-    for a in themed:
+    for a in themed if not theme_adjacent else ():   # m378 experiment: an explicit history-heavy day may run on
         for b in themed:
             if a != b:
                 solver.Add(routing.NextVar(a) != b)
@@ -390,7 +391,8 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
         route = _greedy_route(cands, T, B, service, ranges, day_start, max_wait_min, prizes, legs,
                               max_stops=max_stops, max_places=max_places, budget_gbp=budget_gbp,
                               max_areas=max_areas, max_theme=max_theme, lunch_not_first=lunch_not_first,
-                              must=must_include, weak_below=weak_below, weak_max=weak_max)
+                              must=must_include, weak_below=weak_below, weak_max=weak_max,
+                              theme_adjacent=theme_adjacent)
         routing.CloseModelWithParameters(params)
         initial = routing.ReadAssignmentFromRoutes([[manager.NodeToIndex(j) for j in route]], True) if route else None
         if initial is not None:
@@ -427,7 +429,8 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
                   ranges: list[list[tuple[int, int]]], day_start: int, max_wait: int, prizes: list[float],
                   legs: LegWeights, *, max_stops: int, max_places: int | None, budget_gbp: float | None,
                   max_areas: int, max_theme: int, lunch_not_first: bool, must: frozenset[str],
-                  weak_below: float | None = None, weak_max: int | None = None) -> list[int]:
+                  weak_below: float | None = None, weak_max: int | None = None,
+                  theme_adjacent: bool = False) -> list[int]:
     """m216, stage 1: a valid day built one stop at a time, keeping every rule the solver keeps (hours, waits, budget,
     one of a group, one lunch, one area, history at most twice and never in a row, the stop and place counts) and
     never taking a stop that would make one of the person's own blocks unreachable. Each step takes the stop worth
@@ -476,7 +479,7 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
             if c.kind == "area" and areas >= max_areas:
                 continue
             themed = c.theme == "history" and not c.lunch
-            if themed and (hist >= max_theme or last_hist):
+            if themed and (hist >= max_theme or (last_hist and not theme_adjacent)):
                 continue
             cost = math.ceil(c.cost_gbp)
             if budget is not None and spent + cost > budget:
@@ -550,7 +553,7 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
              time_limit_s: float = 1.0, max_wait_min: int = 60, max_areas: int = 1,
              buffer_walk_min: int = 0, buffer_transit_min: int = 0, lunch_bonus: float = 0.0,
              lunch_not_first: bool = False, max_theme: int = 2, max_places: int | None = None,
-             seeded: bool = False, relax_floor: bool = True, retry_min: bool = True,
+             theme_adjacent: bool = False, seeded: bool = False, relax_floor: bool = True, retry_min: bool = True,
              travel_budget_min: int | None = None, weak_below: float | None = None,
              weak_max: int | None = None, extra_bonus: float | None = None) -> DayPlan:
     """Choose and order the stops for one day.
@@ -587,6 +590,7 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
                 min_stops=min_stops, max_areas=max_areas,
                 buffer_walk_min=buffer_walk_min, buffer_transit_min=buffer_transit_min, lunch_bonus=lunch_bonus,
                 lunch_not_first=lunch_not_first, max_theme=max_theme, max_places=max_places,
+                theme_adjacent=theme_adjacent,
                 fixed_count=bool(min_stops) and min_stops >= max_stops, seeded=seeded,
                 travel_budget_min=travel_budget_min, weak_below=weak_below, weak_max=weak_max)
     status = "ok"

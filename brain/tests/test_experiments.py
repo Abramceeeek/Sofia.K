@@ -87,3 +87,44 @@ def test_every_history_card_has_one_kind_of_experience():
     assert groups["m_courtauld_gallery"] == groups["m_national_portrait_gallery"]   # two painting galleries: one kind
     assert groups["m_nhm_whale_hall"] != groups["m_va_south_kensington"]
     assert xp.parse("history,history_kinds") == {"history", "history_kinds"}
+
+
+# ---- m378 `history_heavy`: an explicit history-heavy day ----------------------------------------------------------
+def _hist_day(theme_adjacent, cands, **kw):
+    from brain.planner import LegWeights, plan_day
+    from brain.travel import WalkingEstimate
+    from brain.moments import Point
+    p = Point(lat=51.5081, lon=-0.1281)
+    return plan_day(cands, p, 600, 1020, WalkingEstimate(), LegWeights(0, 0), max_stops=4, min_stops=4,
+                    time_limit_s=0.5, max_theme=4, theme_adjacent=theme_adjacent, **kw)
+
+
+def _c(k, u, group=None, window=((600, 1080),), theme="history"):
+    from brain.planner import Candidate
+    from brain.moments import Point
+    p = Point(lat=51.5081, lon=-0.1281)
+    return Candidate(k, p, p, 30, window, u, group=group, theme=theme)
+
+
+def test_a_history_heavy_day_may_run_four_in_a_row_of_different_kinds():
+    cands = [_c(f"h{i}", 2.0, group=f"history:k{i}") for i in range(4)] + [_c("o1", 0.2, theme=None)]
+    ids = [s.moment_id for s in _hist_day(True, cands).stops]
+    assert sum(i.startswith("h") for i in ids) == 4                  # no other kind of stop needed between them
+    usual = [s.moment_id for s in _hist_day(False, cands, ).stops]
+    assert not any(a.startswith("h") and b.startswith("h") for a, b in zip(usual, usual[1:]))   # D127 otherwise
+
+
+def test_a_history_heavy_day_never_repeats_a_kind():
+    cands = [_c("paint1", 2.0, "history:paintings"), _c("paint2", 2.0, "history:paintings"),
+             _c("books", 1.5, "history:books_archives"), _c("ships", 1.5, "history:ships_transport"),
+             _c("o1", 0.2, theme=None), _c("o2", 0.2, theme=None)]
+    ids = [s.moment_id for s in _hist_day(True, cands).stops]
+    assert not {"paint1", "paint2"} <= set(ids)                        # two painting galleries are one kind
+
+
+def test_a_history_heavy_day_keeps_the_hard_rules():
+    shut = _c("closed_today", 9.0, "history:k9", window=((1200, 1260),))   # opens after the day ends
+    cands = [_c(f"h{i}", 2.0, group=f"history:k{i}") for i in range(4)] + [shut]
+    ids = [s.moment_id for s in _hist_day(True, cands).stops]
+    assert "closed_today" not in ids and len(ids) == 4
+    assert xp.parse("history,history_heavy") == {"history", "history_heavy"}

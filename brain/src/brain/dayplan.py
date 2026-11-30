@@ -482,6 +482,7 @@ class Brief:
     relaxed: bool = False          # m200: "a relaxed day": longer at each place, as for a person whose pace is relaxed
     max_theme: int = 2             # m376: D127's history-and-culture stops a day (the `history` experiment can raise it)
     history_groups: tuple[tuple[str, str], ...] = ()   # m376 `history_kinds`: (card, its kind) pairs, one of a kind a day
+    history_adjacent: bool = False   # m378 `history_heavy`: an explicit history-heavy day may put history stops in a row
     food_in_budget: bool = True    # m217: lunch counts towards the budget unless the person leaves food out of it
 
 
@@ -862,6 +863,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                               if brief.extra and brief.base_stops else None),
                   weak_max=brief.base_stops if brief.extra else None,
                   budget_gbp=brief.budget_gbp, time_limit_s=brief.time_limit_s, max_theme=brief.max_theme,
+                  theme_adjacent=brief.history_adjacent,
                   buffer_walk_min=BUFFER_WALK_MIN, buffer_transit_min=BUFFER_TRANSIT_MIN, lunch_bonus=LUNCH_BONUS,
                   lunch_not_first=day_start <= LUNCH_START[0] - LUNCH_NOT_FIRST_GAP_MIN,
                   # m202: on a day with the person's own time, lunch that can't fit doesn't become an extra place
