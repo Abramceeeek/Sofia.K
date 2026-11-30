@@ -242,3 +242,38 @@ def test_one_official_page_is_one_place_and_a_park_matches_its_card_from_its_edg
     from brain.moments import load_moments
     sj = {**_named("Londra St James's Park"), "provenance": {"id": "x"}}
     assert dedup.against_cards(sj, load_moments(DATA_DIR / "moments"))[0] == "m_park_break_st_james"
+
+
+# ---- m376, run 2: what makes a record safe to plan ------------------------------------------------------------------
+def _garden(hours_claim, hours_quote, extra=()):
+    return {"location": {"lat": 51.5, "lon": -0.1},
+            "facts": [{"id": "h", "fact_type": "hours", "claim": hours_claim, "quote": hours_quote},
+                      {"id": "p", "fact_type": "price", "claim": "Free", "price_kind": "free",
+                       "quote": "Entry is free"}, *extra]}
+
+
+def test_a_free_always_open_garden_is_planner_safe_and_a_dusk_one_needs_a_person():
+    assert _safe(_garden("Open 24 hours", "The garden is open 24 hours"))[0]   # not over-restrictive
+    ok, why = _safe(_garden("Daily 08:00 to dusk", "open daily from 8am until dusk"))
+    assert not ok and any("machine-readable" in w for w in why)
+
+
+def test_official_pages_that_disagree_on_hours_wait_for_a_person():
+    ok, why = _safe(_rec("p_benjamin_franklin_house"))
+    assert not ok and any("disagree on hours" in w for w in why)
+
+
+def test_a_closure_needs_its_dates_and_ranges_are_read_inclusive():
+    from brain.pipeline.evidence import closure_dates
+    shut = {"id": "c", "fact_type": "closure", "claim": "Closed 24 to 26 December", "quote": "Closed 24-26 December"}
+    ok, why = _safe(_garden("Open 24 hours", "open 24 hours", [shut]))
+    assert not ok and any("without machine-readable dates" in w for w in why)
+    assert closure_dates({**shut, "dates": ["2026-12-24..2026-12-26", "2027-01-01"]}) == [
+        "2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"]
+    assert closure_dates({**shut, "dates": ["24 Dec"]}) == []
+
+
+def test_run2s_planner_safe_records_stay_safe():
+    for rid in ("p_household_cavalry_museum", "p_boa_museum"):
+        ok, why = _safe(_rec(rid))
+        assert ok, (rid, why)

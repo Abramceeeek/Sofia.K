@@ -1,0 +1,59 @@
+id: p_notre_dame_de_france
+name: Notre Dame de France
+kind: church
+area: Leicester Square
+official_url: http://www.ndfchurch.org/
+location:
+  lat: 51.511419
+  lon: -0.130015
+pipeline:
+  key: ovt:402b64e8-cfe7-4505-8d66-160946091250
+  gaps:
+  - B2_quiet_free_central
+  source: overture_places
+notes: An active Catholic church (Mass is held here). The page gives one set of opening hours but no Mass times, no price and no statement that visitors may walk in; the hours are labelled "Opening Hours" and are used as stated. Do not plan a visit during Mass.
+facts:
+- id: ndf_hours
+  claim: 'Opening hours: Mon-Fri 9.30am-9pm (closed on Tuesday), Sat 2pm-9pm, Sun 10am-7pm'
+  fact_type: hours
+  status: researched
+  source: http://www.ndfchurch.org/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'Opening Hours:Mon–Fri: 9.30am-9pm (Closed on Tue) Sat: 2pm-9pm Sun: 10am-7pm'
+  note: The page does not say whether these are hours for visitors or for the parish. Mass times are not on the page read.
+- id: ndf_address
+  claim: The church is at 5 Leicester Place, London WC2H 7BX
+  fact_type: location
+  status: researched
+  source: http://www.ndfchurch.org/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'Address: 5 Leicester PlaceLondon WC2H 7BX'
+experiences:
+- id: e_ndf_church
+  title: Notre Dame de France
+  what_you_do: Look at the French-speaking Catholic church off Leicester Square (visiting is not stated on the page read)
+  activity: look
+  status: draft
+  primary: []
+  secondary: []
+  scores: {}
+  claims:
+  - id: ndf_french
+    claim: It is the French-speaking Catholic church of London
+    fact_type: contents
+    status: researched
+    source: http://www.ndfchurch.org/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Bienvenue à Notre Dame de France, l’église catholique francophone de Londres
+    central: true
+  needs:
+  - Whether visitors may go in (not stated)
+  - Mass times
+  - Price (none stated; not assumed free)
+  - Duration

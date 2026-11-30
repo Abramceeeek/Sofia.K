@@ -1,0 +1,186 @@
+id: p_boa_museum
+name: British Optical Association Museum
+kind: museum
+area: Craven Street
+official_url: https://www.college-optometrists.org/the-college/museum.html
+location:
+  lat: 51.507925
+  lon: -0.125617
+pipeline:
+  key: ovt:1480bd9d-06b7-4694-9bfe-18bff9c3ecab
+  gaps:
+  - B2_quiet_free_central
+  source: overture_places
+notes: 'Visits are by pre-booked guided tour only, so this is not a drop-in place. The Annual General Meeting (Sun 23 May 2027, 11am-5pm) is for members only and not a visit. The Open House Festival day (Sun 19 September 2027, 12pm-5pm, free, no booking) is a single future date. The Research visit slot (Mon-Fri 10am-4pm) is for researchers, not general visitors. The museum is inside the College of Optometrists'' working building.'
+facts:
+- id: boa_booking
+  claim: Anyone may visit, but only by guided tour booked in advance
+  fact_type: booking
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: To visit us you must make an appointment in advance and please note that all visits are by guided tour.
+- id: boa_hours
+  claim: Standard Tour by appointment, Monday-Friday 10am-4pm (last appointment)
+  fact_type: hours
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'Availability: Monday-Friday 10am-4pm (last appointment)'
+  note: The Meeting Room Tour is available Monday-Friday 10am-3pm (last appointment). The museum's contact hours are Monday-Friday 10.00am-5.30pm.
+- id: boa_hours_plan
+  claim: Mon-Fri 10:00-16:00 (Standard Tour appointments, booked ahead)
+  fact_type: hours
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'Availability: Monday-Friday 10am-4pm (last appointment)'
+  note: boa_hours as days and times (batch 13). 4pm is the last appointment, so a tour can run past it.
+- id: boa_closed
+  claim: Closed, or possibly fully booked, on 3 and 8 December 2026 and the afternoon of 16 December 2026
+  fact_type: closure
+  dates: ['2026-12-03', '2026-12-08', '2026-12-16']
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'We will be closed, and no appointments will be available, or we may already be fully booked on the following dates: 3 December 20268 December 202616 December 2026 (pm)'
+  dates:
+  - '2026-12-03'
+  - '2026-12-08'
+  - '2026-12-16'
+- id: boa_closed_xmas
+  claim: Closed for Christmas and New Year, 24 December 2026 to 4 January 2027 inclusive
+  fact_type: closure
+  dates: ['2026-12-24..2027-01-04']
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'Christmas and New Year closure: 24 December 2026 to 4 January 2027 inclusive'
+  dates:
+  - '2026-12-24'
+  - '2027-01-04'
+- id: boa_hours_meeting
+  claim: Meeting Room Tour by appointment, Monday-Friday 10am-3pm (last appointment)
+  fact_type: hours
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'Availability: Monday-Friday 10am-3pm (last appointment)'
+- id: boa_contact_visiting
+  claim: The museum's contact hours for arranging visits are Monday-Friday 10am-5.30pm
+  fact_type: booking
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: '#musEYEumMonday-Friday 10am-5.30pm'
+  note: Contact hours, not visiting hours.
+- id: boa_contact_home
+  claim: The museum's contact hours are Monday-Friday 10.00am-5.30pm
+  fact_type: booking
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: '#musEYEumMonday-Friday 10.00am-5.30pm'
+  note: Contact hours, not visiting hours.
+- id: boa_college_hours
+  claim: The College of Optometrists' switchboard hours are 9am to 5pm, Monday to Friday except bank holidays
+  fact_type: booking
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 9am to 5pm, Monday to Friday (except bank holidays)
+  note: The College's phone hours, not museum visiting hours.
+- id: boa_price_standard
+  claim: Standard Tour admission is free, donations welcome
+  fact_type: price
+  price_kind: free
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'Admission: Free, but donations welcome'
+- id: boa_price_meeting
+  claim: Meeting Room Tour (1.5 to 2 hours) costs £10 per person, payable on the day
+  fact_type: price
+  price_kind: ticketed
+  applies_to: all
+  status: researched
+  source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'Admission: £10 per person (payable on the day)'
+  note: Free to College members and fellows, registered carers, people registered sight impaired and several society members.
+experiences:
+- id: e_boa_tour
+  title: The standard guided tour of the optical museum
+  what_you_do: Take a 50 to 60 minute guided tour of two rooms of historic optical and sight-testing objects
+  activity: learn
+  status: draft
+  primary: []
+  secondary:
+  - history
+  - science
+  scores:
+    history:
+      value: 1
+      claims:
+      - boa_oldest
+    science:
+      value: 1
+      claims:
+      - boa_rooms
+  duration_min:
+  - 50
+  - 60
+  duration_status: researched
+  claims:
+  - id: boa_oldest
+    claim: Founded in 1901, it is described as the oldest museum of ophthalmic optics in the world
+    fact_type: history
+    status: researched
+    source: https://www.college-optometrists.org/the-college/museum.html
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Founded in 1901, it is the oldest museum of ophthalmic optics (optometry) in the world
+    central: true
+  - id: boa_rooms
+    claim: The Giles Room shows sight-testing equipment, lenses, ocular anatomy and contact lenses; the Sutcliffe Room shows antique spectacles and other vision aids
+    fact_type: contents
+    status: researched
+    source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: 'The Giles Room: sight-testing equipment, ophthalmic lenses, symbolism of the eye, ocular anatomy, disease and hygiene, prosthetics and contact lenses.'
+  - id: boa_duration
+    claim: The standard tour lasts approximately 50-60 minutes
+    fact_type: contents
+    status: researched
+    source: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: 'Duration: approximately 50-60 minutes'
+  needs:
+  - How far ahead to book

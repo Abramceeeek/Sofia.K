@@ -1,5 +1,301 @@
 [
  {
+  "record": "p_benjamin_franklin_house",
+  "name": "Benjamin Franklin House",
+  "key": "ovt:46f0a83c-64f2-4aad-bb2b-97da87bdf86a",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 11,
+   "quoted_and_found": 11,
+   "downgraded": 0,
+   "hard_found": 7,
+   "hard_total": 7,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "bfh_hours_visit",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_hours_tickets",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/buy-tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_friday_tickets",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/buy-tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_prize",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "bfh_closed",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_price_self",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/buy-tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_price_arch",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/buy-tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_only_home",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "bfh_self",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/historical-experience-architectural-tour/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "bfh_arch",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/historical-experience-architectural-tour/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "hours not machine-readable: a person writes them as days and times, quoted",
+   "the official pages disagree on hours (bfh_friday_tickets, bfh_hours_tickets): a person decides which is right",
+   "a closure without machine-readable dates (bfh_closed)"
+  ]
+ },
+ {
+  "record": "p_boa_museum",
+  "name": "British Optical Association Museum",
+  "key": "ovt:1480bd9d-06b7-4694-9bfe-18bff9c3ecab",
+  "stage": "planner-safe",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 14,
+   "quoted_and_found": 14,
+   "downgraded": 0,
+   "hard_found": 11,
+   "hard_total": 11,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "boa_booking",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_hours_plan",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_closed",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_closed_xmas",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_hours_meeting",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_contact_visiting",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_contact_home",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_college_hours",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_price_standard",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_price_meeting",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_oldest",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-college/museum.html",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "boa_rooms",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "boa_duration",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": []
+ },
+ {
   "record": "p_fan_museum",
   "name": "The Fan Museum",
   "key": "ovt:5260798b-8852-4fb2-870d-444311f4a939",
@@ -360,6 +656,167 @@
   ]
  },
  {
+  "record": "p_household_cavalry_museum",
+  "name": "The Household Cavalry Museum",
+  "key": "ovt:4cfba81a-9756-4db9-ae1c-7619a9f503a6",
+  "stage": "planner-safe",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 14,
+   "quoted_and_found": 14,
+   "downgraded": 0,
+   "hard_found": 11,
+   "hard_total": 11,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "hc_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_closed_dec",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_closed_xmas",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_adult",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_conc",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_family",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_mil",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_group",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/visit/group-bookings/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_tour",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/visit/group-bookings/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_busy",
+    "fact_type": "crowding",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "hc_history",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "hc_stables",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": []
+ },
+ {
   "record": "p_mall_galleries",
   "name": "Mall Galleries",
   "key": "ovt:40ae3c47-3671-4c98-9f3a-be3869e6c09c",
@@ -416,26 +873,21 @@
     "hard": false
    }
   ],
-  "semantic": {
-   "mg_price": [
-    "price_kind missing (free, ticketed, donation or unknown)"
-   ]
-  },
+  "semantic": {},
   "missed_facts": [
    "opening times '10am to 5pm' on the page, quoted by no claim",
    "price \u00a33.50 on the page, quoted by no claim"
   ],
   "not_planner_safe": [
    "no supported opening hours",
-   "no known price (free, donation, or an adult ticket): unknown is never free",
-   "hard facts the quote doesn't support: mg_price"
+   "no known price (free, donation, or an adult ticket): unknown is never free"
   ]
  },
  {
   "record": "p_national_maritime_museum",
   "name": "National Maritime Museum",
   "key": "ovt:ab7afd0a-ceee-41dc-bed2-9007415d72bf",
-  "stage": "research-ready",
+  "stage": "planner-safe",
   "experiences": 2,
   "problems": [],
   "evidence": {
@@ -518,14 +970,7 @@
     "hard": true
    }
   ],
-  "semantic": {
-   "nmm_price": [
-    "price_kind missing (free, ticketed, donation or unknown)"
-   ],
-   "nmm_astro_price": [
-    "price_kind missing (free, ticketed, donation or unknown)"
-   ]
-  },
+  "semantic": {},
   "missed_facts": [
    "opening times '1.45pm-4.45pm' on the page, quoted by no claim",
    "opening times '10.30am-12.30pm' on the page, quoted by no claim",
@@ -575,9 +1020,60 @@
    "price \u00a37.50 on the page, quoted by no claim",
    "price \u00a39 on the page, quoted by no claim"
   ],
+  "not_planner_safe": []
+ },
+ {
+  "record": "p_notre_dame_de_france",
+  "name": "Notre Dame de France",
+  "key": "ovt:402b64e8-cfe7-4505-8d66-160946091250",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 3,
+   "quoted_and_found": 3,
+   "downgraded": 0,
+   "hard_found": 1,
+   "hard_total": 1,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "ndf_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "http://www.ndfchurch.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "ndf_address",
+    "fact_type": "location",
+    "status": "researched",
+    "source": "http://www.ndfchurch.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "ndf_french",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.ndfchurch.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
   "not_planner_safe": [
-   "no known price (free, donation, or an adult ticket): unknown is never free",
-   "hard facts the quote doesn't support: nmm_price, nmm_astro_price"
+   "hours not machine-readable: a person writes them as days and times, quoted",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
   ]
  },
  {
@@ -687,6 +1183,94 @@
    "no supported opening hours",
    "no known price (free, donation, or an adult ticket): unknown is never free",
    "hard facts the quote doesn't support: rh_closed"
+  ]
+ },
+ {
+  "record": "p_st_annes_soho",
+  "name": "St Anne's Church, Soho",
+  "key": "ovt:7b6214b6-2c79-4fa4-badb-1b5508f07861",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 2,
+   "quoted_and_found": 2,
+   "downgraded": 0,
+   "hard_found": 0,
+   "hard_total": 0,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "sas_address",
+    "fact_type": "location",
+    "status": "researched",
+    "source": "http://www.stannes-soho.org.uk",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "sas_since",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "http://www.stannes-soho.org.uk",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ]
+ },
+ {
+  "record": "p_st_james_piccadilly",
+  "name": "St James's Piccadilly",
+  "key": "ovt:273bdc46-b5e6-43d3-b361-d7fad5d3093a",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 2,
+   "quoted_and_found": 2,
+   "downgraded": 0,
+   "hard_found": 0,
+   "hard_total": 0,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "sjp_address",
+    "fact_type": "location",
+    "status": "researched",
+    "source": "http://www.st-james-piccadilly.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "sjp_come",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.st-james-piccadilly.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
   ]
  },
  {

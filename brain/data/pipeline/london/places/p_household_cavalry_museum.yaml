@@ -1,0 +1,188 @@
+id: p_household_cavalry_museum
+name: The Household Cavalry Museum
+kind: museum
+area: Horse Guards, Whitehall
+official_url: https://householdcavalrymuseum.co.uk/
+location:
+  lat: 51.504907
+  lon: -0.127111
+pipeline:
+  key: ovt:4cfba81a-9756-4db9-ae1c-7619a9f503a6
+  gaps:
+  - B2_quiet_free_central
+  source: overture_places
+notes: 'Opening days of the week are not stated (only the annual closed days). Not used as claims: the closure on Wed 25 Nov 2026 and the early close on Thu 26 Nov (both past at the check date); free entry for carers, serving personnel, veterans and members of the Museums Association, National Art Pass and Go City (concessions, not general admission); the daily ceremonies (Changing of the King''s Life Guard 11am Mon/Wed/Fri, inspection 4pm daily), which are events outside the museum''s own hours. A Santa in the Stables event runs 5-6 Dec 2026 (price not on the pages read).'
+facts:
+- id: hc_hours
+  claim: 'April to October 10:00-18:00; November to March 10:00-17:00; last admission 60 minutes before closing'
+  fact_type: hours
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: April to October 10:00 - 18:00 November to March 10:00 - 17:00 Last admission 60 minutes before closing
+  note: The page also says to check the website or social media for opening-time updates before travelling, and that the museum may be made to close at short notice for security reasons.
+- id: hc_hours_winter
+  claim: Mon-Sun 10:00-17:00 (November to March)
+  fact_type: hours
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: November to March 10:00 - 17:00
+  note: hc_hours as days and times for November to March (batch 13); the summer hours apply April to October.
+- id: hc_closed_dec
+  claim: Closed to general admission on Sat 5 and Sun 6 December 2026 for the Santa in the Stables event
+  fact_type: closure
+  dates: ['2026-12-05', '2026-12-06']
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/visit/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Sat 5th December 2026 All day Closed to General Admissions due to Santa in the Stables event Sun 6th December 2026 All day Closed to General Admissions due to Santa in the Stables event
+  dates:
+  - '2026-12-05'
+  - '2026-12-06'
+- id: hc_closed_xmas
+  claim: Closed all day on 24, 25, 26 and 31 December 2026 and 1 January 2027
+  fact_type: closure
+  dates: ['2026-12-24..2026-12-26', '2026-12-31', '2027-01-01']
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/visit/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Thu 24th December 2026 All day Closed all day - Christmas Eve Fri 25th December 2026 All day Closed all day - Christmas Day Sat 26th December 2026 All day Closed all day - Boxing Day Thu 31st December 2026 All day Closed all day - New Years Eve Fri 1st January 2027 All day Closed all day - New Years Day
+  dates:
+  - '2026-12-24'
+  - '2026-12-25'
+  - '2026-12-26'
+  - '2026-12-31'
+  - '2027-01-01'
+- id: hc_price_adult
+  claim: Adult (16+) ticket £11.00
+  fact_type: price
+  price_kind: ticketed
+  applies_to: adult
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Adults (16+) £11.00
+- id: hc_price_conc
+  claim: 'Students £8.00, children (5-15) £8.00, over 60s £9.50'
+  fact_type: price
+  price_kind: ticketed
+  applies_to: concession
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Students (must have a valid student ID) £8.00 Children (aged 5-15) £8.00 Over 60's £9.50
+- id: hc_price_family
+  claim: Family ticket (2 adults and up to 3 children) £29.00
+  fact_type: price
+  price_kind: ticketed
+  applies_to: family
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Family Ticket (2 adults and up to 3 children) £29.00
+- id: hc_price_mil
+  claim: Serving military personnel and other regimental veterans pay £5.00 (50% discount at the front door)
+  fact_type: price
+  price_kind: ticketed
+  applies_to: concession
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Serving Military personnel and other Regimental veterans 50% discount on the front door £5.00
+- id: hc_price_group
+  claim: 'Group rate (groups of 8 or more, 10% off): adults £9.90, over 60s £8.55'
+  fact_type: price
+  price_kind: ticketed
+  applies_to: group
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/visit/group-bookings/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: We welcome groups with a 10% discount on groups of 8 or more which reduces prices to the below. Ticket type Price Adults (16+) £9.90 Over 60's £8.55
+  note: A group rate, not an individual ticket.
+- id: hc_price_tour
+  claim: A one-hour guided tour for 8-25 guests costs £26.00 per person
+  fact_type: price
+  price_kind: ticketed
+  applies_to: group
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/visit/group-bookings/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 1 hr Guided Tour for 8-25 guests £26.00 per person
+  note: Group booking only, confirmed in writing; not an individual ticket.
+- id: hc_access
+  claim: The museum is fully wheelchair and pushchair accessible, with no stairs; the first gallery's cobblestone floor is uneven
+  fact_type: access
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: The Museum is fully wheelchair and pushchair accessible, though visitors are free to leave such by the front desk (at their own risk).
+  note: The no-stairs and uneven-cobblestone statements are on the same page; only the first sentence is quoted.
+- id: hc_busy
+  claim: The museum can get busy on weekends, after the Changing of the Guard, or when school groups visit
+  fact_type: crowding
+  status: researched
+  source: https://householdcavalrymuseum.co.uk/tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: The Household Cavalry Museum can get busy on the weekends, after the Changing of the Guard or if we are hosting school groups.
+experiences:
+- id: e_hcm_museum
+  title: The museum and the working stables
+  what_you_do: Walk the galleries about the Household Cavalry and watch the working stables through a glass partition
+  activity: look
+  status: draft
+  primary:
+  - history
+  secondary: []
+  scores:
+    history:
+      value: 2
+      claims:
+      - hc_history
+  claims:
+  - id: hc_history
+    claim: The museum celebrates the history and accomplishments of the Household Cavalry
+    fact_type: history
+    status: researched
+    source: https://householdcavalrymuseum.co.uk/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Experience London’s living museum celebrating the history and accomplishments of The Household Cavalry
+    central: true
+  - id: hc_stables
+    claim: Visitors can watch the troopers at work through a glass partition, into the stables
+    fact_type: contents
+    status: researched
+    source: https://householdcavalrymuseum.co.uk/visit/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Visitors can witness the troopers at work through a special glass partition, giving a glimpse into the stables where the soldiers prepare for their ceremonial duties.
+  needs:
+  - Duration
+  - Which days of the week it is open

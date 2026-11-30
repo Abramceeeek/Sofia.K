@@ -1,5 +1,36 @@
-generated: '2026-11-29'
+generated: '2026-11-30'
 items:
+- record: p_benjamin_franklin_house
+  name: Benjamin Franklin House
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'hours not machine-readable: a person writes them as days and times, quoted'
+  - 'the official pages disagree on hours (bfh_friday_tickets, bfh_hours_tickets): a person decides which is right'
+  - a closure without machine-readable dates (bfh_closed)
+  for_gaps:
+  - B2_quiet_free_central
+  hard_facts_quoted: 7 of 7
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_boa_museum
+  name: British Optical Association Museum
+  decision: pending
+  qc: not reviewed
+  stage: planner-safe
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe: []
+  for_gaps:
+  - B2_quiet_free_central
+  hard_facts_quoted: 11 of 11
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
 - record: p_fan_museum
   name: The Fan Museum
   decision: pending
@@ -107,21 +138,32 @@ items:
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_household_cavalry_museum
+  name: The Household Cavalry Museum
+  decision: pending
+  qc: not reviewed
+  stage: planner-safe
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe: []
+  for_gaps:
+  - B2_quiet_free_central
+  hard_facts_quoted: 11 of 11
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
 - record: p_mall_galleries
   name: Mall Galleries
   decision: pending
   qc: keep
   stage: research-ready
-  semantic_problems:
-    mg_price:
-    - price_kind missing (free, ticketed, donation or unknown)
+  semantic_problems: {}
   missed_facts:
   - opening times '10am to 5pm' on the page, quoted by no claim
   - price £3.50 on the page, quoted by no claim
   not_planner_safe:
   - no supported opening hours
   - 'no known price (free, donation, or an adult ticket): unknown is never free'
-  - 'hard facts the quote doesn''t support: mg_price'
   for_gaps:
   - B_quiet_near_centre
   hard_facts_quoted: 2 of 2
@@ -132,12 +174,8 @@ items:
   name: National Maritime Museum
   decision: pending
   qc: keep
-  stage: research-ready
-  semantic_problems:
-    nmm_price:
-    - price_kind missing (free, ticketed, donation or unknown)
-    nmm_astro_price:
-    - price_kind missing (free, ticketed, donation or unknown)
+  stage: planner-safe
+  semantic_problems: {}
   missed_facts:
   - opening times '1.45pm-4.45pm' on the page, quoted by no claim
   - opening times '10.30am-12.30pm' on the page, quoted by no claim
@@ -147,12 +185,26 @@ items:
   - opening times '10am-3pm' on the page, quoted by no claim
   - opening times '10am-4pm' on the page, quoted by no claim
   - opening times '10am-9pm' on the page, quoted by no claim
-  not_planner_safe:
-  - 'no known price (free, donation, or an adult ticket): unknown is never free'
-  - 'hard facts the quote doesn''t support: nmm_price, nmm_astro_price'
+  not_planner_safe: []
   for_gaps:
   - A_near_greenwich
   hard_facts_quoted: 4 of 4
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_notre_dame_de_france
+  name: Notre Dame de France
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - 'hours not machine-readable: a person writes them as days and times, quoted'
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  for_gaps:
+  - B2_quiet_free_central
+  hard_facts_quoted: 1 of 1
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.
@@ -193,6 +245,38 @@ items:
   for_gaps:
   - A_near_greenwich
   hard_facts_quoted: 2 of 2
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_st_annes_soho
+  name: St Anne's Church, Soho
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - no supported opening hours
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  for_gaps:
+  - B2_quiet_free_central
+  hard_facts_quoted: 0 of 0
+  downgraded: []
+  problems: []
+  review: Check each quoted claim against its page; mark ready only by D91.
+- record: p_st_james_piccadilly
+  name: St James's Piccadilly
+  decision: pending
+  qc: not reviewed
+  stage: research-ready
+  semantic_problems: {}
+  missed_facts: []
+  not_planner_safe:
+  - no supported opening hours
+  - 'no known price (free, donation, or an adult ticket): unknown is never free'
+  for_gaps:
+  - B2_quiet_free_central
+  hard_facts_quoted: 0 of 0
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.

@@ -15,6 +15,7 @@ facts:
 - id: mg_price
   claim: Most exhibitions are free to enter; some charge general admission of £7 per person
   fact_type: price
+  price_kind: unknown
   status: researched
   source: https://www.mallgalleries.org.uk/visit-us/admission
   source_type: official

@@ -163,10 +163,34 @@ def _claims(record: dict) -> list[dict]:
     return list(record.get("facts") or []) + [c for e in record.get("experiences") or [] for c in e.get("claims") or []]
 
 
+def planner_hours(c: dict) -> dict | None:
+    """An hours claim as the planner reads it (`catalogue.parse_hours`), or None."""
+    from ..catalogue import parse_hours
+    return parse_hours(c.get("claim") or "")
+
+
+def closure_dates(c: dict) -> list[str]:
+    """A closure claim's `dates` as ISO days: "2026-12-05", or a range "2026-12-24..2027-01-04" (inclusive).
+    Empty if there are none or one isn't a date (a person adds them; the claim's text alone isn't read)."""
+    from datetime import date, timedelta
+    out = []
+    for d in c.get("dates") or []:
+        try:
+            a, _, b = str(d).partition("..")
+            lo, hi = date.fromisoformat(a), date.fromisoformat(b or a)
+        except ValueError:
+            return []
+        if hi < lo or (hi - lo).days > 366:
+            return []
+        out += [(lo + timedelta(days=i)).isoformat() for i in range((hi - lo).days + 1)]
+    return out
+
+
 def planner_safe(record: dict, quote_ok: dict[str, bool]) -> tuple[bool, list[str]]:
     """Stage 3 (Abram, batch 13): can this experience be scheduled? It needs:
     - a location;
-    - opening hours quoted and supported (a confirmed closure is a reason, not a gap);
+    - opening hours quoted, supported and machine-readable, with no conflict between official pages left open
+      (`conflicts_with`), and every confirmed closure with its `dates`;
     - a known price: free (quoted) or ticketed with an adult or all-visitor price quoted, or donation. An unknown
       price never counts as free;
     - no semantic problem in a hard fact.
@@ -176,8 +200,16 @@ def planner_safe(record: dict, quote_ok: dict[str, bool]) -> tuple[bool, list[st
     if loc.get("lat") is None:
         why.append("no location")
     good = [c for c in _claims(record) if quote_ok.get(c["id"]) and not semantic_problems(c)]
-    if not any(c.get("fact_type") == "hours" for c in good):
+    hours = [c for c in good if c.get("fact_type") == "hours"]
+    if not hours:
         why.append("no supported opening hours")
+    elif not any(planner_hours(c) for c in hours):
+        why.append("hours not machine-readable: a person writes them as days and times, quoted")
+    if clash := sorted({c["id"] for c in hours if c.get("conflicts_with")}):
+        why.append(f"the official pages disagree on hours ({', '.join(clash)}): a person decides which is right")
+    undated = [c["id"] for c in good if c.get("fact_type") == "closure" and not closure_dates(c)]
+    if undated:
+        why.append(f"a closure without machine-readable dates ({', '.join(undated)})")
     prices = [c for c in good if c.get("fact_type") == "price"]
     if not any(c.get("price_kind") in ("free", "donation") or
                (c.get("price_kind") == "ticketed" and c.get("applies_to") in ("adult", "all")) for c in prices):

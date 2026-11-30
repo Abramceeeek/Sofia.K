@@ -58,7 +58,12 @@ def shadow_cards() -> tuple[list[dict], list[dict]]:
         found = {r["claim"]: r["quote_found"] for r in res}
         safe, why = planner_safe(raw, found)
         good = lambda c: found.get(c.id) and not semantic_problems(rawc.get(c.id, {}))  # noqa: E731
-        hours = next((c for c in claims if c.fact_type == "hours" and good(c)), None)
+        from brain.pipeline.evidence import closure_dates, planner_hours
+        hours = next((c for c in claims if c.fact_type == "hours" and good(c) and planner_hours(rawc.get(c.id, {}))),
+                     None)
+        closed = sorted({d for c in claims if c.fact_type == "closure" and good(c)
+                         for d in closure_dates(rawc.get(c.id, {}))})
+        booking = next((c.claim for c in claims if c.fact_type == "booking" and good(c)), None)
         price = next((c for c in claims if c.fact_type == "price" and good(c) and (
             rawc[c.id].get("price_kind") in ("free", "donation") or rawc[c.id].get("applies_to") in ("adult", "all"))),
             None)
@@ -90,6 +95,8 @@ def shadow_cards() -> tuple[list[dict], list[dict]]:
             "experience": {"what_happens": e.what_you_do, "duration_min": dur},
             "best_time": {"time_of_day": common, "days": days if len(days) < 7 else [],
                           "time_of_day_days": {d: w for d, w in windows.items() if w != common},
+                          "time_of_day_dates": {d: [] for d in closed},
+                          **({"book_ahead": booking} if booking else {}),
                           "weather": ["any"], "opening_hours": hours.claim},
             "features": {"place": {t: int(tags.get(t, 0)) for t in place_tags},
                          "moment": {t: int(tags.get(t, 0)) for t in ("contrast_reveal", "absorption", "awe",

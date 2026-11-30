@@ -25,6 +25,7 @@ facts:
 - id: nmm_price
   claim: Free entry; paid exhibitions are not included
   fact_type: price
+  price_kind: free
   status: researched
   source: https://www.rmg.co.uk/plan-your-visit/tickets-prices
   source_type: official
@@ -121,6 +122,8 @@ experiences:
   - id: nmm_astro_price
     claim: Experience only £8; experience plus planetarium £18 (adult)
     fact_type: price
+    price_kind: ticketed
+    applies_to: adult
     status: researched
     source: https://www.rmg.co.uk/plan-your-visit/tickets-prices
     source_type: official
