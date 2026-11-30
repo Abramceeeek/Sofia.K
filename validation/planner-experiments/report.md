@@ -64,14 +64,14 @@ not accepted. Only the history cap improves both. A loved place was planned in e
 - **Margaret** (also history): +0.12.
 - **Everyone else:** unchanged. Their cap stays at two, so the rule never touches them.
 - **Latency:** unchanged.
-- **The official gate, 3 runs** (`gate-history.md`), against the official gate at the batch 12 commit:
-  - **Day Feel:** 4 / 5 / 4 (was 7 / 7 / 6).
-  - **Travel:** 7 / 6 / 7 (was 6 / 6 / 7).
-  - **Route defects:** 1 / 1 / 1 (was 1 / 0 / 0). It's the friends' Friday (back to dinner near the river after
-    going more than 3 km away). The friends' inputs don't change under this rule, so it's solver variance on a day
-    the cap doesn't touch. It is still counted.
-  - Every other check passes in every run. **NOT PASSED**: the gate still has Day Feel and travel failures.
-  - SAME_COMMIT_GATE
+- **The official gate, 3 runs at `89798cc`**, with the cap (`gate-history.md`) and without it (`gate-baseline.md`, the
+  same commit):
+  - **Day Feel:** 4 / 5 / 4 with the cap, against 6 / 6 / 6 without it.
+  - **Travel:** 7 / 6 / 7 against 7 / 7 / 7.
+  - **Route defects:** 1 / 1 / 1 against 1 / 0 / 1. It's the friends' Friday in both: back to dinner near the river
+    after going more than 3 km away. The friends' inputs don't change under this rule, so it's solver variance on a
+    day the cap doesn't touch.
+  - Every other check passes in every run of both. **NOT PASSED** either way: Day Feel and travel failures remain.
 - **Similar museums (Abram: "prevent ODYS from treating four very similar museums as four genuinely different
   experiences"):**
   - On Priya's Sunday under the cap of three, the Courtauld and the National Portrait Gallery were planned on the
