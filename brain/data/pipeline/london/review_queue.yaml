@@ -227,17 +227,25 @@ items:
   name: The Green Park
   decision: pending
   qc: not reviewed
-  stage: research-ready
+  stage: planner-safe
   semantic_problems: {}
   missed_facts:
   - price £1 on the page, quoted by no claim
   - price £25 on the page, quoted by no claim
-  not_planner_safe:
-  - 'no known price (free, donation, or an adult ticket): unknown is never free'
-  claim_words_not_in_quote: {}
+  not_planner_safe: []
+  claim_words_not_in_quote:
+    gp_price:
+    - general
+    - admission
+    - toilets
+    - refreshments
+    - extra
+    gp_hours_plan:
+    - every
+    - entrance
   for_gaps:
   - B3_central_gardens
-  hard_facts_quoted: 6 of 6
+  hard_facts_quoted: 8 of 8
   downgraded: []
   problems: []
   review: Check each quoted claim against its page; mark ready only by D91.

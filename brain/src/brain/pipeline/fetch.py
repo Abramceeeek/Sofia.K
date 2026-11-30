@@ -84,6 +84,29 @@ def fetch_site(url: str, cache_dir: Path, robots: dict | None = None) -> list[di
     return out
 
 
+def fetch_page(url: str, cache_dir: Path, robots: dict | None = None) -> tuple[dict, list[tuple[str, str]]]:
+    """m380: one official page (a directory or an organisation's statement), politely: (its manifest entry, its
+    links). The same rules as `fetch_site`: robots.txt, a pause, HTML only, the text stored by hash."""
+    import httpx
+    robots = {} if robots is None else robots
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    entry = {"url": url, "fetched": date.today().isoformat()}
+    if not _allowed(url, robots):
+        return {**entry, "status": "not read: robots.txt"}, []
+    try:
+        r = httpx.get(url, headers={"User-Agent": UA}, timeout=20, follow_redirects=True)
+    except Exception as e:  # noqa: BLE001
+        time.sleep(PAUSE_S)
+        return {**entry, "status": f"not read: {type(e).__name__}"}, []
+    time.sleep(PAUSE_S)
+    if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
+        return {**entry, "status": f"not read: HTTP {r.status_code}"}, []
+    text, links = page_text(r.text)
+    sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    (cache_dir / f"{sha}.txt").write_text(text, encoding="utf-8")
+    return {**entry, "final_url": str(r.url), "status": "read", "sha256": sha, "chars": len(text)}, links
+
+
 def visit_links(url: str, final_url: str, links: list[tuple[str, str]]) -> list[str]:
     """The visit pages to read next: same site, a visit word in the link, and, when the venue's address is a page on a
     shared site (English Heritage's /visit/places/wellington-arch), under that page's own path. Measured in the first

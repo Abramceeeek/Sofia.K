@@ -917,6 +917,12 @@ sites:
       status: read
       sha256: e1cafb3aa112d4d900aa2215935170daf74772a23ab845d09c6154ebb9d568ce
       chars: 13137
+    - url: https://www.royalparks.org.uk/visit/parks
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks
+      status: read
+      sha256: 3839a0bd19029488f28f196fabbf2ba4afe64959212e0e86b73cd5662be14bbd
+      note: 'm380: the Royal Parks'' own directory (Abram verified free entry from it)'
   ovt:a159565a-43b7-4fbe-a5f1-f3e2e3dd0942:
     name: Coram's Fields
     website: http://www.coramsfields.org/

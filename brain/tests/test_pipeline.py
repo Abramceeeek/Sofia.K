@@ -312,3 +312,13 @@ def test_a_duplicate_key_is_refused(tmp_path):
     bad.write_text("id: p_bad\nfacts:\n- id: c\n  dates: ['2026-12-24..2027-01-04']\n  dates:\n  - '2026-12-24'\n")
     with pytest.raises(ValueError, match="duplicate keys"):
         load_record(bad)
+
+
+# ---- m380 (Abram, batch 15): Green Park from the Royal Parks' own evidence -----------------------------------------
+def test_green_park_is_free_by_its_official_source_and_its_hours_stay_some_gates():
+    rec = _rec("p_green_park")
+    price = next(c for c in _claims(rec) if c["id"] == "gp_price")
+    assert price["price_kind"] == "free" and "for free" in price["quote"] and price["status"] == "verified"
+    hours = next(c for c in _claims(rec) if c["id"] == "gp_hours_plan")
+    assert "Some gates" in hours["claim"] and hours.get("scope") == "some gates"   # never every entrance
+    assert _safe(rec)[0]

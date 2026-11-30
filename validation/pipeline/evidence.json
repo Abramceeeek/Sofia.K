@@ -931,18 +931,48 @@
   "record": "p_green_park",
   "name": "The Green Park",
   "key": "ovt:a6fac479-4658-4b1a-83f3-6e1ba355ef17",
-  "stage": "research-ready",
+  "stage": "planner-safe",
   "experiences": 1,
   "problems": [],
   "evidence": {
-   "claims_on_pages": 8,
-   "quoted_and_found": 8,
+   "claims_on_pages": 11,
+   "quoted_and_found": 11,
    "downgraded": 0,
-   "hard_found": 6,
-   "hard_total": 6,
+   "hard_found": 8,
+   "hard_total": 8,
    "share_found": 1.0
   },
   "claims": [
+   {
+    "claim": "gp_royal_park",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "gp_price",
+    "fact_type": "price",
+    "status": "verified",
+    "source": "https://www.royalparks.org.uk/visit/parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "gp_temporary_closures",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/green-park/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
    {
     "claim": "gp_hours",
     "fact_type": "hours",
@@ -1029,10 +1059,20 @@
    "price \u00a31 on the page, quoted by no claim",
    "price \u00a325 on the page, quoted by no claim"
   ],
-  "not_planner_safe": [
-   "no known price (free, donation, or an adult ticket): unknown is never free"
-  ],
-  "stretched": {}
+  "not_planner_safe": [],
+  "stretched": {
+   "gp_price": [
+    "general",
+    "admission",
+    "toilets",
+    "refreshments",
+    "extra"
+   ],
+   "gp_hours_plan": [
+    "every",
+    "entrance"
+   ]
+  }
  },
  {
   "record": "p_hamiltons_gallery",

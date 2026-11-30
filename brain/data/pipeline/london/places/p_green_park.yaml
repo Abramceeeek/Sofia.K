@@ -11,8 +11,41 @@ pipeline:
   gaps:
   - B3_central_gardens
   source: overture_places
-notes: 'The £1 and £25 on the pages are the Royal Parks Nature Lottery advert (play for £1 a week, win £25,000), not an admission price. The pages are about The Green Park (Royal Parks). Entry price not stated: unknown, never free. The only charge stated is 20p for the public toilets in the parks (contactless only), recorded under access. No benches or deckchairs are mentioned on the pages read, so no seating claim; the pages mention picnickers and sunbathers, which is not a seating claim. Two refreshment kiosks (Ritz Corner and Canada Gate) are named but no opening times are given. The gates are described as "some" gates, so a person should check which gates are open.'
+notes: 'The £1 and £25 on the pages are the Royal Parks Nature Lottery advert (play for £1 a week, win £25,000), not an admission price. The pages are about The Green Park (Royal Parks). Entry price: free, from the Royal Parks'' own directory (gp_price, m380); it was not stated on the park''s own pages. The only charge stated is 20p for the public toilets in the parks (contactless only), recorded under access. No benches or deckchairs are mentioned on the pages read, so no seating claim; the pages mention picnickers and sunbathers, which is not a seating claim. Two refreshment kiosks (Ritz Corner and Canada Gate) are named but no opening times are given. The gates are described as "some" gates, so a person should check which gates are open.'
 facts:
+- id: gp_royal_park
+  claim: The Green Park is one of London's eight Royal Parks
+  fact_type: contents
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: The Green Park is one of London’s eight Royal Parks
+- id: gp_price
+  claim: General admission is free (any Royal Park); toilets (20p) and refreshments cost extra
+  fact_type: price
+  price_kind: free
+  applies_to: all
+  status: verified
+  verified_by: Abram, from the Royal Parks' official site (m380, 1 Dec 2026)
+  source: https://www.royalparks.org.uk/visit/parks
+  source_type: official
+  checked: '2026-12-01'
+  confidence: high
+  quote: You can explore any Royal Park for free
+  note: "Abram verified free entry from the Royal Parks' official site (m380). Admission only; the 20p toilets
+    (gp_toilets) and the kiosks' food and drink are separate charges."
+- id: gp_temporary_closures
+  claim: Temporary closures, for park events or maintenance, are announced in public notices
+  fact_type: access
+  status: researched
+  source: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Any public notices relating to temporary closures (due to park events or maintenance, for example)
+  note: "No dated closure is known; a plan should still say that a part of the park may close for an event."
 - id: gp_hours
   claim: Some pedestrian gates open 5am to midnight
   fact_type: hours
@@ -24,7 +57,8 @@ facts:
   quote: Some pedestrian gates 5am - midnight
   note: The FAQ says some pedestrian and vehicle gates open from 5am and close at midnight each day throughout the year, and that notices of temporary closures are on the park web page.
 - id: gp_hours_plan
-  claim: Daily 05:00-24:00
+  claim: Some gates daily 05:00-24:00 (not every entrance)
+  scope: some gates
   fact_type: hours
   status: researched
   source: https://www.royalparks.org.uk/visit/parks/green-park/faqs
@@ -32,7 +66,8 @@ facts:
   checked: '2026-11-30'
   confidence: medium
   quote: Some pedestrian and vehicle gates open from 5am and close at midnight each day throughout the year.
-  note: gp_hours as days and times. The quote says midnight, written 24:00.
+  note: "gp_hours as days and times. The quote says midnight, written 24:00. Some gates only (m380, Abram: 'Do not
+    generalise some-gate information into an unsupported all-entrance claim'): not every entrance is open then."
 - id: gp_toilets
   claim: Public toilets in the parks cost 20p, paid contactless only (no cash)
   fact_type: access
