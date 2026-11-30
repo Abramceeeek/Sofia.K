@@ -147,7 +147,34 @@ stays never free.
   The live rule reads only reviewed experiences, and pipeline records are drafts. So the planner saw a new place's
   price and position, never its appeal. Batch 13's "the free museum lowered enjoyment" was partly this artefact.
   Shadow cards now take their tags from the draft experience (offline only).
-- SHADOW_RESULT
+- **Strict shadow (`validation/pipeline/shadow.md`):** only the three planner-safe museum records qualify, and no
+  garden does. With tags, the Optical Association Museum is planned for four travellers:
+  - Priya 7.20 → 7.56 and the family 4.47 → 4.84;
+  - **Jonas 1.00 → −0.30** (his travel failure clears).
+- **What-if: Green Park with free entry assumed (`validation/pipeline/shadow-whatif-green-park.md`).** This is not
+  planner-safe; its pages don't say free.
+
+| Traveller | Today | Strict shadow | What-if, Green Park assumed free | Green Park planned |
+|---|---|---|---|---|
+| **Jonas** (gentle, Relaxed, nature) | 1.00, 1 failure (travel) | −0.30, 0 failures | **0.94, 0 failures** | yes |
+| **Jonas, Full day** | −0.78, 2 failures | −1.02, 2 failures | **1.85**, 2 failures | yes |
+| Family (gentle, nature) | 4.47, 2 failures | 4.84, 2 | 3.72, 3 | yes |
+| Sam (food) | 0.86, 1 | 0.59, 1 | 0.34, 1 | yes |
+| Priya (history) | 7.20, 2 | 7.56, 1 | 6.91, 1 | yes |
+| Friends, Relaxed | 2.67, 3 | 2.67, 3 | 1.70, 2 | yes |
+
+- **Reading it:**
+  - **For Jonas, a confirmed Green Park would help:** his Relaxed day passes with the same enjoyment, and his Full
+    day gains +2.6.
+  - **For others, the planner takes the free central park even where they value it less.** It enters 7 of 8 trips
+    and lowers predicted stop enjoyment in 4, the same "central and free beats enjoyable" pattern as the anchor.
+  - **The measure counts stops, not journeys:** predicted utility sums each stop's value, while the planner also
+    charges journeys by the person's own weights. Part of each drop is travel saved, which the person's model
+    values.
+  - **Single run:** travellers who got no new card moved by up to ±1 in the same run.
+- **Suitability and route quality:** no new card added a route defect (G12 unchanged), and Coram's Fields stays
+  out (adults only with a child). Mount Street Gardens and Bazalgette Embankment, the two with quoted seating, can't
+  be evaluated until a person writes their hours.
 
 ## 7. Records for your review (`validation/pipeline/review-sheets.md`)
 
@@ -166,7 +193,13 @@ Nothing is marked ready (D91). About 15 min to approve, reject or change each.
 
 ## 8. Tests and gates
 
-SUITE_AND_GATES
+| | Result |
+|---|---|
+| Brain tests, code at `d9efa3a` | **815 passed**, 0 failed. New: `test_breaks.py` (8); the history-heavy, variant-kind and break-candidate tests in `test_experiments.py`; the claim-stretch, duplicate-key, run 2 and run 3 tests in `test_pipeline.py` |
+| London gate, 3 runs, no experiment, corrected break measure (`173f35d`) | **NOT PASSED:** G2b 7/6/8, G11 7/7/6, G12 1/2/1; every other check 0 |
+| The same with the history cap, kinds and the history-heavy request (`6d294c2`) | **NOT PASSED:** G2b 5/3/5, G11 7/6/8, G12 1/0/0; every other check 0 |
+| Bench, 3 repeats each (`compare-b14.md`) | Today 15.0 failures and 1.32 utility a day; cap + kinds 12.7 and 1.45; + history-heavy 12.7 and 1.46 |
+| Apps | Not rebuilt: no app, Android, CI or `render.yaml` file changed |
 
 ## 9. Recommended decisions for Batch 15
 
