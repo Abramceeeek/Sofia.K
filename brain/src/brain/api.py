@@ -1657,7 +1657,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             xp = settings.planner_experiments
             # m378 `history_heavy`: an explicit history-heavy day (body.history_day) keeps the kinds rule on
             hist_heavy = {"history", "history_heavy"} <= xp and body.history_day
-            hist_groups = (tuple(sorted(experiments.history_groups().items()))
+            # m380 `history_similar`: near-copies only (it takes the place of `history_kinds` when both are named)
+            hist_groups = (tuple(sorted(experiments.history_similar_groups().items()))
+                           if "history" in xp and "history_similar" in xp else
+                           tuple(sorted(experiments.history_groups().items()))
                            if "history" in xp and ("history_kinds" in xp or hist_heavy) else ())
             if "anchor" in xp and want0 and want0 in by_ready:   # m376: build the stretch around the loved place
                 pool, info = experiments.anchor_pool(pool, by_ready[want0], part.start, view)

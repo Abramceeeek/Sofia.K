@@ -140,3 +140,15 @@ def test_a_variant_card_is_held_to_its_kind_too():
              _c("o1", 0.2, theme=None), _c("o2", 0.2, theme=None)]
     ids = [s.moment_id for s in _hist_day(True, cands).stops]
     assert sum(i in ("bridge", "terrace_day", "terrace_night") for i in ids) <= 1
+
+
+def test_near_copies_are_one_a_day_and_a_coherent_pair_stays_possible():
+    """m380: the Painted Hall and the Queen's House (Greenwich neighbours) share no near-duplicate group; two painting
+    galleries do."""
+    sim = xp.history_similar_groups()
+    assert sim["m_courtauld_gallery"] == sim["m_national_portrait_gallery"]
+    assert "m_painted_hall" not in sim and "m_queens_house" not in sim
+    assert "m_nhm_whale_hall" not in sim and "m_science_museum" not in sim
+    cards = {m.id for m in load_moments(DATA_DIR / "moments")}
+    assert set(sim) <= cards
+    assert xp.parse("history,history_similar") == {"history", "history_similar"}

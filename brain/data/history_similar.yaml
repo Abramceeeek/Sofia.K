@@ -1,0 +1,14 @@
+# m380 (batch 15, experimental): which history experiences are near-copies of each other, as opposed to merely
+# sharing a broad kind (Abram: "The subtheme system should discourage repetition, not automatically prohibit every
+# same-category pairing"; "Distinguish similar experiences from experiences that merely share a broad category").
+# Read only by the `history_similar` planner experiment: at most one card of a near-duplicate group a day. A card in
+# no group is never held back by this rule, so coherent pairs stay possible (the Painted Hall and the Queen's House;
+# the Natural History Museum and the Science Museum). The broad kinds (data/history_kinds.yaml, with the proposed
+# splits) are reported for variety, not enforced. Claude's classification from each card's own text: Abram reviews it.
+similar:
+  painting_galleries:   # standing before paintings and portraits on gallery walls
+    [m_national_gallery, m_courtauld_gallery, m_national_portrait_gallery, m_wallace_collection]
+  writers_houses:       # a writer's Georgian townhouse, room by room
+    [m_dickens_museum, m_dr_johnsons_house]
+  design_museums:       # galleries of design and applied art
+    [m_va_south_kensington, m_young_va]
