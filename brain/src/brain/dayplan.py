@@ -481,6 +481,7 @@ class Brief:
     mine: tuple[Block, ...] = ()   # m200: the person's own time that day, planned around
     relaxed: bool = False          # m200: "a relaxed day": longer at each place, as for a person whose pace is relaxed
     max_theme: int = 2             # m376: D127's history-and-culture stops a day (the `history` experiment can raise it)
+    history_groups: tuple[tuple[str, str], ...] = ()   # m376 `history_kinds`: (card, its kind) pairs, one of a kind a day
     food_in_budget: bool = True    # m217: lunch counts towards the budget unless the person leaves food out of it
 
 
@@ -845,6 +846,10 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     cands = [replace(c, group="views:from-above") if c.moment_id in highs and not c.group and not c.lunch else c
              for c in cands]
     cands = [replace(c, ride=True) if c.moment_id in ride_ids and not c.lunch else c for c in cands]
+    if brief.history_groups:   # m376 experiment: one history stop of a kind a day (a variant keeps its own group)
+        hg = dict(brief.history_groups)
+        cands = [replace(c, group=hg[c.moment_id]) if c.moment_id in hg and not c.group and not c.lunch else c
+                 for c in cands]
     by_cand = {c.moment_id: c for c in cands}
     legs = LegWeights(b[idx["transfer_15_30"]], b[idx["transfer_30_plus"]], b[idx["packed_pace"]],
                       *PACE_TRAVEL.get(brief.pace or "", (1.0, 0.0)))   # m331: journeys cost more at a gentle pace

@@ -1653,6 +1653,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             pool = ready if part.toward is None else [   # D122: the place on the way really is on the way
                 m for m in ready if (pt := m.start()) and tripdays.on_the_way(pt, part.start, part.toward)]
             xp = settings.planner_experiments
+            hist_groups = (tuple(sorted(experiments.history_groups().items()))
+                           if {"history", "history_kinds"} <= xp else ())
             if "anchor" in xp and want0 and want0 in by_ready:   # m376: build the stretch around the loved place
                 pool, info = experiments.anchor_pool(pool, by_ready[want0], part.start, view)
                 xp_note({"date": day.isoformat(), "part": tag, "rule": "anchor", "card": want0, **info})
@@ -1698,6 +1700,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       # m376: the `history` experiment's personal cap (else D127's two)
                                       max_theme=experiments.history_cap(user.profile, body.history_day)
                                       if "history" in settings.planner_experiments else 2,
+                                      history_groups=hist_groups if hist_groups and experiments.history_cap(
+                                          user.profile, body.history_day) > 2 else (),
                                       # m201: plans they'll eat during take lunch's place, when they fall in this stretch
                                       lunch=part.lunch and not any(b.meal and dayplan.overlaps_lunch(b) for b in mine),
                                       temp_c=outlook.temp_c if outlook else None,

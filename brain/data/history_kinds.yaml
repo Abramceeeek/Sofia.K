@@ -1,0 +1,19 @@
+# m376 (batch 13, experimental): each history-and-culture card's kind of experience, so a day with a raised history
+# cap doesn't count two painting galleries as two different experiences (Abram: "prevent ODYS from treating four very
+# similar museums as four genuinely different experiences"; "history taxonomy is applied at the experience level").
+# Read only by the `history_kinds` planner experiment (brain/src/brain/experiments.py): at most one card of a kind a
+# day. Claude's classification from each card's own title and description, not a venue fact: Abram reviews it.
+# Every card the planner treats as history (history_culture tag 2) must be listed (tests/test_experiments.py).
+kinds:
+  paintings: [m_courtauld_gallery, m_national_gallery, m_national_portrait_gallery, m_tate_modern,
+              m_wallace_collection]
+  world_antiquities: [m_bm_great_court]
+  books_archives: [m_british_library_treasures]
+  historic_houses: [m_dickens_museum, m_dr_johnsons_house, m_soane_museum, m_foundling_museum]
+  science_nature: [m_nhm_whale_hall, m_science_museum, m_hunterian_museum]
+  design: [m_va_south_kensington, m_young_va]
+  ships_transport: [m_cutty_sark, m_national_maritime_museum, m_transport_museum, m_museum_docklands]
+  architecture_interiors: [m_painted_hall, m_queens_house]
+  streets_landmarks: [m_millennium_bridge_dome, m_leadenhall_market, m_st_dunstan_garden, m_to_river_somerset]
+  living_tradition: [m_evensong_st_pauls]
+  money_trade: [m_bank_of_england_gold]

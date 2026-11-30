@@ -8,6 +8,9 @@ Three rules, each off unless named in `settings.planner_experiments` (BRAIN_PLAN
 - `history`: the cap on history-and-culture stops (D127: two a day) becomes personal. It stays at two, rises to
   three for a person whose stated interest is history and culture, and to four only for an explicitly requested
   history-heavy day (`TripDaysIn.history_day`). The global cap is unchanged.
+- `history_kinds` (with `history`): when the cap rises above two, no two history stops of the same kind of
+  experience in a day (`data/history_kinds.yaml`: two painting galleries are one kind), so a third stop is a
+  different experience, not a near-copy.
 - `recovery`: a day whose continuous activity runs past the person's own threshold gets a real break. The break is
   a place to rest (Resting or Calm: a park, a garden, a seated foyer) planned into the run; never waiting, and never
   a visit. A quiet museum is visiting, not resting (Abram: travel, walking, visiting, resting and waiting are
@@ -33,7 +36,7 @@ from collections.abc import Iterable, Mapping
 
 log = logging.getLogger("brain.experiments")
 
-KNOWN = frozenset({"anchor", "anchor_soft", "history", "recovery"})
+KNOWN = frozenset({"anchor", "anchor_soft", "history", "history_kinds", "recovery"})
 
 # ---- anchor ---------------------------------------------------------------------------------------------------------
 ANCHOR_MIN = 20          # minutes from the day's start to the loved place above which the day is built around it
@@ -87,6 +90,15 @@ def anchor_penalty(pool: list, anchor, start, travel) -> tuple[dict[str, float] 
 
 # ---- history --------------------------------------------------------------------------------------------------------
 HISTORY_DEFAULT, HISTORY_STRONG, HISTORY_DAY = 2, 3, 4
+
+
+def history_groups(path=None) -> dict[str, str]:
+    """`history_kinds`: card → "history:<kind>" from data/history_kinds.yaml (at most one of a kind a day)."""
+    import yaml
+    from .config import DATA_DIR
+    with open(path or DATA_DIR / "history_kinds.yaml", encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {card: f"history:{kind}" for kind, cards in (d.get("kinds") or {}).items() for card in cards}
 
 
 def history_cap(profile: Mapping | None, history_day: bool = False) -> int:

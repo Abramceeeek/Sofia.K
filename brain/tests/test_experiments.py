@@ -70,3 +70,15 @@ def test_the_soft_anchor_keeps_every_place_and_caps_its_cost():
     pen, info = xp.anchor_penalty([anchor, near, far], anchor, P(51.5, -0.12), travel)
     assert info["anchored"] and set(pen) == {"near", "far"} and pen["near"] == 0.0 and pen["far"] == xp.ANCHOR_MAX
     assert xp.anchor_penalty([anchor, near], anchor, P(51.5, -0.12), NS(minutes=lambda a, b: 10.0))[0] is None
+
+
+def test_every_history_card_has_one_kind_of_experience():
+    from brain.planner import moment_features
+    groups = xp.history_groups()
+    cards = {m.id: m for m in load_moments(DATA_DIR / "moments")}
+    themed = {i for i, m in cards.items() if m.status == "ready" and moment_features(m).get("history_culture", 0) >= 1}
+    assert themed <= set(groups), sorted(themed - set(groups))           # none left out
+    assert set(groups) <= set(cards)                                     # no card that doesn't exist
+    assert groups["m_courtauld_gallery"] == groups["m_national_portrait_gallery"]   # two painting galleries: one kind
+    assert groups["m_nhm_whale_hall"] != groups["m_va_south_kensington"]
+    assert xp.parse("history,history_kinds") == {"history", "history_kinds"}
