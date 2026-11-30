@@ -200,10 +200,19 @@ See `validation/pipeline/pilot-report.md` (runs 1 and 2) and `shadow.md`.
 
 ## 5. Blockers and what needs Abram
 
-1. Approve (or not) the history cap of three with `history_kinds`, and review the 11 kinds.
-2. The history-heavy day: relax D127's adjacency rule for an explicit request, or drop the cap of four.
-3. Whether G2b should stop counting a Quiet museum visit as a break (a tightening).
-4. G11 versus enjoyment: the remaining travel failures conflict with the person's own trade-off. Anchoring can't
+Hours are Abram's.
+
+1. **Approve (or not) the history cap of three with `history_kinds`, and review the 11 kinds**
+   (`brain/data/history_kinds.yaml`). About 20 min. If approved, making it permanent is about 1 h of engineering:
+   - the experiment flag becomes the default;
+   - tests;
+   - the gate three times.
+2. **The history-heavy day:** relax D127's adjacency rule for an explicit request, or drop the cap of four. About
+   5 min.
+3. **Whether G2b should stop counting a Quiet museum visit as a break** (a tightening). About 5 min.
+4. **G11 versus enjoyment:** the remaining travel failures conflict with the person's own trade-off. Anchoring can't
    resolve it without costing enjoyment. Either the budget per pace is reviewed against real ratings, or the failures
-   stay as an honest signal.
-5. Recovery: wait for the pilot's ratings before any break rule.
+   stay as an honest signal. No hours now.
+5. **Recovery:** wait for the pilot's ratings before any break rule. None now.
+6. **Pipeline:** the three planner-safe records wait in the review queue (D91: a person marks them ready). About
+   15 min. Run 3 (central gardens for Jonas) is about 2 h of engineering and a Sonnet worker, and needs no decision.
