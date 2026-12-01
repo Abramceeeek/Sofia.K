@@ -1,5 +1,14 @@
 # Batch 15: consolidation and evidence-based personalisation (m380, m381)
 
+> **Correction (m383, from Batch 16's independent review):**
+> - **What was wrong:** §6's "planner's full value" is the solver's stored value (`db.Plan.value`). That includes the
+>   D113 popularity offsets, so it is not the person's own value.
+> - **The effect:** some changes were overstated, for example the friends' Relaxed trip (+0.76 by the stored value,
+>   −0.06 by their own utilities).
+> - **The re-measure:** Batch 16 measures the person's own value, in matched pairs:
+>   `validation/pipeline/shadow-jonas-parks.md` and `report-b16.md` §8. Batch 15's conclusions about Jonas are
+>   superseded there.
+
 **The London gate is still NOT PASSED.**
 - Today's planner, three runs at Brain commit b4bb545: 15, 16 and 15 failures (G2b 7/8/7, G11 7/7/7, G12 1/1/1).
 - Every other check is 0 in every run.
