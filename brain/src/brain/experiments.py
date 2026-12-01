@@ -43,8 +43,13 @@ from collections.abc import Iterable, Mapping
 
 log = logging.getLogger("brain.experiments")
 
-KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "daylight", "history", "history_heavy", "history_kinds", "history_similar",
-                   "recovery"})
+KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "daylight", "fast_search", "history", "history_heavy", "history_kinds",
+                   "history_similar", "recovery"})
+# m385 `fast_search` (Batch 17, the solver): the day's model unchanged, handed to OR-Tools in the form its own filters
+# check (journey and cost values as matrices, "at most k of these" rules as capacity dimensions, "never straight after"
+# rules as removed arcs) instead of Python callbacks and solver constraints. Same rules, same costs; the search reaches
+# a first solution in ~0.01 s instead of ~0.45 s, so the 1 s limit is spent improving the day
+# (validation/planner-experiments/solver-b17.md).
 # m382 (Abram, Batch 16: "Approve the new history version behind a flag, retaining the previous implementation as a
 # rollback option"): the two-level history model as one flag, and the earlier version kept whole as its rollback.
 # - history_v2: a cap of three for a stated history interest, four different experiences on a requested history-heavy

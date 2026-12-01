@@ -938,7 +938,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             # m217: lunch is chosen to fit the budget (usual, cheaper or brought), and left out of it only if asked
             lunch_gbp=(daybudget.choose_lunch(budget, body.food_in_budget).gbp if body.food_in_budget else 0.0)
             if not body.blind else 15.0,
-            food_in_budget=body.food_in_budget)
+            food_in_budget=body.food_in_budget,
+            fast_search="fast_search" in settings.planner_experiments and not body.blind)   # m385
         ready = [m for m in moments_by_id(s).values() if m.status == "ready"]   # checked cards only (D72)
         must_do = body.intent.get("must_do") if body.intent.get("must_do") in {m.id for m in ready} else None
         feelings = [f for f in dict.fromkeys(body.feelings) if f in reasons.FEELINGS]
@@ -1770,6 +1771,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       history_groups=hist_groups if hist_groups and experiments.history_cap(
                                           user.profile, body.history_day) > 2 else (),
                                       history_adjacent=hist_heavy, daylight="daylight" in xp,
+                                      fast_search="fast_search" in xp,   # m385
                                       # m201: plans they'll eat during take lunch's place, when they fall in this stretch
                                       lunch=part.lunch and not any(b.meal and dayplan.overlaps_lunch(b) for b in mine),
                                       temp_c=outlook.temp_c if outlook else None,
