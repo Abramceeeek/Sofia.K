@@ -9,20 +9,20 @@ Venues: the Energy Café, Science Museum.
 | Pair | Traveller | Day | Longest run today | With the experiment | Sit-down coffee kept | The day's planner value today → with |
 |---|---|---|---|---|---|---|
 | 1 | jonas | 2026-12-04 | 106 min | 106 min | — | 2.55 → 2.55 |
-| 1 | margaret | 2026-12-04 | 125 min | 125 min | — | 3.37 → 3.37 |
-| 1 | margaret | 2026-12-05 | 80 min | 80 min | — | 2.67 → 2.67 |
+| 1 | margaret | 2026-12-04 | 125 min | 125 min | — | 3.37 → 2.94 |
+| 1 | margaret | 2026-12-05 | 80 min | 95 min | — | 2.67 → 2.95 |
 | 1 | margaret | 2026-12-06 | 151 min | 151 min | — | -0.08 → -0.08 |
 | 1 | friends+relaxed | 2026-12-04 | 182 min | 182 min | — | 5.74 → 5.74 |
 | 1 | friends+relaxed | 2026-12-05 | 397 min | 397 min | — | 5.34 → 5.34 |
 | 2 | jonas | 2026-12-04 | 106 min | 106 min | — | 2.55 → 2.55 |
-| 2 | margaret | 2026-12-04 | 125 min | 125 min | — | 2.94 → 3.37 |
-| 2 | margaret | 2026-12-05 | 95 min | 80 min | — | 2.95 → 2.67 |
+| 2 | margaret | 2026-12-04 | 125 min | 125 min | — | 3.37 → 2.94 |
+| 2 | margaret | 2026-12-05 | 80 min | 95 min | — | 2.67 → 2.95 |
 | 2 | margaret | 2026-12-06 | 151 min | 151 min | — | -0.08 → -0.08 |
 | 2 | friends+relaxed | 2026-12-04 | 182 min | 182 min | — | 5.74 → 5.74 |
 | 2 | friends+relaxed | 2026-12-05 | 397 min | 397 min | — | 5.34 → 5.34 |
 | 3 | jonas | 2026-12-04 | 106 min | 106 min | — | 2.55 → 2.55 |
-| 3 | margaret | 2026-12-04 | 125 min | 125 min | — | 3.37 → 2.94 |
-| 3 | margaret | 2026-12-05 | 80 min | 95 min | — | 2.67 → 2.95 |
+| 3 | margaret | 2026-12-04 | 125 min | 125 min | — | 3.37 → 3.37 |
+| 3 | margaret | 2026-12-05 | 80 min | 80 min | — | 2.67 → 2.67 |
 | 3 | margaret | 2026-12-06 | 151 min | 151 min | — | -0.08 → -0.08 |
 | 3 | friends+relaxed | 2026-12-04 | 182 min | 182 min | — | 5.74 → 5.74 |
 | 3 | friends+relaxed | 2026-12-05 | 397 min | 397 min | — | 5.34 → 5.34 |
@@ -30,8 +30,8 @@ Venues: the Energy Café, Science Museum.
 **What the experiment tried** (each day whose run passed 3 h):
 
 - pair 1, 2026-12-04: run 182 min, 0 venue(s) within 1 km; none kept
-- pair 1, 2026-12-05: run 279 min, 0 venue(s) within 1 km; none kept
+- pair 1, 2026-12-05: run 397 min, 0 venue(s) within 1 km; none kept
 - pair 2, 2026-12-04: run 182 min, 0 venue(s) within 1 km; none kept
-- pair 2, 2026-12-05: run 279 min, 0 venue(s) within 1 km; none kept
+- pair 2, 2026-12-05: run 397 min, 0 venue(s) within 1 km; none kept
 - pair 3, 2026-12-04: run 182 min, 0 venue(s) within 1 km; none kept
-- pair 3, 2026-12-05: run 279 min, 0 venue(s) within 1 km; none kept
+- pair 3, 2026-12-05: run 397 min, 0 venue(s) within 1 km; none kept

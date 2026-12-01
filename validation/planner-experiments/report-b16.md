@@ -103,7 +103,18 @@ COMMITS
 - **The what-if** (`coffee-probe-whatif.md`) assumes seating at all eight researched cafés. It is never usable, but
   shows whether one *would* help:
 
-COFFEEWI
+  - **Venues exist near both days**, if seating were confirmed: the crypt café at St Martin-in-the-Fields and the
+    National Gallery's Bar Giorgio near the Friday, plus the British Library's café near the Saturday.
+  - **Friday (182 min):** a coffee at the crypt café would cut the run to 134 min in one pair. But the day loses
+    0.275 of the places' predicted enjoyment (about £11 by their weights), beyond D113's 0.1, so it isn't kept. In the
+    other tries, re-planning around the coffee makes a different stretch run 258–259 min.
+  - **Saturday (397 min):** every try either keeps a long run (279 min) or adds a route defect (the British Library
+    café, 126 min, but a back-and-forth). None is kept.
+- **So a seated break can't improve the friends' Relaxed days without a loss**, even with seating assumed.
+  - The obstacle isn't the venue. These days are long, loved-place chains (the City, Tower Bridge, the Sky Garden at
+    its time), and the 1 s search struggles with them (§9).
+  - Whether a Relaxed day may give up about £11 of predicted enjoyment for a sit-down break is your call. The
+    experiment keeps the D113 tolerance until you say otherwise.
 
 ## 5. Park scheduling: access hours apart from the daylight visit
 
