@@ -1805,8 +1805,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 return None
             if "recovery" in xp and not mine:   # m376: a real break where activity runs past the person's need
                 best = recover(best, want, part, pool, view, day)
-            if "coffee" in xp and not mine and day_feel == "relaxed":   # m382: a sit-down coffee on a long Relaxed run
-                best = add_coffee(best, want, part, pool, view, day)
             # m353 (G12): a day that crosses London and comes back to where it was loses the place it comes back to,
             # when a day without it is nearly as full (no more than BACK_EXCESS_MAX minutes more of what's still wrong)
             # m353, m360: and a named substantial meal within three hours of another one goes too (dayplan.meals_close)
@@ -1826,6 +1824,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         if best[5]:
                             head2["weather"] = best[5].out()
                         best = (plan2, stops2, head2, excess2, best[4], best[5])
+            # m382: after the back-and-forth fix, which can re-plan the day: the coffee is tried on the day as it stands
+            if "coffee" in xp and not mine and day_feel == "relaxed":   # a sit-down coffee on a long Relaxed run
+                best = add_coffee(best, want, part, pool, view, day)
             plan, stops, head, _, brief, outlook = best
             # m326: the chosen plan, as before
             dayplan.state_free_time(stops, brief.start_time, by_ready,   # G1: no silent wait
