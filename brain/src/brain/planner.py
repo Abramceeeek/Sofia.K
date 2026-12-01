@@ -190,6 +190,53 @@ RIDE_FAR_COST = 2.0     # ...or, for a ride that is the day's must-do (a loved o
 START_LATE_COST = 1   # m331: per minute of setting off after the day's start (a tie-breaker; see _solve)   # 0 → 5: stated waits 15 → 11, minutes 802 → 557, early ends unchanged (24 Nov)
 
 
+def _matrices(cands: list[Candidate], start_point: Point, travel: TravelTimes, buffer_walk_min: int,
+              buffer_transit_min: int) -> tuple[list[list[int]], list[list[int]]]:
+    """The day's journey minutes T (node 0 is the start) and the D100 buffers B between stops.
+
+    m385 (Batch 17, profiled): each distinct pair of points is asked of `travel` once. The lunch and dinner slots
+    beside every place stand at that place's point, so the friends' 189-candidate Friday has about 40 distinct points:
+    some 1,600 look-ups instead of 36,000 for T and as many again for B (0.1 s of every solve's set-up). The values
+    are the same ones, so the matrices are identical (tests/test_planner_fast.py)."""
+    n = len(cands)
+    sk = [(c.start.lat, c.start.lon) for c in cands]
+    ek = [(c.end.lat, c.end.lon) for c in cands]
+    mins: dict = {}
+
+    def minutes(a: Point, ka: tuple, j: int) -> int:
+        k = (ka, sk[j - 1])
+        if k not in mins:
+            mins[k] = math.ceil(travel.minutes(a, cands[j - 1].start))
+        return mins[k]
+
+    T = [[0] * (n + 2) for _ in range(n + 2)]
+    k0 = (start_point.lat, start_point.lon)
+    for j in range(1, n + 1):
+        T[0][j] = minutes(start_point, k0, j)
+        for i in range(1, n + 1):
+            if i != j:
+                T[i][j] = minutes(cands[i - 1].end, ek[i - 1], j)
+    # D100: a small buffer between two stops (more after a Tube or bus leg), so a plan is never packed to the
+    # minute. It only moves arrival times; the travel minutes shown to people stay the estimate.
+    mode = getattr(travel, "mode", None)
+    modes: dict = {}
+    B = [[0] * (n + 2) for _ in range(n + 2)]
+    if buffer_walk_min or buffer_transit_min:
+        for i in range(1, n + 1):
+            for j in range(1, n + 1):
+                if i != j and not (cands[i - 1].mine or cands[j - 1].mine):   # m202: the person's own time has
+                    # its own allowance either side (or sits where they are), so no extra gap beside it
+                    if mode is None:
+                        transit = False
+                    else:
+                        k = (ek[i - 1], sk[j - 1])
+                        if k not in modes:
+                            modes[k] = mode(cands[i - 1].end, cands[j - 1].start) != "walk"
+                        transit = modes[k]
+                    B[i][j] = buffer_transit_min if transit else buffer_walk_min
+    return T, B
+
+
 def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: int,
            travel: TravelTimes, legs: LegWeights, floor: float, max_stops: int,
            forced_last: int | None, time_limit_s: float, max_wait_min: int,
@@ -201,38 +248,30 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
            max_places: int | None = None, fixed_count: bool = False,
            strategy: str = "PARALLEL_CHEAPEST_INSERTION", seeded: bool = False,
            travel_budget_min: int | None = None, weak_below: float | None = None,
-           weak_max: int | None = None, weak_ids: frozenset[str] = frozenset()) -> DayPlan | None:
+           weak_max: int | None = None, weak_ids: frozenset[str] = frozenset(),
+           fast: bool = False) -> DayPlan | None:
     n = len(cands)
     START, END = 0, n + 1
     ranges = [_start_ranges(c, day_start, day_end) for c in cands]
-
-    T = [[0] * (n + 2) for _ in range(n + 2)]
-    for j in range(1, n + 1):
-        T[0][j] = math.ceil(travel.minutes(start_point, cands[j - 1].start))
-        for i in range(1, n + 1):
-            if i != j:
-                T[i][j] = math.ceil(travel.minutes(cands[i - 1].end, cands[j - 1].start))
+    T, B = _matrices(cands, start_point, travel, buffer_walk_min, buffer_transit_min)
     service = [0] + [c.duration_min for c in cands] + [0]
-    # D100: a small buffer between two stops (more after a Tube or bus leg), so a plan is never packed to the
-    # minute. It only moves arrival times; the travel minutes shown to people stay the estimate.
-    mode = getattr(travel, "mode", None)
-    B = [[0] * (n + 2) for _ in range(n + 2)]
-    if buffer_walk_min or buffer_transit_min:
-        for i in range(1, n + 1):
-            for j in range(1, n + 1):
-                if i != j and not (cands[i - 1].mine or cands[j - 1].mine):   # m202: the person's own time has
-                    # its own allowance either side (or sits where they are), so no extra gap beside it
-                    transit = mode is not None and mode(cands[i - 1].end, cands[j - 1].start) != "walk"
-                    B[i][j] = buffer_transit_min if transit else buffer_walk_min
 
     manager = pywrapcp.RoutingIndexManager(n + 2, 1, [START], [END])
     routing = pywrapcp.RoutingModel(manager)
 
-    def time_cb(fi, ti):
+    def time_of(i: int, j: int) -> int:
+        return service[i] + (0 if j == END else T[i][j] + B[i][j])
+
+    def time_cb(fi, ti):   # today's search: the same value, called back per arc (kept as it was, for a fair baseline)
         i, j = manager.IndexToNode(fi), manager.IndexToNode(ti)
         return service[i] + (0 if j == END else T[i][j] + B[i][j])
 
-    time_idx = routing.RegisterTransitCallback(time_cb)
+    # m385 `fast_search` (experiment): the same values, precomputed per node pair and handed to OR-Tools as matrices
+    # and vectors, so the search reads them in C++ instead of calling back into Python (profiled, 1 Dec: on the
+    # friends' 189-candidate day the first solution alone took 0.44 s of the 1 s, almost all of it in callbacks)
+    nodes = range(n + 2)
+    time_idx = (routing.RegisterTransitMatrix([[time_of(i, j) for j in nodes] for i in nodes]) if fast
+                else routing.RegisterTransitCallback(time_cb))
     routing.AddDimension(time_idx, max_wait_min, day_end, False, "Time")
     tdim = routing.GetDimensionOrDie("Time")
     tdim.CumulVar(routing.Start(0)).SetRange(day_start, min(day_start + max_wait_min, day_end))
@@ -247,33 +286,56 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
         # rather than one good place (OR-Tools leaves an empty route's costs out).
         tdim.SetCumulVarSoftUpperBound(routing.Start(0), day_start, START_LATE_COST)
 
-    def cost_cb(fi, ti):
-        i, j = manager.IndexToNode(fi), manager.IndexToNode(ti)
+    pens: dict = {}
+
+    def cost_of(i: int, j: int) -> int:
         if j == END:
             return 0
         t = T[i][j]
         # m333: a must-do ride (a loved one) reached from far away costs more (see the rule below)
         far = RIDE_FAR_COST if cands[j - 1].ride and cands[j - 1].moment_id in must_include \
             and t > RIDE_APPROACH_MAX else 0.0
+        k = (t, cands[j - 1].loved, far)
+        if k not in pens:   # the same value, worked out once per (minutes, loved, far)
+            pens[k] = int(round(SCALE * (legs.penalty(t, cands[j - 1].loved) + far))) + t
+        return pens[k]
+
+    def cost_cb(fi, ti):
+        i, j = manager.IndexToNode(fi), manager.IndexToNode(ti)
+        if j == END:
+            return 0
+        t = T[i][j]
+        far = RIDE_FAR_COST if cands[j - 1].ride and cands[j - 1].moment_id in must_include \
+            and t > RIDE_APPROACH_MAX else 0.0
         return int(round(SCALE * (legs.penalty(t, cands[j - 1].loved) + far))) + t
 
-    routing.SetArcCostEvaluatorOfAllVehicles(routing.RegisterTransitCallback(cost_cb))
+    routing.SetArcCostEvaluatorOfAllVehicles(
+        routing.RegisterTransitMatrix([[cost_of(i, j) for j in nodes] for i in nodes]) if fast
+        else routing.RegisterTransitCallback(cost_cb))
+
+    def unary(f, cb) -> int:   # a per-node value: a vector (fast_search), else today's callback
+        return routing.RegisterUnaryTransitVector([f(i) for i in nodes]) if fast else \
+            routing.RegisterUnaryTransitCallback(cb)
 
     # m200: the person's own time isn't one of the places; m346 (the London gate, G2a): nor is dinner, which comes on
     # top of the places they asked for and never takes one of them
-    count_idx = routing.RegisterUnaryTransitCallback(
+    count_idx = unary(
+        lambda i: 1 if 1 <= i <= n and not cands[i - 1].mine and not cands[i - 1].dinner else 0,
         lambda fi: 1 if 1 <= manager.IndexToNode(fi) <= n and not cands[manager.IndexToNode(fi) - 1].mine
         and not cands[manager.IndexToNode(fi) - 1].dinner else 0)
     routing.AddDimension(count_idx, 0, max_stops, True, "Stops")
     if min_stops:
         routing.GetDimensionOrDie("Stops").CumulVar(routing.End(0)).SetMin(min(min_stops, max_stops))
     if max_places is not None:   # m202: lunch that can't fit is never replaced by a place the person didn't ask for
-        places_idx = routing.RegisterUnaryTransitCallback(
+        places_idx = unary(
+            lambda i: 1 if 1 <= i <= n and not cands[i - 1].mine and not cands[i - 1].lunch
+            and not cands[i - 1].dinner else 0,
             lambda fi: 1 if 1 <= manager.IndexToNode(fi) <= n and not cands[manager.IndexToNode(fi) - 1].mine
             and not cands[manager.IndexToNode(fi) - 1].lunch and not cands[manager.IndexToNode(fi) - 1].dinner else 0)
         routing.AddDimension(places_idx, 0, max_places, True, "Places")
     if budget_gbp is not None:
-        cost_idx = routing.RegisterUnaryTransitCallback(
+        cost_idx = unary(
+            lambda i: math.ceil(cands[i - 1].cost_gbp) if 1 <= i <= n else 0,
             lambda fi: (math.ceil(cands[manager.IndexToNode(fi) - 1].cost_gbp)
                         if 1 <= manager.IndexToNode(fi) <= n else 0))
         routing.AddDimension(cost_idx, 0, int(math.floor(budget_gbp)), True, "Budget")
@@ -306,6 +368,27 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
         routing.AddDisjunction([idx], int(round(SCALE * max(0.0, prize))))
 
     solver = routing.solver()
+    n_dims = [0]
+
+    def at_most(members: list[int], k: int) -> None:
+        """At most k of these stops (routing indices) in the plan. m385 `fast_search`: as a capacity dimension (1 per
+        member) the routing filters check natively; a constraint added to the solver instead is checked by
+        propagation for every insertion the first-solution heuristic tries (profiled: 0.4 s of a 0.5-1 s search)."""
+        if fast:
+            on = {manager.IndexToNode(i) for i in members}
+            n_dims[0] += 1
+            routing.AddDimension(routing.RegisterUnaryTransitVector([int(i in on) for i in nodes]), 0, k, True,
+                                 f"AtMost{n_dims[0]}")
+        else:
+            solver.Add(solver.Sum([routing.ActiveVar(i) for i in members]) <= k)
+
+    def never_next(a: int, b: int) -> None:
+        """Stop b (a routing index) never straight after a. `fast_search`: the arc is taken out of a's domain."""
+        if fast:
+            routing.NextVar(a).RemoveValue(b)
+        else:
+            solver.Add(routing.NextVar(a) != b)
+
     groups: dict[str, list[int]] = {}
     for j, c in enumerate(cands, start=1):
         if c.group:
@@ -314,27 +397,27 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
             groups.setdefault(f"kind::{c.kind_group}", []).append(manager.NodeToIndex(j))
     for members in groups.values():
         if len(members) > 1:
-            solver.Add(solver.Sum([routing.ActiveVar(i) for i in members]) <= 1)
+            at_most(members, 1)
     blocks: dict[str, list[int]] = {}
     for j, c in enumerate(cands, start=1):
         if c.mine:
             blocks.setdefault(c.mine, []).append(manager.NodeToIndex(j))
     for members in blocks.values():   # m200: the person's own time is in the plan once
-        solver.Add(solver.Sum([routing.ActiveVar(i) for i in members]) <= 1)
+        at_most(members, 1)
     meals = [manager.NodeToIndex(j) for j, c in enumerate(cands, start=1) if c.lunch]
     if len(meals) > 1:
-        solver.Add(solver.Sum([routing.ActiveVar(i) for i in meals]) <= 1)
+        at_most(meals, 1)
     # m333 (Abram: "review every extra place... it must match the person's actual preferences"): beyond the places
     # the person asked for (`weak_max`), every place is a strong match (utility at least `weak_below`)
     weak = [manager.NodeToIndex(j) for j, c in enumerate(cands, start=1) if _weak(c, weak_below, weak_ids)]
     if weak_max is not None and len(weak) > weak_max:
-        solver.Add(solver.Sum([routing.ActiveVar(i) for i in weak]) <= weak_max)
+        at_most(weak, weak_max)
     dinners = [manager.NodeToIndex(j) for j, c in enumerate(cands, start=1) if c.dinner]
     if len(dinners) > 1:   # m334: one dinner, named or not
-        solver.Add(solver.Sum([routing.ActiveVar(i) for i in dinners]) <= 1)
+        at_most(dinners, 1)
     for j, c in enumerate(cands, start=1):   # m331: a day starts with something to do, never a rest
         if c.rest:
-            solver.Add(routing.NextVar(routing.Start(0)) != manager.NodeToIndex(j))
+            never_next(routing.Start(0), manager.NodeToIndex(j))
     # m333 (Abram, 24 Nov: "do not create a 50-minute transfer simply to reach a pier"): a ride starts from a stop
     # near its start (Greenwich's hill, or lunch there, before the boat), never straight after a long journey. Not for
     # a ride that is the day's must-do (a place they loved, "worth a journey"): as a rule it left the solver no first
@@ -343,18 +426,25 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
         if c.ride and c.moment_id not in must_include:
             for i in range(0, n + 1):
                 if i != j and T[i][j] > RIDE_APPROACH_MAX:
-                    solver.Add(routing.NextVar(routing.Start(0) if i == 0 else manager.NodeToIndex(i))
-                               != manager.NodeToIndex(j))
+                    never_next(routing.Start(0) if i == 0 else manager.NodeToIndex(i), manager.NodeToIndex(j))
     # m353 (Abram, 25 Nov: "taking someone past the Southbank Centre on a boat and then sending them back by Tube to
     # visit something they could have reached on foot is poor planning"): a stop along the stretch a ride covers, away
     # from where it starts and ends, isn't on the same day as the ride (it would mean going back over the same water),
     # unless it's a place they loved
     for j, c in enumerate(cands, start=1):
         if c.ride and c.route:
-            for k, o in enumerate(cands, start=1):
-                if k != j and not o.ride and not o.mine and not o.loved and on_course(o, c):
-                    solver.Add(routing.ActiveVar(manager.NodeToIndex(j)) +
-                               routing.ActiveVar(manager.NodeToIndex(k)) <= 1)
+            along = [k for k, o in enumerate(cands, start=1)
+                     if k != j and not o.ride and not o.mine and not o.loved and on_course(o, c)]
+            if fast and along:   # `fast_search`: the ride counts len(along), each stop on its course 1, capacity
+                # len(along): the ride and any of them never share a day, and without the ride any number may
+                w = {k: 1 for k in along} | {j: len(along)}
+                n_dims[0] += 1
+                routing.AddDimension(routing.RegisterUnaryTransitVector([w.get(i, 0) for i in nodes]), 0, len(along),
+                                     True, f"AtMost{n_dims[0]}")
+                continue
+            for k in along:
+                solver.Add(routing.ActiveVar(manager.NodeToIndex(j)) +
+                           routing.ActiveVar(manager.NodeToIndex(k)) <= 1)
     if travel_budget_min is not None and TRAVEL_OVER_COST:
         # m333 (Abram: "consider total daily travel burden"): each leg was judged on its own, so a day of 25-min
         # hops (Priya's Saturday, 135 min) looked fine leg by leg. A minute of travel past the pace's budget costs
@@ -362,26 +452,27 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
         # worth the journeys. Swept on the gate (24 Nov): 0 left 289 min over budget; 5 cut that to 225 with the
         # least unused time; 10-20 cut it to 168-196 but ended days hours early (Priya's Saturday at 14:38) and
         # brought waits back, since waiting became cheaper than going somewhere.
-        travel_cb = routing.RegisterTransitCallback(
-            lambda fi, ti: 0 if manager.IndexToNode(ti) == END else T[manager.IndexToNode(fi)][manager.IndexToNode(ti)])
+        travel_cb = (routing.RegisterTransitMatrix([[0 if j == END else T[i][j] for j in nodes] for i in nodes]) if fast
+                     else routing.RegisterTransitCallback(lambda fi, ti: 0 if manager.IndexToNode(ti) == END
+                                                          else T[manager.IndexToNode(fi)][manager.IndexToNode(ti)]))
         routing.AddDimension(travel_cb, 0, 24 * 60, True, "Travel")
         routing.GetDimensionOrDie("Travel").SetCumulVarSoftUpperBound(routing.End(0), int(travel_budget_min),
                                                                       TRAVEL_OVER_COST)
     if lunch_not_first:   # journey round 2: a morning starts with a place, not lunch
         for i in meals:
-            solver.Add(routing.NextVar(routing.Start(0)) != i)
+            never_next(routing.Start(0), i)
     areas = [manager.NodeToIndex(j) for j, c in enumerate(cands, start=1) if c.kind == "area"]
     if len(areas) > max_areas:
-        solver.Add(solver.Sum([routing.ActiveVar(i) for i in areas]) <= max_areas)
+        at_most(areas, max_areas)
     # D127: history and culture at most `max_theme` times a day, and never straight after another (an inactive
     # stop's next is itself, so the rule only binds stops in the plan)
     themed = [manager.NodeToIndex(j) for j, c in enumerate(cands, start=1) if c.theme == "history" and not c.lunch]
     if len(themed) > max_theme:
-        solver.Add(solver.Sum([routing.ActiveVar(i) for i in themed]) <= max_theme)
+        at_most(themed, max_theme)
     for a in themed if not theme_adjacent else ():   # m378 experiment: an explicit history-heavy day may run on
         for b in themed:
             if a != b:
-                solver.Add(routing.NextVar(a) != b)
+                never_next(a, b)
 
     params = pywrapcp.DefaultRoutingSearchParameters()
     params.first_solution_strategy = getattr(routing_enums_pb2.FirstSolutionStrategy, strategy)
@@ -572,7 +663,7 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
              theme_adjacent: bool = False, seeded: bool = False, relax_floor: bool = True, retry_min: bool = True,
              travel_budget_min: int | None = None, weak_below: float | None = None,
              weak_max: int | None = None, extra_bonus: float | None = None,
-             weak_ids: frozenset[str] = frozenset()) -> DayPlan:
+             weak_ids: frozenset[str] = frozenset(), fast: bool = False) -> DayPlan:
     """Choose and order the stops for one day.
 
     Candidates below the floor or with no feasible time window are left out before solving,
@@ -609,7 +700,8 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
                 lunch_not_first=lunch_not_first, max_theme=max_theme, max_places=max_places,
                 theme_adjacent=theme_adjacent,
                 fixed_count=bool(min_stops) and min_stops >= max_stops, seeded=seeded,
-                travel_budget_min=travel_budget_min, weak_below=weak_below, weak_max=weak_max, weak_ids=weak_ids)
+                travel_budget_min=travel_budget_min, weak_below=weak_below, weak_max=weak_max, weak_ids=weak_ids,
+                fast=fast)
     status = "ok"
     if min_stops and not retry_min:
         # m331: a try with extra places (dayplan's Brief.extra): no hard minimum, which defeats the first-solution
