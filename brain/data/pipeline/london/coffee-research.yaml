@@ -226,3 +226,121 @@
     ''has indoor seating and terrace seating'', which is the shake bar, not the café. The only price near it is
     a meal offer (''any main course plus a drink for £18'', Monday-Friday), not a coffee price; the menu is a PDF
     (not read). Christmas-period closures not checked.'
+- id: cafe_southbank_ballroom
+  name: Ballroom Café, Royal Festival Hall (Southbank Centre)
+  host_card: m_rfh_foyers_rest
+  host_position: {lat: 51.505768, lon: -0.1168, source: host card m_rfh_foyers_rest (SE1 8XX postcode centroid)}
+  url: https://www.southbankcentre.co.uk/food-and-drink/ballroom-cafe/
+  verified_by: Abram (1 Dec 2026)
+  fetch_status: 'not read by the pipeline fetcher: HTTP 403 (also /visit/opening-times and /whats-on/temporary-closure)'
+  quotes:
+    cafe: null
+    hours: null
+    seating: null
+    entry: null
+    price: null
+  hours_parsed: Tue-Sun 10:00-20:00 (closed Mon)
+  dates_changed:
+    '2026-12-01': 10:00-19:00
+    '2026-12-02': closed
+    '2026-12-03': 10:00-20:00
+  seating: stated
+  ticket_needed: unknown
+  price:
+    amount: 3.75
+    item: Americano (also tea £2.95, cappuccino or latte £4.00)
+    verified_by: Abram (1 Dec 2026), from the current menu PDF on bynder.southbankcentre.co.uk (PDF URL not seen by Claude)
+  notes: 'Everything here is Abram''s report of 1 Dec 2026, not Claude''s reading: the official page describes the
+    Ballroom Café (Royal Festival Hall, level 2) as a place to sit and enjoy refreshments; Tue-Sun 10am-8pm, closed
+    Monday; temporary Royal Festival Hall closure from 7pm on 1 December 2026 until 10am on 3 December 2026 (the
+    dates_changed values are derived from that: 1 Dec closes 19:00, 2 Dec closed, 3 Dec reopens 10:00; whether the
+    notice names the Ballroom Café specifically is not seen). Fri 4 / Sat 5 / Sun 6 Dec fall in the normal Tue-Sun
+    pattern, so open 10:00-20:00 on all three. Ticket need not stated: it sits inside the Royal Festival Hall, which
+    has public foyers, but no quote, so unknown. Re-check the closure notice on the day.'
+- id: cafe_british_museum_west
+  name: West Café, British Museum (Benugo)
+  host_card: m_bm_great_court
+  host_position: {lat: 51.51931, lon: -0.12671, source: host card m_bm_great_court (OpenStreetMap)}
+  url: https://www.benugo.com/sites/cafes/west-cafe/
+  quotes:
+    cafe:
+      quote: With plenty of grab and go options and a large cake table, the West Café is on the right-hand side of
+        the Great Court as you enter the museum.
+      url: https://www.benugo.com/sites/cafes/west-cafe/
+      fetched: '2026-12-01'
+    hours:
+      quote: 'Opening times Monday: 10:00 - 17:00 Tuesday: 10:00 - 17:00 Wednesday: 10:00 - 17:00 Thursday: 10:00
+        - 17:00 Friday: 10:00 - 17:00 Saturday: 10:00 - 17:00 Sunday: 10:00 - 17:00'
+      url: https://www.benugo.com/sites/cafes/west-cafe/
+      fetched: '2026-12-01'
+    seating:
+      quote: There’s plenty of seating options or you could enjoy your food outside, weather permitting.
+      url: https://www.benugo.com/sites/cafes/west-cafe/
+      fetched: '2026-12-01'
+    entry: null
+    price: null
+  hours_parsed: Mon-Sun 10:00-17:00
+  seating: stated
+  ticket_needed: unknown
+  price: null
+  notes: 'Fri 4, Sat 5, Sun 6 Dec 2026 all 10:00-17:00 per the Benugo page. No date-specific closure on the page.
+    The page lists facilities including Outdoor seating. Ticket: the page only says the café is on the right of
+    the Great Court as you enter the museum, with no statement on whether entry needs a ticket (the museum itself
+    is free per the host card, which is the museum, not the café). No drink price on the page (not a PDF; just
+    absent), so price is null. The museum''s own café page was not tried. Benugo hours (10-17) are the café
+    operator''s; the British Museum''s Friday late opening is not applied to the café.'
+- id: cafe_crypt_st_pauls
+  name: Crypt Café at St Paul's Cathedral (Benugo)
+  host_card: null
+  url: https://www.benugo.com/sites/cafes/crypt-cafe-at-st-pauls-cathedral/
+  status: pending
+  quotes:
+    cafe:
+      quote: Located beneath the iconic St Paul’s Cathedral, the Crypt Café occupies a truly historic space within
+        the largest crypt in Europe.
+      url: https://www.benugo.com/sites/cafes/crypt-cafe/
+      fetched: '2026-12-01'
+    hours:
+      quote: 'Opening times Monday: 09:00 - 17:00 Tuesday: 09:00 - 17:00 Wednesday: 10:00 - 17:00 Thursday: 09:00
+        - 17:00 Friday: 09:00 - 17:00 Saturday: 09:00 - 17:00 Sunday: 11:00 - 16:30'
+      url: https://www.benugo.com/sites/cafes/crypt-cafe/
+      fetched: '2026-12-01'
+    seating: null
+    entry: null
+    price: null
+  hours_parsed: 'Benugo only: Mon, Tue, Thu-Sat 09:00-17:00; Wed 10:00-17:00; Sun 11:00-16:30 (Fri 4 Dec 09:00-17:00,
+    Sat 5 Dec 09:00-17:00, Sun 6 Dec 11:00-16:30)'
+  seating: not stated
+  ticket_needed: unknown
+  price: null
+  notes: 'stpauls.co.uk/visit-us refused the fetcher (HTTP 403), so the cathedral''s own hours and its statement
+    about ticket-free access (the public can reach the café without a sightseeing ticket via the North West Crypt
+    door) are Abram''s report only, verified_by Abram (1 Dec 2026), URL https://www.stpauls.co.uk/visit-us. Abram
+    reports the cathedral and Benugo publish different weekday hours; the cathedral''s figures were not given to
+    Claude, so the discrepancy cannot be stated exactly beyond Benugo''s figures here. Benugo page says guests
+    can enjoy hot and cold drinks, but nothing on seating or price. Remains pending.'
+- id: cafe_sky_garden_ground
+  name: Sky Garden ground-floor café
+  host_card: null
+  url: https://skygarden.london/gift-shop/
+  status: pending
+  quotes:
+    cafe:
+      quote: Grab a warming drink and a light bite from the café with a choice of freshly prepared pastries and sandwiches.
+        You’ll find the us on the ground floor opposite the main entrance into Sky Garden.
+      url: https://skygarden.london/gift-shop/
+      fetched: '2026-12-01'
+    hours:
+      quote: 'Opening Hours Café Monday to Friday: 7:30am - 6pm Saturday & Sunday: 11am - 6pm'
+      url: https://skygarden.london/gift-shop/
+      fetched: '2026-12-01'
+    seating: null
+    entry: null
+    price: null
+  hours_parsed: Mon-Fri 07:30-18:00; Sat-Sun 11:00-18:00 (Fri 4 Dec 07:30-18:00, Sat 5 Dec 11:00-18:00, Sun 6 Dec 11:00-18:00)
+  seating: not stated
+  ticket_needed: unknown
+  price: null
+  notes: 'No seating wording on either page. Plan Your Visit says the public garden is ticketed (Monday - Friday:
+    10am - 6pm, Saturday - Sunday & Bank Holidays: 11am - 9pm) and tickets are booked up to three weeks ahead; it
+    does not say whether the ground-floor café needs one. Remains pending.'

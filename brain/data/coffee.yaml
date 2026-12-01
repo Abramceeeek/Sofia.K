@@ -32,3 +32,51 @@ venues:
     price: null          # not stated: the slot says its price is an estimate
     url: https://www.sciencemuseum.org.uk/visit/food-and-drink
     checked: "2026-12-01"   # the quotes found in the stored page (sha256 9098e418…), read 29 Nov, re-read 1 Dec
+  # m384 (Abram approved for break-slot testing, 1 Dec 2026; validation/pipeline/b17-cafe-research.md)
+  - id: cafe_british_museum_west
+    name: "the West Café, British Museum"
+    host_card: m_bm_great_court
+    lat: 51.51931        # the host card's position (the Great Court; the page: "on the right-hand side of the Great
+    lon: -0.12671        # Court as you enter the museum")
+    hours:               # Benugo's page: "Monday: 10:00 - 17:00 … Sunday: 10:00 - 17:00"
+      mon: ["10:00-17:00"]
+      tue: ["10:00-17:00"]
+      wed: ["10:00-17:00"]
+      thu: ["10:00-17:00"]
+      fri: ["10:00-17:00"]
+      sat: ["10:00-17:00"]
+      sun: ["10:00-17:00"]
+    closed: []           # none stated on the page read (unknown, not confirmed open)
+    seating:
+      quote: "There’s plenty of seating options or you could enjoy your food outside, weather permitting."
+      url: https://www.benugo.com/sites/cafes/west-cafe/
+    entry: null          # not stated on the operator's page: the stop says so
+    price: null          # not stated: the stop says its price is an estimate
+    url: https://www.benugo.com/sites/cafes/west-cafe/
+    checked: "2026-12-01"
+  - id: cafe_southbank_ballroom
+    name: "the Ballroom Café, Royal Festival Hall"
+    host_card: m_rfh_foyers_rest
+    lat: 51.505768       # the host card's position (the Royal Festival Hall; the café is on level 2)
+    lon: -0.1168
+    hours:               # Abram's check: Tue-Sun 10am-8pm, closed Monday
+      tue: ["10:00-20:00"]
+      wed: ["10:00-20:00"]
+      thu: ["10:00-20:00"]
+      fri: ["10:00-20:00"]
+      sat: ["10:00-20:00"]
+      sun: ["10:00-20:00"]
+    hours_dates:         # Abram's check: the Royal Festival Hall closed from 7pm on 1 Dec until 10am on 3 Dec 2026
+      "2026-12-01": ["10:00-19:00"]
+      "2026-12-02": []
+    closed: []
+    seating:             # the Southbank Centre's pages refused ODYS's fetcher (HTTP 403): Abram read the page
+      checked: "the Southbank Centre's page describes it as a place to sit and enjoy refreshments"
+      verified_by: "ODYS's founder on the Southbank Centre's page, 1 Dec 2026"
+      url: https://www.southbankcentre.co.uk/food-and-drink/ballroom-cafe/
+    entry: null
+    price: {amount: 3.75, item: "Americano (tea £2.95, cappuccino or latte £4.00)",
+            verified_by: "ODYS's founder, 1 Dec 2026"}
+    url: https://www.southbankcentre.co.uk/food-and-drink/ballroom-cafe/
+    checked: "2026-12-01"
+

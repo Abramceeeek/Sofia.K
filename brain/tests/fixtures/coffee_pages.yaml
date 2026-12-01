@@ -1,0 +1,15 @@
+note: 'm384 (Abram: "the skipped quote-validation test should become a deterministic test with a small mocked source-page
+  fixture"): for each café quote in brain/data/coffee.yaml, the stored page''s hash and the page text around the quote, copied
+  from brain/.cache/pipeline/pages on 1 Dec 2026. Re-copy when a page is fetched again (the test fails if the stored hash
+  changes).'
+pages:
+  https://www.sciencemuseum.org.uk/visit/food-and-drink:
+    sha256: 9098e41859bb3315ba2e58c09dcd916f9eab7bc4651b94641aa8461809a18519
+    excerpt: ' F.Energy Café: Level 0/GroundStep-free access: Yes. The café is located on the same level as the main museum
+      entrance. There is additional seating on the mezzanine level, this can be accessed by lift B next to the café, please
+      note there is a double door from the lift lobby into the café.Best lift: Lift B if travelling to the mezzanine '
+  https://www.benugo.com/sites/cafes/west-cafe/:
+    sha256: 0ec84c2ea0fcc12e82e2d3f7d4db3bf5f631ec8ddc4c7e217c0b16c087cd6233
+    excerpt: ' go options and a large cake table, the West Café is on the right-hand side of the Great Court as you enter
+      the museum. There’s plenty of seating options or you could enjoy your food outside, weather permitting. Facilities Baby
+      change Disabled access Accessible toilet Free wi-fi access Outdoor seating About West Café With plenty '

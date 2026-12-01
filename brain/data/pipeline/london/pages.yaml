@@ -1454,3 +1454,49 @@ sites:
       status: read
       sha256: 942ce79a39c045e95be7a5fd7e85beae8b1296414a1e67a1717a1c133e4de069
       chars: 8021
+  cafe:benugo-west-cafe:
+    name: West Café, British Museum (Benugo)
+    website: https://www.benugo.com/sites/cafes/west-cafe/
+    pages:
+    - url: https://www.benugo.com/sites/cafes/west-cafe/
+      fetched: '2026-12-01'
+      final_url: https://www.benugo.com/sites/cafes/west-cafe/
+      status: read
+      sha256: 0ec84c2ea0fcc12e82e2d3f7d4db3bf5f631ec8ddc4c7e217c0b16c087cd6233
+      chars: 9098
+  cafe:southbank-ballroom:
+    name: Ballroom Café, Royal Festival Hall (Southbank Centre)
+    website: https://www.southbankcentre.co.uk/food-and-drink/ballroom-cafe/
+    pages:
+    - url: https://www.southbankcentre.co.uk/food-and-drink/ballroom-cafe/
+      fetched: '2026-12-01'
+      status: 'not read: HTTP 403'
+  cafe:benugo-crypt-cafe:
+    name: Crypt Café at St Paul's Cathedral (Benugo)
+    website: https://www.benugo.com/sites/cafes/crypt-cafe-at-st-pauls-cathedral/
+    pages:
+    - url: https://www.benugo.com/sites/cafes/crypt-cafe/
+      fetched: '2026-12-01'
+      final_url: https://www.benugo.com/sites/cafes/crypt-cafe-at-st-pauls-cathedral/
+      status: read
+      sha256: c4dc7837d6c45266d71385f650d3184334b81643515a1e3870d6215705920326
+      chars: 9799
+    - url: https://www.stpauls.co.uk/visit-us
+      fetched: '2026-12-01'
+      status: 'not read: HTTP 403'
+  cafe:sky-garden:
+    name: Sky Garden ground-floor café
+    website: https://skygarden.london/visit/how-to-visit-2-2/
+    pages:
+    - url: https://skygarden.london/visit/how-to-visit-2-2/
+      fetched: '2026-12-01'
+      final_url: https://skygarden.london/visit/how-to-visit-2-2/
+      status: read
+      sha256: 8f50037beb4dbf627a1d4326bbc9c15d0681807b299380bd01098c51ce57378b
+      chars: 19939
+    - url: https://skygarden.london/gift-shop/
+      fetched: '2026-12-01'
+      final_url: https://skygarden.london/gift-shop/
+      status: read
+      sha256: dd1d44745b6ef08906f136829b2250853253e327b29439a4125b548dc7874333
+      chars: 18340

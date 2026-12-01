@@ -65,33 +65,42 @@ def test_coffee_is_an_experiment_and_every_listed_venue_is_usable():
     raw = (yaml.safe_load((DATA_DIR / "coffee.yaml").read_text()) or {}).get("venues") or []
     assert len(coffee.venues()) == len(raw)                       # none silently dropped
     for d in raw:
-        assert d["url"].startswith("https://") and (d.get("seating") or {}).get("quote")
+        seat = d.get("seating") or {}
+        assert d["url"].startswith("https://") and (seat.get("quote") or (seat.get("checked") and seat.get("verified_by")))
 
 
 def test_each_venue_quote_is_on_its_stored_page():
-    """Worker C's review: the seating and closure quotes are checked against the venue's own page as stored by the
-    pipeline's fetcher (brain/.cache, not kept in git: skipped where it isn't present)."""
+    """m384 (Abram: a deterministic test with a small mocked source-page fixture, never a skip): each café's seating
+    quote is found in the excerpt of its official page (tests/fixtures/coffee_pages.yaml), and that excerpt belongs to
+    the page the pipeline stored (the same hash as pages.yaml). A seat ODYS couldn't read must name who checked it."""
     import re
-    import pytest
+    norm = lambda s: re.sub(r"\s+", " ", s)  # noqa: E731
+    fixture = yaml.safe_load((DATA_DIR.parent / "tests" / "fixtures" / "coffee_pages.yaml").read_text())["pages"]
     pages = yaml.safe_load((DATA_DIR / "pipeline" / "london" / "pages.yaml").read_text())["sites"]
     by_url = {p["url"]: p for s in pages.values() for p in s["pages"] if p.get("status") == "read"}
-    cache = DATA_DIR.parent / ".cache" / "pipeline" / "pages"
-    norm = lambda s: re.sub(r"\s+", " ", s)  # noqa: E731
     raw = (yaml.safe_load((DATA_DIR / "coffee.yaml").read_text()) or {}).get("venues") or []
-    checked = 0
+    assert raw
     for d in raw:
-        page = by_url.get(d["seating"]["url"])
-        assert page, f"{d['id']}: its page isn't in the pipeline's manifest"
-        f = cache / f"{page['sha256']}.txt"
-        if not f.exists():
-            continue
-        assert norm(d["seating"]["quote"]) in norm(f.read_text()), d["id"]
-        checked += 1
-    if raw and not checked:
-        pytest.skip("the page cache isn't present")
+        seat = d["seating"]
+        if seat.get("quote"):
+            page = fixture[seat["url"]]
+            assert page["sha256"] == by_url[seat["url"]]["sha256"], d["id"]      # the page the pipeline stored
+            assert norm(seat["quote"]) in norm(page["excerpt"]), d["id"]
+        else:
+            assert seat.get("checked") and seat.get("verified_by"), d["id"]      # a named human check, never a guess
 
 
 def test_a_closed_date_and_unknown_entry_are_kept():
     v = next((x for x in coffee.venues() if x.id == "cafe_science_museum_energy_cafe"), None)
     assert v is not None and "2026-12-25" in v.closed and coffee.windows(v, "fri", "2026-12-25") == ()
     assert v.entry is None and "doesn't say" in coffee.entry_line(v)
+
+
+def test_a_dated_closure_wins_over_the_day_of_the_week():
+    """m384: the Royal Festival Hall closed from 7pm on 1 Dec until 10am on 3 Dec 2026 (Abram's check)."""
+    v = next(x for x in coffee.venues() if x.id == "cafe_southbank_ballroom")
+    assert coffee.windows(v, "tue", "2026-12-01") == ((600, 1140),)       # closes at 19:00 that day
+    assert coffee.windows(v, "wed", "2026-12-02") == ()                   # closed all day
+    assert coffee.windows(v, "fri", "2026-12-04") == ((600, 1200),)       # the gate's Friday: 10:00-20:00
+    assert coffee.windows(v, "mon", "2026-12-07") == ()                   # closed on Mondays
+    assert v.seating_by and "checked by" in coffee.seating_line(v) and "checked by" in coffee.price_line(v)

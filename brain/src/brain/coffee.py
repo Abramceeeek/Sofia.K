@@ -46,6 +46,9 @@ class Venue:
     source: str
     host_card: str | None = None
     entry: str | None = None   # a quote on whether the café can be reached without a ticket, or None (unknown)
+    seating_by: str | None = None   # m384: who checked the seating when no page could be read by ODYS ("Abram, 1 Dec")
+    hours_dates: dict = None        # m384: a date's own hours ("2026-12-02": () closed), over the day of the week
+    price_by: str | None = None     # m384: who checked the price when ODYS couldn't read it
 
 
 def _mins(hhmm: str) -> int:
@@ -56,7 +59,8 @@ def _mins(hhmm: str) -> int:
 def parse(d: dict) -> Venue | None:
     """One venue from data/coffee.yaml, or None (logged) when it can't be used safely: no seating quote, no position
     or no readable hours."""
-    seat = ((d.get("seating") or {}).get("quote") or "").strip()
+    seat_d = d.get("seating") or {}
+    seat = (seat_d.get("quote") or seat_d.get("checked") or "").strip()   # m384: a page's words, or a named check
     if not seat or d.get("lat") is None or d.get("lon") is None:
         log.info("coffee venue %s left out: %s", d.get("id"), "no seating quote" if not seat else "no position")
         return None
@@ -67,12 +71,17 @@ def parse(d: dict) -> Venue | None:
         hours[day] = tuple((_mins(s.split("-")[0]), _mins(s.split("-")[1])) for s in spans)
     if not hours:
         return None
+    dated = {}
+    for day, spans in (d.get("hours_dates") or {}).items():
+        dated[str(day)] = tuple((_mins(s.split("-")[0]), _mins(s.split("-")[1])) for s in spans or [])
     price = d.get("price") or {}
     return Venue(id=d["id"], name=d["name"], lat=float(d["lat"]), lon=float(d["lon"]), hours=hours,
                  closed=frozenset(str(x) for x in d.get("closed") or []), seating=seat,
                  price_gbp=float(price["amount"]) if price.get("amount") is not None else None,
                  price_quote=price.get("quote"), source=d.get("url") or "", host_card=d.get("host_card"),
-                 entry=((d.get("entry") or {}).get("quote") or None))
+                 entry=((d.get("entry") or {}).get("quote") or None),
+                 seating_by=seat_d.get("verified_by") if not seat_d.get("quote") else None,
+                 hours_dates=dated, price_by=price.get("verified_by"))
 
 
 @lru_cache(maxsize=4)
@@ -88,6 +97,8 @@ def windows(v: Venue, weekday: str | None, date: str | None) -> tuple[tuple[int,
     """The venue's own opening times that date (none when its pages say it is closed)."""
     if date and date in v.closed:
         return ()
+    if date and v.hours_dates and date in v.hours_dates:   # m384: a dated change (the Royal Festival Hall's closure)
+        return v.hours_dates[date]
     return v.hours.get(weekday or "", ())
 
 
@@ -102,7 +113,16 @@ def entry_line(v: Venue) -> str:
     return "The venue's page doesn't say whether you need a ticket to reach the café."
 
 
+def seating_line(v: Venue) -> str:
+    """m384: the venue's own words on seating, or, where ODYS couldn't read its page, who checked it and what."""
+    if v.seating_by:
+        return f"Seating: {v.seating} (checked by {v.seating_by})."
+    return f"The venue says: \u201c{v.seating}\u201d"
+
+
 def price_line(v: Venue) -> str:
+    if v.price_gbp is not None and v.price_by:
+        return f"About £{v.price_gbp:.2f} for a hot drink (the venue's menu, checked by {v.price_by})."
     if v.price_gbp is not None:
         return f"£{v.price_gbp:.2f} for a hot drink, from the venue's own price list."
     return f"The venue doesn't state its prices: about £{COFFEE_GBP_GUESS:.0f} is our estimate."
