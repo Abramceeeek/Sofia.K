@@ -119,13 +119,19 @@ def main() -> None:
                     c.put("/v1/me/profile", headers=h, json=p["profile"])
                     c.post("/v1/me/swipes", headers=h,
                            json={"items": [{"item": i, "reaction": x} for i, x in p["swipes"].items()]})
-                    trip = c.post("/v1/me/trips/days", headers=h,
-                                  json={"start_date": ex.START.isoformat(), **p["trip"]}).json()
+                    r2 = c.post("/v1/me/trips/days", headers=h,
+                                json={"start_date": ex.START.isoformat(), **p["trip"]})
+                    trip = r2.json()
+                    from brain import db
+                    with c.app.state.Session() as ss:   # the planner's own value of each day (its stored plan)
+                        uid = r.json()["user_id"]
+                        val = {pl.date: float(pl.value or 0) for pl in ss.query(db.Plan).filter(
+                            db.Plan.user_id == uid, db.Plan.kind == "personal").all()}
                     for d in trip["days"]:
                         sts = (d.get("plan") or {}).get("stops") or []
                         if not sts:
                             continue
-                        util = sum(st.get("predicted") or 0 for st in sts if st.get("rateable"))
+                        util = val.get(d["date"], 0.0)
                         cof = [f"{st['title']} {st['arrive']}-{st['depart']}" for st in sts
                                if st["moment_id"].startswith("coffee@")]
                         rows.append({"pair": k + 1, "arm": "coffee" if exps else "today", "who": p["key"],
@@ -144,8 +150,8 @@ def main() -> None:
           "seating can be used (Abram: \"It must not invent guaranteed seating\")." if a.what_if else
           "**Verified venues only** (`data/coffee.yaml`): venues whose own pages state seating."), "",
          f"Venues: {', '.join(v.name for v in venues) or 'none'}.", "",
-         "| Pair | Traveller | Day | Longest run today | With the experiment | Sit-down coffee kept | Places' enjoyment "
-         "today → with |", "|---|---|---|---|---|---|---|"]
+         "| Pair | Traveller | Day | Longest run today | With the experiment | Sit-down coffee kept | The day's planner "
+         "value today → with |", "|---|---|---|---|---|---|---|"]
     base = {(r["pair"], r["who"], r["date"]): r for r in rows if r.get("arm") == "today"}
     for r in rows:
         if r.get("arm") != "coffee":

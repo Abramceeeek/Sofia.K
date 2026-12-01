@@ -1608,7 +1608,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             it, and the places lose at most D113's tolerance (RECOVERY_LOSS_MAX). Otherwise the day stays as it was."""
             from . import breaks, coffee
             plan, stops, head, excess, brief, outlook = best
-            longest = breaks.longest_run(stops)
+
+            def longest_of(sts: list[dict]) -> int:   # the gate's measure, on the day as it is finally shown
+                import copy
+                trial = copy.deepcopy(sts)
+                dayplan.state_free_time(trial, brief.start_time, by_ready, brief.end_time, brief.weekday, brief.date)
+                return breaks.longest_run(trial)
+            longest = longest_of(stops)
             if longest <= coffee.RELAXED_LIMIT:
                 return best
             pins = [Point(**st["pin"]) for st in stops if st.get("pin")]
@@ -1631,7 +1637,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 if f"coffee@{v.id}" not in {st["moment_id"] for st in stops2} or not any(st["rateable"] for st in stops2):
                     tried.append({"venue": v.id, "why": "not planned"})
                     continue
-                after = breaks.longest_run(stops2)
+                after = longest_of(stops2)
                 ex2 = excess_of(stops2, brief, part)
                 defect = bool(dayplan.backtracks(stops2, loved_cards) or dayplan.on_ride_course(
                     stops2, by_ready, loved_cards)) and not bool(dayplan.backtracks(stops, loved_cards) or
