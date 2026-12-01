@@ -1810,13 +1810,23 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             # m353 (G12): a day that crosses London and comes back to where it was loses the place it comes back to,
             # when a day without it is nearly as full (no more than BACK_EXCESS_MAX minutes more of what's still wrong)
             # m353, m360: and a named substantial meal within three hours of another one goes too (dayplan.meals_close)
-            if (back := dayplan.backtracks(best[1], loved_cards)
+            # m384 (`meal_route`): the whole sequence is checked, lunch, dinner and coffee included; a slot that comes
+            # back is ruled out and the day re-planned around that, so the route is rebuilt, not just the meal moved
+            meal_route = "meal_route" in xp
+            if (back := dayplan.backtracks(best[1], loved_cards, meals=meal_route)
                     + dayplan.meals_close(best[1], app.state.card_kinds)) and not mine:
+                slots = tuple(b for b in back if "@" in b or "#" in b)
+                cards = [b for b in back if b not in slots]
                 plan2, stops2, head2 = personal_day(
-                    s, user, p, best[4], pool, familiar=False, exclude=sorted(used | set(back)),
+                    s, user, p, replace(best[4], avoid_slots=slots) if slots else best[4], pool, familiar=False,
+                    exclude=sorted(used | set(cards)),
                     must_do=want if want in {m.id for m in pool} and want not in back else None,
                     post=post, feelings=feelings or None, fallback=False, travel=view, children=kids)
-                if any(st["rateable"] for st in stops2) and not dayplan.backtracks(stops2, loved_cards) and \
+                if meal_route:
+                    xp_note({"date": day.isoformat(), "rule": "meal_route", "back": list(back),
+                             "after": dayplan.backtracks(stops2, loved_cards, meals=True)})
+                if any(st["rateable"] for st in stops2) and \
+                        not dayplan.backtracks(stops2, loved_cards, meals=meal_route) and \
                         not dayplan.meals_close(stops2, app.state.card_kinds):
                     early2 = tripdays.mins(part.end_time) - max(tripdays.mins(st["depart"]) for st in stops2)
                     excess2 = max(0, early2 - dayplan.EARLY_MAX_MIN) + dayplan.avoidable_wait(

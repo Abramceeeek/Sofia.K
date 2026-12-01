@@ -154,10 +154,16 @@ def free_after(stops: list[dict], day_end: str | None, by_id: Mapping[str, Momen
 BACK_NEAR_KM, BACK_AWAY_KM = 0.6, 3.0   # m353: back within 600 m of a place left earlier, after going over 3 km away
 
 
-def backtracks(stops: list[dict], loved: set[str] | frozenset[str] = frozenset()) -> list[str]:
+def backtracks(stops: list[dict], loved: set[str] | frozenset[str] = frozenset(), meals: bool = False) -> list[str]:
     """m353 (Abram, 25 Nov: "repeated crossings"): the stops that come back within BACK_NEAR_KM of a place the day left
     earlier, after going more than BACK_AWAY_KM away (a crossing of London twice). Never a place they loved, a meal
-    or their own time, which are worth the return."""
+    or their own time, which are worth the return.
+
+    m384 (`meal_route` experiment; Abram: "Fix the route validation so that the complete sequence includes …
+    lunch, dinner"): with `meals`, a lunch, dinner or coffee stop is checked like any other, so a dinner that takes
+    the day back to where it was is caught. A meal or café the traveller chose themselves (a loved card) still never
+    counts, nor does their own time. A slot comes back as its own id ("dinner@m_x", "m_x#dinner") so the day can be
+    re-planned without that slot; a place comes back as its card."""
     def km(a, b):
         dy, dx = (a["lat"] - b["lat"]) * 111.2, (a["lon"] - b["lon"]) * 111.2 * math.cos(math.radians(a["lat"]))
         return math.hypot(dx, dy)
@@ -165,13 +171,14 @@ def backtracks(stops: list[dict], loved: set[str] | frozenset[str] = frozenset()
     pins = [st.get("pin") for st in stops]
     for j, st in enumerate(stops):
         mid = str(st.get("moment_id") or "")
-        if not pins[j] or _base(mid) in loved or mid.startswith(("lunch@", "dinner@", "mine")) or \
-                str(st.get("key") or "").endswith(("#lunch", "#dinner")):
+        key = str(st.get("key") or mid)
+        slot = mid.startswith(("lunch@", "dinner@", "coffee@")) or key.endswith(("#lunch", "#dinner"))
+        if not pins[j] or _base(mid) in loved or mid.startswith("mine") or (slot and not meals):
             continue
         for i in range(j - 1):
             if pins[i] and km(pins[i], pins[j]) < BACK_NEAR_KM and max(
                     (km(pins[i], pins[k]) for k in range(i + 1, j) if pins[k]), default=0) > BACK_AWAY_KM:
-                out.append(_base(mid))
+                out.append(key if slot else _base(mid))
                 break
     return out
 
@@ -485,6 +492,7 @@ class Brief:
     history_adjacent: bool = False   # m378 `history_heavy`: an explicit history-heavy day may put history stops in a row
     daylight: bool = False         # m382 `daylight` experiment: daylight-only outdoor cards between sunrise and sunset
     coffee: tuple[str, ...] = ()   # m382 `coffee` experiment: venues (data/coffee.yaml) offered as a sit-down coffee
+    avoid_slots: tuple[str, ...] = ()   # m384 `meal_route`: meal or café slots ruled out ("dinner@m_x", "m_x#dinner")
     food_in_budget: bool = True    # m217: lunch counts towards the budget unless the person leaves food out of it
 
 
@@ -832,6 +840,8 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                              cost_per_gbp=max(0.0, -float(b[idx["cost_per_10gbp"]]) / 10.0),
                              food_pull=max(0.0, float(b[idx["food"]]))) + \
         mine_candidates(real, brief) + coffee_candidates(brief)
+    if brief.avoid_slots:   # m384: a slot that took the day back to where it was; the card itself stays plannable
+        cands = [c for c in cands if c.moment_id not in brief.avoid_slots]
     # m331: London from above once a day: two towers minutes apart felt repetitive (ChatGPT's review, 24 Nov)
     # m345: a place called "at sunset" is planned at sunset when the date's sunset is known: arriving within its
     # sunset window (`best_around_sunset`), staying as long as it lasts. Its fixed times were an autumn guess, so
