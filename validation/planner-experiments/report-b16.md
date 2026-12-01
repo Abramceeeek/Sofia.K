@@ -164,7 +164,60 @@ All five stay in individual review; none is ready. Sheets: `validation/pipeline/
 
 ## 8. The matched shadow evaluations (Jonas's nature records)
 
-JONAS
+**The method, after the independent review** (`validation/pipeline/b16-method-review.md`, worker C):
+- **The review found two blockers in my first version:**
+  - **The measure:** the stored plan value is the solver's, with the D113 popularity offsets in it, so it isn't the
+    person's own value. For the friends' Relaxed trip, "+0.76" was −0.06 by their own utilities.
+  - **The verdict:** it ignored the places' own enjoyment, so the family were called a "stable gain" while their
+    places were less enjoyed.
+- **Both are fixed** (`brain/scripts/pipeline_shadow.py`):
+  - the measure is the person's own value for each day (their utilities, less each journey by their own weights and
+    pace), captured as the planner makes it;
+  - the places' own enjoyment sits beside it;
+  - a pair counts only where a record was planned;
+  - pairs alternate which arm runs first;
+  - new cards get the median popularity share, so the nudge doesn't favour them;
+  - nothing else ran on the machine;
+  - a sign test is reported.
+- **The verdict is now four-way:**
+  - a *stable gain* needs every credited pair to gain more than D113's tolerance (0.1 a day), without the places'
+    enjoyment falling by more than that;
+  - a gain that comes only from travelling less while the places are less enjoyed is a *trade-off*;
+  - a mean loss beyond the tolerance is *harm*;
+  - anything else is *no clear change*.
+- **Batch 15's shadow figures used the stored value.** They are superseded; a note says so on its report.
+
+**Green Park with Kensington Gardens, the `daylight` experiment on in both arms, the person's own value:**
+
+| Traveller | 1 s, 5 matched pairs | 4 s, 2 pairs (diagnostic) | Places' enjoyment (1 s) | Gate (1 s) | Verdict |
+|---|---|---|---|---|---|
+| **Jonas** (the trip they were researched for) | +1.93 in every pair (p = 0.031) | +1.93, +1.93 | 1.00 → 2.17 | G11 1 → 0; travel 87 → 61 min | **stable gain** at 1 s, the same at 4 s |
+| **Jonas, Full** (his second trip) | +2.28 to +2.37 in every pair (p = 0.031) | +2.28, +2.28 | −0.78 → 1.50 | G2b 1 → 0; G11 stays (101 → 119 min) | **stable gain**, the same at 4 s |
+| Priya | −1.19 in every pair | −1.41 | 7.20 → 6.48 | G11 0 → 1 | **harm**, at both limits |
+| Family | +0.26 (p = 0.031) | +0.03, +1.87 | 4.47 → 3.80 | G11 2 → 2 | **trade-off**: their two best places displaced |
+| Sam, the friends, Margaret, the friends' Relaxed trip | no record planned at 1 s | Green Park once for the friends (+0.32) and both pairs for the Relaxed trip (+0.51) | — | — | nothing to credit at 1 s; the 4 s gains stay experimental (your rule) |
+
+**What this shows:**
+- **For Jonas, both parks pass your standard.**
+  - The gain is stable at production's 1 s on both of his trips, and unchanged at 4 s.
+  - His places are enjoyed more and his travel-budget failure goes.
+  - No visit falls outside daylight.
+  - Cost rises from £12 to £18 over the trip. The parks are free, so the difference is in the day's other costs,
+    which aren't itemised here; it stays within his under-£20 band.
+- **For others, they would do harm.**
+  - Priya loses in every pair at both limits.
+  - The family's best places are displaced.
+  - In both, the parks enter as **an extra place** (Priya 13 → 14 places; the family 8 → 9): on a Balanced day that
+    ends early, the extra-place step adds one. So the harm comes through the same extra-place mechanism behind 3 of
+    the G2b failures (§9), not through the parks' own scores.
+- **So they can't be promoted as ordinary cards for everyone** (you: "Do not promote the places globally").
+  Promotion for Jonas's kind of trip depends on the extra-place decision (§11, decision 2), then a re-run of this
+  table.
+- **Limits of the evidence:**
+  - one date with no forecast, so the parks are valued as if dry;
+  - the parks' unknown tags (crowds, walking, outdoors) read as 0. The review's typical-park fill still gives Jonas
+    about +1.6;
+  - Jonas's day becomes three green walks, two in adjoining parks, and parks have no near-copy rule.
 
 ## 9. Root causes of G2b, G11 and G12 (`gate-diagnosis.md`)
 
