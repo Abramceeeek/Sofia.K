@@ -31,9 +31,12 @@
   - The 12 Westminster gardens wait only for a stated price (Cavendish Square also for a position).
 - **The shadow evaluation now compares the planner's full value** (enjoyment less journey costs), over three runs.
   - **Repeats at production's 1 s search hide one kind of noise:** a bigger catalogue searched for the same 1 s.
-    Sam's value fell by 1.90 with Green Park at 1 s, the same in every run. At 4 s it rose by 1.08, without Green
+    Sam's value fell by 1.90 with Green Park at 1 s, the same in every run. At 4 s it rose by 2.11, without Green
     Park.
-  - A 4 s comparison for every traveller is in §6.
+  - **Only one effect holds at both 1 s and 4 s:** Green Park with Kensington Gardens for Jonas (+1.56 and +3.03 on
+    his two trips, fewer failures). Nothing else is a reliable gain (§6).
+  - **Most of the records' apparent gate benefit at 1 s was the search's time budget.** At 4 s, today's planner has
+    10.5 failures against 15.3 at 1 s, and the records cut that only to 8.5.
 - **Nothing is permanent or live.**
   - Every planner change is behind `BRAIN_PLANNER_EXPERIMENTS`, never set in Render.
   - No merge, deployment, app change, live matching-engine change or friends'-round change.
@@ -207,12 +210,47 @@ All runs at b4bb545, 1 s a search, 3 repeats each (`compare-b15.md`, `compare-b1
    - At 1 s, the search is repeatable but limited, and a bigger catalogue gets the same second.
    - Sam's value fell 1.90 in all three runs. Part of the fall was on his Friday, where no new card was planned:
      the search simply ended somewhere worse.
-   - At 4 s, Sam's value rose 1.08, and Green Park wasn't planned at all (BOA was).
+   - At 4 s, Sam's value rose instead (+2.11 over two runs), and Green Park wasn't planned at all (BOA was).
    - **A record's effect is only trusted when it holds at a longer search too.**
 
-**At a 4 s search, two runs** (`validation/pipeline/shadow-4s.md`):
+**At a 4 s search, two runs** (`validation/pipeline/shadow-4s.md`, `pipeline_shadow.py --time-limit 4`):
 
-SHADOW4S
+| Traveller | Change at 1 s (3 runs) | Change at 4 s (2 runs) | Gate failures at 4 s | Planned at 4 s | Holds at both? |
+|---|---|---|---|---|---|
+| Sam | −1.90 | +2.11 | 1.0 → 0.0 | BOA | **no** (the sign flips) |
+| Priya | −0.28 | +0.20 | 2.0 → 1.0 | BOA, Green Park | **no** (both small; stop enjoyment falls 7.20 → 6.63) |
+| Family | +4.43 | +0.49, within noise | 2.5 → 2.0 | Green Park, Kensington Gardens | **no** |
+| Jonas | +1.56 | +1.56 | 1.0 → 0.0 | Green Park, Kensington Gardens | **yes**, the same plan every run |
+| Friends | −0.60, within noise | +1.14 | **0.0 → 2.0** | Green Park | **no**, and more failures |
+| Margaret | 0 | +0.22 | 0 → 0 | none | — (no record planned: the search alone) |
+| Jonas, Full | +3.03 | +3.03 | 2.0 → 1.0 | Green Park, Kensington Gardens | **yes** |
+| Friends, Relaxed | +0.86 | +1.14 | 2.0 → 2.5 | Green Park | value yes; failures rise |
+
+**What holds:**
+- **Green Park with Kensington Gardens, for Jonas** (quiet and central, the gap they were researched for), on both of
+  his days:
+  - the same value gain at both search limits, in every run;
+  - fewer gate failures;
+  - his stop enjoyment up (1.00 → 2.17).
+- **Nothing else holds.** For everyone else the change is small, flips sign, or comes with more failures.
+- **Margaret's +0.22** (with no record planned) is a yardstick for the search alone at 4 s.
+
+**What this means for promotion:**
+- These two are the only records whose benefit survives your standard. Even so, they enter only once:
+  - a person approves each sheet (§7);
+  - Green Park's hours are set to daylight (§4).
+- And they enter as ordinary cards, ranked by each person's own weights. They would not be pushed to everyone: the
+  family and the friends gain nothing reliable from them.
+
+**A side finding: the search's time budget and the gate.**
+- At 4 s, today's planner has **10.5 gate failures** on these runs (G2b 6.0, G11 4.5, G12 0), against **15.3** at
+  1 s (G2b 6.7, G11 7.0, G12 1.7).
+- So some G11 and G12 failures are the 1 s search stopping early, not the rules.
+- The cost is time: Sam's trip took 58 s to plan at 4 s, against 18 to 28 s at 1 s. A 4 s limit isn't something
+  production could use.
+- It matters for G11 next (§9, decision 11).
+- At 1 s, the records cut failures from 15.3 to 8.3; at 4 s, only from 10.5 to 8.5. **Most of the records' apparent
+  gate benefit at 1 s was the search budget.**
 
 ## 7. Existing record review sheets (`validation/pipeline/review-sheets.md`)
 
@@ -281,5 +319,10 @@ reject or change.
 10. **The shadow standard:** a record's effect counts only if it holds at production's 1 s and at a longer search,
     over repeated runs, on the planner's full value. I propose this as the rule.
 11. **G11 next:** with history and breaks in hand, travel over budget is the largest remaining gate failure.
+    - At 4 s it falls from 7.0 to 4.5 (§6).
+    - So the first step is to split G11's days into those a longer search fixes and those the rules cause. About
+      2 h, using the existing bench.
+12. **Green Park and Kensington Gardens for Jonas:** the only records whose benefit held at both search limits.
+    They enter only after decisions 6 and 7, as ordinary cards.
 
 **What stays as it is:** every experiment off by default; no app change; no record ready; no new city.
