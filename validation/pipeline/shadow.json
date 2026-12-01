@@ -1,129 +1,449 @@
 {
- "base": {
-  "sam": {
-   "fails": {
-    "G11": 1
+ "base": [
+  {
+   "sam": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": 0.73,
+    "value": 7.53,
+    "shadow_used": []
    },
-   "utility": 0.86,
-   "shadow_used": []
-  },
-  "priya": {
-   "fails": {
-    "G2b": 2
+   "priya": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 7.2,
+    "value": 16.28,
+    "shadow_used": []
    },
-   "utility": 7.2,
-   "shadow_used": []
-  },
-  "family": {
-   "fails": {
-    "G11": 2
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 4.47,
+    "value": 5.47,
+    "shadow_used": []
    },
-   "utility": 4.47,
-   "shadow_used": []
-  },
-  "jonas": {
-   "fails": {
-    "G11": 1
+   "jonas": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.0,
+    "value": 2.55,
+    "shadow_used": []
    },
-   "utility": 1.0,
-   "shadow_used": []
-  },
-  "friends": {
-   "fails": {
-    "G2b": 1,
-    "G11": 2
+   "friends": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1,
+     "G12": 1
+    },
+    "utility": 1.44,
+    "value": 12.88,
+    "shadow_used": []
    },
-   "utility": 2.39,
-   "shadow_used": []
-  },
-  "margaret": {
-   "fails": {},
-   "utility": 3.53,
-   "shadow_used": []
-  },
-  "jonas+full": {
-   "fails": {
-    "G2b": 1,
-    "G11": 1
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "shadow_used": []
    },
-   "utility": -0.78,
-   "shadow_used": []
-  },
-  "friends+relaxed": {
-   "fails": {
-    "G2b": 2,
-    "G11": 1
+   "jonas+full": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": -0.78,
+    "value": 1.13,
+    "shadow_used": []
    },
-   "utility": 2.67,
-   "shadow_used": []
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "shadow_used": []
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 0.86,
+    "value": 8.96,
+    "shadow_used": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 7.2,
+    "value": 16.28,
+    "shadow_used": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 4.47,
+    "value": 5.47,
+    "shadow_used": []
+   },
+   "jonas": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.0,
+    "value": 2.55,
+    "shadow_used": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1,
+     "G12": 2
+    },
+    "utility": 1.18,
+    "value": 13.37,
+    "shadow_used": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "shadow_used": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": -0.78,
+    "value": 1.13,
+    "shadow_used": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "shadow_used": []
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 0.86,
+    "value": 8.96,
+    "shadow_used": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 7.2,
+    "value": 16.28,
+    "shadow_used": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 4.47,
+    "value": 5.47,
+    "shadow_used": []
+   },
+   "jonas": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.0,
+    "value": 2.55,
+    "shadow_used": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1,
+     "G12": 2
+    },
+    "utility": 1.18,
+    "value": 13.37,
+    "shadow_used": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "shadow_used": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": -0.78,
+    "value": 1.13,
+    "shadow_used": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "shadow_used": []
+   }
   }
- },
- "shadow": {
-  "sam": {
-   "fails": {
-    "G2b": 1
+ ],
+ "shadow": [
+  {
+   "sam": {
+    "fails": {
+     "G2b": 1
+    },
+    "utility": 0.34,
+    "value": 6.58,
+    "shadow_used": [
+     "pl_green_park"
+    ]
    },
-   "utility": 0.59,
-   "shadow_used": []
-  },
-  "priya": {
-   "fails": {
-    "G2b": 1
+   "priya": {
+    "fails": {},
+    "utility": 6.65,
+    "value": 16.0,
+    "shadow_used": [
+     "pl_boa_museum",
+     "pl_green_park"
+    ]
    },
-   "utility": 7.56,
-   "shadow_used": [
-    "pl_boa_museum"
-   ]
-  },
-  "family": {
-   "fails": {
-    "G11": 2
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 6.16,
+    "value": 9.9,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ]
    },
-   "utility": 4.84,
-   "shadow_used": [
-    "pl_boa_museum"
-   ]
-  },
-  "jonas": {
-   "fails": {},
-   "utility": -0.3,
-   "shadow_used": [
-    "pl_boa_museum"
-   ]
-  },
-  "friends": {
-   "fails": {
-    "G2b": 2,
-    "G11": 1,
-    "G12": 1
+   "jonas": {
+    "fails": {},
+    "utility": 2.17,
+    "value": 4.11,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ]
    },
-   "utility": 1.44,
-   "shadow_used": []
-  },
-  "margaret": {
-   "fails": {},
-   "utility": 3.72,
-   "shadow_used": []
-  },
-  "jonas+full": {
-   "fails": {
-    "G2b": 1,
-    "G11": 1
+   "friends": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 0.03,
+    "value": 12.21,
+    "shadow_used": [
+     "pl_green_park"
+    ]
    },
-   "utility": -1.02,
-   "shadow_used": [
-    "pl_boa_museum"
-   ]
-  },
-  "friends+relaxed": {
-   "fails": {
-    "G2b": 2,
-    "G11": 1
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "shadow_used": []
    },
-   "utility": 2.67,
-   "shadow_used": []
+   "jonas+full": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.5,
+    "value": 4.16,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ]
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 1.7,
+    "value": 11.97,
+    "shadow_used": [
+     "pl_green_park"
+    ]
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G2b": 1
+    },
+    "utility": 0.34,
+    "value": 6.58,
+    "shadow_used": [
+     "pl_green_park"
+    ]
+   },
+   "priya": {
+    "fails": {},
+    "utility": 6.65,
+    "value": 16.0,
+    "shadow_used": [
+     "pl_boa_museum",
+     "pl_green_park"
+    ]
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 6.16,
+    "value": 9.9,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ]
+   },
+   "jonas": {
+    "fails": {},
+    "utility": 2.17,
+    "value": 4.11,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ]
+   },
+   "friends": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1,
+     "G12": 1
+    },
+    "utility": 1.67,
+    "value": 12.91,
+    "shadow_used": [
+     "pl_green_park"
+    ]
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "shadow_used": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.5,
+    "value": 4.16,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ]
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 1.7,
+    "value": 11.93,
+    "shadow_used": [
+     "pl_green_park"
+    ]
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G2b": 1
+    },
+    "utility": 0.34,
+    "value": 6.58,
+    "shadow_used": [
+     "pl_green_park"
+    ]
+   },
+   "priya": {
+    "fails": {},
+    "utility": 6.65,
+    "value": 16.0,
+    "shadow_used": [
+     "pl_boa_museum",
+     "pl_green_park"
+    ]
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 6.16,
+    "value": 9.9,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ]
+   },
+   "jonas": {
+    "fails": {},
+    "utility": 2.17,
+    "value": 4.11,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ]
+   },
+   "friends": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 1.27,
+    "value": 12.71,
+    "shadow_used": [
+     "pl_green_park"
+    ]
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "shadow_used": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.5,
+    "value": 4.16,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ]
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 1.7,
+    "value": 11.93,
+    "shadow_used": [
+     "pl_green_park"
+    ]
+   }
   }
- },
+ ],
  "cards": [
   {
    "id": "pl_boa_museum",
@@ -212,6 +532,66 @@
    "_what_if": false
   },
   {
+   "id": "pl_green_park",
+   "title": "A walk through the park's trees and grassland",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "The Green Park",
+    "lat": 51.503929,
+    "lon": -0.143625
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.503929,
+     "lon": -0.143625
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Walk the paths through mature trees and grassland between Piccadilly and Constitution Hill",
+    "duration_min": 60
+   },
+   "best_time": {
+    "time_of_day": [
+     "05:00-24:00"
+    ],
+    "days": [],
+    "time_of_day_days": {},
+    "time_of_day_dates": {},
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Some gates daily 05:00-24:00 (not every entrance)"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 2,
+     "history_culture": 0,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 0.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-11-30",
+   "_default_duration": true,
+   "_what_if": false
+  },
+  {
    "id": "pl_household_cavalry_museum",
    "title": "The museum and the working stables",
    "status": "ready",
@@ -276,6 +656,66 @@
    "cost_gbp": 11.0,
    "source": "pipeline-shadow",
    "last_checked": "2026-11-29",
+   "_default_duration": true,
+   "_what_if": false
+  },
+  {
+   "id": "pl_kensington_gardens",
+   "title": "A walk along the flower walks and tree avenues",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "Kensington Gardens",
+    "lat": 51.506659,
+    "lon": -0.180373
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.506659,
+     "lon": -0.180373
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Walk the flower walks and tree avenues, sitting at a place to sit on the flower walks",
+    "duration_min": 60
+   },
+   "best_time": {
+    "time_of_day": [
+     "06:00-16:30"
+    ],
+    "days": [],
+    "time_of_day_days": {},
+    "time_of_day_dates": {},
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Pedestrian gates daily 06:00-16:30 (as currently shown)"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 2,
+     "history_culture": 0,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 0.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-12-01",
    "_default_duration": true,
    "_what_if": false
   },
@@ -358,9 +798,40 @@
    ]
   },
   {
+   "record": "p_berkeley_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_cavendish_square_gardens",
+   "why": [
+    "no location",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_christchurch_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
    "record": "p_corams_fields",
    "why": [
     "hours not machine-readable: a person writes them as days and times, quoted"
+   ]
+  },
+  {
+   "record": "p_covent_garden_inigo_jones",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_drury_lane_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
    ]
   },
   {
@@ -392,7 +863,13 @@
    ]
   },
   {
-   "record": "p_green_park",
+   "record": "p_golden_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_grosvenor_gardens",
    "why": [
     "no known price (free, donation, or an adult ticket): unknown is never free"
    ]
@@ -406,9 +883,27 @@
    ]
   },
   {
+   "record": "p_hanover_square",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_leicester_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
    "record": "p_mall_galleries",
    "why": [
     "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_millbank_gardens",
+   "why": [
     "no known price (free, donation, or an adult ticket): unknown is never free"
    ]
   },
@@ -439,6 +934,18 @@
     "no supported opening hours",
     "no known price (free, donation, or an adult ticket): unknown is never free",
     "hard facts the quote doesn't support: rh_closed"
+   ]
+  },
+  {
+   "record": "p_soho_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_st_annes_churchyard",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
    ]
   },
   {

@@ -181,3 +181,46 @@ Mark each record **approve**, **reject** or **change** in `brain/data/pipeline/l
 
 **Decision:** approve / reject / change: ______
 
+## Kensington Gardens (`p_kensington_gardens`)
+
+- **Where:** 51.506659, -0.180373 · official site https://www.royalparks.org.uk/visit/parks/kensington-gardens · Overture `rp:kensington-gardens`
+- **Stage:** planner-safe
+
+| Fact | Claim | Exact quote | Source | Checked |
+|---|---|---|---|---|
+| hours | Pedestrian gates 6am to 4:30pm | “Pedestrian gates 6am - 4:30pm” | https://www.royalparks.org.uk/visit/parks/kensington-gardens | 2026-12-01 |
+| hours | Pedestrian gates daily 06:00-16:30 (as currently shown) | “Pedestrian gates 6am - 4:30pm” | https://www.royalparks.org.uk/visit/parks/kensington-gardens | 2026-12-01 |
+| hours | The park opens from 6am and closes at dusk each day, which varies throughout the year | “The park opens from 6am and closes at dusk each day, which varies throughout the year.” | https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs | 2026-12-01 |
+| price | You can explore any Royal Park for free (admission only) (price: free, all) | “You can explore any Royal Park for free” | https://www.royalparks.org.uk/visit/parks | 2026-12-01 |
+| access | There is a 20p charge to use the public toilets in the parks | “There is a 20p charge to use the public toilets in the parks.” | https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs | 2026-12-01 |
+| access | Dogs generally need not be on a lead, with exceptions including the North and South Flower Walks | “Generally, dogs do not need to be kept on a lead in Kensington Gardens but it is the owner's responsibility to keep the dog under control. However there are several exceptions to this, such as the edge of Round Pond and Long Water, around the Italian Gardens fountains and the North and South Flower Walks.” | https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs | 2026-12-01 |
+| access | Cycling is permitted only where stated, for example the Broad Walk, Mount Walk, Studio Walk and the Albert Approach Road | “Yes, cycling is permitted within Kensington Gardens, but only where stated (e.g. The Broad Walk, Mount Walk, Studio Walk and the Albert Approach Road).” | https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs | 2026-12-01 |
+| access | Public notices of temporary closures (for events or maintenance) are on the park's web page | “any public notices relating to temporary closures (due to park events or maintenance, for example)” | https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs | 2026-12-01 |
+| age | A pirate ship at the Diana Princess of Wales Memorial Playground is described as best of all if you are under 12 | “best of all (if you’re under 12), a huge pirate ship, complete with its own beach, at the Diana Princess of Wales Memorial Playground” | https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do | 2026-12-01 |
+| access | Kensington Gardens has two main cafés, Italian Gardens Café and Broad Walk Café, and several smaller refreshment kiosks | “Kensington Gardens has two main cafés - Italian Gardens Café and Broad Walk Café. There are also several smaller refreshment kiosks dotted throughout the park.” | https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs | 2026-12-01 |
+**Checks against the planner's fields (m380):**
+
+- **Booking scope:** no booking claim; the planner would say nothing about booking
+- **Audience:** nothing on the pages about who may enter that the record leaves out
+- **Price** `kg_price`: free, applies to all
+- **Unknown, not verified:** closures (none recorded: unknown, not confirmed open). Claim status: researched
+
+
+**Uncertainty, for the reviewer:**
+
+- Researcher's notes: Location: Overture ovt:796803e2-ed70-4443-9e94-19d5cd577e90 ('Kensington Gardens'). No postcode in run4.yaml. Price: free, from the Royal Parks' own directory ("You can explore any Royal Park for free"), with the same directory naming Kensington Gardens as one of the eight Royal Parks; admission only, toilets (20p) and cafés are extra. Hours: the key information shows the pedestrian gates 6am - 4:30pm as currently shown and may change by season; the FAQ says the park closes at dusk. Seating: a place to sit on the flower walks is quoted, benches are not named. Restrictions: dogs have exceptions on the flower walks; cycling is permitted on named paths; the park is large (265 acres) so a short rest needs a chosen area. Words such as "majestic" and "tranquil" appear inside quotes only and are not used as judgements.
+- Claims using words their quote doesn't (often paraphrase; check): `kg_gates_plan` (currently,shown)
+- Prices or times on the pages that no claim quotes: opening times '8:30am to 6:30pm' on the page, quoted by no claim; price £1 on the page, quoted by no claim; price £11.20 on the page, quoted by no claim; price £2.00 on the page, quoted by no claim; price £2.80 on the page, quoted by no claim; price £20.00 on the page, quoted by no claim
+
+**What would enter the planner** (the shadow card; a draft, never live):
+
+- Title: A walk along the flower walks and tree avenues
+- Hours as planned: ['06:00-16:30'] on every day
+- Closed on: none recorded (the stored pages give none: unknown, not confirmed open)
+- Price used: £0.00
+- Booking said on the stop: nothing
+- Visit length: 60 min (a default guess: the record gives none)
+- Feature tags (from the record's scored claims; unknown as 0): green_nature 2
+
+**Decision:** approve / reject / change: ______
+

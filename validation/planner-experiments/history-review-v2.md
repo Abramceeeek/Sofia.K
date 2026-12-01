@@ -76,8 +76,74 @@ History and Science Museums, Lincoln's Inn Fields' Soane and Hunterian, and St P
 
 ## 5. Results
 
-RESULTS
+**The runs:**
+- All at Brain commit b4bb545, through the real API with a 1 s search, 3 repeats each.
+- Data: `data/b15-*.json.gz`. Comparisons: `compare-b15.md` (the gate's 8 travellers) and
+  `compare-b15-with-request.md` (plus Priya asking for a history-heavy day).
+- **Synthetic travellers and predicted utility.** These measure what the planner does, not whether real people
+  enjoy it (Abram: "Do not assume synthetic enjoyment scores establish real-user satisfaction").
+
+**Today's planner against the two versions** (A is today; v1 and v2 add the history experiments: v1 enforces the broad
+kinds, v2 only the near-copy groups):
+
+| | A (today) | v1: one of each broad kind | v2: near-copies only |
+|---|---|---|---|
+| Gate failures per repeat (8 travellers) | 14.7 | 13.0 | 13.0 |
+| G2b / G11 / G12 | 6.7 / 7.3 / 0.7 | 5.0 / 7.3 / 0.7 | 5.0 / 7.0 / 1.0 |
+| Predicted utility a day (8) | 1.30 | 1.47 | 1.44 |
+| Priya: failures · utility over the trip | 2.0 · 7.20 | 0.0 · 9.77 | 0.0 · 9.77 |
+| Priya asking for a history day | 2.0 · 7.20 | 0.0 · 12.52 | 0.0 · 12.20 |
+| History stops a day (Priya asking) | 2 | 4 | 4 |
+
+- **The official gate, three runs each:**
+  - A: 15, 16 and 15 failures.
+  - v2: 12, 13 and 12 failures.
+  - Files: `gate-baseline-b15.md` and `gate-history+history_heavy+history_similar.md`.
+- **The gain is Priya's:**
+  - Her two G2b failures go.
+  - No other traveller changes beyond the runs' own range. The friends move between 1.44 and 1.85; the experiments
+    don't touch them, so this is the search varying.
+- **Margaret** (history as a field, Relaxed) is unchanged: 3.65 to 3.72, all within noise.
+
+**Repetition on the history days** (Priya, Priya asking for a history day, and Margaret: 27 days per version):
+
+| | A | v1 | v2 |
+|---|---|---|---|
+| History stops | 75 | 78 | 102 |
+| Days with two near-copies (one near-copy group twice) | 0 | 0 | **0** |
+| Days with a repeated broad kind (the 14 kinds) | 1 | 0 | 7 |
+
+**The 7 repeated-kind days in v2:**
+- **Margaret, Friday (1 of 3 repeats):** the National Gallery and Tate Modern. This happens today too.
+- **Priya's history Friday (3 of 3):** the Millennium Bridge walk towards St Paul's and the walk through Somerset House
+  to the river terrace. Both are Streets and landmarks.
+- **Priya's history Sunday:**
+  - **The Soane and the Dickens Museum (2 of 3):** both Historic houses.
+  - **The Painted Hall and the Queen's House (1 of 3):** the Greenwich pair, with the Maritime Museum between them.
+
+- **The Greenwich pair:**
+  - Appears in v2, as intended.
+  - v1 could never plan it.
+  - Today's planner didn't plan it either, because it caps history at two.
+- **No near-copy pair was planned in any version.**
 
 ## 6. What I recommend
 
-RECOMMENDATION
+1. **Keep v2's structure, behind the flag.**
+   - Near-copy groups are enforced; broad kinds are only reported.
+   - It matches v1 on the gate (13.0 against 13.0) and for Priya (9.77 each; 12.20 against 12.52 when she asks
+     for a history day, within the range of the runs).
+   - Unlike v1, it allows the coherent pairs: Greenwich, South Kensington, Lincoln's Inn Fields and St Paul's.
+   - v1 (`history_kinds` enforcement) can be retired once you agree.
+2. **One question for you: the two riverside walks.**
+   - The Millennium Bridge walk and the Somerset House terrace were planned together on Priya's history Friday in
+     every run.
+   - They are a bridge crossing towards a dome, and a courtyard opening onto a terrace.
+   - **I'd leave them ungrouped.** But if a "walk to the river" twice in a day feels like repetition to you, a fourth
+     group ("riverside walks") is one line in `data/history_similar.yaml`.
+3. **The Soane and the Dickens Museum together** (2 of 3 runs): a house of curiosities against a writer's rooms. **Not
+   near-copies**, as in section 2.
+4. **What would change before adoption:**
+   - your approval of the groups and kinds;
+   - then the day-focus control (`design/day-focus.md`).
+   - Nothing is live. The flags stay off by default.
