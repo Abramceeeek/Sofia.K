@@ -5,7 +5,9 @@ garden chosen from those directories, the official pages its research may quote 
 in brain/.cache/pipeline/pages) and where it is:
 - coordinates from the Overture extract when the garden is there by name (CDLA-Permissive-2.0);
 - otherwise the centre of the postcode the council's page gives, from postcodes.io (Office for National Statistics
-  postcode data; the service's licence is not yet confirmed from an official page: UNVERIFIED), marked approximate.
+  postcode data), marked approximate. m382: traced to the ONS Postcode Directory under the Open Government Licence
+  v3.0 (research/launch/source-register.md), Great Britain only (a Northern Ireland "BT" postcode is never used), with
+  the OS, Royal Mail, National Statistics and ONS acknowledgements wherever a position is shown.
 It writes data/pipeline/london/run4.yaml and adds the gardens' pages to pages.yaml. Nothing here is a venue fact
 beyond the page and the position: the research quotes the pages.
 
@@ -122,13 +124,20 @@ def main() -> None:
                             "DESC LIMIT 1", [ovt]).fetchone()
             if r:
                 where = {"lat": round(r[1], 6), "lon": round(r[2], 6), "from": f"Overture ovt:{r[0]} ('{ovt}')"}
+        if postcode and postcode.upper().startswith("BT"):   # m382: Northern Ireland data needs a commercial licence
+            print(f"{name}: a Northern Ireland postcode ({postcode}) is never used")
+            postcode = None
         if where is None and postcode:
             try:
                 with urllib.request.urlopen(f"https://api.postcodes.io/postcodes/{postcode.replace(' ', '')}",
                                             timeout=15) as resp:
                     res = json.loads(resp.read())["result"]
                 where = {"lat": round(res["latitude"], 6), "lon": round(res["longitude"], 6),
-                         "from": f"the centre of postcode {postcode} (postcodes.io, ONS data; licence UNVERIFIED); "
+                         "from": f"the centre of postcode {postcode} (postcodes.io: the ONS Postcode Directory, OGL v3.0, "
+                                 "traced m382; GB only; Contains OS data © Crown copyright and database right; "
+                                 "Contains Royal Mail data © Royal Mail copyright and database right; Contains "
+                                 "National Statistics data © Crown copyright and database right; Source: Office for "
+                                 "National Statistics licensed under the Open Government Licence v.3.0); "
                                  "approximate"}
             except Exception as e:  # noqa: BLE001  (a postcode no longer in use: no location, never a guess)
                 where = None
