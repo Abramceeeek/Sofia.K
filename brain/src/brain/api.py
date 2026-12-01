@@ -1600,12 +1600,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             xp_note({**rec, "kept": False, "tried": tried})
             return best
 
-        def add_coffee(best: tuple, want: str | None, part: tripdays.Part, pool: list[Moment], view, day: date) -> tuple:
-            """m382 (the `coffee` experiment, Abram: "a reusable sit-down coffee break slot"): a Relaxed day whose
-            activity runs past three hours without a confirmed break gets a sit-down coffee at a real venue near the
-            day's route (data/coffee.yaml; the venue's own seating, hours and price). It is kept only if the run then
-            fits, no route defect appears, the day is no more than BACK_EXCESS_MAX minutes worse on what's wrong with
-            it, and the places lose at most D113's tolerance (RECOVERY_LOSS_MAX). Otherwise the day stays as it was."""
+        def add_coffee(best: tuple, want: str | None, part: tripdays.Part, pool: list[Moment], view, day: date,
+                       requested: bool = False) -> tuple:
+            """A sit-down coffee at a real venue near the day's route (data/coffee.yaml; the venue's own seating, hours
+            and price). m384 (Abram): it is a rest, never an attraction, so it is never judged by an attraction's score.
+            - `requested` (experiment `coffee`, the traveller asked for one): tried on any day with a place in it;
+            - otherwise (experiment `coffee_auto`, off unless shown sensible): only on a Relaxed day whose activity runs
+              past three hours without a confirmed break.
+            Either way it is kept only if it adds no artificial travel (at most COFFEE_TRAVEL_MAX minutes more) or
+            waiting, no route defect, no more than BACK_EXCESS_MAX minutes of what's wrong with the day, and the other
+            places lose at most D113's tolerance (RECOVERY_LOSS_MAX); an automatic one must also bring the run within
+            three hours. Otherwise the day stays as it was, and a request says why."""
             from . import breaks, coffee
             plan, stops, head, excess, brief, outlook = best
 
@@ -1615,7 +1620,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 dayplan.state_free_time(trial, brief.start_time, by_ready, brief.end_time, brief.weekday, brief.date)
                 return breaks.longest_run(trial)
             longest = longest_of(stops)
-            if longest <= coffee.RELAXED_LIMIT:
+            if not requested and longest <= coffee.RELAXED_LIMIT:
+                return best
+            if any(st["moment_id"].startswith("coffee@") for st in stops):
                 return best
             pins = [Point(**st["pin"]) for st in stops if st.get("pin")]
             if not pins:
@@ -1625,7 +1632,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             near = sorted((v for v in coffee.venues() if coffee.windows(v, brief.weekday, brief.date)
                            and min(experiments._km(q, at(v)) for q in pins) <= coffee.NEAR_KM),
                           key=lambda v: experiments._km(mid, at(v)))[:coffee.TRIES]
-            rec = {"date": day.isoformat(), "rule": "coffee", "longest": longest, "venues_near": len(near)}
+            rec = {"date": day.isoformat(), "rule": "coffee", "requested": requested, "longest": longest,
+                   "venues_near": len(near)}
+            travel0 = sum(int(st.get("travel_min") or 0) for st in stops)
+            wait0 = dayplan.avoidable_wait(stops, brief.start_time, by_ready, brief.end_time, brief.weekday, brief.date)
             util = lambda sts: sum(st["predicted"] for st in sts  # noqa: E731
                                    if st.get("rateable") and st.get("predicted") is not None)
             u0, ok, tried = util(stops), [], []
@@ -1645,10 +1655,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     stops2, by_ready, loved_cards)) and not bool(dayplan.backtracks(stops, loved_cards) or
                                                                  dayplan.on_ride_course(stops, by_ready, loved_cards))
                 loss = round(u0 - util(stops2), 3)
-                why = ("run still long" if after > coffee.RELAXED_LIMIT else "route defect" if defect else
+                more_travel = sum(int(st.get("travel_min") or 0) for st in stops2) - travel0
+                more_wait = dayplan.avoidable_wait(stops2, brief.start_time, by_ready, brief.end_time, brief.weekday,
+                                                   brief.date) - wait0
+                why = ("run still long" if not requested and after > coffee.RELAXED_LIMIT else
+                       "route defect" if defect else
+                       "artificial travel" if more_travel > coffee.COFFEE_TRAVEL_MAX else
+                       "artificial waiting" if more_wait > 0 else
                        "more wrong" if ex2 > excess + BACK_EXCESS_MAX else
-                       "enjoyment lost" if loss > experiments.RECOVERY_LOSS_MAX else None)
-                tried.append({"venue": v.id, "why": why or "fits", "loss": loss, "longest_after": after})
+                       "the other places lose" if loss > experiments.RECOVERY_LOSS_MAX else None)
+                tried.append({"venue": v.id, "why": why or "fits", "loss": loss, "longest_after": after,
+                              "more_travel": more_travel, "more_wait": more_wait})
                 if why is None:
                     ok.append((loss, v.id, after, (plan2, stops2, head2, ex2, brief, outlook)))
             if ok:
@@ -1658,6 +1675,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 xp_note({**rec, "venue": vid, "kept": True, "longest_after": after, "loss": loss, "tried": tried})
                 return chosen
             xp_note({**rec, "kept": False, "tried": tried})
+            if requested:   # m384: the traveller asked: the plan says why there's no coffee, never silently
+                head.setdefault("summary", []).append(
+                    "No sit-down coffee today: no café with seating we could check fits your route without adding "
+                    "travel or waiting." if near else
+                    "No sit-down coffee today: we don't yet have a café with checked seating near your route.")
             return best
 
         def more_time(best: tuple, want: str | None, tag: str, part: tripdays.Part, extra_max: int, own: int,
@@ -1837,7 +1859,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                             head2["weather"] = best[5].out()
                         best = (plan2, stops2, head2, excess2, best[4], best[5])
             # m382: after the back-and-forth fix, which can re-plan the day: the coffee is tried on the day as it stands
-            if "coffee" in xp and not mine and day_feel == "relaxed":   # a sit-down coffee on a long Relaxed run
+            if "coffee" in xp and not mine and body.coffee_break:   # m384: the traveller asked for a coffee break
+                best = add_coffee(best, want, part, pool, view, day, requested=True)
+            elif "coffee_auto" in xp and not mine and day_feel == "relaxed":   # automatic, only on a long Relaxed run
                 best = add_coffee(best, want, part, pool, view, day)
             plan, stops, head, _, brief, outlook = best
             # m326: the chosen plan, as before

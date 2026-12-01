@@ -29,6 +29,7 @@ COFFEE_GBP_GUESS = 4.0     # GUESS: a hot drink where the venue states no price;
 RELAXED_LIMIT = 180        # Abram (m380): "Keep three hours for Relaxed days" (the London gate's G2b)
 NEAR_KM = 1.0              # a venue within this of a stop in the long run is "around the itinerary"
 TRIES = 3                  # venues tried, nearest the middle of the run first
+COFFEE_TRAVEL_MAX = 15     # m384: minutes of journey a coffee may add to the day ("no artificial travel")
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 
 

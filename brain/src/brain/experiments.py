@@ -43,7 +43,7 @@ from collections.abc import Iterable, Mapping
 
 log = logging.getLogger("brain.experiments")
 
-KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "daylight", "history", "meal_route", "history_heavy", "history_kinds", "history_similar",
+KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight", "history", "meal_route", "history_heavy", "history_kinds", "history_similar",
                    "recovery"})
 # m382 (Abram, Batch 16: "Approve the new history version behind a flag, retaining the previous implementation as a
 # rollback option"): the two-level history model as one flag, and the earlier version kept whole as its rollback.
