@@ -1709,7 +1709,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       if "history" in settings.planner_experiments else 2,
                                       history_groups=hist_groups if hist_groups and experiments.history_cap(
                                           user.profile, body.history_day) > 2 else (),
-                                      history_adjacent=hist_heavy,
+                                      history_adjacent=hist_heavy, daylight="daylight" in xp,
                                       # m201: plans they'll eat during take lunch's place, when they fall in this stretch
                                       lunch=part.lunch and not any(b.meal and dayplan.overlaps_lunch(b) for b in mine),
                                       temp_c=outlook.temp_c if outlook else None,

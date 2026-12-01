@@ -82,6 +82,11 @@ class BestTime(BaseModel):
     # D105: when the light line depends on sunset, the window in minutes from sunset, e.g. [-40, 20]. Used when the
     # brief gives the sunset time; `best_window` is the fallback (set for late October and November).
     best_around_sunset: list[int] | None = None
+    # m382 (Abram: "separate opening hours from suitable visiting times"): an ordinary outdoor experience, visited in
+    # daylight. `time_of_day` stays the place's access hours (a park's gates); with the `daylight` planner experiment
+    # the visit is planned between that date's sunrise and sunset, inside those hours. An evening experience at the
+    # same place is a card of its own, without this flag. The place is never said to close at sunset.
+    daylight: bool = False
 
 
 class Features(BaseModel):

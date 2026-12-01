@@ -483,6 +483,7 @@ class Brief:
     max_theme: int = 2             # m376: D127's history-and-culture stops a day (the `history` experiment can raise it)
     history_groups: tuple[tuple[str, str], ...] = ()   # m376 `history_kinds`: (card, its kind) pairs, one of a kind a day
     history_adjacent: bool = False   # m378 `history_heavy`: an explicit history-heavy day may put history stops in a row
+    daylight: bool = False         # m382 `daylight` experiment: daylight-only outdoor cards between sunrise and sunset
     food_in_budget: bool = True    # m217: lunch counts towards the budget unless the person leaves food out of it
 
 
@@ -843,6 +844,13 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                                                    10 - c.duration_min),
                                       sun_at + sun[c.moment_id].best_time.best_around_sunset[1] + c.duration_min),))
                  if c.moment_id in sun else c for c in cands]
+    # m382 `daylight` (experiment, off by default): an ordinary outdoor experience (`best_time.daylight`) is visited
+    # between the date's sunrise and sunset, inside its access hours; a window too short for the visit drops
+    if brief.daylight and brief.date:
+        light = daylight_window(brief)
+        if light:
+            dl = {m.id for m in usable if m.best_time.daylight}
+            cands = [clip_to_light(c, *light) if c.moment_id in dl and not c.lunch else c for c in cands]
     highs, ride_ids = high_views(), rides()
     cands = [replace(c, group="views:from-above") if c.moment_id in highs and not c.group and not c.lunch else c
              for c in cands]
@@ -1044,6 +1052,22 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     notes.value = round(sum(u_hat.get(_base(st.moment_id), 0.0) - legs.penalty(st.travel_min, _base(st.moment_id) in loved_ids)
                             for st in plan.stops), 4)
     return plan, stops, left_out, notes
+
+
+def daylight_window(brief: Brief) -> tuple[int, int] | None:
+    """m382: (sunrise, sunset) in minutes on the brief's date, where the day starts."""
+    from datetime import date as _date
+    from .sun import sunrise, sunset
+    d = _date.fromisoformat(brief.date)
+    up, down = sunrise(d, brief.start.lat, brief.start.lon), sunset(d, brief.start.lat, brief.start.lon)
+    return (parse_hhmm(up), parse_hhmm(down)) if up and down else None
+
+
+def clip_to_light(c: Candidate, up: int, down: int) -> Candidate:
+    """m382: a daylight-only visit inside its access windows and between sunrise and sunset; windows too short for the
+    visit are dropped (none left: the card can't be planned that day)."""
+    w = tuple((max(a, up), min(b, down)) for a, b in c.windows if min(b, down) - max(a, up) >= c.duration_min)
+    return replace(c, windows=w)
 
 
 def love_note(ids: list[str], ready: dict[str, Moment], cands: dict, plan: DayPlan, favourite: str | None,
