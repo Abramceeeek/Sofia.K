@@ -140,35 +140,48 @@ def report(files: list[str], out: str) -> None:
             tb = b[key]["travel"].get(date, 0) if b else None
             st = _stops(base["runs"][0], key, date)
             first = st[0].get("travel_min", 0) if st else 0
+            to_loved = sum(x.get("travel_min") or 0 for x in st if x["moment_id"].split("#")[0] in loved[key])
             lov = [x["title"][:28] for x in st if x["moment_id"].split("#")[0] in loved[key]]
-            detail = (f"travel {min(t1)}–{max(t1)} min (budget {r0['budget']}); utility-blind {tb} min with "
-                      f"{_places(_stops(b, key, date))} places against {_places(st)}; first journey {first} min"
-                      + (f"; loved: {', '.join(lov)}" if lov else ""))
+            detail = (f"travel {min(t1)}–{max(t1)} min (budget {r0['budget']}, +{gate.TRAVEL_SLACK} allowed); "
+                      f"utility-blind {'?' if tb is None else tb} min with "
+                      f"{_places(_stops(b, key, date)) if b else '?'} places against {_places(st)}; first journey "
+                      f"{first} min; journeys to loved places {to_loved} min" + (f" ({', '.join(lov)})" if lov else ""))
             if n4 is not None and n4 == 0:
-                cause = "search time"
-            elif tb is not None and tb > r0["budget"] + gate.TRAVEL_SLACK:
-                cause = "structural: even the least-travel plan of this shape is over budget"
-                if first >= 25:
-                    cause += " (a long first journey from the start point)"
+                cause = "search time: a 4 s search finds a day within budget"
+            elif tb is None:
+                cause = "unknown (no utility-blind run)"
+            elif tb > r0["budget"] + gate.TRAVEL_SLACK:
+                share = to_loved / max(1, min(t1))
+                cause = ("structural: even the least-travel day of this shape is over budget; " +
+                         ("a loved place far from the rest" if share >= 0.3 else
+                          "a long first journey from the start point" if first >= 25 else
+                          "the day's meals, hours and places together"))
             else:
-                cause = "preference trade-off: a plan within budget exists, the person's plan travels for places they like more"
+                cause = ("preference trade-off: a day within budget exists, and the person's day travels further "
+                         "for places they like more")
         elif g == "G2b":
             msg = msgs[0]
             detail = msg
             if "without a scheduled break" in msg:
-                cause = "recovery: no seated break planned on a Relaxed day"
+                cause = "recovery: no seated break on a Relaxed day"
             elif "ends" in msg and "early" in msg:
                 if n4 is not None and n4 == 0:
-                    cause = "search time"
-                elif b is not None and not bf:
-                    cause = "preference: open, reachable places exist, but none is strong enough to add for this person"
+                    cause = "search time: a 4 s search fills the day"
+                elif b is None:
+                    cause = "unknown (no utility-blind run)"
+                elif not bf:
+                    cause = ("preference: open, reachable places exist, but none is a strong enough match to add "
+                             "(the extra-place bar, m333)")
                 else:
                     cause = "no open, reachable place left for the rest of the day (catalogue or hours)"
             else:
                 cause = "day feel rule"
         else:   # G12
             detail = "; ".join(sorted(set(msgs)))
-            cause = "search time" if n4 == 0 else "route construction"
+            cause = ("search time" if n4 == 0 else
+                     "route construction: the evening comes back to where the day was, after going far" +
+                     ("; utility-blind too" if bf else "; not utility-blind (the person's choices lead there)"
+                      if bf is not None else ""))
         causes[cause].append(f"{key} {date} {g}")
         L.append(f"| {key} | {date} | {g} | {n1}/{len(base['runs'])} | "
                  f"{'' if n4 is None else f'{n4}/{len(longer['runs'])}'} | "

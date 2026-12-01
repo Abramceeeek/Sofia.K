@@ -1,8 +1,16 @@
 # "What kind of day would you like?": the day-focus control (design only; batch 15, m380)
 
-**Status:** a design for Abram's review. Nothing is built in either app. Abram: "Don't spend time rebuilding both apps
-until the history taxonomy is agreed." The Brain side is the experiments already measured (`history`,
-`history_heavy`, `history_kinds` / `history_similar`), all off by default.
+**Status (m382, 1 Dec 2026):** the design is approved; the full build is delayed. Abram: "I would make this a
+day-level choice rather than a permanent personality label… Start with the explicitly requested history-heavy day.
+Design the other options, but measure whether they meaningfully change recommendations before building all five
+options into both apps." Nothing is built in either app. The Brain side of the first option is the approved history
+model, behind its flag (`history_v2`; `validation/planner-experiments/history-model-v2.md`).
+
+**The phases:**
+1. **Now:** "Mostly history" only, per day, through the Brain's flag. No app change.
+2. **Next:** each other lean is measured on the gate, three paired runs at production's 1 s, as history was. A lean
+   that doesn't change the plans it should change isn't offered.
+3. **Then:** the control in both apps (D125), with only the leans that passed.
 
 ## 1. The question and the choices
 
@@ -27,17 +35,31 @@ Asked in trip setup, one day at a time, after the day's hours and Day Feel:
 
 ## 2. One day or the whole trip
 
-**Per day, with a trip-wide shortcut.**
-- **Per day:** trips mix. One day at the British Museum, the next in Richmond Park.
-- **Shortcut:** setup shows one control with "Same for every day" switched on. Switching it off shows a control on
-  each day.
+**Per day** (m382: "Someone might want a history-heavy Tuesday and a relaxed nature-focused Wednesday").
+- **Per day:** each day has its own control, "A balanced mix" unless the person changes it. Choosing a focus for one
+  day never changes the others.
+- **A shortcut, off by default:** "Use for every day" under the control copies one day's choice to the rest, once,
+  when the person taps it. Nothing applies to the whole trip on its own.
 - **A day out (a single day):** one control.
 - **Default:** "A balanced mix". A person who skips the question gets today's planner, unchanged.
 
 ## 3. How it works with the person's preferences
 
-A focus is a **lean for that day**, not a new profile. Their liked, loved and disliked places, interests and model
-weights stay as they are. The focus is never learned as a preference.
+A focus is a **lean for that day**, not a new profile and never a personality label. Their liked, loved and disliked
+places, interests and model weights stay as they are. The focus is never learned as a preference: a history Tuesday
+says nothing about the person's Wednesday.
+
+**What a focus can and can't do** (Abram: "The choice must supplement personalisation rather than override it"):
+
+| | The focus |
+|---|---|
+| The person's preferences (weights, interests, loved places) | adds a bounded lean on top; never replaces them |
+| An explicit must-go request ("I want to see X") | always wins: planned first, the lean fills around it |
+| Dislikes and exclusions (a place they didn't enjoy, a kind that isn't for them, age and access rules) | always win: a lean never brings one back |
+| Day Feel (how much breathing room) | unchanged: a Relaxed history day still has its breathing room and its 3 h break rule |
+| Pace (physical) | unchanged: the travel budget and walking stay the person's |
+| Opening hours, the money budget and journeys | unchanged hard rules: a lean only chooses between places that fit |
+| Nothing of the kind fits | the plan says so, and fills with the person's usual best |
 
 | Focus | What the planner does that day | What never changes |
 |---|---|---|
