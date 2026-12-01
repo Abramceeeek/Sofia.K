@@ -1,20 +1,25 @@
-"""Why the London gate's remaining days fail (batch 12, m374, workstream 2).
+"""Why do the London gate's remaining days fail? (batch 16, m382)
 
-For every gate traveller, the trip is planned through the real API while the planner is observed (never changed):
-each search's candidates, floor, budget and time window are recorded. For every day that fails G2b (Day Feel) or
-G11 (travel within the pace's budget), the report gives the funnel from London's ready cards to the places that could
-actually be planned:
-- the hard rules, each counted: closed that date, already used by the trip, kept out (a place they didn't enjoy, a
-  kind they said isn't for them, age, a gentle pace's strenuous places), not plannable;
-- then the planner's own filters: below the person's floor (a weak match), over the day's budget, no time window in
-  the stretch;
-- then what's left: how far from the day's start, which could fill the end of the day, which are strong enough to
-  be an extra place (`weak_below`).
-Then a verdict: a lack of suitable places (a data gap, and what kind), or the planner's logic (suitable places exist
-and weren't used).
+Abram: "classify every failing day by cause … Then test each cause separately." "Do not increase the global search
+time." This script never changes the planner: it plans the gate's travellers through the real API, as the gate does,
+and adds two counterfactual runs that isolate a cause each:
 
-Usage:
-  python scripts/gate_diagnose.py [--out ../validation/gate-diagnosis]
+- **a longer search** (`--time-limit 4`): a day that passes at 4 s but fails at production's 1 s is a search-budget
+  failure (the solver stopped before finding the better plan that exists);
+- **utility-blind** (`--mode blind`): every candidate gets the same utility, so the solver keeps the day's shape (its
+  places, meals, must-do stops, opening hours, start point and rules) but chooses only by journey cost and time. If
+  even that day is over the travel budget, the cause is structural (the start point, a must-do stop, meals or opening
+  hours); if it fits, the person's plan trades travel for places they like more. A Balanced or Full day that ends
+  early even utility-blind has no open, reachable place left; one that fills up utility-blind has places the
+  person's model rates too weak to add.
+
+`run` writes the raw trips and failures to JSON (scratch); `report` classifies every failing day.
+
+Usage (from brain/):
+  python scripts/gate_diagnose.py run --runs 3 --time-limit 1 --out S/diag-1s.json
+  python scripts/gate_diagnose.py run --runs 2 --time-limit 4 --out S/diag-4s.json
+  python scripts/gate_diagnose.py run --runs 1 --time-limit 4 --mode blind --out S/diag-blind.json
+  python scripts/gate_diagnose.py report S/diag-1s.json S/diag-4s.json S/diag-blind.json --out ../validation/...md
 """
 
 from __future__ import annotations
@@ -23,258 +28,46 @@ import argparse
 import json
 import sys
 import tempfile
-from collections import Counter
+from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE.parent / "src"), str(HERE)]
 
-NEAR_MIN = 20        # a place this many minutes or less from the day's start counts as near it
-LATE_MIN = 90        # the end of the day: its last 90 minutes
+BLIND_UTILITY = 3.0   # the same for every candidate in a utility-blind run: high enough that no place is dropped as weak
+CAUSE_GATES = ("G2b", "G11", "G12")
 
 
-def observe():
-    """Wrap the planner so each usual search's inputs are recorded. Returns the record list."""
+def run(runs: int, time_limit: float, mode: str, experiments: str | None) -> dict:
     import brain.dayplan as dayplan
-    import brain.planner as planner
-    rec: list[dict] = []
-    orig_pp, orig_pd = dayplan._personal_plan, planner.plan_day
-
-    def pp(*a, **k):
-        if k.get("offset") is None:   # the usual search, not the popularity nudge's second one
-            rec.append({"brief": a[3], "moments": list(a[2]), "loved": list(a[9]), "disliked": list(a[10]),
-                        "exclude": set(a[13]), "must": a[5], "calls": []})
-        return orig_pp(*a, **k)
-
-    def pd(*a, **k):
-        if rec:
-            rec[-1]["calls"].append({"cands": list(a[0]), "start": a[1], "day_start": a[2], "day_end": a[3],
-                                     "travel": a[4], **{x: k.get(x) for x in ("floor", "budget_gbp",
-                                                                               "travel_budget_min", "weak_below",
-                                                                               "max_stops", "must_include")}})
-        return orig_pd(*a, **k)
-    dayplan._personal_plan = pp
-    planner.plan_day = pd
-    dayplan.plan_day = pd
-    return rec
-
-
-def funnel(r: dict, plan_stops: list[dict], day_end_hhmm: str, kinds: dict) -> dict:
-    """The day's funnel from the stretch's pool to the places that could be planned, with what's left."""
-    from brain import planner
-    from brain.tripdays import mins
-    b = r["brief"]
-    wd, ds = b.weekday, b.date
-    pool = r["moments"]
-    out = Counter()
-    out["ready in the pool"] = len(pool)
-    gone_variants = {m.variant_of for m in pool if m.id in r["exclude"] and m.variant_of}
-    label_of: dict[str, str] = {}
-    for label, ids in r["disliked"]:
-        for cid in ids:
-            label_of.setdefault(cid, label)
-    after_hard = []
-    for m in pool:
-        if not m.plannable():
-            out["not plannable (missing fields)"] += 1
-        elif not m.open_on(wd, ds):
-            out["closed that date or weekday"] += 1
-        elif m.id in r["exclude"] or (m.variant_of and m.variant_of in gone_variants):
-            out["already used by the trip"] += 1
-        elif m.id in label_of and m.id != r["must"]:
-            out[f"kept out: {label_of[m.id]}"] += 1
-        else:
-            after_hard.append(m.id)
-    call = r["calls"][0] if r["calls"] else None
-    if call is None:
-        return {"stages": dict(out), "left": [], "note": "no search was run"}
-    real = [c for c in call["cands"] if not (c.lunch or c.dinner or c.mine) and "@" not in c.moment_id]
-    floor, budget = call["floor"], call["budget_gbp"]
-    left = []
-    for c in real:
-        if c.utility < floor and c.moment_id not in (call["must_include"] or ()) and not c.loved:
-            out["a weak match for them (below their floor)"] += 1
-        elif budget is not None and c.cost_gbp > budget:
-            out["over the day's budget"] += 1
-        elif not planner.fits_day(c, call["day_start"], call["day_end"]):
-            out["no time window in the stretch"] += 1
-        else:
-            left.append(c)
-    out["could be planned"] = len(left)
-    planned = {st["moment_id"].split("#")[0] for st in plan_stops}
-    end = max((mins(st["depart"]) for st in plan_stops), default=call["day_start"])
-    day_end = mins(day_end_hhmm)
-
-    def tmin(c):
-        try:
-            return round(call["travel"].minutes(call["start"], c.start))
-        except Exception:  # noqa: BLE001
-            return None
-    weak = None
-    for rr in [x for x in [r] if x["calls"]]:
-        weak = rr["calls"][0]["weak_below"]
-    rows = []
-    for c in left:
-        rows.append({"card": c.moment_id, "kind": kinds.get(c.moment_id, "?"), "utility": round(c.utility, 2),
-                     "from_start_min": tmin(c), "planned": c.moment_id in planned,
-                     "fits_the_end": planner.fits_day(c, max(end, day_end - LATE_MIN), day_end)})
-    unplanned = [x for x in rows if not x["planned"]]
-    return {"stages": dict(out), "floor": round(floor, 2), "budget_gbp": budget,
-            "extra_bar": round(weak, 2) if weak is not None else None, "plan_end": end, "day_end": day_end,
-            "near_start": sum(1 for x in rows if x["from_start_min"] is not None and x["from_start_min"] <= NEAR_MIN),
-            "fit_end_unplanned": sum(1 for x in unplanned if x["fits_the_end"]),
-            "fit_end_strong": sum(1 for x in unplanned if x["fits_the_end"] and
-                                  (weak is None or x["utility"] >= weak)),
-            "left": sorted(rows, key=lambda x: -x["utility"])}
-
-
-def verdict(check: str, msg: str, f: dict, places_needed: int) -> tuple[str, str]:
-    """(data gap | planner logic | rule, the reason in a line)."""
-    if check == "G2b" and ("early" in msg):
-        if f["fit_end_unplanned"] == 0:
-            return "data gap", "no place they could still do fits the end of the day"
-        if f["fit_end_strong"] == 0:
-            return "data gap", (f"{f['fit_end_unplanned']} place(s) fit the end, none a strong enough match for an extra "
-                                "place")
-        return "planner logic", f"{f['fit_end_strong']} strong place(s) fit the end and weren't added"
-    if check == "G2b":
-        return "planner logic", "the day's shape (a meal, a break, a change of pace), not the places"
-    if check == "G11":
-        if f["near_start"] < places_needed:
-            return "data gap", (f"only {f['near_start']} plannable place(s) within {NEAR_MIN} min of the day's start, "
-                                f"for {places_needed} places")
-        return "planner logic", f"{f['near_start']} plannable places within {NEAR_MIN} min of the start, but a longer route"
-    return "unclassified", msg
-
-
-def run(out_dir: Path) -> None:
     import brain.ops as ops
+    import london_examples as ex
+    import london_gate as gate
     from fastapi.testclient import TestClient
     from brain.api import create_app
     from brain.config import Settings
-    import london_gate as gate
-    import london_examples as ex
-    from brain import dayplan
+    from brain.experiments import parse
+
+    if mode == "blind":   # every candidate alike: the solver chooses by journey and time only
+        real = dayplan.plan_day
+
+        def blind(cands, *a, **kw):
+            return real([replace(c, utility=BLIND_UTILITY) for c in cands], *a, **kw)
+        dayplan.plan_day = blind
     ops.LIMITS["install"] = (100000, 3600)
-    rec = observe()
-    kinds = dayplan.load_card_kinds(ROOT / "data" / "catalogue" / "london.yaml")
-    tmp = tempfile.mkdtemp()
-    settings = Settings(database_url=f"sqlite:///{tmp}/d.db", data_dir=ROOT / "data", admin_token="x",
-                        alert_webhook_url=None, planner_time_limit_s=gate.TIME_LIMIT_S)
-    days_out = []
-    with TestClient(create_app(settings)) as c:
-        for p in gate.travellers():
-            r0 = len(rec)
-            r = c.post("/v1/installs", json={"channel": "stranger", "src": "diagnose",
-                                             "consent": {"version": "2026-09", "research": True, "ai_processing": False}})
-            h, uid = {"Authorization": f"Bearer {r.json()['token']}"}, r.json()["user_id"]
-            c.put("/v1/me/profile", headers=h, json=p["profile"])
-            c.post("/v1/me/swipes", headers=h,
-                   json={"items": [{"item": i, "reaction": x} for i, x in p["swipes"].items()]})
-            trip = c.post("/v1/me/trips/days", headers=h, json={"start_date": ex.START.isoformat(), **p["trip"]}).json()
-            fails = gate.check(p, trip, gate.chances(c.app, uid))
-            mine = rec[r0:]
-            for d in trip["days"]:
-                stops = (d.get("plan") or {}).get("stops") or []
-                for check in ("G2b", "G11"):
-                    for msg in fails.get(check, []):
-                        if not msg.startswith(d["date"]):
-                            continue
-                        rs = [x for x in mine if x["brief"].date == d["date"] and not x["brief"].extra and x["calls"]]
-                        if not rs:
-                            continue
-                        f = funnel(rs[0], stops, p["trip"]["day_end"], kinds)
-                        need = int(p["trip"].get("stops_per_day", 3))
-                        v, why = verdict(check, msg, f, need)
-                        days_out.append({"traveller": p["key"], "who": p.get("who", ""), "date": d["date"],
-                                         "check": check, "message": msg, "verdict": v, "why": why,
-                                         "profile": p["profile"], "day_feel": p["trip"].get("day_feel"),
-                                         "planned": [st["moment_id"].split("#")[0] for st in stops if st.get("rateable")],
-                                         **f})
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "diagnosis.json").write_text(json.dumps(days_out, indent=1, default=str))
-    (out_dir / "report.md").write_text(report(days_out))
-    print(f"written {out_dir}: {len(days_out)} failing checks diagnosed")
-
-
-def report(days: list[dict]) -> str:
-    L = ["# Why the London gate's remaining days fail (batch 12, workstream 2)", "",
-         "Generated by `brain/scripts/gate_diagnose.py`: each gate traveller's trip through the real API, with the "
-         "planner observed, never changed. For each failing G2b (Day Feel) or G11 (travel budget) check, the funnel "
-         "from the stretch's ready cards to the places that could be planned, then a verdict.", "",
-         "| Traveller | Day | Check | Verdict | Why |", "|---|---|---|---|---|"]
-    for d in days:
-        L.append(f"| {d['traveller']} | {d['date']} | {d['check']} | **{d['verdict']}** | {d['why']} |")
-    for d in days:
-        L += ["", f"## {d['traveller']}, {d['date']}: {d['check']}", "", f"*{d['message']}*", "",
-              f"{d['who']}. Day feel {d['day_feel'] or 'balanced'}; profile {d['profile']}. Planned: "
-              f"{', '.join(d['planned']) or 'nothing'}.", "",
-              "| Stage | Cards |", "|---|---|"]
-        L += [f"| {k} | {v} |" for k, v in d["stages"].items()]
-        L += ["", f"Their floor {d.get('floor')}; the bar for an extra place {d.get('extra_bar')}; budget "
-              f"{d.get('budget_gbp')}. Plannable within {NEAR_MIN} min of the start: {d.get('near_start')}. Unplanned "
-              f"places that fit the day's last {LATE_MIN} min: {d.get('fit_end_unplanned')} (strong enough for an extra: "
-              f"{d.get('fit_end_strong')}).", "",
-              "Best of what could be planned (utility; minutes from the start; kind; planned?):", ""]
-        L += [f"- `{x['card']}` {x['utility']:+.2f}; {x['from_start_min']} min; {x['kind']}"
-              f"{'; planned' if x['planned'] else ''}{'; fits the end' if x['fits_the_end'] and not x['planned'] else ''}"
-              for x in d.get("left", [])[:12]]
-    return "\n".join(L) + "\n"
-
-
-# ---- which rule binds: each failing traveller's real trip again, one rule relaxed at a time (diagnostic only) ------
-
-COUNTERFACTUALS = {
-    "as built": {},
-    "no history cap (D127's two a day)": {"max_theme": 99},
-    "no travel budget in the solver (m333)": {"travel_budget_min": None},
-    "no strong-match bar for extra places (m333)": {"weak_below": None},
-    "more extra places allowed (m346: +2 balanced, +2 full)": {"extra": True},
-    "no detour rule for extra places (m329)": {"disproportionate": True},
-    "no pull from places they loved (m331)": {"no_loved": True},
-}
-
-
-def run_counterfactuals(out_dir: Path) -> None:
-    """Every gate traveller's trip under each counterfactual; which failing checks each removes, and what it costs
-    in the person's own predicted utility. One run each (a time-limited search varies a little between runs)."""
-    import brain.api as api
-    import brain.dayplan as dayplan
-    import brain.ops as ops
-    import brain.planner as planner
-    from dataclasses import replace
-    from fastapi.testclient import TestClient
-    from brain.api import create_app
-    from brain.config import Settings
-    import london_gate as gate
-    import london_examples as ex
-    ops.LIMITS["install"] = (100000, 3600)
-    orig_pd, orig_disp, orig_extra = planner.plan_day, dayplan.disproportionate, dict(api.EXTRA_BY_FEEL)
-    results = {}
-    for name, cf in COUNTERFACTUALS.items():
-        def pd(*a, _cf=cf, **k):
-            for key in ("max_theme", "travel_budget_min", "weak_below"):
-                if key in _cf:
-                    k[key] = _cf[key]
-            if _cf.get("no_loved"):
-                a = (tuple(replace(c, loved=False) for c in a[0]),) + a[1:]
-                a = (list(a[0]),) + a[1:]
-                k["must_include"] = frozenset()
-            return orig_pd(*a, **k)
-        planner.plan_day = pd
-        dayplan.plan_day = pd
-        dayplan.disproportionate = (lambda *a, **k: []) if cf.get("disproportionate") else orig_disp
-        api.EXTRA_BY_FEEL.clear()
-        api.EXTRA_BY_FEEL.update({"relaxed": 0, "balanced": 4, "full": 6} if cf.get("extra") else orig_extra)
+    gate.TIME_LIMIT_S = time_limit
+    out = {"time_limit": time_limit, "mode": mode, "experiments": experiments, "built_from": ex.built_from(),
+           "runs": []}
+    for _ in range(runs):
         tmp = tempfile.mkdtemp()
-        settings = Settings(database_url=f"sqlite:///{tmp}/c.db", data_dir=ROOT / "data", admin_token="x",
-                            alert_webhook_url=None, planner_time_limit_s=gate.TIME_LIMIT_S)
+        s = Settings(database_url=f"sqlite:///{tmp}/d.db", data_dir=gate.DATA_DIR, admin_token="x",
+                     alert_webhook_url=None, planner_time_limit_s=time_limit,
+                     planner_experiments=parse(experiments) if experiments else frozenset())
         rows = {}
-        with TestClient(create_app(settings)) as c:
+        with TestClient(create_app(s)) as c:
             for p in gate.travellers():
-                r = c.post("/v1/installs", json={"channel": "stranger", "src": "diagnose", "consent": {
+                r = c.post("/v1/installs", json={"channel": "stranger", "src": "diag", "consent": {
                     "version": "2026-09", "research": True, "ai_processing": False}})
                 h, uid = {"Authorization": f"Bearer {r.json()['token']}"}, r.json()["user_id"]
                 c.put("/v1/me/profile", headers=h, json=p["profile"])
@@ -283,45 +76,126 @@ def run_counterfactuals(out_dir: Path) -> None:
                 trip = c.post("/v1/me/trips/days", headers=h,
                               json={"start_date": ex.START.isoformat(), **p["trip"]}).json()
                 f = gate.check(p, trip, gate.chances(c.app, uid))
-                from brain import db
-                with c.app.state.Session() as s:
-                    util = sum(float(st["predicted"]) for pl in s.query(db.Plan).filter(db.Plan.user_id == uid)
-                               for st in pl.stops if st.get("predicted") is not None and st.get("rateable"))
-                rows[p["key"]] = {"fails": sorted(m for g in ("G2b", "G11", "G12") for m in
-                                                  (f"{g} {x[:10]}" for x in f.get(g, []))),
-                                  "all": sum(len(v) for g, v in f.items() if g in gate.GATES),
-                                  "utility": round(util, 2)}
-        results[name] = rows
-        print(name, {k: v["fails"] for k, v in rows.items() if v["fails"]})
-    planner.plan_day, dayplan.plan_day, dayplan.disproportionate = orig_pd, orig_pd, orig_disp
-    api.EXTRA_BY_FEEL.clear()
-    api.EXTRA_BY_FEEL.update(orig_extra)
-    (out_dir / "counterfactuals.json").write_text(json.dumps(results, indent=1))
-    base = results["as built"]
-    L = ["", "## Which rule binds (each failing traveller's trip again, one rule relaxed at a time)", "",
-         "Diagnostic only: nothing here changes the planner. One run each; a time-limited search varies a little "
-         "between runs, so a single check appearing or going is weak evidence.", "",
-         "| Relaxed | Failing checks (G2b, G11, G12) | Gate failures, all checks | Removed | Added | Predicted utility, all trips |",
-         "|---|---|---|---|---|---|"]
-    bset = {(k, x) for k, v in base.items() for x in v["fails"]}
-    for name, rows in results.items():
-        sset = {(k, x) for k, v in rows.items() for x in v["fails"]}
-        L.append(f"| {name} | {len(sset)} | {sum(v['all'] for v in rows.values())} | "
-                 f"{'; '.join(f'{k} {x}' for k, x in sorted(bset - sset)) or '—'} | "
-                 f"{'; '.join(f'{k} {x}' for k, x in sorted(sset - bset)) or '—'} | "
-                 f"{sum(v['utility'] for v in rows.values()):.2f} |")
-    with open(out_dir / "report.md", "a", encoding="utf-8") as fh:
-        fh.write("\n".join(L) + "\n")
+                q = f.pop("_q")
+                f.pop("_free", None)
+                rows[p["key"]] = {
+                    "activity": p["profile"].get("activity"), "feel": p["trip"].get("day_feel") or "balanced",
+                    "budget": gate.TRAVEL_BUDGET.get(p["profile"].get("activity"), 90),
+                    "fails": {g: v for g, v in f.items() if g in gate.GATES and v},
+                    "travel": q["travel"],
+                    "days": [{"date": d["date"], "plan": d.get("plan"), "window": d.get("window"),
+                              "day_feel": d.get("day_feel")} for d in trip["days"]],
+                }
+        out["runs"].append(rows)
+    return out
+
+
+def _day_fails(rows: dict, key: str, date: str) -> dict[str, list[str]]:
+    return {g: [x for x in v if x.startswith(date)] for g, v in rows[key]["fails"].items()
+            if any(x.startswith(date) for x in v)}
+
+
+def _stops(rows: dict, key: str, date: str) -> list[dict]:
+    d = next((d for d in rows[key]["days"] if d["date"] == date), None)
+    return ((d or {}).get("plan") or {}).get("stops") or []
+
+
+def _places(stops: list[dict]) -> int:
+    return sum(1 for st in stops if st.get("rateable"))
+
+
+def report(files: list[str], out: str) -> None:
+    import london_gate as gate
+    data = [json.loads(Path(f).read_text()) for f in files]
+    base = next(d for d in data if d["mode"] == "normal" and d["time_limit"] == 1)
+    longer = next((d for d in data if d["mode"] == "normal" and d["time_limit"] > 1), None)
+    blind = next((d for d in data if d["mode"] == "blind"), None)
+    loved = {p["key"]: {c for i, r in p["swipes"].items() if r == "loved" for c in gate.ITEMS[i].get("cards") or []}
+             for p in gate.travellers()}
+    # every (traveller, day, gate) that fails in any production run
+    seen: dict[tuple[str, str, str], list[str]] = defaultdict(list)
+    for rows in base["runs"]:
+        for key, r in rows.items():
+            for g, items in r["fails"].items():
+                if g in CAUSE_GATES:
+                    for x in items:
+                        seen[(key, x[:10], g)].append(x[11:])
+    L = [f"# Why the London gate's days fail (batch 16, m382)", "",
+         f"Generated by `brain/scripts/gate_diagnose.py` from {base['built_from']}. Production's search ({base['time_limit']:g} s) "
+         f"{len(base['runs'])} runs" + (f"; a longer search ({longer['time_limit']:g} s, a diagnostic only) "
+                                         f"{len(longer['runs'])} runs" if longer else "") +
+         (f"; utility-blind ({blind['time_limit']:g} s) {len(blind['runs'])} run(s)" if blind else "") + ".", "",
+         "| Traveller | Day | Gate | Fails at 1 s | Fails at 4 s | Utility-blind | What fails | Cause |",
+         "|---|---|---|---|---|---|---|---|"]
+    causes = defaultdict(list)
+    for (key, date, g), msgs in sorted(seen.items()):
+        n1 = sum(1 for rows in base["runs"] if g in _day_fails(rows, key, date))
+        n4 = sum(1 for rows in longer["runs"] if g in _day_fails(rows, key, date)) if longer else None
+        b = blind["runs"][0] if blind else None
+        bf = g in _day_fails(b, key, date) if b else None
+        detail, cause = "", ""
+        r0 = base["runs"][0][key]
+        if g == "G11":
+            t1 = [rows[key]["travel"].get(date, 0) for rows in base["runs"]]
+            tb = b[key]["travel"].get(date, 0) if b else None
+            st = _stops(base["runs"][0], key, date)
+            first = st[0].get("travel_min", 0) if st else 0
+            lov = [x["title"][:28] for x in st if x["moment_id"].split("#")[0] in loved[key]]
+            detail = (f"travel {min(t1)}–{max(t1)} min (budget {r0['budget']}); utility-blind {tb} min with "
+                      f"{_places(_stops(b, key, date))} places against {_places(st)}; first journey {first} min"
+                      + (f"; loved: {', '.join(lov)}" if lov else ""))
+            if n4 is not None and n4 == 0:
+                cause = "search time"
+            elif tb is not None and tb > r0["budget"] + gate.TRAVEL_SLACK:
+                cause = "structural: even the least-travel plan of this shape is over budget"
+                if first >= 25:
+                    cause += " (a long first journey from the start point)"
+            else:
+                cause = "preference trade-off: a plan within budget exists, the person's plan travels for places they like more"
+        elif g == "G2b":
+            msg = msgs[0]
+            detail = msg
+            if "without a scheduled break" in msg:
+                cause = "recovery: no seated break planned on a Relaxed day"
+            elif "ends" in msg and "early" in msg:
+                if n4 is not None and n4 == 0:
+                    cause = "search time"
+                elif b is not None and not bf:
+                    cause = "preference: open, reachable places exist, but none is strong enough to add for this person"
+                else:
+                    cause = "no open, reachable place left for the rest of the day (catalogue or hours)"
+            else:
+                cause = "day feel rule"
+        else:   # G12
+            detail = "; ".join(sorted(set(msgs)))
+            cause = "search time" if n4 == 0 else "route construction"
+        causes[cause].append(f"{key} {date} {g}")
+        L.append(f"| {key} | {date} | {g} | {n1}/{len(base['runs'])} | "
+                 f"{'' if n4 is None else f'{n4}/{len(longer['runs'])}'} | "
+                 f"{'' if bf is None else ('fails' if bf else 'passes')} | {detail} | {cause} |")
+    L += ["", "## By cause", ""] + [f"- **{c}** ({len(v)}): {', '.join(v)}" for c, v in sorted(causes.items())]
+    Path(out).write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT.parent / "validation" / "gate-diagnosis"))
-    ap.add_argument("--counterfactuals", action="store_true", help="also re-plan with one rule relaxed at a time")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--runs", type=int, default=3)
+    r.add_argument("--time-limit", type=float, default=1.0)
+    r.add_argument("--mode", choices=("normal", "blind"), default="normal")
+    r.add_argument("--experiments", default=None)
+    r.add_argument("--out", required=True)
+    rp = sub.add_parser("report")
+    rp.add_argument("files", nargs="+")
+    rp.add_argument("--out", required=True)
     a = ap.parse_args()
-    run(Path(a.out))
-    if a.counterfactuals:
-        run_counterfactuals(Path(a.out))
+    if a.cmd == "run":
+        Path(a.out).write_text(json.dumps(run(a.runs, a.time_limit, a.mode, a.experiments)))
+        print("written", a.out)
+    else:
+        report(a.files, a.out)
 
 
 if __name__ == "__main__":

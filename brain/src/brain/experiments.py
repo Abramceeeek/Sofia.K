@@ -44,6 +44,13 @@ from collections.abc import Iterable, Mapping
 log = logging.getLogger("brain.experiments")
 
 KNOWN = frozenset({"anchor", "anchor_soft", "history", "history_heavy", "history_kinds", "history_similar", "recovery"})
+# m382 (Abram, Batch 16: "Approve the new history version behind a flag, retaining the previous implementation as a
+# rollback option"): the two-level history model as one flag, and the earlier version kept whole as its rollback.
+# - history_v2: a cap of three for a stated history interest, four different experiences on a requested history-heavy
+#   day, near-copies one a day (data/history_similar.yaml); the 14 broad kinds are descriptive only.
+# - history_v1: the same, but at most one of each broad kind a day (data/history_kinds.yaml, the 11 kinds).
+BUNDLES = {"history_v2": frozenset({"history", "history_heavy", "history_similar"}),
+           "history_v1": frozenset({"history", "history_heavy", "history_kinds"})}
 
 # ---- anchor ---------------------------------------------------------------------------------------------------------
 ANCHOR_MIN = 20          # minutes from the day's start to the loved place above which the day is built around it
@@ -106,6 +113,16 @@ def history_groups(path=None) -> dict[str, str]:
     with open(path or DATA_DIR / "history_kinds.yaml", encoding="utf-8") as f:
         d = yaml.safe_load(f) or {}
     return {card: f"history:{kind}" for kind, cards in (d.get("kinds") or {}).items() for card in cards}
+
+
+def history_broad_kinds(path=None) -> dict[str, str]:
+    """m382: card → its broad kind of history experience (14 kinds, data/history_similar.yaml `broad`). Descriptive:
+    reported for variety, never a rule."""
+    import yaml
+    from .config import DATA_DIR
+    with open(path or DATA_DIR / "history_similar.yaml", encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {card: kind for kind, cards in (d.get("broad") or {}).items() for card in cards}
 
 
 def history_similar_groups(path=None) -> dict[str, str]:
@@ -179,7 +196,13 @@ def break_candidates(pool: list, used: set[str], feel_word) -> list:
 
 def parse(raw: str | None) -> frozenset[str]:
     names = {x.strip().lower() for x in (raw or "").split(",") if x.strip()}
-    unknown = names - KNOWN
+    unknown = names - KNOWN - set(BUNDLES)
     if unknown:
-        raise ValueError(f"unknown planner experiments: {sorted(unknown)} (known: {sorted(KNOWN)})")
-    return frozenset(names)
+        raise ValueError(f"unknown planner experiments: {sorted(unknown)} (known: {sorted(KNOWN | set(BUNDLES))})")
+    out = set(names - set(BUNDLES))
+    for b in names & set(BUNDLES):
+        out |= BUNDLES[b]
+    if {"history_kinds", "history_similar"} <= out:   # m382: one history version at a time, never a silent mix
+        raise ValueError("history_kinds (history_v1) and history_similar (history_v2) are two versions of one rule: "
+                         "name one")
+    return frozenset(out)

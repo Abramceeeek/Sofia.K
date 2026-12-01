@@ -152,3 +152,31 @@ def test_near_copies_are_one_a_day_and_a_coherent_pair_stays_possible():
     cards = {m.id for m in load_moments(DATA_DIR / "moments")}
     assert set(sim) <= cards
     assert xp.parse("history,history_similar") == {"history", "history_similar"}
+
+
+# ---- m382: the two-level history model as one flag, the earlier version kept as its rollback ------------------------
+def test_history_v2_is_one_flag_and_v1_stays_as_the_rollback():
+    assert xp.parse("history_v2") == {"history", "history_heavy", "history_similar"}
+    assert xp.parse("history_v1") == {"history", "history_heavy", "history_kinds"}     # not deleted (Abram)
+    assert xp.parse("history_v2, recovery") == {"history", "history_heavy", "history_similar", "recovery"}
+    with pytest.raises(ValueError):
+        xp.parse("history_v1,history_v2")          # two versions of one rule: never a silent mix
+    with pytest.raises(ValueError):
+        xp.parse("history_kinds,history_similar")
+    assert xp.parse(None) == frozenset()           # off unless named
+
+
+def test_every_history_card_has_one_broad_kind_and_the_kinds_only_describe():
+    broad = xp.history_broad_kinds()
+    assert set(broad) == set(xp.history_groups())                  # the same 28 cards as version 1
+    assert len(set(broad.values())) == 14                           # after the two splits
+    assert broad["m_nhm_whale_hall"] != broad["m_science_museum"] != broad["m_hunterian_museum"]
+    assert broad["m_transport_museum"] != broad["m_cutty_sark"]
+    sim = xp.history_similar_groups()
+    # Abram (m382): the Millennium Bridge walk and the Somerset House terrace share a broad kind, but aren't near-copies
+    assert broad["m_millennium_bridge_dome"] == broad["m_to_river_somerset"]
+    assert "m_millennium_bridge_dome" not in sim and "m_to_river_somerset" not in sim
+    assert broad["m_painted_hall"] == broad["m_queens_house"] and "m_painted_hall" not in sim
+    # every near-copy group sits inside one broad kind: a near-copy is a stricter idea than a shared kind
+    for g in set(sim.values()):
+        assert len({broad[c] for c, gg in sim.items() if gg == g}) == 1, g
