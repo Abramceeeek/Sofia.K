@@ -484,6 +484,7 @@ class Brief:
     history_groups: tuple[tuple[str, str], ...] = ()   # m376 `history_kinds`: (card, its kind) pairs, one of a kind a day
     history_adjacent: bool = False   # m378 `history_heavy`: an explicit history-heavy day may put history stops in a row
     daylight: bool = False         # m382 `daylight` experiment: daylight-only outdoor cards between sunrise and sunset
+    coffee: tuple[str, ...] = ()   # m382 `coffee` experiment: venues (data/coffee.yaml) offered as a sit-down coffee
     food_in_budget: bool = True    # m217: lunch counts towards the budget unless the person leaves food out of it
 
 
@@ -830,7 +831,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     cands = lunch_candidates(real, by_id, brief, liked=u_hat,
                              cost_per_gbp=max(0.0, -float(b[idx["cost_per_10gbp"]]) / 10.0),
                              food_pull=max(0.0, float(b[idx["food"]]))) + \
-        mine_candidates(real, brief)
+        mine_candidates(real, brief) + coffee_candidates(brief)
     # m331: London from above once a day: two towers minutes apart felt repetitive (ChatGPT's review, 24 Nov)
     # m345: a place called "at sunset" is planned at sunset when the date's sunset is known: arriving within its
     # sunset window (`best_around_sunset`), staying as long as it lasts. Its fixed times were an autumn guess, so
@@ -965,6 +966,15 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                     "queue": 0, "moment_id": st.moment_id, "predicted": None, "why": [], "feel_word": "Dinner",
                     "travel_text": leg_text(st.travel_min, mode, prev_name, prev_exit, host.approach.from_, not stops, route)}
             nxt = (c.end, place, host.exit_station())
+        elif st.moment_id.startswith("coffee@"):   # m382: a real venue, its seating and price as its pages state
+            from . import coffee
+            v = next(x for x in coffee.venues() if x.id == st.moment_id[len("coffee@"):])
+            stop = {"title": f"A sit-down coffee at {v.name}", "approach": "",
+                    "what": f"Time to sit down for a while. The venue says: \u201c{v.seating}\u201d {coffee.price_line(v)}",
+                    "best": "", "best_windows": [], "queue": 0, "moment_id": st.moment_id, "predicted": None, "why": [],
+                    "feel_word": "Resting", "coffee_source": v.source, "coffee_estimate": v.price_gbp is None,
+                    "travel_text": leg_text(st.travel_min, mode, prev_name, prev_exit, v.name, not stops, route)}
+            nxt = (c.end, v.name, None)
         elif st.moment_id.startswith("lunch@"):
             host = by_id[st.moment_id[len("lunch@"):]]
             # the slot sits where the host card ends: after the host, that's where you are; otherwise (no end point
@@ -1010,6 +1020,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                      "depart": hhmm(st.depart_min - (away[1] if away else 0)), "travel_min": st.travel_min,
                      "travel_mode": mode, "from": prev_name, "cost_gbp": c.cost_gbp,
                      "cost_kind": "food" if c.lunch or st.moment_id.startswith("dinner@") else "free" if c.mine
+                     else "coffee" if st.moment_id.startswith("coffee@")   # m382: never a meal
                      else by_id[_base(st.moment_id)].price_kind(),
                      "rain_swap": "", "lunch": c.lunch, "familiar": _base(st.moment_id) == notes.favourite})
         if after_away is not None and not stop.get("mine"):   # m201: from plans we can't place, the allowance
@@ -1052,6 +1063,25 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     notes.value = round(sum(u_hat.get(_base(st.moment_id), 0.0) - legs.penalty(st.travel_min, _base(st.moment_id) in loved_ids)
                             for st in plan.stops), 4)
     return plan, stops, left_out, notes
+
+
+def coffee_candidates(brief: Brief) -> list:
+    """m382 `coffee`: a "sit-down coffee at <venue>" slot for each venue the brief offers, at the venue's own position
+    and opening times that date; one a plan (`group`), never the day's first stop, scored as neutral (0) like the
+    lunch slot: a pause, not an experience."""
+    if not brief.coffee:
+        return []
+    from . import coffee
+    by = {v.id: v for v in coffee.venues()}
+    out = []
+    for vid in brief.coffee:
+        v = by.get(vid)
+        wins = coffee.windows(v, brief.weekday, brief.date) if v else ()
+        if wins:
+            p = Point(lat=v.lat, lon=v.lon)
+            out.append(Candidate(f"coffee@{vid}", p, p, coffee.COFFEE_MIN, wins, 0.0, coffee.cost(v), "coffee",
+                                 "moment", rest=True))
+    return out
 
 
 def daylight_window(brief: Brief) -> tuple[int, int] | None:
@@ -1286,6 +1316,8 @@ def _cost_line(s: dict) -> str:
         return "Price not known"
     if not c:
         return "Cost: free"
+    if str(s.get("key") or s.get("moment_id") or "").startswith("coffee@"):   # m382: a stated price, or our estimate
+        return f"Drink: about {_money(c)}, ODYS's estimate" if s.get("coffee_estimate") else f"Drink: {_money(c)}"
     if str(s.get("key") or s.get("moment_id") or "").startswith(("lunch@", "dinner@")):
         # m349 (Abram: "Never display an apparently precise £6 meal estimate against a generic 'café, pub or food
         # stall' recommendation without an underlying source"): a meal with no named place says it's an estimate
@@ -1498,6 +1530,10 @@ def stop_point(stop_id: str, by_id: dict[str, Moment], brief: Brief) -> Point | 
         return None   # m201: we don't know where they are, so no pin
     if stop_id == "lunch@start" or (stop_id.startswith("mine") and stop_id.endswith("@start")):
         return brief.start
+    if stop_id.startswith("coffee@"):   # m382: the venue's own position
+        from . import coffee
+        v = next((x for x in coffee.venues() if x.id == stop_id[len("coffee@"):]), None)
+        return Point(lat=v.lat, lon=v.lon) if v else None
     if stop_id.startswith(("lunch@", "dinner@")) or stop_id.startswith("mine"):
         host = by_id.get(stop_id[stop_id.index("@") + 1:])
         return host.end() if host else None
@@ -1515,7 +1551,7 @@ def app_stop(s: dict, point: Point | None) -> dict:
             "cost_text": _cost_line(s), "rain_swap": s["rain_swap"], "rain_swap_id": s.get("rain_swap_id"),
             "lunch": s["lunch"],
             "familiar": s.get("familiar", False),
-            "rateable": not s["moment_id"].startswith(("lunch@", "dinner@", "mine")),
+            "rateable": not s["moment_id"].startswith(("lunch@", "dinner@", "mine", "coffee@")),
             "mine": s.get("mine"),   # m200: "plans" or "free" for the person's own time, else None
             "worth_gbp": s.get("worth_gbp"),
             "match": s.get("match"),

@@ -1600,6 +1600,58 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             xp_note({**rec, "kept": False, "tried": tried})
             return best
 
+        def add_coffee(best: tuple, want: str | None, part: tripdays.Part, pool: list[Moment], view, day: date) -> tuple:
+            """m382 (the `coffee` experiment, Abram: "a reusable sit-down coffee break slot"): a Relaxed day whose
+            activity runs past three hours without a confirmed break gets a sit-down coffee at a real venue near the
+            day's route (data/coffee.yaml; the venue's own seating, hours and price). It is kept only if the run then
+            fits, no route defect appears, the day is no more than BACK_EXCESS_MAX minutes worse on what's wrong with
+            it, and the places lose at most D113's tolerance (RECOVERY_LOSS_MAX). Otherwise the day stays as it was."""
+            from . import breaks, coffee
+            plan, stops, head, excess, brief, outlook = best
+            longest = breaks.longest_run(stops)
+            if longest <= coffee.RELAXED_LIMIT:
+                return best
+            pins = [Point(**st["pin"]) for st in stops if st.get("pin")]
+            if not pins:
+                return best
+            mid = pins[len(pins) // 2]
+            at = lambda v: Point(lat=v.lat, lon=v.lon)  # noqa: E731
+            near = sorted((v for v in coffee.venues() if coffee.windows(v, brief.weekday, brief.date)
+                           and min(experiments._km(q, at(v)) for q in pins) <= coffee.NEAR_KM),
+                          key=lambda v: experiments._km(mid, at(v)))[:coffee.TRIES]
+            rec = {"date": day.isoformat(), "rule": "coffee", "longest": longest, "venues_near": len(near)}
+            util = lambda sts: sum(st["predicted"] for st in sts  # noqa: E731
+                                   if st.get("rateable") and st.get("predicted") is not None)
+            u0, ok, tried = util(stops), [], []
+            for v in near:
+                plan2, stops2, head2 = personal_day(
+                    s, user, p, replace(brief, coffee=(v.id,)), pool, familiar=False, exclude=sorted(used),
+                    keep=[f"coffee@{v.id}"], must_do=want if want in {m.id for m in pool} else None, post=post,
+                    feelings=feelings or None, fallback=False, travel=view, children=kids)
+                if f"coffee@{v.id}" not in {st["moment_id"] for st in stops2} or not any(st["rateable"] for st in stops2):
+                    tried.append({"venue": v.id, "why": "not planned"})
+                    continue
+                after = breaks.longest_run(stops2)
+                ex2 = excess_of(stops2, brief, part)
+                defect = bool(dayplan.backtracks(stops2, loved_cards) or dayplan.on_ride_course(
+                    stops2, by_ready, loved_cards)) and not bool(dayplan.backtracks(stops, loved_cards) or
+                                                                 dayplan.on_ride_course(stops, by_ready, loved_cards))
+                loss = round(u0 - util(stops2), 3)
+                why = ("run still long" if after > coffee.RELAXED_LIMIT else "route defect" if defect else
+                       "more wrong" if ex2 > excess + BACK_EXCESS_MAX else
+                       "enjoyment lost" if loss > experiments.RECOVERY_LOSS_MAX else None)
+                tried.append({"venue": v.id, "why": why or "fits", "loss": loss, "longest_after": after})
+                if why is None:
+                    ok.append((loss, v.id, after, (plan2, stops2, head2, ex2, brief, outlook)))
+            if ok:
+                loss, vid, after, chosen = min(ok, key=lambda x: x[0])
+                if outlook:
+                    chosen[2]["weather"] = outlook.out()
+                xp_note({**rec, "venue": vid, "kept": True, "longest_after": after, "loss": loss, "tried": tried})
+                return chosen
+            xp_note({**rec, "kept": False, "tried": tried})
+            return best
+
         def more_time(best: tuple, want: str | None, tag: str, part: tripdays.Part, extra_max: int, own: int,
                       want0: str | None, pool: list[Moment], tries) -> tuple[tuple, str | None]:
             """m372 (searchtime.py): a stretch whose plan still has searchtime.MIN_EXCESS minutes wrong after the usual
@@ -1747,6 +1799,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 return None
             if "recovery" in xp and not mine:   # m376: a real break where activity runs past the person's need
                 best = recover(best, want, part, pool, view, day)
+            if "coffee" in xp and not mine and day_feel == "relaxed":   # m382: a sit-down coffee on a long Relaxed run
+                best = add_coffee(best, want, part, pool, view, day)
             # m353 (G12): a day that crosses London and comes back to where it was loses the place it comes back to,
             # when a day without it is nearly as full (no more than BACK_EXCESS_MAX minutes more of what's still wrong)
             # m353, m360: and a named substantial meal within three hours of another one goes too (dayplan.meals_close)

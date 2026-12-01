@@ -1,0 +1,7 @@
+# m382 (Abram, Batch 16): real venues for the sit-down coffee slot (experiment `coffee`, off by default; see
+# src/brain/coffee.py). Each fact is quoted from the venue's own site, read and stored by the pipeline's fetcher
+# (brain/.cache/pipeline/pages) and checked by tests/test_coffee.py. A venue whose pages don't state seating is never
+# loaded: the slot must not promise a seat no source states. Research: brain/data/pipeline/london/coffee-research.yaml.
+# Fields: id, name, lat, lon (and where they come from), hours {day: ["hh:mm-hh:mm"]} quoted, closed [ISO dates],
+# seating {quote, url}, price {amount, item, quote} or null, url, host_card (the ODYS card it sits inside, or null).
+venues: []

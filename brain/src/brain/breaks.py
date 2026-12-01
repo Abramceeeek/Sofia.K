@@ -58,6 +58,8 @@ def classify(stop: Mapping, seated: Mapping[str, str] | None = None) -> str:
         return "activity"
     if mid.startswith(("lunch@", "dinner@")):   # the plan's own lunch or dinner slot: time set aside to sit and eat
         return "seated meal"
+    if mid.startswith("coffee@"):   # m382: a sit-down coffee at a venue whose own pages state seating (coffee.py)
+        return "café"
     base = mid.split("#")[0]                     # a named card as the lunch ("m_x#lunch") is judged by the card
     return seated.get(base) or "activity"
 
