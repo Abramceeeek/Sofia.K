@@ -66,7 +66,44 @@ COMMITS
 
 ## 4. The sit-down coffee slot
 
-COFFEE
+**What it is** (experiment `coffee`, off by default; `brain/src/brain/coffee.py`):
+- **Where it appears:** "A sit-down coffee at <venue>", only on a Relaxed day whose activity runs past 3 h without
+  a confirmed break, measured as the gate does on the day as it will be shown.
+- **The venue:**
+  - one from `brain/data/coffee.yaml`, within 1 km of the day's route;
+  - at its own position, at its own opening times that date (its dated closures kept);
+  - **only if its own page states seating:** the stop quotes that sentence.
+- **Price:** the venue's own, or, where none is stated, said as ODYS's estimate (about £4).
+- **Entry:** where the page doesn't say whether a ticket is needed to reach the café, the stop says so.
+- **Length:** 30 min (Abram: about 20–40 to start).
+- **What it never is:**
+  - one of the places asked for (after the review, it is an extra stop);
+  - the day's first stop;
+  - a meal, for meal spacing, lunch or dinner;
+  - a rated experience.
+- **It is kept only if all of these hold:**
+  - the run then fits;
+  - no route defect appears;
+  - the day is no more than 45 min worse on what's wrong with it;
+  - the places lose at most D113's tolerance (Abram: "Do not insert low-scoring breaks simply to pass the gate").
+- **Recovery:** a sit-down coffee counts as a seated café break (`breaks.classify`). The person's own time still
+  doesn't.
+
+**The venues: one verified.**
+- **The research:** eight cafés inside or beside places ODYS plans, read from their own sites.
+- **Seating:** only the Science Museum's Energy Café states it ("There is additional seating on the mezzanine level,
+  this can be accessed by lift B next to the café"). The other seven stay out until a page does.
+- **Prices:** none states a drink price (the menus are PDFs or images).
+- **The City:** no café could be read. St Paul's and the Sky Garden refused the fetcher.
+
+**The friends' Relaxed days** (`coffee-probe.md`, three matched pairs at 1 s):
+- **Friday (182 min) and Saturday:** the experiment looked for a venue every time and found none within 1 km, so
+  nothing was added and nothing changed.
+- **Can a suitable seated break improve the day?** Not today, with verified venues: none is near their route.
+- **The what-if** (`coffee-probe-whatif.md`) assumes seating at all eight researched cafés. It is never usable, but
+  shows whether one *would* help:
+
+COFFEEWI
 
 ## 5. Park scheduling: access hours apart from the daylight visit
 
@@ -170,4 +207,35 @@ GATES
 
 ## 11. Recommended Batch 17 priorities
 
-NEXT
+1. **Long-day search at 1 s** (about 4 h, then measured):
+   - **The problem:** 4 failing day-checks are clearly the 1 s search running out, all on the friends' long days:
+     their Friday's G11 and G12, their Saturday's G2b, and the Relaxed Saturday's G11. Another 4 are intermittent at
+     1 s, failing in some runs and not others.
+   - **The fix to try:** solver work that stays within production's limit, for example a better first solution or
+     warm start for long Full days. Not more time.
+   - **Measure:** matched pairs at 1 s, with 4 s as the diagnostic.
+   - **This comes first:** until the search is stable, every other fix on the friends' days is measured on noise.
+2. **Your decision on the extra-place bar against Full and Balanced days:**
+   - **The conflict:** "Full days fill the day" (G2b) and "extra places are strong matches only" (m333) conflict for
+     Jonas's Full Friday and Sam's Saturday. Priya's two days are fixed by history v2.
+   - **The choice:** let a Full day add a weaker match when the person chose Full, or let a Full day end early when
+     the plan says why.
+   - About 1 h either way.
+3. **Your decision on far loved places and the travel budget:**
+   - **The problem:** the family's Greenwich Saturday is over budget even on the least-travel day of its shape (a 52
+     min first journey).
+   - **The choice:** count the journey to a loved, far place outside the pace's budget, or plan such days from a
+     nearer start (the boat is one of their loved places).
+   - About 1 h.
+4. **Verified seated cafés near the routes:** St Paul's, the Sky Garden, the Southbank Centre and the British Museum
+   refused the fetcher. Two ways forward:
+   - **You:** check two or three of their café pages in a browser (about 15 min);
+   - **Claude:** the slot's what-if (§4) shows which venues would matter, so research those first.
+5. **The parks for Jonas:** approve or change the two park sheets (about 10 min each). Then the `daylight` rule can
+   go to a review for adoption, with both parks shown only where the person's own weights choose them.
+6. **Westminster:** send the drafted enquiry, or leave the 12 gardens unknown.
+7. **Method follow-ups from the review** (about 3 h; `validation/pipeline/b16-method-review.md`):
+   - a second date and the forecast in the shadow runs;
+   - seasonal access hours (Kensington Gardens' "as currently shown");
+   - typical tags in place of unknowns for parks;
+   - a near-copy rule for adjoining parks.
