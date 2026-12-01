@@ -180,15 +180,16 @@ def plan_all(data_dir: Path, experiments: frozenset[str] = frozenset(), daylight
 MATERIAL_PER_DAY = 0.1   # m382: D113's tolerance (dayplan.NUDGE_CAP, about £4 by the person's own weights) a day
 
 
-def verdict(diffs: list[float], days: int) -> str:
+def verdict(diffs: list[float], days: int, planned: bool = True, worse: list[str] = ()) -> str:
     """m382 (Abram's production-benefit standard): a gain is *stable* when every matched pair gains and the mean gain
-    is more than D113's tolerance; *harm* when the mean loss is more than it; otherwise no clear change."""
+    is more than D113's tolerance; *harm* when the mean loss is more than it; otherwise no clear change. A change on a
+    trip where no record was ever planned is the search's, never the record's; a gate check that fails more often with
+    the records is named beside the verdict (no misleading trade-offs)."""
     m, tol = sum(diffs) / len(diffs), MATERIAL_PER_DAY * days
-    if min(diffs) > 0 and m > tol:
-        return "stable gain"
-    if m < -tol:
-        return "harm"
-    return "no clear change"
+    if not planned:
+        return "no record planned: any change is the search's" if abs(m) > tol else "no record planned"
+    v = "stable gain" if min(diffs) > 0 and m > tol else "harm" if m < -tol else "no clear change"
+    return v + (f", but more {' and '.join(worse)} failures" if worse else "")
 
 
 def main() -> None:
@@ -201,28 +202,37 @@ def main() -> None:
                          "limit is a diagnostic only, never a reason to promote")
     ap.add_argument("--only", default="", help="m382: only these records become shadow cards (comma-separated ids)")
     ap.add_argument("--experiments", default="", help="m382: planner experiments on in both arms (e.g. daylight)")
+    ap.add_argument("--from-json", default="", help="m382: re-render a finished run's report from its JSON")
     a = ap.parse_args()
     import london_gate
     from brain.experiments import parse
-    if a.time_limit:
-        london_gate.TIME_LIMIT_S = a.time_limit
-    xp = parse(a.experiments)
-    cards, skipped = shadow_cards(frozenset(x for x in a.assume_free.split(",") if x))
-    if a.only:
-        only = {x.strip() for x in a.only.split(",")}
-        cards = [c for c in cards if "p_" + c["id"].removeprefix("pl_") in only]
-    daylight_ids = frozenset(c["id"] for c in cards if c["best_time"].get("daylight"))
-    shadow = Path(tempfile.mkdtemp()) / "data"
-    shutil.copytree(ROOT / "data", shadow)
-    for c in cards:
-        body = {k: v for k, v in c.items() if not k.startswith("_")}
-        (shadow / "moments" / f"{c['id']}.yaml").write_text(yaml.safe_dump(body, sort_keys=False, allow_unicode=True))
-    # m382 (Abram: "Use matched baseline-versus-candidate comparisons"): each pair plans today's catalogue and then the
-    # catalogue with the records, back to back on the same machine, so the pair shares its conditions
-    bases, shads = [], []
-    for _ in range(a.repeat):
-        bases.append(plan_all(ROOT / "data", xp, daylight_ids))
-        shads.append(plan_all(shadow, xp, daylight_ids))
+    if a.from_json:
+        old = json.loads(Path(a.from_json).read_text())
+        bases, shads, cards, skipped = old["base"], old["shadow"], old["cards"], old["skipped"]
+        london_gate.TIME_LIMIT_S, a.repeat = old["time_limit"], old["pairs"]
+        a.time_limit = None if old["time_limit"] == 1.0 else old["time_limit"]
+        xp = frozenset(old["experiments"])
+    else:
+        if a.time_limit:
+            london_gate.TIME_LIMIT_S = a.time_limit
+        xp = parse(a.experiments)
+        cards, skipped = shadow_cards(frozenset(x for x in a.assume_free.split(",") if x))
+        if a.only:
+            only = {x.strip() for x in a.only.split(",")}
+            cards = [c for c in cards if "p_" + c["id"].removeprefix("pl_") in only]
+        daylight_ids = frozenset(c["id"] for c in cards if c["best_time"].get("daylight"))
+        shadow = Path(tempfile.mkdtemp()) / "data"
+        shutil.copytree(ROOT / "data", shadow)
+        for c in cards:
+            body = {k: v for k, v in c.items() if not k.startswith("_")}
+            (shadow / "moments" / f"{c['id']}.yaml").write_text(yaml.safe_dump(body, sort_keys=False,
+                                                                               allow_unicode=True))
+        # m382 (Abram: "Use matched baseline-versus-candidate comparisons"): each pair plans today's catalogue and then
+        # the catalogue with the records, back to back on the same machine, so the pair shares its conditions
+        bases, shads = [], []
+        for _ in range(a.repeat):
+            bases.append(plan_all(ROOT / "data", xp, daylight_ids))
+            shads.append(plan_all(shadow, xp, daylight_ids))
 
     def stat(xs):
         return sum(xs) / len(xs), min(xs), max(xs)
@@ -252,9 +262,10 @@ def main() -> None:
         bv, sv = stat([r[k]["value"] for r in bases]), stat([r[k]["value"] for r in shads])
         diffs = [s[k]["value"] - b[k]["value"] for b, s in zip(bases, shads)]
         days = bases[0][k]["days"]
-        v = verdict(diffs, days)
         fb = {g: sum(r[k]["fails"].get(g, 0) for r in bases) / a.repeat for g in gates}
         fs = {g: sum(r[k]["fails"].get(g, 0) for r in shads) / a.repeat for g in gates}
+        v = verdict(diffs, days, planned=any(r[k]["shadow_used"] for r in shads),
+                    worse=[g for g in gates if fs[g] - fb[g] >= 0.5])
         fl = ", ".join(f"{g} {fb[g]:.1f}→{fs[g]:.1f}" for g in gates if fb[g] or fs[g]) or "none"
         tb, ts = stat([r[k]["travel"] for r in bases]), stat([r[k]["travel"] for r in shads])
         cb, cs = stat([r[k]["cost"] for r in bases]), stat([r[k]["cost"] for r in shads])
