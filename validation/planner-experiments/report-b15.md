@@ -241,7 +241,7 @@ reject or change.
 
 | | Result |
 |---|---|
-| Brain tests, code at `TESTCOMMIT` | **TESTRESULT** |
+| Brain tests, code at `871b98f` | **821 passed**, 0 failed (815 at Batch 14; new: own time, the seven categories, the near limit, the near-copy groups, the Green Park record, the time reader) |
 | London gate, 3 runs, no experiment (b4bb545) | **NOT PASSED:** 15 / 16 / 15 (G2b 7/8/7, G11 7/7/7, G12 1/1/1); every other check 0 |
 | The same with history v2 and the history-heavy request (b4bb545) | **NOT PASSED:** 12 / 13 / 12 (G2b 5/4/3, G11 7/7/8, G12 0/2/1) |
 | Bench, 3 repeats (`compare-b15.md`) | Today 14.7 failures and 1.30 utility a day; v1 13.0 and 1.47; v2 13.0 and 1.44 |
