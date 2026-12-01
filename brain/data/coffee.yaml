@@ -4,4 +4,28 @@
 # loaded: the slot must not promise a seat no source states. Research: brain/data/pipeline/london/coffee-research.yaml.
 # Fields: id, name, lat, lon (and where they come from), hours {day: ["hh:mm-hh:mm"]} quoted, closed [ISO dates],
 # seating {quote, url}, price {amount, item, quote} or null, url, host_card (the ODYS card it sits inside, or null).
-venues: []
+# m382: of the 8 cafés researched (coffee-research.yaml), only this one's own page states seating; the other 7 stay
+# out until a page does. None states a drink price (their menus are PDFs or images), so the slot says its £ is an
+# estimate. No City café could be read (St Paul's and Sky Garden pages refused the fetcher), so none is near the
+# friends' Friday.
+venues:
+  - id: cafe_science_museum_energy_cafe
+    name: "the Energy Café, Science Museum"
+    host_card: m_science_museum
+    lat: 51.4975         # the host card's position (the museum's main entrance; the page: "next to Energy Hall
+    lon: -0.174722       # near the main entrance")
+    hours:               # "Energy Café, level 0 Opening times: 10.00-17.30 daily"
+      mon: ["10:00-17:30"]
+      tue: ["10:00-17:30"]
+      wed: ["10:00-17:30"]
+      thu: ["10:00-17:30"]
+      fri: ["10:00-17:30"]
+      sat: ["10:00-17:30"]
+      sun: ["10:00-17:30"]
+    closed: []           # none stated on the page read; the museum's own closures are not recorded here (unknown)
+    seating:
+      quote: "There is additional seating on the mezzanine level, this can be accessed by lift B next to the café"
+      url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+    price: null          # not stated: the slot says its price is an estimate
+    url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+    checked: "2026-12-01"   # the quotes found in the stored page (sha256 9098e418…), read 29 Nov, re-read 1 Dec
