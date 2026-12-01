@@ -190,6 +190,53 @@ RIDE_FAR_COST = 2.0     # ...or, for a ride that is the day's must-do (a loved o
 START_LATE_COST = 1   # m331: per minute of setting off after the day's start (a tie-breaker; see _solve)   # 0 → 5: stated waits 15 → 11, minutes 802 → 557, early ends unchanged (24 Nov)
 
 
+def _matrices(cands: list[Candidate], start_point: Point, travel: TravelTimes, buffer_walk_min: int,
+              buffer_transit_min: int) -> tuple[list[list[int]], list[list[int]]]:
+    """The day's journey minutes T (node 0 is the start) and the D100 buffers B between stops.
+
+    m385 (Batch 17, profiled): each distinct pair of points is asked of `travel` once. The lunch and dinner slots
+    beside every place stand at that place's point, so the friends' 189-candidate Friday has about 40 distinct points:
+    some 1,600 look-ups instead of 36,000 for T and as many again for B (0.1 s of every solve's set-up). The values
+    are the same ones, so the matrices are identical (tests/test_planner_fast.py)."""
+    n = len(cands)
+    sk = [(c.start.lat, c.start.lon) for c in cands]
+    ek = [(c.end.lat, c.end.lon) for c in cands]
+    mins: dict = {}
+
+    def minutes(a: Point, ka: tuple, j: int) -> int:
+        k = (ka, sk[j - 1])
+        if k not in mins:
+            mins[k] = math.ceil(travel.minutes(a, cands[j - 1].start))
+        return mins[k]
+
+    T = [[0] * (n + 2) for _ in range(n + 2)]
+    k0 = (start_point.lat, start_point.lon)
+    for j in range(1, n + 1):
+        T[0][j] = minutes(start_point, k0, j)
+        for i in range(1, n + 1):
+            if i != j:
+                T[i][j] = minutes(cands[i - 1].end, ek[i - 1], j)
+    # D100: a small buffer between two stops (more after a Tube or bus leg), so a plan is never packed to the
+    # minute. It only moves arrival times; the travel minutes shown to people stay the estimate.
+    mode = getattr(travel, "mode", None)
+    modes: dict = {}
+    B = [[0] * (n + 2) for _ in range(n + 2)]
+    if buffer_walk_min or buffer_transit_min:
+        for i in range(1, n + 1):
+            for j in range(1, n + 1):
+                if i != j and not (cands[i - 1].mine or cands[j - 1].mine):   # m202: the person's own time has
+                    # its own allowance either side (or sits where they are), so no extra gap beside it
+                    if mode is None:
+                        transit = False
+                    else:
+                        k = (ek[i - 1], sk[j - 1])
+                        if k not in modes:
+                            modes[k] = mode(cands[i - 1].end, cands[j - 1].start) != "walk"
+                        transit = modes[k]
+                    B[i][j] = buffer_transit_min if transit else buffer_walk_min
+    return T, B
+
+
 def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: int,
            travel: TravelTimes, legs: LegWeights, floor: float, max_stops: int,
            forced_last: int | None, time_limit_s: float, max_wait_min: int,
@@ -205,25 +252,8 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
     n = len(cands)
     START, END = 0, n + 1
     ranges = [_start_ranges(c, day_start, day_end) for c in cands]
-
-    T = [[0] * (n + 2) for _ in range(n + 2)]
-    for j in range(1, n + 1):
-        T[0][j] = math.ceil(travel.minutes(start_point, cands[j - 1].start))
-        for i in range(1, n + 1):
-            if i != j:
-                T[i][j] = math.ceil(travel.minutes(cands[i - 1].end, cands[j - 1].start))
+    T, B = _matrices(cands, start_point, travel, buffer_walk_min, buffer_transit_min)
     service = [0] + [c.duration_min for c in cands] + [0]
-    # D100: a small buffer between two stops (more after a Tube or bus leg), so a plan is never packed to the
-    # minute. It only moves arrival times; the travel minutes shown to people stay the estimate.
-    mode = getattr(travel, "mode", None)
-    B = [[0] * (n + 2) for _ in range(n + 2)]
-    if buffer_walk_min or buffer_transit_min:
-        for i in range(1, n + 1):
-            for j in range(1, n + 1):
-                if i != j and not (cands[i - 1].mine or cands[j - 1].mine):   # m202: the person's own time has
-                    # its own allowance either side (or sits where they are), so no extra gap beside it
-                    transit = mode is not None and mode(cands[i - 1].end, cands[j - 1].start) != "walk"
-                    B[i][j] = buffer_transit_min if transit else buffer_walk_min
 
     manager = pywrapcp.RoutingIndexManager(n + 2, 1, [START], [END])
     routing = pywrapcp.RoutingModel(manager)
@@ -255,6 +285,8 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
         # rather than one good place (OR-Tools leaves an empty route's costs out).
         tdim.SetCumulVarSoftUpperBound(routing.Start(0), day_start, START_LATE_COST)
 
+    pens: dict = {}
+
     def cost_of(i: int, j: int) -> int:
         if j == END:
             return 0
@@ -262,7 +294,10 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
         # m333: a must-do ride (a loved one) reached from far away costs more (see the rule below)
         far = RIDE_FAR_COST if cands[j - 1].ride and cands[j - 1].moment_id in must_include \
             and t > RIDE_APPROACH_MAX else 0.0
-        return int(round(SCALE * (legs.penalty(t, cands[j - 1].loved) + far))) + t
+        k = (t, cands[j - 1].loved, far)
+        if k not in pens:   # the same value, worked out once per (minutes, loved, far)
+            pens[k] = int(round(SCALE * (legs.penalty(t, cands[j - 1].loved) + far))) + t
+        return pens[k]
 
     def cost_cb(fi, ti):
         i, j = manager.IndexToNode(fi), manager.IndexToNode(ti)
