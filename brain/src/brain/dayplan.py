@@ -493,6 +493,7 @@ class Brief:
     daylight: bool = False         # m382 `daylight` experiment: daylight-only outdoor cards between sunrise and sunset
     coffee: tuple[str, ...] = ()   # m382 `coffee` experiment: venues (data/coffee.yaml) offered as a sit-down coffee
     avoid_slots: tuple[str, ...] = ()   # m384 `meal_route`: meal or café slots ruled out ("dinner@m_x", "m_x#dinner")
+    extra_ok: frozenset | None = None   # m384 `full_discovery`: cards that may be an extra place (good discovery or better)
     food_in_budget: bool = True    # m217: lunch counts towards the budget unless the person leaves food out of it
 
 
@@ -876,9 +877,15 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     common = dict(floor=floor, max_stops=brief.stops, min_stops=brief.stops,
                   # m333: the day's travel against its pace's budget (none for the Test B pair, which has no pace)
                   travel_budget_min=PACE_TRAVEL_BUDGET.get(brief.pace) if brief.pace else None,
-                  # m333: an extra place is a strong match: a chance of Good of at least EXTRA_MIN_P
-                  weak_below=(floor + math.log(EXTRA_MIN_P / (1 - EXTRA_MIN_P)) / pop.scales["rating"]
+                  # m333: an extra place is a strong match: a chance of Good of at least EXTRA_MIN_P. m384
+                  # (`full_discovery`, Full days only): a good discovery may be an extra place too, so the bar is the
+                  # places-asked-for one (the floor), and a place the match engine classes below good discovery (low
+                  # confidence, poor match, not suitable) is never an extra
+                  weak_below=((floor if brief.extra_ok is not None else
+                               floor + math.log(EXTRA_MIN_P / (1 - EXTRA_MIN_P)) / pop.scales["rating"])
                               if brief.extra and brief.base_stops else None),
+                  weak_ids=(frozenset(c.moment_id for c in cands if _base(c.moment_id) not in brief.extra_ok)
+                            if brief.extra and brief.extra_ok is not None else frozenset()),
                   weak_max=brief.base_stops if brief.extra else None,
                   budget_gbp=brief.budget_gbp, time_limit_s=brief.time_limit_s, max_theme=brief.max_theme,
                   theme_adjacent=brief.history_adjacent,

@@ -1739,6 +1739,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             xp = settings.planner_experiments
             # m378 `history_heavy`: an explicit history-heavy day (body.history_day) keeps the kinds rule on
             hist_heavy = {"history", "history_heavy"} <= xp and body.history_day
+            # m384 (`full_discovery`, Abram: "Full days may use Good Discovery as the lowest automatically eligible
+            # recommendation class"): the match engine's class for each place this day; only a must-go, strong match
+            # or good discovery may be an extra place on a Full day. Balanced and Relaxed days are unchanged
+            extra_ok, cls_ = None, {}
+            if "full_discovery" in xp and day_feel == "full" and not mine:
+                t_ = traveller_for(s, user, p, children=tuple(kids or ()), budget_gbp=budget)
+                d_ = match_engine.Day(weekday=day.strftime("%a").lower(), date=day.isoformat())
+                know_ = place_knowledge(day.isoformat())
+                if getattr(app.state, "checked_cards", None) is None:
+                    app.state.checked_cards = load_checked("london", settings.data_dir).get("cards", {})
+                cls_ = {m.id: match_engine.match(p, t_, m, d_, amap=app.state.amap, know=know_,
+                                                 checked=app.state.checked_cards.get(m.id)).cls for m in pool}
+                extra_ok = frozenset(k for k, c in cls_.items() if c in ("must_go", "strong_match", "good_discovery"))
+                xp_note({"date": day.isoformat(), "rule": "full_discovery",
+                         "classes": {c: sum(v == c for v in cls_.values()) for c in match_engine.CLASSES}})
             # m380 `history_similar`: near-copies only (it takes the place of `history_kinds` when both are named)
             hist_groups = (tuple(sorted(experiments.history_similar_groups().items()))
                            if "history" in xp and "history_similar" in xp else
@@ -1776,7 +1791,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       end_time=part.end_time, stops=n, budget_gbp=budget, day_label=label,
                                       weekday=day.strftime("%a").lower(), date=day.isoformat(), time_limit_s=limit,
                                       extra=n > part.stops,   # m329: an extra place is a genuine match only
-                                      extra_bonus=EXTRA_BONUS_BY_FEEL[day_feel],
+                                      extra_bonus=EXTRA_BONUS_BY_FEEL[day_feel], extra_ok=extra_ok,
                                       # m333: and beyond the places they asked for (a stretch's stops count
                                       # lunch too), a strong one
                                       base_stops=part.stops - (1 if part.lunch and dayplan.spans_lunch(
@@ -1864,6 +1879,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             elif "coffee_auto" in xp and not mine and day_feel == "relaxed":   # automatic, only on a long Relaxed run
                 best = add_coffee(best, want, part, pool, view, day)
             plan, stops, head, _, brief, outlook = best
+            # m384 (`full_discovery`): an extra place that is a good discovery, not a strong match, says so (Abram:
+            # "the traveller understands when ODYS suggests a discovery rather than a strong personal match")
+            if extra_ok is not None and brief.extra and brief.base_stops:
+                places = [st for st in stops if st.get("rateable") and "#" not in str(st.get("key") or "")]
+                n_extra = len(places) - brief.base_stops
+                for st in sorted((st for st in places if cls_.get(st["moment_id"]) == "good_discovery"),
+                                 key=lambda st: st.get("predicted") or 0)[:max(0, n_extra)]:
+                    st["discovery"] = True
+                    st.setdefault("notes", []).append(
+                        "Something to discover: added because you chose a Full day. It fits your answers less "
+                        "closely than your other stops.")
             # m326: the chosen plan, as before
             dayplan.state_free_time(stops, brief.start_time, by_ready,   # G1: no silent wait
                                     brief.end_time, brief.weekday, brief.date)

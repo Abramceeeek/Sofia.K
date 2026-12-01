@@ -201,7 +201,7 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
            max_places: int | None = None, fixed_count: bool = False,
            strategy: str = "PARALLEL_CHEAPEST_INSERTION", seeded: bool = False,
            travel_budget_min: int | None = None, weak_below: float | None = None,
-           weak_max: int | None = None) -> DayPlan | None:
+           weak_max: int | None = None, weak_ids: frozenset[str] = frozenset()) -> DayPlan | None:
     n = len(cands)
     START, END = 0, n + 1
     ranges = [_start_ranges(c, day_start, day_end) for c in cands]
@@ -326,8 +326,7 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
         solver.Add(solver.Sum([routing.ActiveVar(i) for i in meals]) <= 1)
     # m333 (Abram: "review every extra place... it must match the person's actual preferences"): beyond the places
     # the person asked for (`weak_max`), every place is a strong match (utility at least `weak_below`)
-    weak = [manager.NodeToIndex(j) for j, c in enumerate(cands, start=1)
-            if weak_below is not None and c.utility < weak_below and not (c.lunch or c.dinner or c.mine)]
+    weak = [manager.NodeToIndex(j) for j, c in enumerate(cands, start=1) if _weak(c, weak_below, weak_ids)]
     if weak_max is not None and len(weak) > weak_max:
         solver.Add(solver.Sum([routing.ActiveVar(i) for i in weak]) <= weak_max)
     dinners = [manager.NodeToIndex(j) for j, c in enumerate(cands, start=1) if c.dinner]
@@ -397,7 +396,7 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
                               max_stops=max_stops, max_places=max_places, budget_gbp=budget_gbp,
                               max_areas=max_areas, max_theme=max_theme, lunch_not_first=lunch_not_first,
                               must=must_include, weak_below=weak_below, weak_max=weak_max,
-                              theme_adjacent=theme_adjacent)
+                              theme_adjacent=theme_adjacent, weak_ids=weak_ids)
         routing.CloseModelWithParameters(params)
         initial = routing.ReadAssignmentFromRoutes([[manager.NodeToIndex(j) for j in route]], True) if route else None
         if initial is not None:
@@ -430,12 +429,21 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
                    dropped=[c.moment_id for c in cands if c.moment_id not in visited], objective=sol.ObjectiveValue())
 
 
+def _weak(c: Candidate, weak_below: float | None, weak_ids: frozenset[str] = frozenset()) -> bool:
+    """m333: a place that can't be one of the extra places beyond those the person asked for: below the strong-match
+    bar, or (m384 `full_discovery`) a place the match engine doesn't class as a must-go, strong match or good
+    discovery for them. Meals and their own time are never weak."""
+    if c.lunch or c.dinner or c.mine:
+        return False
+    return (weak_below is not None and c.utility < weak_below) or c.moment_id in weak_ids
+
+
 def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]], service: list[int],
                   ranges: list[list[tuple[int, int]]], day_start: int, max_wait: int, prizes: list[float],
                   legs: LegWeights, *, max_stops: int, max_places: int | None, budget_gbp: float | None,
                   max_areas: int, max_theme: int, lunch_not_first: bool, must: frozenset[str],
                   weak_below: float | None = None, weak_max: int | None = None,
-                  theme_adjacent: bool = False) -> list[int]:
+                  theme_adjacent: bool = False, weak_ids: frozenset[str] = frozenset()) -> list[int]:
     """m216, stage 1: a valid day built one stop at a time, keeping every rule the solver keeps (hours, waits, budget,
     one of a group, one lunch, one area, history at most twice and never in a row, the stop and place counts) and
     never taking a stop that would make one of the person's own blocks unreachable. Each step takes the stop worth
@@ -479,7 +487,7 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
                 continue
             if c.dinner and dined:   # m334: one dinner
                 continue
-            is_weak = weak_below is not None and c.utility < weak_below and not (c.lunch or c.dinner or c.mine)
+            is_weak = _weak(c, weak_below, weak_ids)
             if is_weak and weak_max is not None and n_weak >= weak_max:   # m333: extra places strong only
                 continue
             if c.kind == "area" and areas >= max_areas:
@@ -523,7 +531,7 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
             places += 0 if c.lunch else 1
         meals += c.lunch
         dined = dined or c.dinner
-        n_weak += weak_below is not None and c.utility < weak_below and not (c.lunch or c.dinner or c.mine)
+        n_weak += _weak(c, weak_below, weak_ids)
         areas += c.kind == "area"
         hist += themed
         last_hist = themed
@@ -563,7 +571,8 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
              lunch_not_first: bool = False, max_theme: int = 2, max_places: int | None = None,
              theme_adjacent: bool = False, seeded: bool = False, relax_floor: bool = True, retry_min: bool = True,
              travel_budget_min: int | None = None, weak_below: float | None = None,
-             weak_max: int | None = None, extra_bonus: float | None = None) -> DayPlan:
+             weak_max: int | None = None, extra_bonus: float | None = None,
+             weak_ids: frozenset[str] = frozenset()) -> DayPlan:
     """Choose and order the stops for one day.
 
     Candidates below the floor or with no feasible time window are left out before solving,
@@ -600,7 +609,7 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
                 lunch_not_first=lunch_not_first, max_theme=max_theme, max_places=max_places,
                 theme_adjacent=theme_adjacent,
                 fixed_count=bool(min_stops) and min_stops >= max_stops, seeded=seeded,
-                travel_budget_min=travel_budget_min, weak_below=weak_below, weak_max=weak_max)
+                travel_budget_min=travel_budget_min, weak_below=weak_below, weak_max=weak_max, weak_ids=weak_ids)
     status = "ok"
     if min_stops and not retry_min:
         # m331: a try with extra places (dayplan's Brief.extra): no hard minimum, which defeats the first-solution

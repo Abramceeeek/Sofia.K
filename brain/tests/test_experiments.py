@@ -180,3 +180,19 @@ def test_every_history_card_has_one_broad_kind_and_the_kinds_only_describe():
     # every near-copy group sits inside one broad kind: a near-copy is a stricter idea than a shared kind
     for g in set(sim.values()):
         assert len({broad[c] for c, gg in sim.items() if gg == g}) == 1, g
+
+
+# ---- m384 `full_discovery`: on a Full day, only a must-go, strong match or good discovery may be an extra place ----
+def test_a_place_below_good_discovery_is_never_an_extra():
+    from brain.planner import LegWeights, plan_day
+    from brain.travel import WalkingEstimate
+    from brain.moments import Point
+    p = Point(lat=51.5081, lon=-0.1281)
+    cands = [_c("a", 2.0, theme=None), _c("b", 2.0, theme=None), _c("x", 3.0, theme=None)]
+    kw = dict(max_stops=3, time_limit_s=0.5, weak_below=-9.0, weak_max=2)
+    usual = {s.moment_id for s in plan_day(cands, p, 600, 1020, WalkingEstimate(), LegWeights(0, 0), **kw).stops}
+    assert "x" in usual                                         # the highest score, when nothing marks it
+    held = {s.moment_id for s in plan_day(cands, p, 600, 1020, WalkingEstimate(), LegWeights(0, 0),
+                                          weak_ids=frozenset({"x"}), **{**kw, "weak_max": 0}).stops}
+    assert "x" not in held and {"a", "b"} <= held               # low confidence or poor: never an extra
+    assert xp.parse("full_discovery") == {"full_discovery"}
