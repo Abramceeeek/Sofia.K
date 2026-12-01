@@ -45,6 +45,7 @@ class Venue:
     price_quote: str | None
     source: str
     host_card: str | None = None
+    entry: str | None = None   # a quote on whether the café can be reached without a ticket, or None (unknown)
 
 
 def _mins(hhmm: str) -> int:
@@ -70,7 +71,8 @@ def parse(d: dict) -> Venue | None:
     return Venue(id=d["id"], name=d["name"], lat=float(d["lat"]), lon=float(d["lon"]), hours=hours,
                  closed=frozenset(str(x) for x in d.get("closed") or []), seating=seat,
                  price_gbp=float(price["amount"]) if price.get("amount") is not None else None,
-                 price_quote=price.get("quote"), source=d.get("url") or "", host_card=d.get("host_card"))
+                 price_quote=price.get("quote"), source=d.get("url") or "", host_card=d.get("host_card"),
+                 entry=((d.get("entry") or {}).get("quote") or None))
 
 
 @lru_cache(maxsize=4)
@@ -91,6 +93,13 @@ def windows(v: Venue, weekday: str | None, date: str | None) -> tuple[tuple[int,
 
 def cost(v: Venue) -> float:
     return v.price_gbp if v.price_gbp is not None else COFFEE_GBP_GUESS
+
+
+def entry_line(v: Venue) -> str:
+    """m382 (worker C's review): what the venue says about reaching the café, or that it doesn't say."""
+    if v.entry:
+        return f"On getting in, the venue says: \u201c{v.entry}\u201d"
+    return "The venue's page doesn't say whether you need a ticket to reach the café."
 
 
 def price_line(v: Venue) -> str:

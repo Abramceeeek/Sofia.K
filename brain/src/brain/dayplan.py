@@ -970,7 +970,8 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
             from . import coffee
             v = next(x for x in coffee.venues() if x.id == st.moment_id[len("coffee@"):])
             stop = {"title": f"A sit-down coffee at {v.name}", "approach": "",
-                    "what": f"Time to sit down for a while. The venue says: \u201c{v.seating}\u201d {coffee.price_line(v)}",
+                    "what": f"Time to sit down for a while. The venue says: \u201c{v.seating}\u201d {coffee.price_line(v)} "
+                            f"{coffee.entry_line(v)}",
                     "best": "", "best_windows": [], "queue": 0, "moment_id": st.moment_id, "predicted": None, "why": [],
                     "feel_word": "Resting", "coffee_source": v.source, "coffee_estimate": v.price_gbp is None,
                     "travel_text": leg_text(st.travel_min, mode, prev_name, prev_exit, v.name, not stops, route)}

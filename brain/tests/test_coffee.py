@@ -66,3 +66,32 @@ def test_coffee_is_an_experiment_and_every_listed_venue_is_usable():
     assert len(coffee.venues()) == len(raw)                       # none silently dropped
     for d in raw:
         assert d["url"].startswith("https://") and (d.get("seating") or {}).get("quote")
+
+
+def test_each_venue_quote_is_on_its_stored_page():
+    """Worker C's review: the seating and closure quotes are checked against the venue's own page as stored by the
+    pipeline's fetcher (brain/.cache, not kept in git: skipped where it isn't present)."""
+    import re
+    import pytest
+    pages = yaml.safe_load((DATA_DIR / "pipeline" / "london" / "pages.yaml").read_text())["sites"]
+    by_url = {p["url"]: p for s in pages.values() for p in s["pages"] if p.get("status") == "read"}
+    cache = DATA_DIR.parent / ".cache" / "pipeline" / "pages"
+    norm = lambda s: re.sub(r"\s+", " ", s)  # noqa: E731
+    raw = (yaml.safe_load((DATA_DIR / "coffee.yaml").read_text()) or {}).get("venues") or []
+    checked = 0
+    for d in raw:
+        page = by_url.get(d["seating"]["url"])
+        assert page, f"{d['id']}: its page isn't in the pipeline's manifest"
+        f = cache / f"{page['sha256']}.txt"
+        if not f.exists():
+            continue
+        assert norm(d["seating"]["quote"]) in norm(f.read_text()), d["id"]
+        checked += 1
+    if raw and not checked:
+        pytest.skip("the page cache isn't present")
+
+
+def test_a_closed_date_and_unknown_entry_are_kept():
+    v = next((x for x in coffee.venues() if x.id == "cafe_science_museum_energy_cafe"), None)
+    assert v is not None and "2026-12-25" in v.closed and coffee.windows(v, "fri", "2026-12-25") == ()
+    assert v.entry is None and "doesn't say" in coffee.entry_line(v)

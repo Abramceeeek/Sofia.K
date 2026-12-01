@@ -1,6 +1,7 @@
 # m382 (Abram, Batch 16): real venues for the sit-down coffee slot (experiment `coffee`, off by default; see
 # src/brain/coffee.py). Each fact is quoted from the venue's own site, read and stored by the pipeline's fetcher
-# (brain/.cache/pipeline/pages) and checked by tests/test_coffee.py. A venue whose pages don't state seating is never
+# (brain/.cache/pipeline/pages); tests/test_coffee.py checks each quote against that stored page when the cache is
+# present (it isn't kept in git). A venue whose pages don't state seating is never
 # loaded: the slot must not promise a seat no source states. Research: brain/data/pipeline/london/coffee-research.yaml.
 # Fields: id, name, lat, lon (and where they come from), hours {day: ["hh:mm-hh:mm"]} quoted, closed [ISO dates],
 # seating {quote, url}, price {amount, item, quote} or null, url, host_card (the ODYS card it sits inside, or null).
@@ -22,7 +23,9 @@ venues:
       fri: ["10:00-17:30"]
       sat: ["10:00-17:30"]
       sun: ["10:00-17:30"]
-    closed: []           # none stated on the page read; the museum's own closures are not recorded here (unknown)
+    closed: ["2026-12-24", "2026-12-25", "2026-12-26"]   # the same page: "Open daily 10.00–18.00 (except for
+                         # 24-26 December)" (the museum; the café is inside it). Later years: re-check
+    entry: null          # not stated: the stop says so (the museum's card says free entry with a pre-booked ticket)
     seating:
       quote: "There is additional seating on the mezzanine level, this can be accessed by lift B next to the café"
       url: https://www.sciencemuseum.org.uk/visit/food-and-drink

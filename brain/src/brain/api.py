@@ -1631,7 +1631,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             u0, ok, tried = util(stops), [], []
             for v in near:
                 plan2, stops2, head2 = personal_day(
-                    s, user, p, replace(brief, coffee=(v.id,)), pool, familiar=False, exclude=sorted(used),
+                    # worker C's review: the coffee is a stop of its own, never one of the places the person asked for
+                    s, user, p, replace(brief, coffee=(v.id,), stops=brief.stops + 1), pool, familiar=False,
+                    exclude=sorted(used),
                     keep=[f"coffee@{v.id}"], must_do=want if want in {m.id for m in pool} else None, post=post,
                     feelings=feelings or None, fallback=False, travel=view, children=kids)
                 if f"coffee@{v.id}" not in {st["moment_id"] for st in stops2} or not any(st["rateable"] for st in stops2):
