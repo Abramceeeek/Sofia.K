@@ -432,8 +432,8 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
 def _weak(c: Candidate, weak_below: float | None, weak_ids: frozenset[str] = frozenset()) -> bool:
     """m333: a place that can't be one of the extra places beyond those the person asked for: below the strong-match
     bar, or (m384 `full_discovery`) a place the match engine doesn't class as a must-go, strong match or good
-    discovery for them. Meals and their own time are never weak."""
-    if c.lunch or c.dinner or c.mine:
+    discovery for them. Meals, a sit-down coffee (m384: a rest, not a place) and their own time are never weak."""
+    if c.lunch or c.dinner or c.mine or c.moment_id.startswith("coffee@"):
         return False
     return (weak_below is not None and c.utility < weak_below) or c.moment_id in weak_ids
 

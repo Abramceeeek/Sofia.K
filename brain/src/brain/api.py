@@ -1647,7 +1647,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     keep=[f"coffee@{v.id}"], must_do=want if want in {m.id for m in pool} else None, post=post,
                     feelings=feelings or None, fallback=False, travel=view, children=kids)
                 if f"coffee@{v.id}" not in {st["moment_id"] for st in stops2} or not any(st["rateable"] for st in stops2):
-                    tried.append({"venue": v.id, "why": "not planned"})
+                    tried.append({"venue": v.id, "why": "not planned", "status": plan2.status})
                     continue
                 after = longest_of(stops2)
                 ex2 = excess_of(stops2, brief, part)
@@ -1890,6 +1890,24 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     st.setdefault("notes", []).append(
                         "Something to discover: added because you chose a Full day. It fits your answers less "
                         "closely than your other stops.")
+            # m384 (`travel_said`; Abram: "A loved place does not make its journey free… the itinerary must explain
+            # the consequence"): every journey counts against the pace's travel target, loved or not; a day over it
+            # says so, and names the journeys to the places they loved or asked for
+            if "travel_said" in xp and brief.pace and (target := dayplan.PACE_TRAVEL_BUDGET.get(brief.pace)):
+                travelled = sum(int(st.get("travel_min") or 0) for st in stops)
+                if travelled > target:
+                    chosen = [st for st in stops if st["moment_id"].split("#")[0] in loved_cards
+                              or st["moment_id"].split("#")[0] == want]
+                    to_chosen = sum(int(st.get("travel_min") or 0) for st in chosen)
+                    line = (f"More travel than your usual today: about {travelled} min of journeys, against about "
+                            f"{target} for your pace.")
+                    if to_chosen:
+                        names = " and ".join(st["title"] for st in chosen[:2])
+                        line += (f" {to_chosen} min of it is getting to {names}, kept because it's a place you "
+                                 "said you loved.")
+                    head.setdefault("summary", []).append(line)
+                    xp_note({"date": day.isoformat(), "rule": "travel_said", "travel": travelled, "target": target,
+                             "to_loved": to_chosen})
             # m326: the chosen plan, as before
             dayplan.state_free_time(stops, brief.start_time, by_ready,   # G1: no silent wait
                                     brief.end_time, brief.weekday, brief.date)
