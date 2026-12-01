@@ -4,23 +4,32 @@
 
 **Summary:**
 - **The remaining failures now have causes.** Each of the 17 failing day-checks was re-planned two ways: with a
-  longer search, and choosing places by journey alone (§9).
-  - **6 are the 1 s search running out**, all on the friends' long Full days (11:00–21:00, 4 places, dinner).
-  - **4 are the extra-place bar:** open, reachable places exist, but none is a strong enough match.
-  - **3 are the person's own trade-off:** a day within the travel budget exists, but they like the far places more.
-  - **2 are structural:** even the least-travel day of that shape is over budget.
+  longer search, and choosing places by journey alone (§9; the rules tightened after the independent review).
+  - **4 are clearly the 1 s search running out**, all on the friends' long days (11:00–21:00, 4 places, dinner).
+  - **4 are intermittent:** they fail in some 1 s runs and not others.
+  - **3 are the extra-place bar:** open, reachable places exist, but none is a strong enough match.
+  - **2 are the person's own trade-off:** a day within the travel budget exists, but they like the far places more.
+  - **1 is structural:** the family's Greenwich Saturday is over budget on any plan of its shape.
+  - **1 is inconclusive.**
   - **2 are Relaxed days with no seated break.**
 - **History v2** is one flag (`history_v2`), with version 1 kept whole as the rollback (`history_v1`). The full
   definitions and the 28 assignments are in `history-model-v2.md` (§2).
 - **Parks are now planned in daylight** (experiment `daylight`): access hours stay the gates', and the walk is
   planned between the date's sunrise and sunset. No park visit fell outside daylight in any run (§5).
-- **Green Park with Kensington Gardens, for Jonas:**
-  - **At 1 s, three matched pairs:** a stable gain on both of his trips (+1.56 and +3.0 in every pair), and his
+- **Green Park with Kensington Gardens:** measured on the person's own value, in 5 matched pairs at 1 s (§8).
+  - **For Jonas, they pass your standard:** +1.93 and +2.3 on his two trips in every pair, the same at 4 s, and his
     travel-budget failure goes.
-  - **For the others:** no harm to enjoyment, but Priya gains a travel-budget failure (§8).
-- **The sit-down coffee slot is built** (experiment `coffee`), from real venues only. Only one café's own page states
-  seating, the Science Museum's, and it is nowhere near the friends' route. So the 182-minute Friday still has no
-  verified seated break (§4).
+  - **For others, they would do harm:** Priya loses in every pair, and the family's best places are displaced. Both
+    happen through the extra-place step, so the parks are **not** promoted.
+- **An independent review found two blockers in my first shadow method**, both fixed:
+  - the stored plan value carries the popularity offsets;
+  - the verdict ignored the places' enjoyment.
+
+  Batch 15's shadow figures are corrected on its report.
+- **The sit-down coffee slot is built** (experiment `coffee`), from real venues only.
+  - Only one café's own page states seating, the Science Museum's, and it is nowhere near the friends' route.
+  - Even with seating assumed at eight cafés, a coffee shortens the 182-minute Friday only by losing more enjoyment
+    than D113's tolerance (§4).
 - **Nothing is live.**
   - Every new rule is an experiment, off unless named in `BRAIN_PLANNER_EXPERIMENTS`, never set in Render.
   - No record is ready.
@@ -28,7 +37,15 @@
 
 ## 1. Commit and baseline
 
-COMMITS
+- **The Brain code measured:** `0da326f`. Every final run is on it: the gates, the suite, the Jonas pairs and the
+  coffee probes. The later commits change only documents.
+- **The diagnosis** ran at `07ada82`. Planning with no experiment on is the same as at `0da326f`: every change
+  between them is behind an experiment flag, or only reads a stop type no live plan has (`coffee@`). Both give
+  today's planner 15 failures in a run.
+- **Baselines:**
+  - **The frozen Batch 11 baseline:** 13.3 failures a run on the gate's 8 travellers, under the old break measure.
+  - **Since your approved correction (m378):** the friends' Relaxed days are counted properly, and today's planner
+    has 14–16 a run.
 
 ## 2. History: classifications and tests
 
@@ -244,10 +261,12 @@ All five stay in individual review; none is ready. Sheets: `validation/pipeline/
 
 | Cause | Days | What it means | The isolated fix |
 |---|---|---|---|
-| **The 1 s search runs out** | 6: the friends' Full Friday (G11, G12, G2b) and Saturday (G11, G2b), and the friends' Relaxed Saturday (G11) | The friends' days are the hardest problem in the gate (11:00–21:00, 4 places, extra places, dinner). Every one of these passes at 4 s | **Not more global search** (your rule). Solver work for long days: a better first solution or warm start for long Full days, measured at 1 s (§11) |
-| **The extra-place bar (m333)** | 4: Priya's Friday and Sunday, Jonas's Full Friday, Sam's Saturday (1 of 3 runs) | Balanced and Full days end early because no open, reachable place is a strong enough match to add. Utility-blind fills them | **Priya's two:** history v2 (her history cap was the bar), 2 → 0. **The others:** a rule conflict between "Full days fill the day" (G2b) and "extra places are strong matches only" (m333), so it needs your decision (§11) |
-| **The person's own trade-off** | 3: the family's Friday, Jonas's Friday, Sam's Saturday (2 of 3) | A day within budget exists (utility-blind 61, 48 and 90 min), but the loved Serpentine and Beigel Bake are far from the rest | **For Jonas:** the missing central quiet places. With Green Park and Kensington Gardens his Friday is 61 min, within budget (§8). **For the others:** the planner keeps their loved places by design (m331) |
-| **Structural** | 2: the family's Saturday (106 min even utility-blind; the loved Greenwich hill and river boat, a 52 min first journey) and Jonas's Full Friday (91 min; four places at a gentle pace) | No plan of that shape fits a gentle 60 min budget | A decision, not a fix: a day built around a far loved place, or a Full day at a gentle pace, can't stay within 80 min (§11) |
+| **The 1 s search runs out** (fails in every 1 s run, passes in every 4 s run) | 4: the friends' Full Friday (G11, G12), their Full Saturday (G2b), the friends' Relaxed Saturday (G11) | The friends' days are the hardest problem in the gate (11:00–21:00, 4 places, extra places, dinner) | **Not more global search** (your rule). Solver work for long days: a better first solution or warm start for long Full days, measured at 1 s (§11) |
+| **Intermittent** (fails in only some 1 s runs) | 4: the friends' Full Friday (G2b, 2 of 3) and Saturday (G11, 1 of 3), Sam's Saturday (G11 2 of 3, G2b 1 of 3) | The 1 s search lands either side of the line | The same solver work; until it's stable, these can't be pinned on a rule |
+| **The extra-place bar (m333)** | 3: Priya's Friday and Sunday, Jonas's Full Friday | Balanced and Full days end early because no open, reachable place is a strong enough match to add. Utility-blind fills them | **Priya's two:** history v2 (her history cap was the bar), 2 → 0. **Jonas's Full Friday:** a rule conflict between "Full days fill the day" (G2b) and "extra places are strong matches only" (m333), so it needs your decision (§11). The same extra-place step is how the parks harm Priya (§8) |
+| **The person's own trade-off** | 2: the family's Friday, Jonas's Friday | A day within budget exists (utility-blind 61 and 48 min), but the loved Serpentine is far from the rest | **For Jonas:** the missing central quiet places. With Green Park and Kensington Gardens his Friday is 61 min, within budget (§8). **For the family:** the planner keeps loved places by design (m331) |
+| **Structural** | 1: the family's Saturday (106 min even utility-blind; the loved Greenwich hill and river boat, a 52 min first journey) | No plan of that shape fits a gentle 60 min budget | A decision, not a fix: can a day built around a far loved place stay within 80 min? (§11) |
+| **Inconclusive** | 1: Jonas's Full Friday (G11) | The utility-blind day has 5 places against 4, so it isn't the least-travel day of the same shape (the review's finding) | Re-measure with the place count held |
 | **No seated break** | 2: the friends' Relaxed Friday (182 min) and Saturday (397 min) | No verified seated place near their route | The coffee slot, once a City or South Bank café's seating is verified (§4) |
 
 **G12, the exact repeated defect:** the friends' Full Friday.
@@ -267,7 +286,19 @@ All five stay in individual review; none is ready. Sheets: `validation/pipeline/
 
 ## 10. Tests and the London gate
 
-GATES
+| | Result |
+|---|---|
+| Brain tests, code at `0da326f` | **835 passed**, 0 failed, 1 skipped. The skipped test checks the café's quote against its stored page, which isn't kept in git; it passed in the main checkout, where the page is stored (821 at Batch 15; new: history v2 bundles, daylight, coffee) |
+| London gate, 3 runs, no experiment (`0da326f`; `gate-baseline-b16.md`) | **NOT PASSED:** 15 / 14 / 14 (G2b 7/6/6, G11 7/8/8, G12 1/0/0); every other check 0 |
+| The same with `history_v2`, `daylight` and `coffee` on (`gate-coffee+daylight+history+history_heavy+history_similar.md`) | **NOT PASSED:** 12 / 13 / 13 (G2b 4/5/5, G11 8/7/7, G12 0/1/1). The gain is history v2's (Priya's two days). `daylight` changes nothing live, because no ready card uses it, and `coffee` found no verified venue near a long Relaxed run |
+| Against the frozen Batch 11 baseline (13.3, the old break measure) | today 14.3 a run, the experiments 12.7 |
+| Near the 3 h limit | the friends' Relaxed Friday, 182 min, fails, in both configurations; no Relaxed day relies only on own time |
+| Apps | Not rebuilt: no app, Android, CI or `render.yaml` file changed |
+
+**Still failing:**
+- **G11, travel over budget:** 7–8 a run. Now the largest group; §9 has its causes.
+- **G2b:** the friends' days and the extra-place bar.
+- **G12:** the friends' Friday, in some runs.
 
 ## 11. Recommended Batch 17 priorities
 
