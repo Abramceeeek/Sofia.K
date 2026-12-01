@@ -1,0 +1,228 @@
+- id: cafe_crypt_st_martin
+  name: Café in the Crypt, St Martin-in-the-Fields
+  host_card: m_st_martin_crypt_lunch
+  url: https://www.stmartin-in-the-fields.org/visit/cafe-in-the-crypt/
+  quotes:
+    cafe:
+      quote: Located in the stunning crypt of St Martin-in-the-Fields, at the edge of Trafalgar Square, this popular
+        café has been a favourite of tourists and locals alike for 30 years.
+      url: https://www.stmartin-in-the-fields.org/visit/cafe-in-the-crypt/
+      fetched: '2026-12-01'
+    hours:
+      quote: 'Café Opening Times CaféWeek commencing 30 November Monday: 11am – 4pm Tuesday: 11am – 7:30pm Wednesday:
+        11am – 7pm Thursday: 10am – 7:30pm Friday: 10am – 7:30pm Saturday: 10am – 7:30pm Sunday: 11am – 5pm Week
+        commencing 7 December'
+      url: https://www.stmartin-in-the-fields.org/visit/cafe-in-the-crypt/
+      fetched: '2026-12-01'
+    seating: null
+    entry: null
+    price: null
+  hours_parsed: 'Week commencing 30 Nov: Mon 11:00-16:00, Tue 11:00-19:30, Wed 11:00-19:00, Thu-Sat 10:00-19:30,
+    Sun 11:00-17:00 (so Fri 4 Dec 10:00-19:30, Sat 5 Dec 10:00-19:30, Sun 6 Dec 11:00-17:00)'
+  seating: not stated
+  ticket_needed: unknown
+  price: null
+  notes: Hours change weekly on the page; re-check the week of the visit. The page's visitor reviews say entry is
+    free and there are plenty of tables; those are reviews, not an official statement, so they are not used. The
+    Drinks menu is an image (not read), so no coffee price. Same venue as the host card.
+- id: cafe_tate_modern_corner
+  name: Corner, Tate Modern (cafe, bar, venue)
+  host_card: m_tate_modern
+  url: https://www.tate.org.uk/visit/tate-modern/corner
+  quotes:
+    cafe:
+      quote: Corner Cafe, Bar, Venue Opening times Sunday to Monday 10.00–18.00 Tuesday to Saturday 10.00–23.00
+      url: https://www.tate.org.uk/visit/tate-modern/corner
+      fetched: '2026-12-01'
+    hours:
+      quote: Opening times Sunday to Monday 10.00–18.00 Tuesday to Saturday 10.00–23.00 On 2 December we are closed
+        from 18.00 for a private event
+      url: https://www.tate.org.uk/visit/tate-modern/corner
+      fetched: '2026-12-01'
+    seating: null
+    entry:
+      quote: Free Tate Modern Free admission Opening times Sunday to Thursday 10.00–18.00 Friday to Saturday 10.00–21.00
+      url: https://www.tate.org.uk/visit/tate-modern
+      fetched: '2026-12-01'
+    price: null
+  hours_parsed: Sun-Mon 10:00-18:00; Tue-Sat 10:00-23:00
+  seating: not stated
+  ticket_needed: unknown
+  price: null
+  notes: 'Location quoted on the page: Level 1, Natalie Bell Building, Bankside, SE1 9TG. The entry quote is the
+    museum''s, not the café''s: Tate Modern says free admission, but the page does not say the café can be entered
+    without going through the museum, so ticket_needed stays unknown. The page calls Corner ''Tate Modern''s late
+    night bar'' with events, and says reservations are taken from 18:00 Tue-Sat and ''Walk-ins are welcome''. A
+    4 Dec 2026 free music event is listed there. Tate''s Level 3 Natalie Bell Building Espresso Bar page (not used)
+    gives no hours.'
+- id: cafe_national_gallery_bar_giorgio
+  name: Bar Giorgio, National Gallery
+  host_card: m_national_gallery
+  url: https://www.nationalgallery.org.uk/visiting/eat-and-drink
+  quotes:
+    cafe:
+      quote: Bar Giorgio COFFEE | £ Coffee first! Discover classic Italian maritozzi buns, with fine espresso, teas
+        and more at Bar Giorgio.
+      url: https://www.nationalgallery.org.uk/visiting/eat-and-drink
+      fetched: '2026-12-01'
+    hours:
+      quote: 'Open daily: 10am–5.45pmFridays until 7pmLocation: Level 0, Sainsbury Wing foyer'
+      url: https://www.nationalgallery.org.uk/visiting/eat-and-drink
+      fetched: '2026-12-01'
+    seating: null
+    entry:
+      quote: General admission free. Donations welcome.
+      url: https://www.nationalgallery.org.uk/visiting/plan-your-visit
+      fetched: '2026-12-01'
+    price: null
+  hours_parsed: Mon-Sun 10:00-17:45; Fri 10:00-19:00
+  seating: not stated
+  ticket_needed: unknown
+  price: null
+  notes: A coffee counter ('COFFEE | £' is a price band, not an amount). Entry quote is the gallery's general admission;
+    the page does not say the café is open to people not entering the gallery. Muriel's Kitchen (counter service,
+    Level 0 by the Getty exit, daily 10am-5.45pm, Fridays until 8.45pm) and the Espresso Bar by Muriel's (Annenberg
+    Court) are on the same page. Seating at the café not stated; the Supporters' House (sofas) is a members' space.
+- id: cafe_british_library_origin_entrance_hall
+  name: Origin Coffee Entrance Hall, British Library
+  host_card: m_british_library_treasures
+  url: https://www.bl.uk/visit/eat-drink-shop
+  quotes:
+    cafe:
+      quote: Origin Coffee Entrance HallEntrance HallVisit this convenient café in our Entrance Hall to treat yourself
+        to a superb selection of espresso-based drinks, batch brew filter coffee, and sweet treats.
+      url: https://www.bl.uk/visit/eat-drink-shop
+      fetched: '2026-12-01'
+    hours:
+      quote: 'Monday – Thursday09.30 – 17.30Friday09.30 – 17.00Saturday09.30 – 16.30Sunday11.00 – 17.00Bank holidays:
+        11.00 – 17.00'
+      url: https://www.bl.uk/visit/eat-drink-shop
+      fetched: '2026-12-01'
+    seating: null
+    entry: null
+    price: null
+  hours_parsed: Mon-Thu 09:30-17:30; Fri 09:30-17:00; Sat 09:30-16:30; Sun 11:00-17:00
+  seating: not stated
+  ticket_needed: unknown
+  price: null
+  notes: 'Address: British Library, 96 Euston Road, NW1 2DB (visit page). The page''s text says the Library building
+    hours ''include our public spaces ... and our Entrance Hall display space'' (Fri 09.30-18.00, Sat 09.30-17.00,
+    Sun 11.00-17.00), but no statement that the café needs or does not need a ticket or Reader Pass, so unknown.
+    The Terrace Café (First Floor, Mon-Fri 09.30-17.00, Sat 09.30-16.30, Sunday closed) is on the same page. Visit
+    page: Treasures Gallery amended hours on 2-3 Dec and closed 10-11 Dec (not 4-6 Dec). Coffee price not on the
+    page.'
+- id: cafe_va_main_cafe
+  name: Main Café, V&A South Kensington
+  host_card: m_va_south_kensington
+  url: https://www.vam.ac.uk/info/va-cafe/
+  quotes:
+    cafe:
+      quote: Why not start your day with a barista-made coffee and pastry? If it's lunch you're after, then you'll
+        be spoilt for choice with an ever-changing array of hot and cold meals, salads and sandwiches.
+      url: https://www.vam.ac.uk/info/va-cafe/
+      fetched: '2026-12-01'
+    hours:
+      quote: 'Main Café Opening hours: 10.00 – 17.00 (Friday 10.00 – 21.00)'
+      url: https://www.vam.ac.uk/info/va-cafe/
+      fetched: '2026-12-01'
+    seating: null
+    entry:
+      quote: General admission is free and you don’t need to book.
+      url: https://www.vam.ac.uk/south-kensington/visit
+      fetched: '2026-12-01'
+    price: null
+  hours_parsed: Mon-Thu and Sat-Sun 10:00-17:00; Fri 10:00-21:00 (hot meals last orders 15:00 on Friday Late Views)
+  seating: not stated
+  ticket_needed: unknown
+  price: null
+  notes: 'Address: Cromwell Road, London SW7 2RL. The entry quote is the museum''s general admission; the café page
+    does not say the café needs no ticket, so ticket_needed stays unknown (it is inside the free-admission museum).
+    The page says ''The Garden Café is closed for the winter season.'' Patisserie (Exhibition Road entrance) 10.00-17.00,
+    Friday to 19.00. No coffee price on the page.'
+- id: cafe_nhm_central_cafe
+  name: Central Cafe, Natural History Museum
+  host_card: m_nhm_whale_hall
+  url: https://www.nhm.ac.uk/visit/eat-drink-and-shop.html
+  quotes:
+    cafe:
+      quote: 'Central CafeTake a break and enjoy a selection of sandwiches and salads, or tuck into crisps, cakes,
+        pastries and fruit. Open from 10:00 Facilities: Toilets, including an accessible toilet Baby care room Water
+        bottle refill point Free Wi-Fi High chairs available Location: Behind Hintze Hall near the Central Entrance
+        (step free)'
+      url: https://www.nhm.ac.uk/visit/eat-drink-and-shop.html
+      fetched: '2026-12-01'
+    hours:
+      quote: Central CafeTake a break and enjoy a selection of sandwiches and salads, or tuck into crisps, cakes,
+        pastries and fruit. Open from 10:00
+      url: https://www.nhm.ac.uk/visit/eat-drink-and-shop.html
+      fetched: '2026-12-01'
+    seating: null
+    entry: null
+    price: null
+  hours_parsed: null
+  seating: not stated
+  ticket_needed: unknown
+  price: null
+  notes: Closing time of the café not stated (only 'Open from 10:00'); the museum footer says 'Open daily 10:00-17:50'.
+    NHM Cromwell Road SW7 5BD. Entry for the museum was not on this page. The page lists a Picnic Area with tables
+    (for people's own food), which is not the café's seating. Menus are PDFs (not read), so no coffee price. Earth
+    Hall Cafe and Garden Kitchen (open from 9:30, in the Gardens) are on the same page.
+- id: cafe_science_museum_energy_cafe
+  name: Energy Café, Science Museum
+  host_card: m_science_museum
+  url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+  quotes:
+    cafe:
+      quote: 'Energy Café, level 0 Opening times: 10.00-17.30 dailyLocation: Level 0, next to Energy Hall near the
+        main entrance.'
+      url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+      fetched: '2026-12-01'
+    hours:
+      quote: Individual café opening times subject to change. Find out more about the museum cafes and picnic areas
+        below.
+      url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+      fetched: '2026-12-01'
+    seating:
+      quote: There is additional seating on the mezzanine level, this can be accessed by lift B next to the café
+      url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+      fetched: '2026-12-01'
+    entry: null
+    price: null
+  hours_parsed: Mon-Sun 10:00-17:30
+  seating: stated
+  ticket_needed: unknown
+  price: null
+  notes: The hours quote is the page's caveat; the daily hours are in the 'cafe' quote. Seating is stated only as
+    additional mezzanine seating, not a number of tables. The page also says Space Café is closed from Monday 30
+    November to Thursday 3 December. Museum 'Open daily 10.00-18.00 (except for 24-26 December)', Exhibition Road
+    SW7 2DD. Entry for the museum not on this page. Energy Café deals are discounts ('25p off hot drinks when...'),
+    not a drink price.
+- id: cafe_rmg_parkside_cafe
+  name: Parkside Café, National Maritime Museum
+  host_card: m_national_maritime_museum
+  url: https://www.rmg.co.uk/plan-your-visit/eat-drink
+  quotes:
+    cafe:
+      quote: Parkside Café at the National Maritime MuseumOpen daily | 9.30am–5pmThe Parkside Café is a bright and
+        airy space at the National Maritime Museum with expansive views of Greenwich Royal Park.
+      url: https://www.rmg.co.uk/plan-your-visit/eat-drink
+      fetched: '2026-12-01'
+    hours:
+      quote: Parkside Café at the National Maritime MuseumOpen daily | 9.30am–5pm
+      url: https://www.rmg.co.uk/plan-your-visit/eat-drink
+      fetched: '2026-12-01'
+    seating: null
+    entry:
+      quote: The Parkside Café is open to everyone, so you don't need a Museum ticket to enter.
+      url: https://www.rmg.co.uk/plan-your-visit/eat-drink
+      fetched: '2026-12-01'
+    price: null
+  hours_parsed: Mon-Sun 09:30-17:00
+  seating: not stated
+  ticket_needed: 'no'
+  price: null
+  notes: 'The only café in this set whose own page says no museum ticket is needed. Location quoted: ''Head to the
+    walkway next to Greenwich Park to find us.'' The page says the Parkside Shake Bar (floor above, daily 11am-5pm)
+    ''has indoor seating and terrace seating'', which is the shake bar, not the café. The only price near it is
+    a meal offer (''any main course plus a drink for £18'', Monday-Friday), not a coffee price; the menu is a PDF
+    (not read). Christmas-period closures not checked.'

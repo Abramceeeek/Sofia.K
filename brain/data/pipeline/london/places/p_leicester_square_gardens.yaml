@@ -12,7 +12,7 @@ pipeline:
   - B4_central_gardens_official
   source: westminster_council
 notes: 'Only this garden''s part of the council''s listing pages is used; the pages describe many gardens. Location:
-  the centre of postcode WC2H 7AJ (postcodes.io, ONS data; licence UNVERIFIED); approximate. The position is a postcode
+  the centre of postcode WC2H 7AJ (postcodes.io: ONS Postcode Directory (ONSPD), whose postcode points derive from OS Code-Point Open, Great Britain data under the Open Government Licence v3.0; latitude and longitude are converted from the OS grid reference. Required acknowledgement: Contains OS data © Crown copyright and database right [year]; Contains Royal Mail data © Royal Mail copyright and database right [year]; Contains National Statistics data © Crown copyright and database right [year]; Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Traced 2026-12-01 in research/launch/source-register.md); approximate. The position is a postcode
   centre, not the garden''s entrance or centre. Price not stated: unknown, never free (none of the council pages
   read says entry is free or gives a charge). No seating (benches or seats) is mentioned on the pages read, so no
   seating claim. The council calls the Square a hub of entertainment and activity and says it hosts film premieres

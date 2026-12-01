@@ -249,25 +249,29 @@ sources:
 
   - id: postcodes_io
     name: postcodes.io (ONS Postcode Directory, OS Open Names)
-    licence: "Service code MIT. Data: ONS (OGL v3.0 'except where otherwise stated'), plus OS and Royal Mail components. OS Open Names licence not named on the OS page fetched (UNVERIFIED)."
-    licence_url: https://www.ons.gov.uk/methodology/geography/licences
-    attribution: "ONS lists: 'Contains OS data © Crown copyright and database right [year]'; 'Contains Royal Mail data © Royal Mail copyright and database right [year]'; 'Source: Office for National Statistics licensed under the Open Government Licence v.3.0'. BT postcodes excluded (not relevant to London)."
+    licence: "Service code MIT (software only). GB postcode data under the OS OpenData licence, which OS says is the Open Government Licence v3.0; the ONSPD (from OS Code-Point Open) is OGL. Northern Ireland (BT) data: non-commercial free, commercial use needs a licence from NI Land & Property Services; do not use."
+    licence_url: https://postcodes.io/docs/licences/
+    attribution: "Contains Ordnance Survey data (OS: 'Contains OS data © Crown copyright and database right [year]'); 'Contains Royal Mail data © Royal Mail copyright and database right [year]'; 'Contains National Statistics data © Crown copyright and database right [year]'; ONS: 'Source: Office for National Statistics licensed under the Open Government Licence v.3.0'. postcodes.io prints year 2025; year to use UNVERIFIED."
     share_alike: false
-    commercial_use: allowed   # per ONS licences page for postcode products; postcodes.io public API terms UNVERIFIED
-    access: "Free public API (postcodes.io); or self-host the MIT code with the database dump; no key"
+    commercial_use: "allowed for GB under OGL with attribution; NI needs a separate LPS licence (not used)"
+    access: "Free public API (api.postcodes.io, GET /postcodes/:postcode, ONSPD lookup); or self-host the MIT code with the database dump; no key"
     key_required: false
-    rate_limit: "UNVERIFIED (docs page 404; about page silent)"
-    update_frequency: "ONSPD quarterly (Feb, May, Aug, Nov); OS Open Names every three months"
-    useful_fields: [postcode, lat/long, borough/admin district, ward, LSOA, region, parliamentary constituency]
-    gaps: ["Public API SLA and limits not stated: self-host for production (UNVERIFIED trade-off)", "Postcode-level only, not address-level"]
+    rate_limit: "UNVERIFIED (not on the pages read)"
+    update_frequency: "ONSPD quarterly (Feb, May, Aug, Nov), 'Currently loaded: August 2026'; OS Open Names quarterly"
+    useful_fields: [postcode, lat/long (derived from the ONSPD grid reference, mean of the postcode's addresses), borough/admin district, ward, LSOA, region, parliamentary constituency]
+    gaps: ["Public API SLA and limits not stated: self-host for production (UNVERIFIED trade-off)", "Postcode-level only, not address-level", "OS OpenData licence document itself not fetched (OS pages 404); relies on OS statement that OpenData uses the OGL", "Attribution year UNVERIFIED"]
     conflicts:
       - {id: overture_addresses, reason: "Overlapping postcode data under different attribution rules."}
     sources:
-      - {url: "https://postcodes.io/", accessed: "2026-11-29"}
-      - {url: "https://github.com/ideal-postcodes/postcodes.io", accessed: "2026-11-29"}
-      - {url: "https://www.ons.gov.uk/methodology/geography/licences", accessed: "2026-11-29"}
-      - {url: "https://www.ons.gov.uk/methodology/geography/geographicalproducts/postcodeproducts", accessed: "2026-11-29"}
-      - {url: "https://www.ordnancesurvey.co.uk/products/os-open-names", accessed: "2026-11-29"}
+      - {url: "https://postcodes.io/docs/licences/", accessed: "2026-12-01"}
+      - {url: "https://postcodes.io/docs/overview/", accessed: "2026-12-01"}
+      - {url: "https://postcodes.io/docs/api/lookup-postcode/", accessed: "2026-12-01"}
+      - {url: "https://www.ons.gov.uk/methodology/geography/licences", accessed: "2026-12-01"}
+      - {url: "https://www.ons.gov.uk/methodology/geography/geographicalproducts/postcodeproducts", accessed: "2026-12-01"}
+      - {url: "https://www.ordnancesurvey.co.uk/customers/public-sector/public-sector-licensing/copyright-acknowledgments", accessed: "2026-12-01"}
+      - {url: "https://www.ordnancesurvey.co.uk/products/product-support", accessed: "2026-12-01"}
+      - {url: "https://www.ordnancesurvey.co.uk/products/code-point-open", accessed: "2026-12-01"}
+      - {url: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/", accessed: "2026-12-01"}
 
   - id: traveltime
     name: TravelTime

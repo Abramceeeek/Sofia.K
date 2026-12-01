@@ -1184,3 +1184,273 @@ sites:
       sha256: 0b7f8180f0c75e9270e0c76a5eab35999c30f894f608909ea2495dd6135cefa8
       chars: 7039
     - *id006
+  postcodes:io:
+    name: postcodes.io (docs)
+    website: https://postcodes.io/
+    pages:
+    - url: https://postcodes.io/docs/licences/
+      fetched: '2026-12-01'
+      final_url: https://postcodes.io/docs/licences/
+      status: read
+      sha256: 40bb92f39ad662c6c5fb9af98ec3b9874ddc33957884aaf61915822ba3e18de9
+      chars: 999
+    - url: https://postcodes.io/docs/overview/
+      fetched: '2026-12-01'
+      final_url: https://postcodes.io/docs/overview/
+      status: read
+      sha256: 46aedfb0757cc7c86355057f6b274e7ff3dea97bbf4cca23176a305eeb0d90cd
+      chars: 6489
+    - url: https://postcodes.io/docs/api/lookup-postcode/
+      fetched: '2026-12-01'
+      final_url: https://postcodes.io/docs/api/lookup-postcode/
+      status: read
+      sha256: 9810e4e57a2e739550cd94ecfab6f4744335bb0a9e2f7617fa6545ae4dab7fbb
+      chars: 1247
+    - url: https://postcodes.io/docs/self-host/
+      fetched: '2026-12-01'
+      final_url: https://postcodes.io/docs/self-host/
+      status: read
+      sha256: c27d51450df65791ab9d5684e5fd930dc4f42652cfc13e645c4ab68154518ffa
+      chars: 4494
+  ons:geography-licences:
+    name: ONS geography licences and postcode products
+    website: https://www.ons.gov.uk/methodology/geography/licences
+    pages:
+    - url: https://www.ons.gov.uk/methodology/geography/licences
+      fetched: '2026-12-01'
+      final_url: https://www.ons.gov.uk/methodology/geography/licences
+      status: read
+      sha256: 040d06408a852826b49b16796599d67d7c506003906ae9f22513f0a140a9dc8e
+      chars: 5932
+    - url: https://www.ons.gov.uk/methodology/geography/geographicalproducts/postcodeproducts
+      fetched: '2026-12-01'
+      final_url: https://www.ons.gov.uk/methodology/geography/geographicalproducts/postcodeproducts
+      status: read
+      sha256: 194a84a7168008d851824617ca0c2bd8754e0745cb6001efa3936c4cff6961ab
+      chars: 4918
+  os:open-data:
+    name: Ordnance Survey open data pages
+    website: https://www.ordnancesurvey.co.uk/products/code-point-open
+    pages:
+    - url: https://www.ordnancesurvey.co.uk/products/code-point-open
+      fetched: '2026-12-01'
+      final_url: https://www.ordnancesurvey.co.uk/products/code-point-open
+      status: read
+      sha256: cc598cf185dc0a745136d766e5a1707279195a56ed309dd1148721cb82ae5010
+      chars: 2231
+    - url: https://www.ordnancesurvey.co.uk/products/os-open-names
+      fetched: '2026-12-01'
+      final_url: https://www.ordnancesurvey.co.uk/products/os-open-names
+      status: read
+      sha256: 6178749b00d825f64f59d351a1336d35f80b8629405bd07d643523f9d6b5eb13
+      chars: 1906
+    - url: https://www.ordnancesurvey.co.uk/customers/public-sector/public-sector-licensing/copyright-acknowledgments
+      fetched: '2026-12-01'
+      final_url: https://www.ordnancesurvey.co.uk/customers/public-sector/public-sector-licensing/copyright-acknowledgments
+      status: read
+      sha256: c3d6372a26d8b60fdd060e67d2c9c97b51898ce011dea78807e9cc17bfddea75
+      chars: 14110
+    - url: https://www.ordnancesurvey.co.uk/products/product-support
+      fetched: '2026-12-01'
+      final_url: https://www.ordnancesurvey.co.uk/products/product-support
+      status: read
+      sha256: e891a32349fe00734d58d6ee3dbcb317211575da21dc8ce0e5793f29d603d52e
+      chars: 7881
+  ogl:nationalarchives:
+    name: Open Government Licence v3.0
+    website: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    pages:
+    - url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+      fetched: '2026-12-01'
+      final_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+      status: read
+      sha256: b5f68ffec48097eb9b4c80acc844ac450e63c278e66cdda068f26cb3e9fc0839
+      chars: 6383
+  wcc:parks-landing:
+    name: Westminster parks and open spaces landing page (b16 admission search)
+    website: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces
+    pages:
+    - url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces
+      fetched: '2026-12-01'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces
+      status: read
+      sha256: d3b4431c03dddc1e8b5ff16ed6143da3801bd448e9ca31da35d66406efd1b166
+      chars: 2008
+    - url: https://www.westminster.gov.uk/parks-and-open-spaces/victoria-embankment-gardens
+      fetched: '2026-12-01'
+      final_url: https://www.westminster.gov.uk/parks-and-open-spaces/victoria-embankment-gardens
+      status: read
+      sha256: 205fdb423577c06633a21f821a27e282c3f5f8b1ced99efaf094b0253cb0d801
+      chars: 2195
+  cafe:st-martin-crypt:
+    name: Café in the Crypt, St Martin-in-the-Fields
+    website: https://www.stmartin-in-the-fields.org/visit/cafe-in-the-crypt/
+    pages:
+    - url: https://www.stmartin-in-the-fields.org/visit/cafe-in-the-crypt/
+      fetched: '2026-12-01'
+      final_url: https://www.stmartin-in-the-fields.org/visitor-information/cafe-in-the-crypt/
+      status: read
+      sha256: 550723549476b05f0b1b8c67f9b8876d795268ccde421cffcc3a5f9beeeeafb8
+      chars: 4116
+  cafe:tate-corner:
+    name: Corner, Tate Modern
+    website: https://www.tate.org.uk/visit/tate-modern/corner
+    pages:
+    - url: https://www.tate.org.uk/visit/tate-modern/corner
+      fetched: '2026-12-01'
+      final_url: https://www.tate.org.uk/visit/tate-modern/corner
+      status: read
+      sha256: 424776516eb57809addb2cd4ac5460f16b3ee075f927e144f4add0718f90dfdf
+      chars: 12662
+    - url: https://www.tate.org.uk/visit/tate-modern
+      fetched: '2026-12-01'
+      final_url: https://www.tate.org.uk/visit/tate-modern
+      status: read
+      sha256: 48b478fb42d88f9c0e6c14898fc24ead5b63045f5809bcb2607cf754b0ebbb05
+      chars: 18419
+  cafe:national-gallery-bar-giorgio:
+    name: Bar Giorgio, National Gallery
+    website: https://www.nationalgallery.org.uk/visiting/eat-and-drink
+    pages:
+    - url: https://www.nationalgallery.org.uk/visiting/eat-and-drink
+      fetched: '2026-12-01'
+      final_url: https://www.nationalgallery.org.uk/visiting/eat-and-drink
+      status: read
+      sha256: ad38657062dbfbcb08b2cdfe87f9152450b27cbeb3e699669ffb428e189d95d1
+      chars: 4265
+    - url: https://www.nationalgallery.org.uk/visiting/plan-your-visit
+      fetched: '2026-12-01'
+      final_url: https://www.nationalgallery.org.uk/visiting/plan-your-visit
+      status: read
+      sha256: de25c0611151a480599d2790fbf984c0a3bc655dee9399c9a596e615b4df803f
+      chars: 8953
+  cafe:british-library-origin:
+    name: Origin Coffee Entrance Hall, British Library
+    website: https://www.bl.uk/visit/eat-drink-shop
+    pages:
+    - url: https://www.bl.uk/visit/eat-drink-shop
+      fetched: '2026-12-01'
+      final_url: https://www.bl.uk/visit/eat-drink-shop
+      status: read
+      sha256: cd2a7d77c04f15c995ecc6f9fbf279dde49ad937eb00c49158655fc818e2896d
+      chars: 4215
+    - url: https://www.bl.uk/visit
+      fetched: '2026-12-01'
+      final_url: https://www.bl.uk/visit
+      status: read
+      sha256: 001f3561d668648560e778fa83778be352d27575b4dff934974e5fba3497c3bd
+      chars: 14522
+  cafe:va-main-cafe:
+    name: V&A Main Café
+    website: https://www.vam.ac.uk/info/va-cafe/
+    pages:
+    - url: https://www.vam.ac.uk/info/va-cafe/
+      fetched: '2026-12-01'
+      final_url: https://www.vam.ac.uk/info/va-cafe/
+      status: read
+      sha256: 5df8250132610289a5533b02ececc45a4ce97704b2c6c8b428efee3446cbdac2
+      chars: 5627
+    - url: https://www.vam.ac.uk/south-kensington/visit
+      fetched: '2026-12-01'
+      final_url: https://www.vam.ac.uk/south-kensington/visit
+      status: read
+      sha256: a8f7deeaf1d5f16c5ddbe10b816a25893b246941b02d838ade6ef64e6de406a0
+      chars: 8522
+  cafe:nhm-central:
+    name: Central Cafe, Natural History Museum
+    website: https://www.nhm.ac.uk/visit/eat-drink-and-shop.html
+    pages:
+    - url: https://www.nhm.ac.uk/visit/eat-drink-and-shop.html
+      fetched: '2026-12-01'
+      final_url: https://www.nhm.ac.uk/visit/eat-drink-and-shop.html
+      status: read
+      sha256: 02dfe4af073eccad0c4da59b8fd44aadef56b72affa43e79beb5ac10f9106296
+      chars: 8656
+  cafe:science-museum-energy:
+    name: Energy Café, Science Museum
+    website: https://www.sciencemuseum.org.uk/visit/food-and-drink
+    pages:
+    - url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+      fetched: '2026-12-01'
+      final_url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+      status: read
+      sha256: 9098e41859bb3315ba2e58c09dcd916f9eab7bc4651b94641aa8461809a18519
+      chars: 9391
+  cafe:rmg-parkside:
+    name: Parkside Café, National Maritime Museum
+    website: https://www.rmg.co.uk/plan-your-visit/eat-drink
+    pages:
+    - url: https://www.rmg.co.uk/plan-your-visit/eat-drink
+      fetched: '2026-12-01'
+      final_url: https://www.rmg.co.uk/plan-your-visit/eat-drink
+      status: read
+      sha256: 9a54c57a267a9a1cae9d5d5ec499b07d0183656563d8d93e4c34e5d290435384
+      chars: 9041
+  rp:b16-green-park-kensington:
+    name: Royal Parks, Green Park and Kensington Gardens (b16 access and closures check)
+    website: https://www.royalparks.org.uk/visit/parks/green-park
+    pages:
+    - url: https://www.royalparks.org.uk/visit/parks/green-park
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park
+      status: read
+      sha256: db1da353c4e178e14fb0a2aead841ccfb6741bc62a742a4f4b3c7ee0f485a4cc
+      chars: 6411
+    - url: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+      status: read
+      sha256: e1cafb3aa112d4d900aa2215935170daf74772a23ab845d09c6154ebb9d568ce
+      chars: 13137
+    - url: https://www.royalparks.org.uk/visit/parks/green-park/things-to-do
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park/things-to-do
+      status: read
+      sha256: a0d419f0c061ea94590a76b9096b86306955ee24b1955ff48717ea5f64be43e9
+      chars: 7894
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+      status: read
+      sha256: 9a71734f135cec52be88c490f7ef11f201b06ce219c2931ec9a4102812b09977
+      chars: 6433
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+      status: read
+      sha256: a811273b308467f4dd6788e1f34157f528c01bf0c64c208290b3828a7fb84d81
+      chars: 14668
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do
+      status: read
+      sha256: 0b7f8180f0c75e9270e0c76a5eab35999c30f894f608909ea2495dd6135cefa8
+      chars: 7039
+    - url: https://www.royalparks.org.uk/park-closures
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/park-closures
+      status: read
+      sha256: e2bd553318e87059fadbb29ed3f1b344d952f6bbfcfc21f48261c7f37ac56806
+      chars: 3966
+    - url: https://www.royalparks.org.uk/severe-weather
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/severe-weather
+      status: read
+      sha256: b7659ef6d68f108998e243eb58beb83c76cb3c48285169cfc644c2e226c40824
+      chars: 7340
+  rmg:nmm-free-entry:
+    name: Royal Museums Greenwich, National Maritime Museum free entry (b16)
+    website: https://www.rmg.co.uk/national-maritime-museum
+    pages:
+    - url: https://www.rmg.co.uk/national-maritime-museum
+      fetched: '2026-12-01'
+      final_url: https://www.rmg.co.uk/national-maritime-museum
+      status: read
+      sha256: 497a7f7499ee7c0fc2eb764086f650bdd68a3990da874455f0708eee6a9bece5
+      chars: 21942
+    - url: https://www.rmg.co.uk/plan-your-visit/tickets-prices
+      fetched: '2026-12-01'
+      final_url: https://www.rmg.co.uk/plan-your-visit/tickets-prices
+      status: read
+      sha256: 942ce79a39c045e95be7a5fd7e85beae8b1296414a1e67a1717a1c133e4de069
+      chars: 8021
