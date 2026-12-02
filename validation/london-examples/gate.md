@@ -1,37 +1,37 @@
 # The London gate (m326)
 
-Run on 2 Dec 2026, from Brain commit 016825d.
+Run on 2 Dec 2026, from Brain commit 9d60250.
 
 **NOT PASSED.** Six synthetic travellers, and two more Day Feel combinations, through the real planner (`scripts/london_gate.py`). London passes only when every check passes in every run.
 
-G1 gap ≤ 20 min · **G2a** the places asked for (meals apart), no more than the day feel adds · **G2b** the day matches Relaxed, Balanced or Full · **G2c** time left at the end is said on the plan · G3 a loved place reflected · G4 no place they didn't enjoy, and no kind they said isn't for them · G5 age and booking rules · G6 every Why and best-time line true · G7 a gentle pace kept · G8 no journey longer than its visit · **G9** open for the whole visit that date · **G10** a sunset stop at sunset · **G11** travel within 20 min of the pace's budget · **G12** no serious route defect (a walkable link by Tube, back over a ride's course, a return after going far away) · **G13** no false or contradictory reason · **G14** a change to the day says what it changed, its cost included · **G15** two substantial meals at least three hours apart (a tasting or a snack never counts)
+G1 gap ≤ 20 min · **G2a** the places asked for (meals apart), no more than the day feel adds · **G2b** the day matches Relaxed, Balanced or Full · **G2c** time left at the end is said on the plan · G3 a loved place reflected · G4 no place they didn't enjoy, and no kind they said isn't for them · G5 age and booking rules · G6 every Why and best-time line true · G7 a gentle pace kept · G8 no journey longer than its visit · **G9** open for the whole visit that date · **G10** a sunset stop at sunset · **G11** travel within 20 min of the pace's target (soft) · **G11h** never over the traveller's own travel limit (hard) · **G12** no serious route defect (a walkable link by Tube, back over a ride's course, a return after going far away) · **G13** no false or contradictory reason · **G14** a change to the day says what it changed, its cost included · **G15** two substantial meals at least three hours apart (a tasting or a snack never counts)
 
 All of these block a release (m350). The measures further down are for a person to review.
 
-**G2 (original)** (no day ending more than 45 min early) is reported for comparison with the earlier reports, as Abram asked, and no longer blocks (m346). **G4 old kind rule** (no stop of a kind the person didn't enjoy one place of) is counted the same way and no longer blocks (m369): Abram's rule is that one disliked place never bans its kind.
+**G2 (original)** (no day ending more than 45 min early) is reported for comparison with the earlier reports, as Abram asked, and no longer blocks (m346). **G4 old kind rule** (no stop of a kind the person didn't enjoy one place of) is counted the same way and no longer blocks (m369): Abram's rule is that one disliked place never bans its kind. **G11x** (over the travel target only because of places the traveller explicitly asked for, and said so on the plan) is listed and doesn't block (m386).
 
-| Traveller | Day feel | G1 | G2a | G2b | G2c | G3 | G3b | G4 | G5 | G6 | G7 | G8 | G9 | G10 | G11 | G12 | G13 | G14 | G15 | G2 original |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| sam | full | ✅ | ✅ | ❌ 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 1 |
-| priya | balanced | ✅ | ✅ | ❌ 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 2 |
-| family | balanced | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ 2 | ✅ | ✅ | ✅ | ✅ | 2 |
-| jonas | relaxed | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ 1 | ✅ | ✅ | ✅ | ✅ | 1 |
-| friends | full | ✅ | ✅ | ❌ 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ 1 | ❌ 1 | ✅ | ✅ | ✅ | 2 |
-| margaret | relaxed | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 3 |
-| jonas+full | full | ✅ | ✅ | ❌ 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ 1 | ✅ | ✅ | ✅ | ✅ | 1 |
-| friends+relaxed | relaxed | ✅ | ✅ | ❌ 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ 1 | ✅ | ✅ | ✅ | ✅ | 1 |
+| Traveller | Day feel | G1 | G2a | G2b | G2c | G3 | G3b | G4 | G5 | G6 | G7 | G8 | G9 | G10 | G11 | G11h | G12 | G13 | G14 | G15 | G2 original |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| sam | full | ✅ | ✅ | ❌ 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 1 |
+| priya | balanced | ✅ | ✅ | ❌ 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 2 |
+| family | balanced | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ 2 | ✅ | ✅ | ✅ | ✅ | ✅ | 2 |
+| jonas | relaxed | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ 1 | ✅ | ✅ | ✅ | ✅ | ✅ | 1 |
+| friends | full | ✅ | ✅ | ❌ 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ 1 | ✅ | ❌ 1 | ✅ | ✅ | ✅ | 1 |
+| margaret | relaxed | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 3 |
+| jonas+full | full | ✅ | ✅ | ❌ 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ 1 | ✅ | ✅ | ✅ | ✅ | ✅ | 1 |
+| friends+relaxed | relaxed | ✅ | ✅ | ❌ 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ 1 | ✅ | ✅ | ✅ | ✅ | ✅ | 1 |
 
-Failures in total (run 1): G1 0, G2a 0, G2b 8, G2c 0, G3 0, G3b 0, G4 0, G5 0, G6 0, G7 0, G8 0, G9 0, G10 0, G11 6, G12 1, G13 0, G14 0, G15 0; G2 original 11 for the six travellers (13 with the two combinations); G4 old kind rule 4 (not a blocker since m369)
+Failures in total (run 1): G1 0, G2a 0, G2b 7, G2c 0, G3 0, G3b 0, G4 0, G5 0, G6 0, G7 0, G8 0, G9 0, G10 0, G11 6, G11h 0, G12 1, G13 0, G14 0, G15 0; G2 original 10 for the six travellers (12 with the two combinations); G4 old kind rule 4 (not a blocker since m369); G11x accepted exceptions 0 (listed, not a blocker: m386)
 
 ## Repeatability
 
 3 runs of the same commit and settings (solver limit 1.0 s a search, 4 CPUs). The solver stops at a time limit, so a run can differ slightly from the next; the tables below are run 1, and this table is every run.
 
-| Run | G1 | G2a | G2b | G2c | G3 | G3b | G4 | G5 | G6 | G7 | G8 | G9 | G10 | G11 | G12 | G13 | G14 | G15 | G2 original (six; all eight) | Unused time | Waits mid-day | Days over the travel budget | Minutes over it | Different places |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 1 | 0 | 0 | 0 | 11; 13 | 1857 min | 0, 0 min | 12 of 16 | 251 min | 81 |
-| 2 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 1 | 0 | 0 | 0 | 10; 12 | 1893 min | 0, 0 min | 12 of 16 | 245 min | 80 |
-| 3 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 11; 13 | 1871 min | 0, 0 min | 12 of 16 | 242 min | 81 |
+| Run | G1 | G2a | G2b | G2c | G3 | G3b | G4 | G5 | G6 | G7 | G8 | G9 | G10 | G11 | G11h | G12 | G13 | G14 | G15 | G2 original (six; all eight) | Unused time | Waits mid-day | Days over the travel budget | Minutes over it | Different places |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 1 | 0 | 0 | 0 | 10; 12 | 1822 min | 0, 0 min | 12 of 16 | 247 min | 82 |
+| 2 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 11; 13 | 1871 min | 0, 0 min | 12 of 16 | 242 min | 81 |
+| 3 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 1 | 0 | 0 | 0 | 10; 12 | 1822 min | 0, 0 min | 12 of 16 | 247 min | 82 |
 
 ## Quality measures (reviewed, not pass or fail)
 
@@ -45,7 +45,7 @@ Unused time is the day's window with nothing planned: a later start, waits and a
 | priya | 136 min, 74 min, 141 min | 111 min | 135 min | 0 min | 0, 0 min, 0 min | 24 min, 34 min | 90 min, 96 min ⚠, 91 min ⚠ | 0 of 3 | 0 alike, 2 long ⚠ |
 | family | 80 min, 63 min | 86 min | 90 min | 0 min | 0, 0 min, 0 min | none | 102 min ⚠, 96 min ⚠ | 0 of 2 | 0 alike, 1 long ⚠ |
 | jonas | 180 min | 118 min | 45 min | 0 min | 0, 0 min, 0 min | none | 87 min ⚠ | 0 of 1 | 0 alike, 1 long ⚠ |
-| friends | 90 min, 58 min | 75 min | 247 min | 73 min | 0, 0 min, 0 min | none | 152 min ⚠, 129 min ⚠ | 2 of 4 | ok |
+| friends | 55 min, 58 min | 121 min | 247 min | 73 min | 0, 0 min, 0 min | 30 min | 148 min ⚠, 129 min ⚠ | 2 of 4 | ok |
 | margaret | 207 min, 185 min, 170 min | 74 min | 135 min | 0 min | 0, 0 min, 0 min | none | 25 min, 25 min, 64 min ⚠ | 0 of 3 | ok |
 | jonas+full | 91 min | 169 min | 45 min | 0 min | 0, 0 min, 0 min | none | 105 min ⚠ | 0 of 1 | ok |
 | friends+relaxed | 160 min, 43 min | 30 min | 247 min | 73 min | 0, 0 min, 0 min | 30 min, 23 min | 115 min, 156 min ⚠ | 2 of 4 | ok |
@@ -58,7 +58,7 @@ Unused time is the day's window with nothing planned: a later start, waits and a
 | priya | balanced | 4/3 · 131 min · 107 min · yes · nothing strong enough to add · no; 4/3 · 69 min · 35 min · yes · waits for a time · –; 4/3 · 117 min · 117 min · yes · nothing strong enough to add · no |
 | family | balanced | 4/3 · 75 min · 75 min · yes · nothing strong enough to add · no; 4/3 · 48 min · 48 min · yes · nothing strong enough to add · yes |
 | jonas | relaxed | 3/3 · 160 min · 160 min · yes · chosen (relaxed) · yes |
-| friends | full | 5/4 · 60 min · 60 min · yes · nothing strong enough to add · no; 5/4 · 46 min · 46 min · yes · nothing strong enough to add · no |
+| friends | full | 5/4 · 30 min · 30 min · yes · waits for a time · –; 5/4 · 46 min · 46 min · yes · nothing strong enough to add · no |
 | margaret | relaxed | 2/2 · 197 min · 197 min · yes · chosen (relaxed) · no; 2/2 · 173 min · 173 min · yes · chosen (relaxed) · yes; 2/2 · 165 min · 165 min · yes · chosen (relaxed) · no |
 | jonas+full | full | 4/3 · 81 min · 81 min · yes · nothing strong enough to add · yes |
 | friends+relaxed | relaxed | 4/4 · 145 min · 115 min · yes · chosen (relaxed) · no; 4/4 · 23 min · 23 min · yes · chosen (relaxed) · – |
@@ -71,7 +71,7 @@ Unused time is the day's window with nothing planned: a later start, waits and a
 | priya | medium | 90 · 6.8 km · 0 (0) · 0 · 90; 5 · 0.4 km · 91 (3) ⚠ · 0 · 96; 13 · 1.0 km · 78 (3) · 0 · 91 |
 | family | gentle | 31 · 2.3 km · 71 (2) ⚠ · 0 · 102; 16 · 1.2 km · 80 (2) ⚠ · 0 · 96 |
 | jonas | gentle | 19 · 1.4 km · 68 (2) ⚠ · 0 · 87 |
-| friends | full_on | 52 · 3.9 km · 100 (4) · 0 · 152; 13 · 1.0 km · 116 (4) · 0 · 129 |
+| friends | full_on | 45 · 3.4 km · 103 (4) · 0 · 148; 13 · 1.0 km · 116 (4) · 0 · 129 |
 | margaret | gentle | 1 · 0.1 km · 24 (1) · 0 · 25; 25 · 1.9 km · 0 (0) · 0 · 25; 10 · 0.8 km · 54 (1) · 0 · 64 |
 | jonas+full | gentle | 46 · 3.5 km · 59 (2) · 0 · 105 |
 | friends+relaxed | full_on | 40 · 3.0 km · 75 (3) · 0 · 115; 7 · 0.5 km · 149 (4) ⚠ · 0 · 156 |
@@ -89,30 +89,31 @@ Unused time is the day's window with nothing planned: a later start, waits and a
 | jonas+full | 1 adult | £20.0 | £12.00 · £12.00 |
 | friends+relaxed | 4 adults | £70.0 | £50.90 · £203.60; £56.80 · £227.20 |
 
-**Generic reasons (measured; target: none for a traveller who answered onboarding, m353):** 12 of 67 planned places give only a general reason ("suits most people").
+**Generic reasons (measured; target: none for a traveller who answered onboarding, m353):** 13 of 68 planned places give only a general reason ("suits most people").
 
 **Loved places with no card yet** (catalogue gaps, measured): Big Ben and Parliament Square; Camden Market; Hampstead Heath ponds (swimming); IFS Cloud Cable Car; Primrose Hill at sunset; Regent's Canal walk from Little Venice
 
 
-**Extra places** (Abram: "it must match the person's actual preferences"): 18 places beyond the number a day each person asked for. The rule: a day holds at most that number of places with under a 0.65 chance of Good (the planner's own estimate), so every place beyond it is a strong match. Days breaking it: 0. The weaker places, within each day's own number:
+**Extra places** (Abram: "it must match the person's actual preferences"): 19 places beyond the number a day each person asked for. The rule: a day holds at most that number of places with under a 0.65 chance of Good (the planner's own estimate), so every place beyond it is a strong match. Days breaking it: 0. The weaker places, within each day's own number:
 
 - sam 2026-12-04 (5 places, 3 asked): The Hunterian: the art and science o (museum) 0.64
 - sam 2026-12-05 (6 places, 3 asked): Burlington Arcade: a covered shoppin (arcade) 0.57; Centuries of British faces at the Na (gallery) 0.52
 - priya 2026-12-06 (4 places, 3 asked): An unhurried hour in the Wellcome Co (museum) 0.63; Tower Bridge at sunset from Alderman (riverside) 0.62
 - family 2026-12-05 (4 places, 3 asked): Burlington Arcade: a covered shoppin (arcade) 0.62; Liberty's wooden galleries, built fr (department_store) 0.6
+- friends 2026-12-04 (7 places, 4 asked): A rest in the Royal Festival Hall's  (arts_centre) 0.62
 - friends 2026-12-05 (6 places, 4 asked): A park break in Victoria Embankment  (garden) 0.62; A steak and dripping chips at Flat I (restaurant) 0.64; Beigel Bake: a salt beef bagel on Br (bakery) 0.64
 - margaret 2026-12-06 (2 places, 2 asked): The Uber Boat up the river from Gree (river_bus) 0.53
 - jonas+full 2026-12-04 (4 places, 3 asked): The Hunterian: the art and science o (museum) 0.63; Quiet treasures in the British Libra (gallery) 0.52
 - friends+relaxed 2026-12-05 (5 places, 4 asked): A steak and dripping chips at Flat I (restaurant) 0.64
 
-**How each day ends:** sam: Canal steps and Coal Drops Yard at Kin at 19:15, Beigel Bake: a salt beef bagel on Bric at 18:05; priya: Waterloo Bridge at sunset, both ways at 16:13, London from the Sky Garden, at the top at 17:25, Tower Bridge at sunset from Alderman S at 16:03; family: A pirate-ship afternoon at the Diana M at 15:45, Liberty's wooden galleries, built from at 16:12; jonas: A park break: the Serpentine in Hyde P at 15:20; friends: Down Villiers Street until the river o at 20:00, Dinner near Granary Square and Coal Dr at 20:14; margaret: Across the Millennium Bridge towards S at 13:43, British Museum: Egypt galleries, the G at 14:07, Lunch near Battersea Power Station Pie at 14:15; jonas+full: Quiet treasures in the British Library at 16:39; friends+relaxed: Dinner near Sky Garden at 19:05, Dinner near Granary Square and Coal Dr at 21:00
+**How each day ends:** sam: Canal steps and Coal Drops Yard at Kin at 19:15, Beigel Bake: a salt beef bagel on Bric at 18:05; priya: Waterloo Bridge at sunset, both ways at 16:13, London from the Sky Garden, at the top at 17:25, Tower Bridge at sunset from Alderman S at 16:03; family: A pirate-ship afternoon at the Diana M at 15:45, Liberty's wooden galleries, built from at 16:12; jonas: A park break: the Serpentine in Hyde P at 15:20; friends: A rest in the Royal Festival Hall's fr at 21:00, Dinner near Granary Square and Coal Dr at 20:14; margaret: Across the Millennium Bridge towards S at 13:43, British Museum: Egypt galleries, the G at 14:07, Lunch near Battersea Power Station Pie at 14:15; jonas+full: Quiet treasures in the British Library at 16:39; friends+relaxed: Dinner near Sky Garden at 19:05, Dinner near Granary Square and Coal Dr at 21:00
 
-**Unused time, all 16 days:** 1857 min, a mean of 116 min a day.
+**Unused time, all 16 days:** 1822 min, a mean of 114 min a day.
 
 **The largest waits, and what they wait for:**
-- **friends route ⚠:** 2026-12-04 goes back to Dinner near The Courtauld Gall after going over 3 km away
+- **friends route ⚠:** 2026-12-04 goes back to A rest in the Royal Festival H after going over 3 km away
 
-**The same stop for 3 or more of the 6 travellers** (variety; fewer is better): m_st_dunstan_garden (4), m_garden_at_120 (4), m_wellcome_reading_room (3), m_wahaca_southbank (3), m_sky_garden (3), m_park_break_hyde (3), m_burlington_arcade (3), m_alderman_stairs_sunset (3), a_kings_cross_canal (3)
+**The same stop for 3 or more of the 6 travellers** (variety; fewer is better): m_st_dunstan_garden (4), m_garden_at_120 (4), m_wellcome_reading_room (3), m_wahaca_southbank (3), m_sky_garden (3), m_rfh_foyers_rest (3), m_park_break_hyde (3), m_burlington_arcade (3), m_alderman_stairs_sunset (3), a_kings_cross_canal (3)
 
 **Relaxed runs within 15 min of the 3 h limit** (looked at, either side): friends+relaxed 2026-12-04 182 min (fails)
 
@@ -138,11 +139,9 @@ Unused time is the day's window with nothing planned: a later start, waits and a
 - jonas G2 (original, not a blocker): 2026-12-04 ends 160 min early
 - jonas G4 old kind rule (not a blocker since m369): 2026-12-04 The Garden at 120: a rooftop garden amon (roof_garden, like a place they didn't enjoy)
 - jonas G4 old kind rule (not a blocker since m369): 2026-12-04 St Dunstan-in-the-East: a ruined church  (historic_site, like a place they didn't enjoy)
-- **friends G2b:** 2026-12-04 full, but ends 60 min early
 - **friends G2b:** 2026-12-05 full, but ends 46 min early
-- **friends G11:** 2026-12-04 152 min of travel, budget 120 (full_on): 52 min walking, 100 min by Tube or bus; mostly Tube or bus
-- **friends G12:** 2026-12-04 back to Dinner near The Courtauld Gall after going over 3 km away
-- friends G2 (original, not a blocker): 2026-12-04 ends 60 min early
+- **friends G11:** 2026-12-04 148 min of travel, budget 120 (full_on): 45 min walking, 103 min by Tube or bus; mostly Tube or bus
+- **friends G12:** 2026-12-04 back to A rest in the Royal Festival H after going over 3 km away
 - friends G2 (original, not a blocker): 2026-12-05 ends 46 min early
 - margaret G2 (original, not a blocker): 2026-12-04 ends 197 min early
 - margaret G2 (original, not a blocker): 2026-12-05 ends 173 min early
