@@ -8,8 +8,8 @@ Built by `python scripts/tfl_validate.py build` from the gate's plans (`validati
 
 - By ODYS mode: 16 walks, 17 Tube/bus legs under 35 min, 3 long Tube/bus legs, 3 boat legs (the westbound card's own pier-to-pier, asked with `mode=river-bus,walking`).
 - Whole days, so the G11 question can be answered by re-scoring them: the family's Saturday (the Batch 17 leg Charing Cross to Greenwich included), the friends' Friday and Saturday, Sam's Friday and Saturday, Priya's Saturday, Jonas's Friday, Margaret's Sunday: the days nearest their G11 limit (pace target + 20: gentle 60, medium 90, full-on 120, as `london_gate.TRAVEL_BUDGET`). Multi-leg journeys are what TfL itself returns (the planner's own Tube/bus/walk mixes); the sample asks TfL for each leg, so a leg that TfL splits into several is the multi-leg case.
-- Times of day: weekdays Friday 4 December at 08:30, 12:00, 18:00; weekend 5 and 6 December at 10:00 and 15:00 (a slot per leg by its position in the day; these are grid slots, not the plan's clock times). Spec asked for Saturday 10:00 and 15:00 and weekday 08:30, 12:00, 18:00: 13+9 weekend legs and 17 weekday legs.
-- Limits of the sample: it is the planner's own legs, so it is heavy on short walks (15 of 39 are walks under 30 minutes) and has only 3 long legs; the error of long journeys will be the least certain number.
+- Times of day: weekdays Friday 4 December at 08:30, 12:00, 18:00; weekend 5 and 6 December at 10:00 and 15:00 (a slot per leg by its position in the day; these are grid slots, not the plan's clock times). Spec asked for Saturday 10:00 and 15:00 and weekday 08:30, 12:00, 18:00: 24 weekend legs (12 at 10:00, 12 at 15:00) and 15 weekday legs (5, 6, 4).
+- Limits of the sample: it is the planner's own legs, so it is heavy on short walks (16 of 39 are walks) and has only 3 long legs; the error of long journeys will be the least certain number.
 
 ## What Abram must do (about 10 min, then 2 min of running)
 
