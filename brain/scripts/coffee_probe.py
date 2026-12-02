@@ -12,7 +12,12 @@ Two catalogues of venues:
   which venues to confirm.
 Offline; nothing live changes.
 
-Usage (from brain/): python scripts/coffee_probe.py [--what-if] [--repeat 3] --out ../validation/...md
+Usage (from brain/): python scripts/coffee_probe.py [--what-if] [--mode request|auto] [--experiments a,b] [--repeat 3]
+    --out ../validation/...md
+
+m384 (batch 17): `--experiments` sets the planner both arms share (the coffee arm adds `coffee` or `coffee_auto`), and
+each day is valued by the person's own weights (`pipeline_shadow._capture_own_value`: predicted enjoyment of the
+places less each journey's cost), with the places' predicted enjoyment beside it.
 """
 
 from __future__ import annotations
@@ -88,7 +93,12 @@ def main() -> None:
     ap.add_argument("--what-if", action="store_true")
     ap.add_argument("--mode", choices=("request", "auto"), default="request",
                     help="m384: the traveller asks for a coffee (experiment `coffee`), or automatic (`coffee_auto`)")
+    ap.add_argument("--experiments", default="", help="m384: the planner both arms share, e.g. fast_search")
     a = ap.parse_args()
+    import pipeline_shadow as ps
+    from brain.experiments import parse as parse_xp
+    shared = parse_xp(a.experiments)
+    ps._capture_own_value()
     import brain.coffee as coffee
     import brain.ops as ops
     from brain import breaks
@@ -109,7 +119,7 @@ def main() -> None:
     rows = []
     for k in range(a.repeat):
         arm = frozenset({"coffee"}) if a.mode == "request" else frozenset({"coffee_auto"})
-        for exps in (frozenset(), arm):
+        for exps in (shared, shared | arm):
             tmp = tempfile.mkdtemp()
             s = Settings(database_url=f"sqlite:///{tmp}/p.db", data_dir=gate.DATA_DIR, admin_token="x",
                          alert_webhook_url=None, planner_time_limit_s=gate.TIME_LIMIT_S, planner_experiments=exps)
@@ -124,38 +134,43 @@ def main() -> None:
                            json={"items": [{"item": i, "reaction": x} for i, x in p["swipes"].items()]})
                     r2 = c.post("/v1/me/trips/days", headers=h,
                                 json={"start_date": ex.START.isoformat(), **p["trip"],
-                                      **({"coffee_break": True} if exps and a.mode == "request" else {})})
+                                      **({"coffee_break": True} if exps != shared and a.mode == "request" else {})})
                     trip = r2.json()
                     from brain import db
-                    with c.app.state.Session() as ss:   # the planner's own value of each day (its stored plan)
+                    with c.app.state.Session() as ss:   # m384: each day's stored plan, for its places' predictions
                         uid = r.json()["user_id"]
-                        val = {pl.date: float(pl.value or 0) for pl in ss.query(db.Plan).filter(
-                            db.Plan.user_id == uid, db.Plan.kind == "personal").all()}
+                        stored = {pl.date: pl.stops for pl in ss.query(db.Plan).filter(
+                            db.Plan.user_id == uid, db.Plan.kind == "personal").order_by(db.Plan.id).all()}
                     for d in trip["days"]:
                         sts = (d.get("plan") or {}).get("stops") or []
                         if not sts:
                             continue
-                        util = val.get(d["date"], 0.0)
+                        own = ps._OWN.get((d["date"], tuple(st["moment_id"] for st in sts)))
+                        enjoy = sum(st.get("predicted") or 0 for st in stored.get(d["date"]) or [] if st.get("rateable"))
                         cof = [f"{st['title']} {st['arrive']}-{st['depart']}" for st in sts
                                if st["moment_id"].startswith("coffee@")]
-                        rows.append({"pair": k + 1, "arm": "coffee" if exps else "today", "who": p["key"],
-                                     "date": d["date"], "longest": breaks.longest_run(sts), "util": round(util, 3),
+                        rows.append({"pair": k + 1, "arm": "coffee" if exps != shared else "today", "who": p["key"],
+                                     "date": d["date"], "longest": breaks.longest_run(sts),
+                                     "own": None if own is None else round(own, 3), "enjoy": round(enjoy, 3),
+                                     "travel": sum(int(st.get("travel_min") or 0) for st in sts),
                                      "coffee": cof, "stops": [st["title"][:34] for st in sts]})
             notes = list(rec.rows)
-            if exps:
+            if exps != shared:
                 rows.append({"pair": k + 1, "arm": "notes", "notes": notes})
     venues = coffee.venues()
     L = [f"# The sit-down coffee on Relaxed days ({'the traveller asks for one' if a.mode == 'request' else 'automatic'}; {'what-if: seating ASSUMED' if a.what_if else 'verified venues only'};"
-         " batch 16, m382)", "",
+         " batch 16, m382; batch 17, m384)", "",
          "Generated by `brain/scripts/coffee_probe.py`. The gate's Relaxed travellers, through the real API at "
-         f"production's {gate.TIME_LIMIT_S:g} s search, in {a.repeat} matched pairs (today, then the `coffee` "
-         "experiment). Nothing live changed.", "",
+         f"production's {gate.TIME_LIMIT_S:g} s search, in {a.repeat} matched pairs (without, then with "
+         f"{'`coffee` and the traveller asking for one' if a.mode == 'request' else '`coffee_auto`'}); the planner both "
+         f"arms share: {', '.join(sorted(shared)) or "today's planner"}. Own value: each day's predicted enjoyment of its places "
+         "less each journey's cost, by the person's own weights (model units, never pounds). Nothing live changed.", "",
          ("**A what-if, never usable:** every researched café, with seating ASSUMED. Only a venue whose own page states "
           "seating can be used (Abram: \"It must not invent guaranteed seating\")." if a.what_if else
           "**Verified venues only** (`data/coffee.yaml`): venues whose own pages state seating."), "",
          f"Venues: {', '.join(v.name for v in venues) or 'none'}.", "",
-         "| Pair | Traveller | Day | Longest run today | With the experiment | Sit-down coffee kept | The day's planner "
-         "value today → with |", "|---|---|---|---|---|---|---|"]
+         "| Pair | Traveller | Day | Longest run without | With | Sit-down coffee kept | Own value without → with | "
+         "Places' enjoyment without → with | Travel without → with |", "|---|---|---|---|---|---|---|---|---|"]
     base = {(r["pair"], r["who"], r["date"]): r for r in rows if r.get("arm") == "today"}
     for r in rows:
         if r.get("arm") != "coffee":
@@ -163,8 +178,10 @@ def main() -> None:
         b = base.get((r["pair"], r["who"], r["date"]))
         if not b:
             continue
+        f2 = lambda v: "?" if v is None else f"{v:.2f}"  # noqa: E731
         L.append(f"| {r['pair']} | {r['who']} | {r['date']} | {b['longest']} min | {r['longest']} min | "
-                 f"{'; '.join(r['coffee']) or '—'} | {b['util']:.2f} → {r['util']:.2f} |")
+                 f"{'; '.join(r['coffee']) or '—'} | {f2(b['own'])} → {f2(r['own'])} | {b['enjoy']:.2f} → "
+                 f"{r['enjoy']:.2f} | {b['travel']} → {r['travel']} min |")
     L += ["", "**What the experiment tried** (each day whose run passed 3 h):", ""]
     for r in rows:
         if r.get("arm") == "notes":
