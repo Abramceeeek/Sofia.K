@@ -35,9 +35,12 @@
 
 ## 1. Commit and baseline
 
-- **The code measured:** `016825d`. It is worker A's `fast_search` merged with Batch 17's planner changes. Every
-  run in this report is on that commit, at production's 1 s a search, with nothing live changed. The report, the
-  probe changes and the data come in the commit after it.
+- **The code measured:** `016825d`. It is worker A's `fast_search` merged with Batch 17's planner changes.
+  - Every run is at production's 1 s a search, with nothing live changed.
+  - The gates and the final evaluation ran on `016825d`.
+  - The `meal_route` pairs, the Greenwich runs, the discovery check and the suite ran on `5909f01`, which changed
+    only probe scripts and reports. So the planner code is the same.
+  - The report, data and scripts are in `67fbf6e` and the commit after it.
 - **Batch 17's commits:**
   - `cc88173` meal_route;
   - `b43c421` the cafés and the deterministic quote test;
