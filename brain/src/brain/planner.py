@@ -114,11 +114,14 @@ class LegWeights:
     # usual amount: distance never overrides a strong preference.
     pace_mult: float = 1.0
     per_min: float = 0.0
+    # m387 (Abram, Batch 18: "a loved place does not make its journey free"): with `travel_budget_v2` this is False and
+    # every journey pays its full cost for the person's pace; the place's value lives in its predicted enjoyment
+    loved_free: bool = True
 
     def penalty(self, travel_min: float, loved: bool = False) -> float:
         h = leg_features(travel_min)
         base = max(0.0, -(self.transfer_15_30 * h["transfer_15_30"] + self.transfer_30_plus * h["transfer_30_plus"]))
-        if loved:
+        if loved and self.loved_free:
             return base
         return base * self.pace_mult + self.per_min * max(0.0, float(travel_min or 0) - WALK_MIN)
 
@@ -149,6 +152,7 @@ class DayPlan:
     dropped: list[str] = field(default_factory=list)
     status: str = "ok"
     objective: int | None = None      # the solver's own cost (lower is better): compares two searches of one model
+    limit_out: list[str] = field(default_factory=list)   # m387: must-do stops left out by the traveller's travel limit
 
 
 def hhmm(minutes: int) -> str:
@@ -184,6 +188,12 @@ EXTRA_STOP_BONUS = 0.5   # m331: per place, in utility units, on a try with extr
 PACE_TRAVEL_BUDGET = {"gentle": 60, "medium": 90, "full_on": 120, "unstated": 90}   # m333: travel a day, minutes
 TRAVEL_OVER_COST = 5    # m333: per minute of a day's travel over its pace's budget: the same as a minute's wait
                         # (swept 0-20 on the London gate, 24 Nov; see _solve)
+# m387 `travel_steep` (with `travel_budget_v2`, Batch 18): past the soft target plus STEEP_AFTER minutes (the London gate's own allowance,
+# G11), each further minute of travel that isn't a journey to a place the traveller explicitly asked for costs
+# STEEP_OVER_COST, so a deeper or shallower search finds the same compact day. Still a cost, never a rule: a day worth
+# the journeys can go past it, and says so. Chosen on the London gate (validation/planner-experiments/budget-b18.md).
+STEEP_AFTER = 20
+STEEP_OVER_COST = 50
 RIDE_APPROACH_MAX = 20  # m333: the stop before a ride is at most this far from where the ride starts...
 RIDE_FAR_COST = 2.0     # ...or, for a ride that is the day's must-do (a loved one), the journey to it costs this
                         # much more (utility units), so it follows a stop near its start where the day has one
@@ -249,7 +259,8 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
            strategy: str = "PARALLEL_CHEAPEST_INSERTION", seeded: bool = False,
            travel_budget_min: int | None = None, weak_below: float | None = None,
            weak_max: int | None = None, weak_ids: frozenset[str] = frozenset(),
-           fast: bool = False) -> DayPlan | None:
+           fast: bool = False, travel_max_min: int | None = None, soft_skip: frozenset[str] = frozenset(),
+           steep_cost: int = 0) -> DayPlan | None:
     n = len(cands)
     START, END = 0, n + 1
     ranges = [_start_ranges(c, day_start, day_end) for c in cands]
@@ -445,19 +456,40 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
             for k in along:
                 solver.Add(routing.ActiveVar(manager.NodeToIndex(j)) +
                            routing.ActiveVar(manager.NodeToIndex(k)) <= 1)
-    if travel_budget_min is not None and TRAVEL_OVER_COST:
+    soft_on = travel_budget_min is not None and bool(TRAVEL_OVER_COST)
+    if soft_on or travel_max_min is not None:
         # m333 (Abram: "consider total daily travel burden"): each leg was judged on its own, so a day of 25-min
         # hops (Priya's Saturday, 135 min) looked fine leg by leg. A minute of travel past the pace's budget costs
         # what a minute's wait does, so a day of far-apart places loses to one of nearby places unless they're
         # worth the journeys. Swept on the gate (24 Nov): 0 left 289 min over budget; 5 cut that to 225 with the
         # least unused time; 10-20 cut it to 168-196 but ended days hours early (Priya's Saturday at 14:38) and
         # brought waits back, since waiting became cheaper than going somewhere.
+        # m387 (Abram, Batch 18: "the planner must never exceed it unless the user changes it"): the day's every
+        # journey, as the plan shows it (the journey back isn't one of the day's), is held within the traveller's own
+        # maximum as a hard capacity, in both encodings. Without one, the capacity is the whole day, as before.
         travel_cb = (routing.RegisterTransitMatrix([[0 if j == END else T[i][j] for j in nodes] for i in nodes]) if fast
                      else routing.RegisterTransitCallback(lambda fi, ti: 0 if manager.IndexToNode(ti) == END
                                                           else T[manager.IndexToNode(fi)][manager.IndexToNode(ti)]))
-        routing.AddDimension(travel_cb, 0, 24 * 60, True, "Travel")
-        routing.GetDimensionOrDie("Travel").SetCumulVarSoftUpperBound(routing.End(0), int(travel_budget_min),
-                                                                      TRAVEL_OVER_COST)
+        routing.AddDimension(travel_cb, 0, 24 * 60 if travel_max_min is None else max(0, int(travel_max_min)), True,
+                             "Travel")
+        soft = routing.GetDimensionOrDie("Travel")
+        skip = {j for j, c in enumerate(cands, start=1) if c.moment_id.split("#")[0] in soft_skip}
+        if soft_on and skip:
+            # m387 `travel_budget_v2`: a journey to a place the traveller explicitly asked for is the soft target's
+            # accepted exception (it still counts in full towards their own maximum, above, and on the plan); every
+            # other journey is held to the target, so the rest of the day stays compact
+            soft_cb = (routing.RegisterTransitMatrix([[0 if j == END or j in skip else T[i][j] for j in nodes]
+                                                      for i in nodes]) if fast
+                       else routing.RegisterTransitCallback(
+                           lambda fi, ti: 0 if (j := manager.IndexToNode(ti)) == END or j in skip
+                           else T[manager.IndexToNode(fi)][j]))
+            routing.AddDimension(soft_cb, 0, 24 * 60, True, "TravelSoft")
+            soft = routing.GetDimensionOrDie("TravelSoft")
+        if soft_on:
+            soft.SetCumulVarSoftUpperBound(routing.End(0), int(travel_budget_min), TRAVEL_OVER_COST)
+            if steep_cost:   # m387 `travel_budget_v2`: past target + STEEP_AFTER, each minute costs much more
+                soft.SetSoftSpanUpperBoundForVehicle(
+                    pywrapcp.BoundCost(int(travel_budget_min) + STEEP_AFTER, int(steep_cost)), 0)
     if lunch_not_first:   # journey round 2: a morning starts with a place, not lunch
         for i in meals:
             never_next(routing.Start(0), i)
@@ -487,7 +519,7 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
                               max_stops=max_stops, max_places=max_places, budget_gbp=budget_gbp,
                               max_areas=max_areas, max_theme=max_theme, lunch_not_first=lunch_not_first,
                               must=must_include, weak_below=weak_below, weak_max=weak_max,
-                              theme_adjacent=theme_adjacent, weak_ids=weak_ids)
+                              theme_adjacent=theme_adjacent, weak_ids=weak_ids, travel_max_min=travel_max_min)
         routing.CloseModelWithParameters(params)
         initial = routing.ReadAssignmentFromRoutes([[manager.NodeToIndex(j) for j in route]], True) if route else None
         if initial is not None:
@@ -534,7 +566,8 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
                   legs: LegWeights, *, max_stops: int, max_places: int | None, budget_gbp: float | None,
                   max_areas: int, max_theme: int, lunch_not_first: bool, must: frozenset[str],
                   weak_below: float | None = None, weak_max: int | None = None,
-                  theme_adjacent: bool = False, weak_ids: frozenset[str] = frozenset()) -> list[int]:
+                  theme_adjacent: bool = False, weak_ids: frozenset[str] = frozenset(),
+                  travel_max_min: int | None = None) -> list[int]:
     """m216, stage 1: a valid day built one stop at a time, keeping every rule the solver keeps (hours, waits, budget,
     one of a group, one lunch, one area, history at most twice and never in a row, the stop and place counts) and
     never taking a stop that would make one of the person's own blocks unreachable. Each step takes the stop worth
@@ -558,7 +591,7 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
     route, used = [], set()
     prev, ready = 0, day_start
     groups, done_blocks = set(), set()
-    meals = areas = hist = spent = stops = places = 0
+    meals = areas = hist = spent = stops = places = travelled = 0
     last_hist = dined = False
     n_weak = 0
     while True:
@@ -589,6 +622,8 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
             cost = math.ceil(c.cost_gbp)
             if budget is not None and spent + cost > budget:
                 continue
+            if travel_max_min is not None and travelled + T[prev][j] > travel_max_min:   # m387: their own maximum
+                continue
             if not c.mine and not c.dinner and (stops >= max_stops or (max_places is not None and not c.lunch
                                                                        and places >= max_places)):
                 continue
@@ -610,6 +645,7 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
         c = cands[j - 1]
         route.append(j)
         used.add(j)
+        travelled += T[prev][j]
         prev, ready = j, end
         if c.group:
             groups.add(c.group)
@@ -629,6 +665,7 @@ def _greedy_route(cands: list[Candidate], T: list[list[int]], B: list[list[int]]
         spent += cost
 
 
+LIMIT_PROBE_S = 0.5     # m387: the one search that asks whether the travel limit is what left a must-do out
 PORTFOLIO_SPLIT = 0.8   # m216 (GUESS, benchmarked): the share of the time limit the usual search gets on a seeded day
 
 
@@ -663,13 +700,18 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
              theme_adjacent: bool = False, seeded: bool = False, relax_floor: bool = True, retry_min: bool = True,
              travel_budget_min: int | None = None, weak_below: float | None = None,
              weak_max: int | None = None, extra_bonus: float | None = None,
-             weak_ids: frozenset[str] = frozenset(), fast: bool = False) -> DayPlan:
+             weak_ids: frozenset[str] = frozenset(), fast: bool = False, travel_max_min: int | None = None,
+             soft_skip: frozenset[str] = frozenset(), steep_cost: int = 0) -> DayPlan:
     """Choose and order the stops for one day.
 
     Candidates below the floor or with no feasible time window are left out before solving,
     except must-do stops, which stay in if they fit a window. `min_stops` asks for at least that
     many stops (Test B: the same number as the generic plan). If it can't be met, the planner
     solves again without it and says so in `status`.
+
+    m387: `travel_max_min` is the traveller's own maximum for the day's journeys, never exceeded: a must-do stop that
+    can't fit within it is left out, and `limit_out` names it when the limit is why (`status` says so too).
+    `soft_skip` and `steep_cost` are `travel_budget_v2`'s (see `_solve`).
     """
     must = frozenset(must_include)
     if min_stops:
@@ -701,7 +743,7 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
                 theme_adjacent=theme_adjacent,
                 fixed_count=bool(min_stops) and min_stops >= max_stops, seeded=seeded,
                 travel_budget_min=travel_budget_min, weak_below=weak_below, weak_max=weak_max, weak_ids=weak_ids,
-                fast=fast)
+                fast=fast, travel_max_min=travel_max_min, soft_skip=frozenset(soft_skip), steep_cost=steep_cost)
     status = "ok"
     if min_stops and not retry_min:
         # m331: a try with extra places (dayplan's Brief.extra): no hard minimum, which defeats the first-solution
@@ -726,10 +768,20 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
             args["stop_bonus"] = bonus
         else:
             status = f"could not fit {min_stops} stops"
+    limit_out: list[str] = []
     if best is None and args["must_include"]:
+        musts = args["must_include"]
         args["must_include"] = frozenset()
         best = _solve_best(usable, args)
         status = "could not fit the must-do stop"
+        if travel_max_min is not None:
+            # m387: was it the traveller's own travel limit? Asked once, only on this path: the same day without the
+            # limit. If it holds the must-do and travels past the limit, the limit is why, and the plan says so
+            probe = _solve_best(usable, {**args, "must_include": musts, "travel_max_min": None,
+                                         "time_limit_s": min(time_limit_s, LIMIT_PROBE_S)})
+            if probe is not None and sum(st.travel_min for st in probe.stops) > travel_max_min:
+                limit_out = sorted(musts)
+                status = "could not fit the must-do stop within the travel limit"
 
     if peak_end:
         def with_bonus(p: DayPlan | None) -> float:
@@ -750,11 +802,13 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
             best.value = round(best_score, 3)
             best.end_bonus_applied = True
     if best is None:
-        return DayPlan([], 0.0, None, peak_end, dropped=[c.moment_id for c in cands], status="no solution")
+        return DayPlan([], 0.0, None, peak_end, dropped=[c.moment_id for c in cands], status="no solution",
+                       limit_out=limit_out)
     best.dropped = sorted(set(best.dropped) | set(skipped))
     if missing_must:
         status = f"must-do not available that day: {', '.join(missing_must)}"
     best.status = status
+    best.limit_out = limit_out
     return best
 
 
