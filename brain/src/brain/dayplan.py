@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
@@ -24,7 +24,7 @@ from .aspiration import AspirationMap
 from .features import Conditions, moment_features
 from .moments import Moment, Point
 from .personal import DeltaPosterior
-from .planner import (PACE_TRAVEL, PACE_TRAVEL_BUDGET, Candidate, DayPlan, LegWeights, candidate_for, extend_dwell, fits_day, hhmm, parse_hhmm,
+from .planner import (PACE_TRAVEL, PACE_TRAVEL_BUDGET, STEEP_AFTER, STEEP_OVER_COST, TRAVEL_OVER_COST, Candidate, DayPlan, LegWeights, candidate_for, extend_dwell, fits_day, hhmm, parse_hhmm,
                       plan_day, spread_to_end)
 from .population import PopulationModel
 from .scoring import contributions, named_weights, value_gbp
@@ -315,10 +315,102 @@ def avoidable_wait(stops: list[dict], day_start: str, by_id: Mapping[str, Moment
     return sum(st.get("free_before_min", 0) for st in trial if st.get("free_before_kind") == "wait")
 
 
-def travel_over(stops: list[dict], pace: str | None) -> int:
-    """m333: minutes of the day's travel past its pace's budget (PACE_TRAVEL_BUDGET); 0 with no pace."""
+def travel_over(stops: list[dict], pace: str | None, skip: Iterable[str] = (), steep: bool = False) -> int:
+    """m333: minutes of the day's travel past its pace's budget (PACE_TRAVEL_BUDGET); 0 with no pace. m387
+    (`travel_budget_v2`): the journeys to the cards in `skip` (the places the traveller explicitly asked for) are the
+    accepted exception, so they aren't counted here; they still count everywhere else. `travel_steep`: each minute
+    past the budget's allowance (STEEP_AFTER) counts as the solver counts it, STEEP_OVER_COST / TRAVEL_OVER_COST more."""
     budget = PACE_TRAVEL_BUDGET.get(pace) if pace else None
-    return max(0, sum(int(st.get("travel_min") or 0) for st in stops) - budget) if budget else 0
+    skip = set(skip)
+    over = max(0, sum(int(st.get("travel_min") or 0) for st in stops
+                      if _base(str(st.get("moment_id") or "")) not in skip) - budget) if budget else 0
+    return over + (STEEP_OVER_COST // TRAVEL_OVER_COST) * max(0, over - STEEP_AFTER) if steep else over
+
+
+def _travelled(stops: list[dict], cards: set[str] | frozenset[str] = frozenset()) -> int:
+    """m387: the minutes of the journeys to these cards (every journey, without `cards`)."""
+    return sum(int(st.get("travel_min") or 0) for st in stops
+               if not cards or _base(str(st.get("moment_id") or "")) in cards)
+
+
+def travel_record(stops: list[dict], target: int | None, hard_max: int | None, loved: Iterable[str] = (),
+                  must_go: Iterable[str] = (), earlier_min: int = 0) -> dict:
+    """m387 (Abram, Batch 18): the day's travel against the soft target and the traveller's own maximum, kept on every
+    planned day as structured data (reporting only). `minutes` is the sum of the stops' `travel_min`; the journeys to
+    the places they asked for (`to_must_go_min`) and to the other places they loved (`to_loved_min`) are counted
+    apart. An overrun is the accepted must-go exception only when the day is within its target without the journeys
+    to the places they asked for. `hard_violation` counts `earlier_min` too (an earlier stretch of the same day)."""
+    must, loved_ = set(must_go), set(loved) - set(must_go)
+    minutes = _travelled(stops)
+    to_must = _travelled(stops, must) if must else 0
+    over = max(0, minutes - target) if target else 0
+    return {"minutes": minutes, "target": target, "hard_max": hard_max, "over_target_min": over,
+            "to_loved_min": _travelled(stops, loved_) if loved_ else 0, "to_must_go_min": to_must,
+            "exception": "must_go" if over and to_must and minutes - to_must <= target else None,
+            "hard_violation": hard_max is not None and minutes + earlier_min > hard_max}
+
+
+NEAR_CHOSEN_KM = 1.0    # m387: a stop this close to a place they loved or asked for is "close to" it
+WALK_JOURNEY_MIN = 15   # m387: a journey this short is never named as the reason for a day's travel
+
+
+def _pin_km(a: Mapping, b: Mapping) -> float:
+    dy, dx = (a["lat"] - b["lat"]) * 111.2, (a["lon"] - b["lon"]) * 111.2 * math.cos(math.radians(a["lat"]))
+    return math.hypot(dx, dy)
+
+
+def _names(stops: list[dict], cards: set[str]) -> str:
+    return " and ".join([st["title"] for st in stops if _base(str(st.get("moment_id") or "")) in cards][:2])
+
+
+def nothing_fits_line(hard_max: int) -> str:
+    """m387: a day with nothing planned because of the traveller's own travel limit (checked before it's said)."""
+    return f"Nothing fits this day within the {hard_max}-min travel limit you set. Raise the limit to plan it."
+
+
+def travel_lines(rec: dict, stops: list[dict], loved: Iterable[str] = (), must_go: Iterable[str] = (),
+                 left_out: Sequence[str] = ()) -> list[str]:
+    """m387 (Abram, Batch 18): what the day's travel means, in plain words, from its `travel_record`. Silent when the
+    day is within its target and nothing was left out. Three cases are kept apart:
+    - over the soft target: a warning with the reason (the journeys to places they loved, kept as the trade-off, or
+      the longest journey);
+    - over it because of a place they asked for: the accepted exception, said as such;
+    - their own maximum: a place it kept out (`left_out`, titles), or that it was kept. It never says a limit was kept
+      when it wasn't."""
+    must, loved_ = set(must_go), set(loved) - set(must_go)
+    out = []
+    h = rec.get("hard_max")
+    if rec["over_target_min"]:
+        line = (f"More travel than your usual today: about {rec['minutes']} min of journeys, against about "
+                f"{rec['target']} for your pace.")
+        if rec["to_must_go_min"]:
+            line += (f" {rec['to_must_go_min']} min of it is getting to {_names(stops, must)}, which you asked for"
+                     + (", so we've allowed the extra travel." if rec["exception"] == "must_go" else "."))
+        if rec["to_loved_min"]:
+            names = _names(stops, loved_)
+            line += (f" {rec['to_loved_min']} min of it is getting to {names}, kept because "
+                     + ("they're places" if " and " in names else "it's a place") + " you said you loved.")
+        far = max(stops, key=lambda st: int(st.get("travel_min") or 0)) if stops else None
+        chosen = [st for st in stops if _base(str(st.get("moment_id") or "")) in must | loved_]
+        if far is not None and far not in chosen:
+            t = int(far.get("travel_min") or 0)
+            # the journey out to a place they loved or asked for can end at its neighbour (the museum beside the
+            # hill): said as what it is, by where it ends, never moved onto the loved place's own journey
+            by = next((st for st in chosen if far.get("pin") and st.get("pin")
+                       and _pin_km(far["pin"], st["pin"]) <= NEAR_CHOSEN_KM), None)
+            if by is not None and t > WALK_JOURNEY_MIN:
+                line += f" The longest journey, about {t} min, is out to {far['title']}, close to {by['title']}."
+            elif not chosen:
+                line += f" The longest journey is about {t} min, to {far['title']}."
+        if h is not None and not rec["hard_violation"]:
+            line += f" It stays within the {h}-min limit you set."
+        out.append(line)
+    if h is not None and rec["hard_violation"]:   # never planned so; said if it ever happens
+        out.append(f"About {rec['minutes']} min of journeys today: more than the {h}-min limit you set.")
+    for title in left_out[:2]:
+        out.append(f"{title} isn't in today's plan: getting there would take the day past the {h}-min travel limit "
+                   "you set. Raise the limit to include it.")
+    return out
 
 
 def _short_title(title: str) -> str:
@@ -496,6 +588,12 @@ class Brief:
     extra_ok: frozenset | None = None   # m384 `full_discovery`: cards that may be an extra place (good discovery or better)
     fast_search: bool = False      # m385 `fast_search` experiment: the same model, encoded for the solver's own checks
     food_in_budget: bool = True    # m217: lunch counts towards the budget unless the person leaves food out of it
+    # m387 (Abram, Batch 18): the traveller's own maximum for the day's journeys, in minutes: a hard limit, never
+    # exceeded (with or without any experiment: a restriction they set is never ignored)
+    travel_max_min: int | None = None
+    must_go: tuple[str, ...] = ()  # m387: the cards the traveller explicitly asked for (not merely loved)
+    travel_v2: bool = False        # m387 `travel_budget_v2` experiment: every journey at full cost, must-go exception
+    travel_steep: bool = False     # m387 `travel_steep` (with v2): much more per minute past the target's allowance
 
 
 @dataclass(frozen=True)
@@ -579,6 +677,10 @@ class PlanNotes:
     value: float = 0.0             # the plan's worth by the person's own estimated weights (stops − transfer penalties)
     value_usual: float | None = None   # D113: the usual plan's worth, when the popularity nudge was tried
     nudged: bool = False               # D113: the nudged plan was kept (it lost ≤ NUDGE_CAP against the usual one)
+    # m387: `value` keeps its definition (a journey to a loved place at the base transfer cost only), so it compares
+    # with earlier batches; `value_full` charges every journey its full cost for the person's pace (Abram, Batch 18)
+    value_full: float = 0.0
+    limit_out: list[str] = field(default_factory=list)   # m387: cards left out by the traveller's own travel limit
 
 
 BUFFER_WALK_MIN, BUFFER_TRANSIT_MIN = 5, 10   # D100 (GUESS): breathing space after a walk / a Tube or bus leg
@@ -791,7 +893,9 @@ def personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mome
     plan0, notes0 = usual[0], usual[3]
     plan1, notes1 = nudged[0], nudged[3]
     feasible = bool(plan1.stops) and (plan1.status == "ok" or plan0.status != "ok")
-    if feasible and notes1.value >= notes0.value - cap:
+    # m387: with `travel_budget_v2`, judged as the solver judged it: every journey at its full cost
+    worth = (lambda n: n.value_full) if brief.travel_v2 else (lambda n: n.value)  # noqa: E731
+    if feasible and worth(notes1) >= worth(notes0) - cap:
         notes1.nudged, notes1.value_usual = True, notes0.value
         return nudged
     notes0.value_usual = notes0.value
@@ -873,7 +977,8 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
         cands = [replace(c, kind_group=hg[c.moment_id]) if c.moment_id in hg and not c.lunch else c for c in cands]
     by_cand = {c.moment_id: c for c in cands}
     legs = LegWeights(b[idx["transfer_15_30"]], b[idx["transfer_30_plus"]], b[idx["packed_pace"]],
-                      *PACE_TRAVEL.get(brief.pace or "", (1.0, 0.0)))   # m331: journeys cost more at a gentle pace
+                      *PACE_TRAVEL.get(brief.pace or "", (1.0, 0.0)),   # m331: journeys cost more at a gentle pace
+                      loved_free=not brief.travel_v2)   # m387: with travel_budget_v2, a loved place's journey in full
     day_start, day_end = parse_hhmm(brief.start_time), parse_hhmm(brief.end_time)
     common = dict(floor=floor, max_stops=brief.stops, min_stops=brief.stops,
                   # m333: the day's travel against its pace's budget (none for the Test B pair, which has no pace)
@@ -899,7 +1004,12 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                   # step (stage 1) and improves it (stage 2). Other days, and Test B, plan exactly as before.
                   seeded=SEEDED_WITH_BLOCKS and bool(brief.mine), relax_floor=not brief.extra,
                   retry_min=not brief.extra,   # m331: an extra place fits at once, or the try is dropped
-                  extra_bonus=brief.extra_bonus if brief.extra else None, fast=brief.fast_search)
+                  extra_bonus=brief.extra_bonus if brief.extra else None, fast=brief.fast_search,
+                  # m387: the traveller's own maximum, always; the must-go exception and the steeper cost past the
+                  # target's allowance only with `travel_budget_v2`
+                  travel_max_min=brief.travel_max_min,
+                  soft_skip=frozenset(brief.must_go) if brief.travel_v2 else frozenset(),
+                  steep_cost=STEEP_OVER_COST if brief.travel_v2 and brief.travel_steep and brief.pace else 0)
     base_must = ({must_do} if must_do else set()) | {k for k in keep if k in by_cand}
     kept_loved = {k for k in base_must if _base(k) in loved_ids}
     notes = PlanNotes(pace=pace_of(pop, post))
@@ -929,7 +1039,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                           and (not kept_loved or c.moment_id in {_base(k) for k in kept_loved})
                           and (brief.budget_gbp is None or c.cost_gbp <= brief.budget_gbp)),
                          key=lambda c: c.utility, reverse=True)[:3]
-        best = None
+        best, beyond = None, []
         for fav in options:
             forced_ids = [fav.moment_id] + [x for x in (f"{fav.moment_id}#lunch",) if x in by_cand]
             for forced in forced_ids:
@@ -938,7 +1048,11 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                 if trial.status == "ok" and forced in {st.moment_id for st in trial.stops} \
                         and (best is None or trial.value > best.value):
                     best, notes.favourite = trial, fav.moment_id
+                if forced in trial.limit_out and fav.moment_id not in beyond:   # m387: their travel limit
+                    beyond.append(fav.moment_id)
         plan = best if best is not None else solve([c for c in cands if c.moment_id not in loved_all], base_must)
+        if best is None:   # no loved place fitted: the ones their own travel limit kept out are said
+            plan.limit_out = sorted(set(plan.limit_out) | set(beyond))
     else:
         plan = solve(cands, base_must)
 
@@ -1079,8 +1193,12 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                       for name, ids in disliked]
     # the plan's worth by the person's own weights: stop utilities (a "lunch near X" slot scores 0) minus transfer
     # penalties. The stop count is fixed by the brief, so the floor and pace terms are the same for every plan
-    notes.value = round(sum(u_hat.get(_base(st.moment_id), 0.0) - legs.penalty(st.travel_min, _base(st.moment_id) in loved_ids)
+    legacy, full = replace(legs, loved_free=True), replace(legs, loved_free=False)   # m387: one definition each
+    notes.value = round(sum(u_hat.get(_base(st.moment_id), 0.0) - legacy.penalty(st.travel_min, _base(st.moment_id) in loved_ids)
                             for st in plan.stops), 4)
+    notes.value_full = round(sum(u_hat.get(_base(st.moment_id), 0.0) - full.penalty(st.travel_min)
+                                 for st in plan.stops), 4)
+    notes.limit_out = sorted({_base(k) for k in plan.limit_out})
     return plan, stops, left_out, notes
 
 

@@ -18,6 +18,9 @@ Tag = Annotated[str, Field(max_length=80)]   # a card id, a feeling, a filter va
 Money = Annotated[float, Field(ge=0, le=1_000_000, allow_inf_nan=False)]
 Lat = Annotated[float, Field(ge=-90, le=90, allow_inf_nan=False)]
 Lon = Annotated[float, Field(ge=-180, le=180, allow_inf_nan=False)]
+# m387 (Abram, Batch 18): the traveller's own maximum for a day's journeys, in minutes. A hard limit: the planner never
+# goes past it, and a place it keeps out is named on the plan. From 10 min (a short walk) to 12 hours.
+TravelMax = Annotated[int, Field(ge=10, le=720)]
 MAX_FREE_JSON = 2000                          # bytes, for `intent` and an event's `props`
 
 
@@ -177,6 +180,9 @@ class PlanRequest(BaseModel):
     # m336 (Abram, 24 Nov: "explain changes to the customer; keep costs and route changes transparent"): the plan this
     # one replaces (a swap, a regenerate, "re-plan the rest of today"), so the answer says what changed
     compare_to: int | None = Field(default=None, ge=1)
+    # m387: the most travel the person wants in the day, if they set one (a hard limit). The place they ask for is
+    # `intent.must_do` (D27), the plan's must-go
+    travel_max_min: TravelMax | None = None
 
     @field_validator("date")
     @classmethod
@@ -449,6 +455,11 @@ class TripDaysIn(BaseModel):
     # before ("day index: plan id"); each day planned again says what changed, its cost included
     compare_to: dict[int, int] = Field(default_factory=dict, max_length=31)
     party: PartyIn | None = None   # m356: who's going; none means one adult
+    # m387 (Abram, Batch 18): the most travel a day the traveller wants, if they set one: a hard limit, never exceeded
+    travel_max_min: TravelMax | None = None
+    # m387: the places (card ids) the traveller explicitly asked for, each planned on one day of the trip where it fits
+    # their own limits. Over the travel target because of one, the day says it's the exception they chose
+    must_go: list[Tag] = Field(default_factory=list, max_length=10)
 
 
 class AlternativesIn(BaseModel):

@@ -44,7 +44,18 @@ from collections.abc import Iterable, Mapping
 log = logging.getLogger("brain.experiments")
 
 KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight", "fast_search", "full_discovery", "history",
-                   "history_heavy", "history_kinds", "history_similar", "meal_route", "recovery", "travel_said"})
+                   "history_heavy", "history_kinds", "history_similar", "meal_route", "recovery", "travel_budget_v2",
+                   "travel_said", "travel_steep"})
+# m387 (Abram, Batch 18: approved): `meal_route` (the whole sequence checked for a return, meals included) and
+# `travel_said` (a day over its travel target says so, and why) are now the planner's normal behaviour, always on.
+# Their names stay accepted here as harmless no-ops, so older scripts and settings that name them still run.
+APPROVED = frozenset({"meal_route", "travel_said"})
+# m387 `travel_budget_v2` (Batch 18, off by default): every journey counts in full for the person's pace, a loved
+# place's too (its value is in its predicted enjoyment), and a journey to a place the traveller explicitly asked for (a
+# must-go) is the soft target's accepted exception, explained. `travel_steep` (with it): past the target plus 20 min,
+# each other minute of travel costs much more (planner.STEEP_OVER_COST), in the solver and in the choice between a
+# stretch's tries, so the day depends less on how deep the search went. The traveller's own hard maximum
+# (`travel_max_min`) is enforced whether or not either is on.
 # m385 `fast_search` (Batch 17, the solver): the day's model unchanged, handed to OR-Tools in the form its own filters
 # check (journey and cost values as matrices, "at most k of these" rules as capacity dimensions, "never straight after"
 # rules as removed arcs) instead of Python callbacks and solver constraints. Same rules, same costs; the search reaches
@@ -208,6 +219,8 @@ def parse(raw: str | None) -> frozenset[str]:
     out = set(names - set(BUNDLES))
     for b in names & set(BUNDLES):
         out |= BUNDLES[b]
+    if "travel_steep" in out and "travel_budget_v2" not in out:   # m387: a part of v2, never on its own
+        raise ValueError("travel_steep is part of travel_budget_v2: name both")
     if {"history_kinds", "history_similar"} <= out:   # m382: one history version at a time, never a silent mix
         raise ValueError("history_kinds (history_v1) and history_similar (history_v2) are two versions of one rule: "
                          "name one")
