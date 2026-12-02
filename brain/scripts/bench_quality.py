@@ -16,12 +16,14 @@ import london_gate as gate  # noqa: E402
 import solver_budget_bench as bench  # noqa: E402
 
 OWN: dict = {}
+OWN_FULL: dict = {}
 real_pp = dp.personal_plan
 
 
 def pp(*a, **kw):
     out = real_pp(*a, **kw)
     OWN[tuple(st["moment_id"] for st in out[1])] = out[3].value
+    OWN_FULL[tuple(st["moment_id"] for st in out[1])] = getattr(out[3], "value_full", None)   # m387: every journey in full
     return out
 
 
@@ -32,6 +34,7 @@ real_dq = bench.day_quality
 def dq(stops, cards, loved):
     q = real_dq(stops, cards, loved)
     q["own_value"] = OWN.get(tuple(st["moment_id"] for st in stops))
+    q["own_value_full"] = OWN_FULL.get(tuple(st["moment_id"] for st in stops))
     q["pred"] = [(st["moment_id"], st.get("predicted"), st.get("rateable"), st.get("travel_min")) for st in stops]
     q["travel_min"] = sum(int(st.get("travel_min") or 0) for st in stops)
     q["money_gbp"] = round(sum(float(st.get("cost_gbp") or 0) for st in stops) + dp.transport_gbp(stops), 2)

@@ -44,6 +44,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 
+OWN_FIELD = "own_value"   # m387: or "own_value_full" (every journey at its full cost), with --value full
 STRONG_P = 0.65          # dayplan.EXTRA_MIN_P: the strong-match bar (an extra place's chance of Good, at least)
 WEAK_CLASSES = {"low_confidence", "poor_match", "not_suitable"}   # match engine classes below good discovery
 GATE_TRAVEL_SLACK = 20   # london_gate.TRAVEL_SLACK: G11 lets a day run this many minutes over its pace's target
@@ -129,7 +130,7 @@ def base_id(sid: str) -> str:
 def trip(row: dict, util: dict | None, floor: float, scale: float, targets: dict) -> dict:
     """A traveller's trip in one run: totals over its planned days, and each place's chance of Good where known."""
     days = [d for d in row.get("days") or [] if d.get("stops")]
-    own = [d.get("own_value") for d in days]
+    own = [d.get(OWN_FIELD) for d in days]
     money = [d.get("money_gbp") for d in days]
     places: dict[str, dict] = {}
     travel, over, hard, over_days, derived = 0, 0, 0, 0, False
@@ -518,6 +519,9 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--per-day", type=float, default=PER_DAY, help="'unchanged' within this much own value a day")
     r.add_argument("--k", type=float, default=2.0, help="'unchanged' within this many standard errors")
     r.add_argument("--all-rows", action="store_true", help="include requests that aren't gate travellers")
+    r.add_argument("--value", choices=("usual", "full"), default="usual",
+                   help="m387: own value as before (`own_value`), or with every journey at its full cost "
+                        "(`own_value_full`, the fair measure under travel_budget_v2)")
     r.add_argument("--out")
     u = sub.add_parser("utilities")
     u.add_argument("--experiments", default="")
@@ -527,6 +531,8 @@ def main(argv: list[str] | None = None) -> None:
         Path(a.out).write_text(json.dumps(capture_utilities(a.experiments)))
         print(f"written {a.out}")
         return
+    global OWN_FIELD
+    OWN_FIELD = "own_value_full" if a.value == "full" else "own_value"
     configs = []
     for spec in a.config:
         if len(spec) < 2:

@@ -795,6 +795,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     sum(sw.reaction in ("loved", "fine", "didnt_enjoy", "havent_been") for sw in user.swipes),
                     n_choices, len(rated), len(feelings),
                     sum(a.reaction != "skip" for a in user.categories))}
+        # m386: the person's own value of the day (PlanNotes), for callers that compare two days (`discovery_offer`)
+        plan.own_value, plan.own_value_full = notes.value, notes.value_full
         return plan, out, head
 
     @app.post("/v1/me/plans", status_code=201)
@@ -1807,6 +1809,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             # m387: their own maximum for the day, less what an earlier stretch of the day already travelled
             cap = None if hard is None else max(0, hard - earlier)
             limit_hit: list[str] = []   # the day's must-do their limit kept out
+            offers: dict[str, dict] = {}   # m386 `discovery_offer`: discoveries not worth including, offered instead
+            base_own: list[float] = []     # m386: the own value of the day it was compared with (ending earlier)
 
             view = est.for_day(day, part.start_time) if isinstance(est, TflTravel) else est
             pool = ready if part.toward is None else [   # D122: the place on the way really is on the way
@@ -1818,7 +1822,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             # recommendation class"): the match engine's class for each place this day; only a must-go, strong match
             # or good discovery may be an extra place on a Full day. Balanced and Relaxed days are unchanged
             extra_ok, cls_ = None, {}
-            if "full_discovery" in xp and day_feel == "full" and not mine:
+            offer = "discovery_offer" in xp and day_feel == "full" and not mine   # m386
+            if ("full_discovery" in xp or offer) and day_feel == "full" and not mine:
                 t_ = traveller_for(s, user, p, children=tuple(kids or ()), budget_gbp=budget)
                 d_ = match_engine.Day(weekday=day.strftime("%a").lower(), date=day.isoformat())
                 know_ = place_knowledge(day.isoformat())
@@ -1914,6 +1919,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 # places is kept only if no journey in it is longer than the visit it leads to (30 min always allowed)
                 if n > part.stops and dayplan.disproportionate(stops, loved_cards):
                     return best, want
+                # m386 `discovery_offer`: a try that adds a good discovery is compared with ending the day earlier,
+                # by the person's own value of the whole day; not worth it, it is offered, never included
+                own = plan.own_value_full if brief.travel_v2 else plan.own_value
+                # the day that ends earlier: the best plan so far (fewer places), by the same measure
+                earlier_own = (best[0].own_value_full if brief.travel_v2 else best[0].own_value) \
+                    if best is not None else None
+                base_own[:] = [earlier_own] if earlier_own is not None else []
+                # only the discoveries this try adds to the day that ends earlier are judged
+                had = {st["moment_id"].split("#")[0] for st in best[1]} if best is not None else set()
+                disc = [m_ for m_ in dayplan.discoveries_in(stops, cls_) if m_ not in had] \
+                    if offer and n > part.stops else []
+                if disc and not dayplan.discovery_worthwhile(own, earlier_own):
+                    travel = sum(int(st.get("travel_min") or 0) for st in stops)
+                    for m_id in disc:
+                        offers.setdefault(m_id, {"moment_id": m_id, "title": by_ready[m_id].display_title()
+                                                 if m_id in by_ready else m_id,
+                                                 "net_value": round(own - base_own[0], 3) if base_own else None,
+                                                 "day_travel_min": travel})
+                    return best, want
                 if best is None or excess < best[3]:
                     best = (plan, stops, head, excess, brief, outlook)
                 return best, want
@@ -1965,6 +1989,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             elif "coffee_auto" in xp and not mine and day_feel == "relaxed":   # automatic, only on a long Relaxed run
                 best = add_coffee(best, want, part, pool, view, day)
             plan, stops, head, _, brief, outlook = best
+            if offers:   # m386 `discovery_offer`: optional, labelled, never added on the traveller's behalf
+                planned = {st["moment_id"].split("#")[0] for st in stops}
+                head["discoveries"] = [
+                    {**o, "label": "Something to discover",
+                     "text": f"{o['title']}: something to discover if you'd like a fuller day. ODYS left it out because "
+                             "it fits your answers less closely than your other stops and wouldn't make the day better "
+                             "for you once the journey is counted."}
+                    for o in offers.values() if o["moment_id"] not in planned]
+                xp_note({"date": day.isoformat(), "rule": "discovery_offer", "offered": [o["moment_id"] for o in offers.values()],
+                         "net": [o["net_value"] for o in offers.values()]})
             # m384 (`full_discovery`): an extra place that is a good discovery, not a strong match, says so (Abram:
             # "the traveller understands when ODYS suggests a discovery rather than a strong personal match")
             if extra_ok is not None and brief.extra and brief.base_stops:

@@ -720,6 +720,25 @@ DINNER_MIN = 60
 DINNER_FROM_END = 19 * 60 + 30     # only for a day that ends at 19:30 or later
 DINNER_OF_LUNCH = 1.5              # GUESS: dinner costs about 1.5 times the day's lunch
 EXTRA_MIN_P = 0.65                 # m333: an extra place's chance of Good, at least (the places asked for: 0.5)
+# m386 (Abram, Batch 18: "A discovery may only be included in a proposed itinerary if its complete incremental value is
+# worthwhile after travel time, transport cost, opening hours, suitability, preference fit, and its effect on the
+# remaining day. Compare including it against ending the day earlier"), experiment `discovery_offer`: a Full day's
+# try that adds a good discovery is kept only when the person's own value of the whole day (its places' predicted
+# enjoyment less every journey's cost, PlanNotes.value, or value_full under travel_budget_v2) beats the day that ends
+# earlier by at least DISCOVERY_MIN_GAIN, D113's own tolerance for a near-tie. Otherwise it is only offered, labelled.
+DISCOVERY_MIN_GAIN = 0.1
+
+
+def discoveries_in(stops: list[dict], classes: Mapping[str, str]) -> list[str]:
+    """The good discoveries (the match engine's class) among a day's places."""
+    return [_base(st["moment_id"]) for st in stops
+            if st.get("rateable") and classes.get(_base(st["moment_id"])) == "good_discovery"]
+
+
+def discovery_worthwhile(own_with: float, own_without: float | None, min_gain: float = DISCOVERY_MIN_GAIN) -> bool:
+    """m386: include a discovery only when the whole day with it is worth clearly more to the person than the day
+    that ends earlier without it; with no day to compare, never."""
+    return own_without is not None and own_with - own_without >= min_gain
 DINNER_BONUS = 1.0                 # m334: what a dinner adds to a day that runs into the evening (utility units)
 
 
