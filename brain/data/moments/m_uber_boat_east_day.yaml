@@ -1,0 +1,76 @@
+# DRAFT, Batch 18 (m388), worker B. NOT READY: status stays `draft` until Abram has read it. Written from official pages
+# only; every fact below names its page and the date read (2 Dec 2026). Nothing here is Abram's voice: the scores and the
+# feeling words are copied from the westbound card as PLACEHOLDERS (GUESS) and need his own. Usefulness is measured by
+# `brain/scripts/boat_probe.py`, never assumed ("Do not add a route merely because it exists").
+# Sources (all read 2 Dec 2026):
+#   T = Uber Boat winter timetable effective 9 Nov 2026, PDF linked from thamesclippers.com/route-time-table:
+#       https://www.thamesclippers.com/media/0bsihnsk/winter-timetable-from-9-november2026-v2.pdf (page 6, Weekend Eastbound)
+#   E = https://www.thamesclippers.com/plan-your-journey/find-your-pier/embankment-pier
+#   G = https://www.thamesclippers.com/plan-your-journey/find-your-pier/greenwich-pier
+#   F = https://www.thamesclippers.com/plan-your-journey/ticket-information
+#   R = https://www.thamesclippers.com/routemap
+# Same variant group as the westbound day card, so a plan holds at most one boat: going down and back up the same river
+# in one day is the "back over it" the planner avoids anyway.
+id: m_uber_boat_east_day
+title: "Down the river from Embankment to Greenwich, by day"
+plan_title: "The Uber Boat down the river from Embankment to Greenwich, by day"
+feel_word: "Drifting"   # GUESS: copied from the westbound card
+status: draft
+swipe: false
+kind: moment
+variant_of: uber_boat_greenwich_west
+variant: east_day
+direction: "Embankment Pier -> Greenwich Pier (eastbound). It ends at Greenwich, a short walk from the Cutty Sark."
+# the boat's course, its piers in order. Coordinates: the same Overture Maps Places points the westbound card uses (read
+# 2026-11-24). The calls (Embankment, Bankside, London Bridge City, Tower, Canary Wharf, Greenland, Masthouse Terrace,
+# Greenwich) are from T; not every boat calls at every pier (E, G: "may not call at every pier").
+route:
+  - {lat: 51.50729, lon: -0.12138}    # Embankment Pier
+  - {lat: 51.5067, lon: -0.08469}     # London Bridge City Pier
+  - {lat: 51.50774, lon: -0.07966}    # Tower Millennium Pier
+  - {lat: 51.50538, lon: -0.02866}    # Canary Wharf Pier
+  - {lat: 51.48753, lon: -0.02236}    # Masthouse Terrace Pier
+  - {lat: 51.48398, lon: -0.00939}    # Greenwich Pier
+place:
+  name: "Uber Boat by Thames Clippers, Embankment Pier to Greenwich Pier"
+  lat: 51.50729          # Embankment Pier, Overture Maps (as the westbound card's route)
+  lon: -0.12138
+approach:
+  from: "Charing Cross station or Embankment Tube station"
+  start_point: {lat: 51.50729, lon: -0.12138}
+  path: "Walk to Embankment Pier and tap in with Oyster or contactless"   # E: "touch in and out with an Oyster or contactless card"
+  duration_min: 5        # GUESS: time at the pier before boarding
+  step_free: true        # E: "The pier is accessible, with a ramp for wheelchairs, mobility scooters, and prams"
+experience:
+  what_happens: "You sail east from Embankment down the Thames, through the City and Canary Wharf, to Greenwich Pier."   # T: Embankment, Bankside, London Bridge City, Tower, Canary Wharf, Greenland (Surrey Quays), Masthouse Terrace, Greenwich
+  why_it_works: "GUESS (placeholder, not Abram's words): a river view of central London with no walking, ending where Greenwich's sights begin."
+  duration_min: 47       # T: Embankment to Greenwich on Saturday boats takes 43 to 52 min (median 47, 29 sailings read from the Weekend Eastbound table)
+  end_point: {lat: 51.48406, lon: -0.00941}   # Greenwich Pier, as the westbound card's start (OpenStreetMap, checked 2026-09-26)
+  end_station: "Cutty Sark DLR station"       # the westbound card's own walk from it; not re-checked here
+  end_name: "Greenwich Pier"
+best_time:
+  # T, Saturday: Embankment eastbound sailings from 08:57 to 23:50 (E gives the same first and last for weekends). Between
+  # 10:28 and 17:52 there are 25 sailings, 10 to 29 minutes apart (mean 18.5); before them 08:57, 09:17, 09:49.
+  # Bank holidays run the weekend timetable and nothing sails on 25 and 26 December (thamesclippers.com/plan-your-journey/service-changes).
+  time_of_day: ["10:00-15:00"]   # GUESS: so the Saturday ends in December light; the boat itself runs until late
+  light: "Daylight"
+  weather: ["any"]       # GUESS (as the westbound card)
+  company: null
+  crowd_window: null
+  opening_hours: "River bus RB1/RB6, daily; Embankment eastbound 08:57-23:50 at weekends (E, T). Read 2026-12-02"
+  hours: "River bus, every day"
+features:
+  # GUESS: copied from m_uber_boat_west_day as placeholders; every number needs Abram's own
+  place: {movement_views: 2, food: 0, green_nature: 1, history_culture: 1, iconic: 2, local_novel: 1,
+          crowds: 1, walking_effort: 0, active: 0, outdoor_exposure: 1, photo_potential: 2}
+  moment: {contrast_reveal: 1, absorption: 0, awe: 1, social_pull: 2}
+# F (read 2 Dec 2026): adult Oyster/contactless single, "Central & East" £11.40 off-peak, £12.40 peak; Saturday, Sunday and
+# bank holidays are peak all day, and "the TfL daily cap does not apply to River services". The page says these fares are
+# "effective until 31 October 2026, after which revised fares will be issued", and it still showed them on 2 Dec: UNVERIFIED
+# that £12.40 is today's fare. UNVERIFIED that Embankment-Greenwich is charged as "Central & East" (R names the example
+# Embankment to North Greenwich; the zone of Greenwich Pier itself was not on a page read). Children's fares were not read.
+cost_gbp: 12.40
+cost_kind: ticket
+shot_card: null
+source: official pages (Uber Boat by Thames Clippers), read 2026-12-02; scores GUESS
+last_checked: "2026-12-02"
