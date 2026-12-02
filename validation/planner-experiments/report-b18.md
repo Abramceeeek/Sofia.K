@@ -256,7 +256,7 @@ As in the table at the top. In particular:
 
 Official report: `validation/london-examples/gate.md`; the others are `validation/planner-experiments/gate-*.md`.
 
-**PR #4** is a draft, updated, and not merged. Nothing is deployed. `render.yaml`, the apps, CI and the friends'
+**PR #4** (https://github.com/Abramceeeek/Sofia.K/pull/4) is open, not merged, and its description is updated. It is marked "Not for merge yet". Nothing is deployed. `render.yaml`, the apps, CI and the friends'
 round build are unchanged.
 
 **Experiments stay off by default.** Unapproved: `fast_search`, `travel_budget_v2`, `travel_steep`,
