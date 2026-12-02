@@ -22,8 +22,13 @@
   checks, at a measured cost in predicted enjoyment for the two travellers concerned (section 4).
 - **Coffee.** A coffee the traveller asks for is planned at a verified café when it costs nothing real. Automatic
   insertion found no sensible case and stays off.
-- **The family's Greenwich Saturday** is over its travel budget for structural reasons: the stay is central, Greenwich
-  is about 50 min away by ODYS's estimate, and the only boat card goes west, away from both.
+- **The family's Greenwich Saturday** is over its travel budget for structural reasons.
+  - The trip starts in the centre, Greenwich is about 50 min away by ODYS's estimate (41 by TfL's), and the only
+    boat card goes west, away from both.
+  - The planner's own Greenwich-only day takes 72 min instead of 96, which is within the gate's 80 and 12 over the
+    target, and it is better by the family's own weights.
+  - Today's 1 s search doesn't find it.
+- **Tests:** 847 passed, none skipped.
 - **Trip quality.** A lower failure count isn't enough on its own. In the strongest configuration, five of the eight
   travellers' trips are slightly or clearly worse by their own weights; Priya's and the family's are better (section
   9). **Nothing should be promoted without your approval of these trade-offs.**
@@ -118,7 +123,39 @@ gate's G12 counts that; the planner never saw it.
   - a chosen restaurant isn't flagged;
   - own time is never flagged, and nor is a day that never leaves its area.
 
-**Result:** MEALROUTE
+**Result:**
+
+`meal_route` alone on today's planner: three matched runs each at 1 s. They ran after a container restart, so
+compare them with each other, not with section 9's runs. The code is identical; one run of each is on `5909f01`,
+which changed only probe scripts and reports.
+
+| | Today's planner | With `meal_route` |
+|---|---|---|
+| G12 per run | 1, 0, 0 | **0, 0, 0** |
+| Days it caught and re-planned | — | **friends+relaxed's Saturday, every run**, and the friends' Friday once (below) |
+| Gate failures per run | 15, 13, 15 | 14, 14, 14 (the G2b and G11 differences are the 1 s search's run-to-run variation) |
+| Own value, eight trips | 0.85 (sd 0.18) | 1.34 (sd 0.12) |
+| Predicted enjoyment | 19.92 | 20.59 |
+| Journeys | 1,574 min | 1,571 min |
+| Latency, median / P95 | 10.4 / 25.4 s | 10.3 / 17.9 s |
+
+**What it caught:**
+- **friends+relaxed's Saturday, every run:**
+  - the day went from the river to Soho or Covent Garden, then came back for a "dinner near Covent Garden" (or near
+    Soho) slot and the Villiers Street walk to the river;
+  - the dinner slot was ruled out and the day planned again;
+  - the re-planned day has no back-and-forth;
+  - the gate's G12 didn't count it in these runs (its pins for the day may differ from the planner's; not
+    investigated further).
+- **The friends' Friday (run 1):** the Royal Festival Hall foyers came back after the City. That is a place, so it is
+  left out as before, and the re-planned day passes G12.
+
+**With `fast_search` underneath** (section 9's strongest configuration):
+- `meal_route` changes nothing in G12, because `fast_search` already avoids the friends' Friday back-and-forth.
+- It still catches friends+relaxed's Saturday dinner every run, at no cost in own value.
+
+**No latency cost was measured.** The re-plan happens on one day in eight trips. The P95's fall is within run-to-run
+variation and isn't claimed as a gain.
 
 ## 4. Full days: Good Discovery as the lowest eligible class (experiment `full_discovery`)
 
@@ -154,6 +191,13 @@ gate's G12 counts that; the planner never saw it.
   the King's Cross canal walk, and the day now runs to its end.
 - **The friends' trip is unchanged.** Their three labelled places were already in the plan; they are now marked as
   discoveries.
+- **The labelled places' predicted enjoyment** (one run, the same configuration):
+  - Sam: Embankment park break −0.73, Leadenhall Market −0.57, British Library −0.32, Old Spitalfields 0.01 and
+    London Fields Lido 0.08. Sam's other places range from −0.35 to 0.78.
+  - jonas+full: King's Cross canal −0.36.
+  - The friends: −0.33, −0.28 and 0.03.
+
+  So the discoveries are mostly the day's weakest places, as their label says.
 
 **What the engine sees.**
 
@@ -260,7 +304,56 @@ Saturday (279 → 257 min), but it doesn't bring that day within the Relaxed lim
 
 ## 7. The family's Greenwich Saturday
 
-GREENWICH
+Files: `greenwich-b17.md` (today's planner) and `greenwich-b17-strongest.md`, from `brain/scripts/greenwich_probe.py`.
+Each is three runs through the real API at 1 s.
+- **The family:** gentle pace, Balanced, 10:00-17:00, three places a day, two adults and two children.
+- **Their travel target is 60 min a day.** The gate allows 80.
+- **Their Saturday holds two places they loved:** General Wolfe's hill in Greenwich, and the Uber Boat from Greenwich
+  to Battersea.
+
+**The Saturday three ways** (today's planner, identical in all three runs):
+
+| | Journeys | Against 60 (gate 80) | Own value | Places' enjoyment | £ an adult | Ends |
+|---|---|---|---|---|---|---|
+| As planned: hill, boat, lunch at Battersea, then Burlington Arcade and Liberty | 96 min (52 + 6 + 0 + 28 + 10) | **+36, over the gate** | −1.22 | 0.63 | £34.90 | 16:12 |
+| The far afternoon ruled out: Hunterian, lunch, hill, boat | 86 min | +26, over the gate | −0.21 | 1.06 | £31.90 | 15:33 |
+| **Greenwich only** (the planner's own day once every place more than 2 km from the hill is ruled out): hill, Maritime Museum, lunch beside it, Queen's House, boat | **72 min (52 + 7 + 0 + 3 + 10)** | **+12, within the gate** | −0.35 | 0.72 | £31.90 | 16:31 |
+
+**With the strongest configuration**, the Saturday the planner makes varies between runs:
+- 82 min: Hunterian, Soane, hill, boat; own value −0.62.
+- 99 min: Hunterian, lunch, hill, Queen's House, boat; own value −0.10.
+- The Greenwich-only day is again 72 min, with own value −0.35.
+
+**The cause**, by your list:
+- **Geography and transport: the main cause.**
+  - The two loved places are about 50 min from the trip's start by ODYS's estimate.
+  - The only boat card runs west, Greenwich to Battersea. So the day ends at Battersea, away from both the start and
+    Greenwich, and anything after the boat needs another journey: 28 min to Burlington Arcade today.
+- **Start.** The gate's trip names no stay, so every day starts at London's default centre, Charing Cross (the Test
+  B start, D104). A stay east of the centre would shorten the first leg. That is a fact about the test traveller,
+  not a defect.
+- **Budget allocation.** Getting to the loved places takes 58 of the 60 minutes (section 5). Their journeys aren't
+  penalised for pace, because the family said they loved them. So the soft travel cost is all that pushes back on
+  the rest of the day.
+- **Restaurant: not a cause.** Lunch is 0 min from the stop before it in every version.
+- **Journey estimation: part of it.**
+  - For the first leg, ODYS estimates 52 min from Charing Cross to Cutty Sark.
+  - TfL's Journey Planner gives 41 min as the fastest for Sat 5 Dec 2026 at 10:00 (the TfL Unified API's Journey
+    Planner, `api.tfl.gov.uk/Journey/JourneyResults`; accessed 1 Dec 2026; one query, one leg).
+  - With TfL's figure, today's day would be about 85 min (still over), and the Greenwich-only day about 61 min.
+- **The search: also part of it.** Today's planner at 1 s keeps a Saturday that is worse than the Greenwich-only day
+  on both measures: 24 min more travel, and own value −1.22 against −0.35.
+
+**The alternative and its actual saving.**
+- **The Greenwich-only day** saves 24 min against today's plan (96 → 72) and brings the day within the gate's 80. It
+  remains 12 min over the gentle target, all of it the 52-min journey to the loved hill.
+- **Against the strongest configuration's 82-99 min plans,** it saves 10-27 min but loses 0.25 of own value against
+  the 99-min day: the Hunterian is predicted to please them more than the Maritime Museum.
+- **Nothing is hidden.** With `travel_said` on, the plan says the 52-min journey is for a place they loved.
+
+**Two ways to make the good day the planner's own choice,** both Batch 18:
+- make G11's allowance hard, so the planner looks for this day itself;
+- add an eastbound boat card, so a day can go out by river and come back by train.
 
 ## 8. History v1 and v2 after the changes
 
@@ -288,7 +381,16 @@ exactly as before. v2 stays experimental, as you decided.
 
 ## 9. Tests and the London gate
 
-**Tests:** SUITE
+**Tests:**
+- The full Brain suite: **847 passed, 0 skipped**, on `5909f01`. That is the measured code plus the probe scripts.
+- Batch 16's skipped café quote test is now deterministic. It checks each café's seating quote against a small
+  fixture of the official page (`tests/fixtures/coffee_pages.yaml`), and checks that the fixture's hash is the page
+  the pipeline stored. A seat ODYS couldn't read must name who checked it.
+- New tests:
+  - `test_meal_route.py` (5);
+  - `test_planner_fast.py` (5, worker A);
+  - two dated-closure and quote tests in `test_coffee.py`;
+  - the good-discovery rule in `test_experiments.py`.
 
 **The London gate** (`scripts/london_gate.py 3`): every check, G1-G15 with G14's re-plan; commit `016825d`; 1 s a
 search, as in production.
@@ -308,7 +410,10 @@ is now at 14.3 a run.
   - jonas+full's Friday (118).
 - G2b on friends+relaxed's two days: 182 and 279 min without a scheduled break.
 
-**The final evaluation** (`scripts/solver_budget_bench.py` with each day's own value, money and labels recorded).
+**The final evaluation:**
+- `scripts/bench_quality.py`, which is `solver_budget_bench.py` with each day's own value, money and labels recorded.
+- The tables come from `scripts/bench_quality_report.py`.
+- The raw runs are in `data/b17-final-*.json.gz`, which `solver_budget_bench.py compare` also reads.
 Matched runs, alternating: three of each configuration on the same commit, inputs and quiet 4-core machine, all at 1
 s. The columns are the gate's eight travellers.
 - Own value is each day's predicted enjoyment of its places less each journey's cost, by the person's own weights,
@@ -394,7 +499,7 @@ trip quality"):
 | Flag | Evidence | My recommendation |
 |---|---|---|
 | `fast_search` | The same model, proved. Failures fall from 14-15 to 10 on its own. P95 latency falls (30.4 → 22.7-25.4 s) and the median holds. For six of eight travellers the trip is what a 4 s search gives. Sam (−0.49) and Margaret (−0.31) are worse by their own weights. | Approve as the next default **after** Batch 18 item 1, so a deeper search can't undo G11 |
-| `meal_route` | MEALREC | MEALREC2 |
+| `meal_route` | G12 goes from 1, 0, 0 to 0, 0, 0 on today's planner. It catches a dinner return the gate misses, in every run, and re-plans the whole day. No measured cost in own value or latency. | Approve |
 | `travel_said` | Wording only; plans never change. It names the loved journeys on four days over the gate's limit. | Approve with `fast_search` |
 | `full_discovery` | Fixes two G2b days by adding places the engine classes as good discoveries. They lower those two trips' own value by 0.32 and 0.37. | Your decision on the price (section 4); off until then |
 | `history_v2` | Unchanged; Priya +3.30 | Stays experimental, as you decided |
