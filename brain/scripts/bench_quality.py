@@ -47,6 +47,11 @@ def dq(stops, cards, loved):
     q["places_pred"] = [(st["moment_id"].split("#")[0], STATE.get("pred", {}).get((date, st["moment_id"].split("#")[0])),
                          STATE.get("chance", {}).get((date, st["moment_id"].split("#")[0])))
                         for st in stops if st.get("rateable")]
+    # m386: every stop for scripts/traveller_report.py (its `stops_detail` input)
+    q["stops_detail"] = [{"id": st["moment_id"], "rateable": bool(st.get("rateable")),
+                          "predicted": STATE.get("pred", {}).get((date, st["moment_id"].split("#")[0])) if st.get("rateable") else None,
+                          "p_good": STATE.get("chance", {}).get((date, st["moment_id"].split("#")[0])) if st.get("rateable") else None,
+                          "travel_min": st.get("travel_min")} for st in stops]
     return q
 
 
