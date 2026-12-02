@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path.cwd() / "src"), str(Path.cwd() / "scripts")]
 
 import brain.dayplan as dp  # noqa: E402
+import london_gate as gate  # noqa: E402
 import solver_budget_bench as bench  # noqa: E402
 
 OWN: dict = {}
@@ -36,7 +37,37 @@ def dq(stops, cards, loved):
     q["money_gbp"] = round(sum(float(st.get("cost_gbp") or 0) for st in stops) + dp.transport_gbp(stops), 2)
     q["discoveries"] = [st["moment_id"] for st in stops if st.get("discovery")]
     q["coffee"] = [st["moment_id"] for st in stops if st["moment_id"].startswith("coffee@")]
+    # m386: the day's own travel record (soft target, hard limit, loved and must-go minutes) and, for each place, the
+    # predicted enjoyment and chance of Good the planner stored (for the per-traveller report's weak matches)
+    i = STATE.get("i", 0)
+    STATE["i"] = i + 1
+    day = (STATE.get("days") or [])[i] if i < len(STATE.get("days") or []) else {}
+    date = day.get("date")
+    q["travel_budget"] = (day.get("plan") or {}).get("travel_budget")
+    q["places_pred"] = [(st["moment_id"].split("#")[0], STATE.get("pred", {}).get((date, st["moment_id"].split("#")[0])),
+                         STATE.get("chance", {}).get((date, st["moment_id"].split("#")[0])))
+                        for st in stops if st.get("rateable")]
     return q
+
+
+STATE: dict = {}
+real_check = gate.check
+real_predicted = bench.predicted
+
+
+def check(p, trip, chance=None):
+    """Keeps the trip's days, in order, and the chances, for `dq` (called once per day, in the same order)."""
+    STATE.update(days=list(trip.get("days") or []), chance=dict(chance or {}), i=0)
+    return real_check(p, trip, chance)
+
+
+def predicted(app, uid):
+    STATE["pred"] = real_predicted(app, uid)
+    return STATE["pred"]
+
+
+gate.check = check
+bench.predicted = predicted
 
 
 bench.day_quality = dq

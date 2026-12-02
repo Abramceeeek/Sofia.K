@@ -36,10 +36,22 @@
       three hours apart. A market tasting, a bakery, a snack or coffee never counts. Judged here from the catalogue's
       own kinds, not by the planner's function
   G11 (m350, "daily travel budget by pace") no day's travel is more than 20 min over its pace's budget (gentle 60,
-      medium or unstated 90, full-on 120 min): one journey's slack, never a day of crossing London
+      medium or unstated 90, full-on 120 min): one journey's slack, never a day of crossing London. m386 (Abram,
+      Batch 18: "distinguish a travel-time target from a genuinely hard travel restriction"), three outcomes, each
+      reported on its own:
+      - G11h, a HARD-LIMIT violation: a day over the traveller's own maximum (the plan's `travel_budget.hard_max`, or
+        the trip's `travel_max_min`). Always a blocker: "The planner must not exceed it unless the user explicitly
+        changes it."
+      - G11, a SOFT-TARGET overrun: more than 20 min over the pace's target with no accepted exception. A blocker, as
+        before; the journeys to an ordinary loved place count in full ("a loved place does not make its journey
+        free").
+      - G11x, an ACCEPTED EXCEPTION: over target + 20 only because of journeys to places the traveller explicitly
+        asked for (the plan's `travel_budget.exception` is "must_go", and the day is within target + 20 without its
+        `to_must_go_min`). Listed, never hidden, but not a blocker: "an informed exception", neither "an invisible
+        success" nor "a hard constraint violation".
 
 RELEASE BLOCKERS AND MEASUREMENTS (m350, Abram: "Distinguish absolute release blockers from quality measurements"):
-G1, G2a-c and G3-G11 block: each is something a traveller would have to fix themselves, or would be misled by. The
+G1, G2a-c, G3-G11 and G11h block: each is something a traveller would have to fix themselves, or would be misled by. The
 quality measures below the tables are for a person to review, never pass or fail: named and generic meals, the same
 stop for many travellers, going back across London (backtracking), total and longest unused time, the cost per person
 and for the whole party against the budget, the original G2, and the extra places' strength.
@@ -100,8 +112,8 @@ from brain.dayplan import EXTRA_MIN_P, spans_lunch  # noqa: E402
 import brain.api as _api  # noqa: E402
 EXTRA_BY_FEEL = getattr(_api, "EXTRA_BY_FEEL", {"relaxed": 0, "balanced": 2, "full": 4})   # so older commits can run it
 from brain.sun import sunset as _sunset  # noqa: E402
-GATES = ("G1", "G2a", "G2b", "G2c", "G3", "G3b", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13", "G14",
-         "G15")
+GATES = ("G1", "G2a", "G2b", "G2c", "G3", "G3b", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G11h", "G12", "G13",
+         "G14", "G15")
 from brain.reasons import PHRASE as _PHRASE, LINK_MIN as _LINK, _mid  # noqa: E402
 from brain.reasons import LEAN as _LEAN  # noqa: E402
 _LEAN_BY_WORDS = {v: k for k, v in _LEAN.items()}
@@ -144,9 +156,27 @@ def kinds_of(reaction: set[str], swipes: dict) -> set[str]:
     return {t for i, r in swipes.items() if r in reaction for t in ITEMS[i].get("types", [])}
 
 
+def travel_outcome(minutes: int, target: int, record: dict, trip_max: int | None = None) -> list[tuple[str, str]]:
+    """m386: a day's travel against the traveller's hard maximum and the pace's soft target, as (check, reason) pairs:
+    G11h a hard-limit violation, G11 a soft-target overrun past the gate's slack, G11x an accepted must-go exception.
+    The minutes are the gate's own sum of the day's journeys; the plan's `travel_budget` record only says what the
+    traveller set (`hard_max`) and which minutes went to places they explicitly asked for."""
+    out = []
+    hard = record.get("hard_max") if record.get("hard_max") is not None else trip_max
+    if hard is not None and minutes > hard:
+        out.append(("G11h", f", over the {hard}-min limit the traveller set"))
+    if minutes > target + TRAVEL_SLACK:
+        must = int(record.get("to_must_go_min") or 0)
+        if record.get("exception") == "must_go" and must and minutes - must <= target + TRAVEL_SLACK:
+            out.append(("G11x", f", {must} min of it to places they asked for (an accepted exception)"))
+        else:
+            out.append(("G11", ""))
+    return out
+
+
 def check(p: dict, trip: dict, chance: dict | None = None) -> dict[str, list[str]]:
     t, sw = p["trip"], p["swipes"]
-    fails = {g: [] for g in (*GATES, "G2orig", "G4old")}
+    fails = {g: [] for g in (*GATES, "G2orig", "G4old", "G11x")}
     loved_cards = {c for i, r in sw.items() if r == "loved" for c in ITEMS[i].get("cards") or []}
     loved_kinds = kinds_of({"loved"}, sw)
     bad_kinds = kinds_of({"didnt_enjoy"}, sw) - kinds_of({"loved", "fine"}, sw)   # the old G4 (kept as a measure)
@@ -270,10 +300,11 @@ def check(p: dict, trip: dict, chance: dict | None = None) -> dict[str, list[str
         # m355 (Abram: "Report separate components and identify which rules fail"): walking, Tube or bus, waits
         q.setdefault("journeys", []).append((d["date"], walk_, tot.get("walk_km", 0), transit_,
                                              tot.get("transit_legs", 0), tot.get("wait_min", 0), walk_ + transit_))
-        if q["travel"].get(d["date"], 0) > budget + TRAVEL_SLACK:
-            fails["G11"].append(f"{d['date']} {q['travel'][d['date']]} min of travel, budget {budget} "
-                                f"({p['profile'].get('activity') or 'unstated'}): {walk_} min walking, {transit_} min "
-                                f"by Tube or bus; mostly {'walking' if walk_ > transit_ else 'Tube or bus'}")
+        g11 = travel_outcome(q["travel"].get(d["date"], 0), budget, pl.get("travel_budget") or {}, t.get("travel_max_min"))
+        for g, why in g11:
+            fails[g].append(f"{d['date']} {q['travel'][d['date']]} min of travel, budget {budget} "
+                            f"({p['profile'].get('activity') or 'unstated'}){why}: {walk_} min walking, {transit_} min "
+                            f"by Tube or bus; mostly {'walking' if walk_ > transit_ else 'Tube or bus'}")
         q.setdefault("cost", []).append((d["date"], (pl.get("totals") or {}).get("cost_gbp")))
         ad, ch = PARTY.get(p["key"].split("+")[0], (1, 0))   # m353: the party at each person's own price
         q.setdefault("party", []).append(_party(stops, MOMENTS, ad, ch))
@@ -663,7 +694,9 @@ def one_run() -> dict:
             qual.append((p, f.pop("_q")))
             g2 = f.pop("G2orig")
             g4old = f.pop("G4old")
+            g11x = f.pop("G11x")
             orig["g4old"] = orig.get("g4old", 0) + len(g4old)
+            orig["g11x"] = orig.get("g11x", 0) + len(g11x)
             orig["all"] += len(g2)
             orig["six"] += 0 if p.get("variant") else len(g2)
             rows.append(f"| {p['key']} | {p['trip'].get('day_feel') or 'balanced'} | " +
@@ -674,6 +707,7 @@ def one_run() -> dict:
                 detail += [f"- **{p['key']} {g}:** {x}" for x in items]
             detail += [f"- {p['key']} G2 (original, not a blocker): {x}" for x in g2]
             detail += [f"- {p['key']} G4 old kind rule (not a blocker since m369): {x}" for x in g4old]
+            detail += [f"- {p['key']} G11x accepted exception (listed, not a blocker: m386): {x}" for x in g11x]
     unused = sum(m for _, q in qual for m in q["unused"].values())
     waits = [w[0] for _, q in qual for w in q["waits"]]
     over = sum(1 for p, q in qual for m in q["travel"].values()
@@ -712,7 +746,8 @@ def main(runs: int = RUNS) -> int:
            "day matches Relaxed, Balanced or Full · **G2c** time left at the end is said on the plan · G3 a loved place "
            "reflected · G4 no place they didn't enjoy, and no kind they said isn't for them · G5 age and booking rules · G6 every Why and best-time line true · "
            "G7 a gentle pace kept · G8 no journey longer than its visit · **G9** open for the whole visit that date · "
-           "**G10** a sunset stop at sunset · **G11** travel within 20 min of the pace's budget · **G12** no serious route "
+           "**G10** a sunset stop at sunset · **G11** travel within 20 min of the pace's target (soft) · **G11h** never over "
+           "the traveller's own travel limit (hard) · **G12** no serious route "
            "defect (a walkable link by Tube, back over a ride's course, a return after going far away) · **G13** no false "
            "or contradictory reason · **G14** a change to the day says what it changed, its cost included · **G15** "
            "two substantial meals at least three hours apart (a tasting or a snack never counts)", "",
@@ -720,13 +755,15 @@ def main(runs: int = RUNS) -> int:
            "**G2 (original)** (no day ending more than 45 min early) is reported for comparison with the earlier "
            "reports, as Abram asked, and no longer blocks (m346). **G4 old kind rule** (no stop of a kind the person "
            "didn't enjoy one place of) is counted the same way and no longer blocks (m369): Abram's rule is that one "
-           "disliked place never bans its kind.", "",
+           "disliked place never bans its kind. **G11x** (over the travel target only because of places the traveller "
+           "explicitly asked for, and said so on the plan) is listed and doesn't block (m386).", "",
            "| Traveller | Day feel | " + " | ".join(GATES) + " | G2 original |",
            "|---|---|" + "---|" * len(GATES) + "---|",
            *first["rows"], "",
            "Failures in total (run 1): " + ", ".join(f"{g} {n}" for g, n in first["total"].items()) +
            f"; G2 original {first['orig']['six']} for the six travellers ({first['orig']['all']} with the two "
-           f"combinations); G4 old kind rule {first['orig'].get('g4old', 0)} (not a blocker since m369)", "",
+           f"combinations); G4 old kind rule {first['orig'].get('g4old', 0)} (not a blocker since m369); G11x accepted "
+           f"exceptions {first['orig'].get('g11x', 0)} (listed, not a blocker: m386)", "",
            *rep, "",
            *quality(first["qual"]),
            "**The test measures a good trip; it doesn't define one.** Never make a traveller's day worse to turn a "
