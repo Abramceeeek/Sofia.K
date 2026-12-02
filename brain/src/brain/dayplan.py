@@ -363,6 +363,19 @@ def _names(stops: list[dict], cards: set[str]) -> str:
     return " and ".join([st["title"] for st in stops if _base(str(st.get("moment_id") or "")) in cards][:2])
 
 
+def counted_stops(stops: list[dict]) -> int:
+    """m387: the stops that count towards the number asked for (planner._counted): all but dinner, a coffee and the
+    person's own time."""
+    return sum(1 for st in stops if not st.get("mine") and not str(st.get("moment_id") or "").startswith(
+        ("dinner@", "coffee@", "mine")) and not str(st.get("key") or "").endswith("#dinner"))
+
+
+def fewer_line(hard_max: int) -> str:
+    """m387: a day with fewer stops than asked because of the traveller's own travel limit (checked before it's said)."""
+    return (f"Fewer stops than you asked for today: more wouldn't fit within the {hard_max}-min travel limit you set. "
+            "Raise the limit for a fuller day.")
+
+
 def nothing_fits_line(hard_max: int) -> str:
     """m387: a day with nothing planned because of the traveller's own travel limit (checked before it's said)."""
     return f"Nothing fits this day within the {hard_max}-min travel limit you set. Raise the limit to plan it."
@@ -392,15 +405,17 @@ def travel_lines(rec: dict, stops: list[dict], loved: Iterable[str] = (), must_g
                      + ("they're places" if " and " in names else "it's a place") + " you said you loved.")
         far = max(stops, key=lambda st: int(st.get("travel_min") or 0)) if stops else None
         chosen = [st for st in stops if _base(str(st.get("moment_id") or "")) in must | loved_]
-        if far is not None and far not in chosen:
+        if far is not None and far not in chosen and int(far.get("travel_min") or 0) > WALK_JOURNEY_MIN:
             t = int(far.get("travel_min") or 0)
             # the journey out to a place they loved or asked for can end at its neighbour (the museum beside the
             # hill): said as what it is, by where it ends, never moved onto the loved place's own journey
             by = next((st for st in chosen if far.get("pin") and st.get("pin")
                        and _pin_km(far["pin"], st["pin"]) <= NEAR_CHOSEN_KM), None)
-            if by is not None and t > WALK_JOURNEY_MIN:
-                line += f" The longest journey, about {t} min, is out to {far['title']}, close to {by['title']}."
-            elif not chosen:
+            if by is not None:
+                why = ("which you asked for" if _base(str(by.get("moment_id") or "")) in must
+                       else "a place you said you loved")
+                line += f" The longest journey, about {t} min, is out to {far['title']}, close to {by['title']}, {why}."
+            else:
                 line += f" The longest journey is about {t} min, to {far['title']}."
         if h is not None and not rec["hard_violation"]:
             line += f" It stays within the {h}-min limit you set."

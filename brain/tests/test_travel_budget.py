@@ -96,7 +96,11 @@ def test_the_journey_out_to_a_loved_places_neighbour_is_said_by_where_it_ends():
     assert "18 min of it is getting to General Wolfe's hill and The Uber Boat, kept because they're places you said " \
         "you loved." in line
     assert line.endswith("The longest journey, about 54 min, is out to Explore the National Maritime Museum, close to "
-                         "General Wolfe's hill.")
+                         "General Wolfe's hill, a place you said you loved.")
+    # far from anything they chose, the longest journey is named as itself, beside the loved places' share
+    away = [{**day[0], "pin": pin(51.5000, 0.0100)}] + day[1:]
+    (line,) = dayplan.travel_lines(dayplan.travel_record(away, 60, None, loved=loved), away, loved=loved)
+    assert line.endswith("The longest journey is about 54 min, to Explore the National Maritime Museum.")
 
 
 def test_the_must_go_exception_is_said_as_such_and_apart_from_an_ordinary_overrun():
@@ -187,8 +191,11 @@ def test_the_travel_limit_is_never_passed_and_a_place_asked_for_beyond_it_is_nam
         rec = pl["travel_budget"]
         assert rec["hard_max"] == 10 and rec["minutes"] <= 10 and not rec["hard_violation"]
         assert "t_museum" not in {st["moment_id"].split("#")[0] for st in pl["stops"]}
-    said = [x for pl in plans for x in pl["summary"] if "10-min travel limit you set" in x]
-    assert len(said) == 1 and "t_museum" in said[0] and said[0].endswith("Raise the limit to include it.")
+    said = [x for pl in plans for x in pl["summary"] if "10-min travel limit you set" in x and "t_museum" in x]
+    assert len(said) == 1 and said[0].endswith("Raise the limit to include it.")
+    # a day left short by the limit says so (the same day without it holds more, further away)
+    short = [pl for pl in plans if dayplan.counted_stops(pl["stops"]) < 4]
+    assert short and all(dayplan.fewer_line(10) in pl["summary"] for pl in short)
     # set high enough, the place they asked for is planned, and its journey is counted as theirs
     wide = _planned(_trip(client, h, travel_max_min=240, must_go=["t_museum"]))
     with_it = [pl for pl in wide if "t_museum" in {st["moment_id"].split("#")[0] for st in pl["stops"]}]
@@ -214,22 +221,42 @@ def test_plan_a_day_keeps_the_record_and_the_limit_and_the_blind_plan_is_unchang
     assert "travel_budget" not in blind and not any("travel" in x.lower() for x in blind["summary"])
 
 
-@pytest.fixture
-def client_v2(tmp_path, test_moments):
-    """The API fixture's data, with `travel_budget_v2` on."""
+def _app(tmp_path, moments, experiments=frozenset()):
+    """The API fixture's data with these moments and planner experiments."""
     data = tmp_path / "data"
     (data / "moments").mkdir(parents=True)
     for f in ("priors.yaml", "onboarding.yaml", "conjoint_design.csv", "swipe_items.yaml", "aspiration.yaml",
               "privacy_app.html", "categories.yaml", "destinations.yaml"):
         shutil.copy(DATA_DIR / f, data / f)
-    for m in test_moments + [make_moment("m_uber_boat_west_day", 51.5071, -0.1218,
-                                         tags=dict(movement_views=2, outdoor_exposure=1), cost=12)]:
+    for m in moments:
         (data / "moments" / f"{m.id}.yaml").write_text(yaml.safe_dump(m.model_dump(by_alias=True)))
-    settings = Settings(database_url=database_url(tmp_path, "v2.db"), data_dir=data, admin_token="x",
-                        alert_webhook_url=None, planner_time_limit_s=0.3,
-                        planner_experiments=frozenset({"travel_budget_v2", "fast_search"}))
-    with TestClient(create_app(settings)) as c:
+    settings = Settings(database_url=database_url(tmp_path, "b18.db"), data_dir=data, admin_token="x",
+                        alert_webhook_url=None, planner_time_limit_s=0.3, planner_experiments=frozenset(experiments))
+    return TestClient(create_app(settings))
+
+
+BOAT = make_moment("m_uber_boat_west_day", 51.5071, -0.1218, tags=dict(movement_views=2, outdoor_exposure=1), cost=12)
+
+
+@pytest.fixture
+def client_v2(tmp_path, test_moments):
+    """The API fixture's data, with `travel_budget_v2` on."""
+    with _app(tmp_path, test_moments + [BOAT], {"travel_budget_v2", "fast_search"}) as c:
         yield c
+
+
+def test_a_loved_card_whose_variant_the_trip_holds_is_never_the_days_must_do(tmp_path, test_moments):
+    """Found by the must-go probe (Batch 18): the park breaks are one variant group, so once the trip held one, the
+    loved Serpentine was still made a day's must-do, couldn't be planned, and dropped without a word. Now the next
+    loved place is asked for instead."""
+    moments = [m.model_copy(update={"variant_of": "boats"}) if m.id == "t_boat" else m for m in test_moments]
+    with _app(tmp_path, moments + [BOAT.model_copy(update={"variant_of": "boats"})]) as c:
+        h, _ = install(c)
+        c.post("/v1/me/swipes", headers=h, json={"items": [{"item": 2, "reaction": "loved"}]})   # the Uber Boat
+        trip = _trip(c, h, exclude=["t_boat"])   # its variant, already in the trip's other days
+        assert all("must-do not available" not in (pl.get("solver_status") or "") for pl in _planned(trip))
+        assert "m_uber_boat_west_day" not in {st["moment_id"].split("#")[0] for pl in _planned(trip)
+                                              for st in pl["stops"]}
 
 
 def test_with_v2_a_place_asked_for_is_planned_and_its_journey_is_the_accepted_exception(client_v2):

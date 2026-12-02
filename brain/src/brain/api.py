@@ -1545,11 +1545,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         v2 = "travel_budget_v2" in settings.planner_experiments
         beyond: set[str] = set()   # m387: a must-do their own travel limit kept out: said once, not tried again
 
+        def variant_used(m: Moment) -> bool:
+            """m387: a card whose variant the trip already holds (the park breaks are one group) can't be planned
+            (dayplan leaves out a used card's variants), so it is never made a day's must-do: found by the gate's
+            must-go probe, where the loved Serpentine was asked for after another park break and silently dropped."""
+            return bool(m.variant_of) and any(by_ready[u].variant_of == m.variant_of for u in used if u in by_ready)
+
         def fits_part(cid: str, part: tripdays.Part, day: date) -> bool:
             wd, ds = day.strftime("%a").lower(), day.isoformat()
             lo, hi = tripdays.mins(part.start_time), tripdays.mins(part.end_time)
             m = by_ready.get(cid)
-            return bool(m and cid not in body.exclude and cid not in used and cid not in beyond and m.open_on(wd, ds)
+            return bool(m and cid not in body.exclude and cid not in used and cid not in beyond and not variant_used(m)
+                        and m.open_on(wd, ds)
                         and (budget is None or (m.cost_gbp or 0) <= budget)
                         and dayplan.fits_day(dayplan.candidate_for(m, 0.0, wd, ds), lo, hi) and (
                             part.toward is None or ((pt := m.start()) and tripdays.on_the_way(pt, part.start,
@@ -1574,6 +1581,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     if cid in beyond:   # m387: their own travel limit kept it out on an earlier day
                         continue
                     m = by_ready.get(cid)
+                    if m and variant_used(m):   # m387: its variant is already in the trip, so it can't be planned
+                        continue
                     if m and cid not in body.exclude and m.open_on(wd, ds) and (budget is None or (m.cost_gbp or 0) <= budget) \
                             and dayplan.fits_day(dayplan.candidate_for(m, 0.0, wd, ds), lo, hi) and (
                             part.toward is None or ((pt := m.start()) and tripdays.on_the_way(pt, part.start, part.toward))):
@@ -1977,6 +1986,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             head["travel_budget"] = rec
             lines = dayplan.travel_lines(rec, stops, loved_cards, must_go_ids,
                                          [by_ready[c].display_title() for c in limit_hit if c in by_ready])
+            if cap is not None and dayplan.counted_stops(stops) < part.stops:
+                # m387: a day shorter than asked, said to be the limit's doing only when it is: the same stretch
+                # without the limit holds more stops and travels past it (asked once, only on this path)
+                probe, _ = one(part.stops, settings.planner_time_limit_s / 2, None, want0, cap=None)
+                if probe is not None and dayplan.counted_stops(probe[1]) > dayplan.counted_stops(stops) and \
+                        sum(int(st.get("travel_min") or 0) for st in probe[1]) > cap:
+                    lines.append(dayplan.fewer_line(hard))
             if lines:
                 head.setdefault("summary", []).extend(lines)
             if rec["over_target_min"] or limit_hit:
