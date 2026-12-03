@@ -1,0 +1,26 @@
+# The human pilot's places (batch 11, m371; design only; revised m372). Card ids are the Brain's. The form shows
+# the moment's name in plain words (protocol §6), never ODYS's description, tags, photos or scores.
+held_out:   # not linked to any onboarding swipe place: ODYS can't have been told about them directly
+  - m_national_gallery
+  - m_science_museum
+  - m_va_south_kensington
+  - m_soane_museum
+  - m_cutty_sark
+  - m_st_dunstan_garden
+  - m_park_break_regents
+  - m_richmond_park_view
+  - m_horizon_22
+  - m_garden_at_120
+  - a_greenwich_market
+  - a_portobello_saturday
+  - m_leadenhall_market
+  - m_liberty_timber_galleries
+  - m_dishoom_covent_garden
+  - a_soho_chinatown_evening
+  - m_go_karting_canary_wharf
+  - m_london_fields_lido
+  - m_evensong_st_pauls
+  - a_kings_cross_canal
+# m372 (the independent review): the optional reference block of 6 is dropped. Two of them (Tate Modern, the Sky
+# Garden) aren't among the app's 10 swipe places, so they'd have been evaluated for everyone, and for the others an
+# experienced row would mean "haven't been" in part 1 and "yes" in part 2. It also shortens the form.

@@ -1,0 +1,136 @@
+id: p_national_maritime_museum
+name: National Maritime Museum
+kind: museum
+area: Greenwich
+official_url: https://www.rmg.co.uk/plan-your-visit
+location:
+  lat: 51.480815
+  lon: -0.005512
+pipeline:
+  key: ovt:ab7afd0a-ceee-41dc-bed2-9007415d72bf
+  gaps:
+  - A_near_greenwich
+  source: overture_places
+facts:
+- id: nmm_hours
+  claim: Daily 10:00-17:00, last entry 16:15
+  fact_type: hours
+  status: researched
+  source: https://www.rmg.co.uk/plan-your-visit
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: National Maritime Museum National Maritime Museum Open daily 10am-5pm Last entry 4.15pm Free entry Booking recommended
+  note: The key and point are Royal Museums Greenwich (Overture); this record covers the National Maritime Museum only. Christmas hours not stated.
+- id: nmm_price
+  claim: Free entry; paid exhibitions are not included
+  fact_type: price
+  price_kind: free
+  status: researched
+  source: https://www.rmg.co.uk/plan-your-visit/tickets-prices
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: National Maritime Museum Includes entry to all galleries, plus daily events and activities. Paid exhibitions not included Book now Free entry
+- id: nmm_booking
+  claim: Free, but booking online in advance is suggested
+  fact_type: booking
+  status: researched
+  source: http://www.rmg.co.uk/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: The National Maritime Museum and Queen's House are free, but we still suggest booking online in advance.
+experiences:
+- id: e_nmm_galleries
+  title: The free maritime galleries
+  what_you_do: Walk the free galleries of the National Maritime Museum
+  activity: look
+  status: draft
+  primary: []
+  secondary:
+  - history
+  - learning
+  scores:
+    history:
+      value: 1
+      claims:
+      - nmm_stories
+    learning:
+      value: 1
+      claims:
+      - nmm_library
+  claims:
+  - id: nmm_stories
+    claim: The museum presents stories of exploration and endeavour
+    fact_type: contents
+    status: researched
+    source: https://www.rmg.co.uk/plan-your-visit
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: National Maritime Museum Discover epic stories of exploration and endeavour that have shaped our world today
+    central: true
+    note: Marketing wording ("epic"); only the subject is taken from it.
+  - id: nmm_library
+    claim: The Caird Library and Archive inside the museum is described as the world's largest maritime archive and library collection
+    fact_type: contents
+    status: researched
+    source: http://www.rmg.co.uk/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: The Caird Library and Archive inside the National Maritime Museum is home to the world's largest maritime archive and library collection.
+  needs:
+  - Duration
+  - Step-free access (accessibility page not read)
+  - Current free displays
+- id: e_nmm_astronomers
+  title: Astronomers Take Over
+  what_you_do: Meet astronomers in an interactive space gallery, with an optional planetarium show
+  activity: learn
+  status: draft
+  primary: []
+  secondary:
+  - learning
+  - play
+  - science
+  scores:
+    learning:
+      value: 1
+      claims:
+      - nmm_astro
+    play:
+      value: 1
+      claims:
+      - nmm_astro
+    science:
+      value: 1
+      claims:
+      - nmm_astro
+  claims:
+  - id: nmm_astro
+    claim: An interactive gallery described as giving curious minds aged 4 to 104 space to play, learn and explore
+    fact_type: contents
+    status: researched
+    source: http://www.rmg.co.uk/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Astronomers Take Over This brand-new interactive gallery gives curious minds aged 4 to 104 the space to play, learn and explore!
+    central: true
+  - id: nmm_astro_price
+    claim: Experience only £8; experience plus planetarium £18 (adult)
+    fact_type: price
+    price_kind: ticketed
+    applies_to: adult
+    status: researched
+    source: https://www.rmg.co.uk/plan-your-visit/tickets-prices
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: 'Astronomers Take Over Experience + planetarium Adult: £18 | Child: £16 | Experience only: £8 | Discounts for Members'
+  needs:
+  - How long it runs
+  - Planetarium show times
+  - Duration

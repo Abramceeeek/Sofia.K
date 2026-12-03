@@ -1,0 +1,1502 @@
+sites:
+  ovt:5d75dc67-e733-4594-abbc-4e800b73c537:
+    name: HackelBury Fine Art
+    website: https://hackelbury.co.uk/
+    pages:
+    - url: https://hackelbury.co.uk/
+      fetched: '2026-11-29'
+      final_url: https://hackelbury.co.uk/
+      status: read
+      sha256: cb78ce0639e7d05e0b3ebfc8f3b5640f7399e466174948aba0f726d8509cc7f5
+      chars: 5414
+    - url: https://hackelbury.co.uk/events/95-paris-photo-2026-booth-b02/
+      fetched: '2026-11-29'
+      final_url: https://hackelbury.co.uk/events/95-paris-photo-2026-booth-b02/
+      status: read
+      sha256: 215ea73906d942add903eedcb33c1a9c65d4883c6d8bb436ccf932fc94d1134d
+      chars: 5796
+    - url: https://hackelbury.co.uk/exhibitions/133-william-klein-100/
+      fetched: '2026-11-29'
+      final_url: https://hackelbury.co.uk/exhibitions/133/overview/
+      status: read
+      sha256: 02be58a2b21f52d4904730a81a20d65eff87a8f618939835ffafc04acc8c2678
+      chars: 5333
+    - url: https://hackelbury.co.uk/news/175-another-magazine-william-klein-at-100-a-photographer/
+      fetched: '2026-11-29'
+      final_url: https://hackelbury.co.uk/news/175-another-magazine-william-klein-at-100-a-photographer/
+      status: read
+      sha256: 77bbb411cd0a0aca1431390dbf4c07e870c22a42d6408fb024e7fe63edecd977
+      chars: 2507
+  ovt:cd83871f-7b41-4633-9566-277e109b5df5:
+    name: Apsley House
+    website: https://linktr.ee/apsleyhouse
+    pages:
+    - url: https://linktr.ee/apsleyhouse
+      fetched: '2026-11-29'
+      status: 'not read: robots.txt'
+  ovt:8215f655-3d50-4f29-bfce-0baff903e86d:
+    name: Wellington Arch
+    website: http://www.english-heritage.org.uk/visit/places/wellington-arch
+    pages:
+    - url: http://www.english-heritage.org.uk/visit/places/wellington-arch
+      fetched: '2026-11-29'
+      final_url: https://www.english-heritage.org.uk/visit/places/wellington-arch
+      status: read
+      sha256: 9743a12e6a75c6c8b66cbd68c3136f5f7f18bb3a30d8374f8f7b1a80ed6810cb
+      chars: 9018
+    - url: https://www.english-heritage.org.uk/visit/
+      fetched: '2026-11-29'
+      final_url: https://www.english-heritage.org.uk/visit/
+      status: read
+      sha256: 3421e5a20548e9c71786f716c09d05b0b70d9eaeaabc6756c39619ba91f47dd0
+      chars: 7612
+    - url: https://www.english-heritage.org.uk/visit/places/stonehenge/
+      fetched: '2026-11-29'
+      final_url: https://www.english-heritage.org.uk/visit/places/stonehenge/
+      status: read
+      sha256: 63074a7f82d3a1e10ff1ea543a476c21a4a697b6d9b9f302c27fb27834686fd1
+      chars: 10637
+    - url: https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/
+      fetched: '2026-11-29'
+      final_url: https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/
+      status: read
+      sha256: fabf687dacd7e1832b4f55ab618d5e627d20e65041daf17f40d6a5c044747aa2
+      chars: 11144
+  ovt:5260798b-8852-4fb2-870d-444311f4a939:
+    name: The Fan Museum
+    website: http://www.thefanmuseum.org.uk/
+    pages:
+    - url: http://www.thefanmuseum.org.uk/
+      fetched: '2026-11-29'
+      final_url: https://www.thefanmuseum.org.uk/
+      status: read
+      sha256: a7913ef34f0d24b10e1d5e980674053fd1be5352408a319a7f8ed24facadb718
+      chars: 6616
+    - url: https://www.thefanmuseum.org.uk/visiting
+      fetched: '2026-11-29'
+      final_url: https://www.thefanmuseum.org.uk/visiting
+      status: read
+      sha256: e6d4012b2502cd57ec0a90e10e22b3ca21e2d0d7a94d045652d19058791b9a37
+      chars: 4193
+    - url: https://www.thefanmuseum.org.uk/getting-here
+      fetched: '2026-11-29'
+      final_url: https://www.thefanmuseum.org.uk/getting-here
+      status: read
+      sha256: 6127bf4d6e7387fa1c909c8ea038607c2c214b389b5085eda0829b680e0e5721
+      chars: 4828
+    - url: https://www.thefanmuseum.org.uk/group-visits
+      fetched: '2026-11-29'
+      final_url: https://www.thefanmuseum.org.uk/group-visits
+      status: read
+      sha256: 054b855bd1b9ca43b8ab2f183a6eb64caa05fd3df4714fbfc695151e3feb72ea
+      chars: 5214
+  ovt:5c95bfaa-208d-4562-b50d-68e67c1ef188:
+    name: The London Library
+    website: http://www.londonlibrary.co.uk/
+    pages:
+    - url: http://www.londonlibrary.co.uk/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:7f383cd3-dea4-452a-8ae1-c0d4fd41f409:
+    name: Pace Gallery
+    website: http://www.pacegallery.com/
+    pages:
+    - url: http://www.pacegallery.com/
+      fetched: '2026-11-29'
+      final_url: https://www.pacegallery.com/
+      status: read
+      sha256: 20f6bf26025cb55cb539c368f038c4adf9d40f98023f642da1b232c03165d11a
+      chars: 7770
+    - url: https://www.pacegallery.com/accessibility/
+      fetched: '2026-11-29'
+      final_url: https://www.pacegallery.com/accessibility/
+      status: read
+      sha256: 4183a10d3e3032a3cf9d75f7c757ec30850c296761a68ff86a7fe2e301082528
+      chars: 4587
+  ovt:ee323598-36c3-4df7-8b5c-45d564e382ad:
+    name: Eden Gallery
+    website: http://www.eden-gallery.com/
+    pages:
+    - url: http://www.eden-gallery.com/
+      fetched: '2026-11-29'
+      final_url: https://www.edenart.com
+      status: read
+      sha256: 97f139741970cbb195fa96b7ef234c8c7e5868e1853038c09f13b116ca197ceb
+      chars: 3212
+    - url: https://www.edenart.com/pages/contact
+      fetched: '2026-11-29'
+      final_url: https://www.edenart.com/pages/contact
+      status: read
+      sha256: 334067f74b86ec626e49d9f7937870abc014c5c0e9a676de03c5071c1bf027ef
+      chars: 5272
+    - url: https://www.edenart.com/pages/accessibility
+      fetched: '2026-11-29'
+      final_url: https://www.edenart.com/pages/accessibility
+      status: read
+      sha256: 52edc007c770aeab5369e06fd9d72392f6fbb9ef7b45c3d45a6402e91c6befcc
+      chars: 2126
+  ovt:b35f52df-54b1-48d5-bd7e-f00335d92bfe:
+    name: The Photographers' Gallery
+    website: https://linktr.ee/thephotographersgallery
+    pages:
+    - url: https://linktr.ee/thephotographersgallery
+      fetched: '2026-11-29'
+      status: 'not read: robots.txt'
+  ovt:40ae3c47-3671-4c98-9f3a-be3869e6c09c:
+    name: Mall Galleries
+    website: http://www.mallgalleries.org.uk/
+    pages:
+    - url: http://www.mallgalleries.org.uk/
+      fetched: '2026-11-29'
+      final_url: https://www.mallgalleries.org.uk/
+      status: read
+      sha256: c24bb4041314b8c2744d72565f8fa3bbfd8841a50960f723469e0a5dcf0b897c
+      chars: 4150
+    - url: https://www.mallgalleries.org.uk/visit-us
+      fetched: '2026-11-29'
+      final_url: https://www.mallgalleries.org.uk/visit-us
+      status: read
+      sha256: 37d5d9f36deb4ff6ea4de2ef79bba69fa533b396445caaaaf1fc6d946be704c0
+      chars: 1812
+    - url: https://www.mallgalleries.org.uk/visit-us/admission
+      fetched: '2026-11-29'
+      final_url: https://www.mallgalleries.org.uk/visit-us/admission
+      status: read
+      sha256: 79c31391fe87e8fb60d43f66b37c70e00de4113b02058a0192262cc4e363b470
+      chars: 1916
+    - url: https://www.mallgalleries.org.uk/visit-us/access
+      fetched: '2026-11-29'
+      final_url: https://www.mallgalleries.org.uk/visit-us/access
+      status: read
+      sha256: 5c9670f6b74054b5a8d196da8b2941e99c356e49b393cdc8429532588a108a55
+      chars: 2567
+  ovt:3fbdb839-f87c-43e3-8dbd-48b111fc6fd6:
+    name: Westminster Reference Library
+    website: http://www.westminster.gov.uk/westminster-music-library
+    pages:
+    - url: http://www.westminster.gov.uk/westminster-music-library
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:90e579f1-74fe-4af4-a09d-cbfe499f3d3b:
+    name: Gallery Different
+    website: http://www.gallerydifferent.co.uk/
+    pages:
+    - url: http://www.gallerydifferent.co.uk/
+      fetched: '2026-11-29'
+      final_url: https://www.gallerydifferent.co.uk/home
+      status: read
+      sha256: 532d349b48e4e8373cb615389627448aaa4b4d11db1df654835a934b4127f72f
+      chars: 4820
+  ovt:570075e2-c761-4658-a621-dd3676087735:
+    name: Kensington Palace
+    website: http://www.hrp.org.uk/kensingtonpalace
+    pages:
+    - url: http://www.hrp.org.uk/kensingtonpalace
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:d3433aa4-d922-483e-9fc7-fd1f6760acbb:
+    name: Cheval Residences - Thorney Court
+    website: http://www.chevalresidences.com/
+    pages:
+    - url: http://www.chevalresidences.com/
+      fetched: '2026-11-29'
+      final_url: https://www.chevalcollection.com/en/
+      status: read
+      sha256: 8a9ff6e3518af017e4c749a83d31a14ab6ca7f379ab5401debced0513f10711d
+      chars: 10832
+    - url: https://www.chevalcollection.com/en/properties/?categories=8902
+      fetched: '2026-11-29'
+      final_url: https://www.chevalcollection.com/en/properties/?categories=8902
+      status: read
+      sha256: 31438b64fd92dd0aa5a0373c29c14141a7e69554df71aa9e32132bb78bfa4bde
+      chars: 4697
+    - url: https://www.chevalcollection.com/en/need-to-know/frequently-asked-questions/
+      fetched: '2026-11-29'
+      final_url: https://www.chevalcollection.com/en/need-to-know/frequently-asked-questions/
+      status: read
+      sha256: 8b7f529b13181960c48a4d8bb4ace32d4972466585a163cfa007d6f2fd88dba6
+      chars: 15167
+  ovt:7f109368-d787-4119-bd94-2b3784c9879f:
+    name: Science Museum Library
+    website: http://www.sciencemuseum.org.uk/
+    pages:
+    - url: http://www.sciencemuseum.org.uk/
+      fetched: '2026-11-29'
+      final_url: https://www.sciencemuseum.org.uk/
+      status: read
+      sha256: 828049f17aac2ed5efe40566247a41485ead6ff14688783b3465e22e79adb22e
+      chars: 6152
+    - url: https://www.sciencemuseum.org.uk/visit
+      fetched: '2026-11-29'
+      final_url: https://www.sciencemuseum.org.uk/visit
+      status: read
+      sha256: 5316c1fd127c68e6cd40af8e73d3709d11fe2181c921558e20ff617a79a6cf32
+      chars: 6365
+    - url: https://www.sciencemuseum.org.uk/groups
+      fetched: '2026-11-29'
+      final_url: https://www.sciencemuseum.org.uk/groups
+      status: read
+      sha256: dc17621501ea81b66c8b57bcc887684bca82623e163b5dd7f68b5a9365c8c0d7
+      chars: 5806
+    - url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+      fetched: '2026-11-29'
+      final_url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+      status: read
+      sha256: 9098e41859bb3315ba2e58c09dcd916f9eab7bc4651b94641aa8461809a18519
+      chars: 9391
+  ovt:40238509-e257-4860-90f0-4cb0dd31c3e0:
+    name: Gladwell & Patterson
+    website: http://www.gladwellpatterson.com/
+    pages:
+    - url: http://www.gladwellpatterson.com/
+      fetched: '2026-11-29'
+      final_url: https://gladwellpatterson.com/
+      status: read
+      sha256: 106e73c8d7e9a9b5f758b40a7e4ad5a717cf181dd54f3766c884e0be2e1b60a8
+      chars: 5164
+    - url: https://gladwellpatterson.com/about/visit/
+      fetched: '2026-11-29'
+      final_url: https://gladwellpatterson.com/about/visit/
+      status: read
+      sha256: 176e950c78d583c445e86502d752fdb4e0b00fcb2fb585eb47322d940d1c95cc
+      chars: 3630
+    - url: https://gladwellpatterson.com/news/24-a-new-london-home-for-gladwell-patterson-art-in-the-arcade/
+      fetched: '2026-11-29'
+      final_url: https://gladwellpatterson.com/news/24-a-new-london-home-for-gladwell-patterson-art-in-the-arcade/
+      status: read
+      sha256: 703296a6162beae2c499d31f1934a2c95ccf00eb9446fe863f6b1163f7b6a87f
+      chars: 4252
+    - url: https://gladwellpatterson.com/news/25-our-stand-at-the-rhs-chelsea-flower-show-burlington-in-bloom/
+      fetched: '2026-11-29'
+      final_url: https://gladwellpatterson.com/news/25-our-stand-at-the-rhs-chelsea-flower-show-burlington-in-bloom/
+      status: read
+      sha256: 73decf3607b46ff005c647a93241e26e56bc5e272253d6bc4aa8ba9058e5596a
+      chars: 5094
+  ovt:70dde2e8-67b3-454b-8cb3-9163575b1bf4:
+    name: Ranger's House
+    website: http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection
+    pages:
+    - url: http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection
+      fetched: '2026-11-29'
+      final_url: https://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection
+      status: read
+      sha256: b8a7ef965e37edbfe8bf046e1abe82e8d4b7ce42e6af7f3e53749b25f81b7f16
+      chars: 10287
+    - url: https://www.english-heritage.org.uk/visit/
+      fetched: '2026-11-29'
+      final_url: https://www.english-heritage.org.uk/visit/
+      status: read
+      sha256: 3421e5a20548e9c71786f716c09d05b0b70d9eaeaabc6756c39619ba91f47dd0
+      chars: 7612
+    - url: https://www.english-heritage.org.uk/visit/places/stonehenge/
+      fetched: '2026-11-29'
+      final_url: https://www.english-heritage.org.uk/visit/places/stonehenge/
+      status: read
+      sha256: 63074a7f82d3a1e10ff1ea543a476c21a4a697b6d9b9f302c27fb27834686fd1
+      chars: 10637
+    - url: https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/
+      fetched: '2026-11-29'
+      final_url: https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/
+      status: read
+      sha256: fabf687dacd7e1832b4f55ab618d5e627d20e65041daf17f40d6a5c044747aa2
+      chars: 11144
+  ovt:a8a3937e-9e14-4cb7-babb-ff75285213b4:
+    name: The Flood Gallery
+    website: http://www.thefloodgallery.com
+    pages:
+    - url: http://www.thefloodgallery.com
+      fetched: '2026-11-29'
+      final_url: https://www.thefloodgallery.com/
+      status: read
+      sha256: 4fbea0e42fdb8bd1c72cc0b02008cdc9bf68a730c1816f38bebd153920d2006b
+      chars: 1344
+  ovt:17e92161-b4d5-486d-8ca5-a5267aca8206:
+    name: Willow Gallery
+    website: http://www.willowgallery.com
+    pages:
+    - url: http://www.willowgallery.com
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:be9c34dd-694a-46e7-a75e-0a6c1abc9f38:
+    name: Gallery 8
+    website: http://www.galleryeight.com/
+    pages:
+    - url: http://www.galleryeight.com/
+      fetched: '2026-11-29'
+      final_url: https://www.galleryeight.com/
+      status: read
+      sha256: 59771db469d0a0286ca2f44cd6899eaacff60d9a00ea670555ade00e776da5b4
+      chars: 2262
+  ovt:b35fff3e-31df-49f2-b181-2183179abdc9:
+    name: Shapero Modern
+    website: https://shaperomodern.com/?utm_source=local&utm_medium=organic&utm_campaign=gmb
+    pages:
+    - url: https://shaperomodern.com/?utm_source=local&utm_medium=organic&utm_campaign=gmb
+      fetched: '2026-11-29'
+      final_url: https://shaperomodern.com/?utm_source=local&utm_medium=organic&utm_campaign=gmb
+      status: read
+      sha256: ea96f6ff793d41797ef0e3753b85456f9888d551cae4b8358e7747ed8e50bd30
+      chars: 4055
+  ovt:daf6a264-2c4b-4563-a344-53bd87100949:
+    name: Royal Academy of Arts
+    website: http://royalacademy.org.uk/
+    pages:
+    - url: http://royalacademy.org.uk/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:50d16ab5-791c-45dd-a29f-e1d3eb9b633f:
+    name: Frith Street Gallery
+    website: http://www.frithstreetgallery.com/
+    pages:
+    - url: http://www.frithstreetgallery.com/
+      fetched: '2026-11-29'
+      final_url: https://www.frithstreetgallery.com/
+      status: read
+      sha256: 5c9494255efec2b7c4459a317ab3eb9f5d2d7793707a3eb35d1efb9fbad2b460
+      chars: 4650
+    - url: https://www.frithstreetgallery.com/news/365-jaki-irvine-first-wednesdays-soho-extended-hours/
+      fetched: '2026-11-29'
+      final_url: https://www.frithstreetgallery.com/news/365-jaki-irvine-first-wednesdays-soho-extended-hours/
+      status: read
+      sha256: 1cf72eb851f1226145f975e374724a5bdd2f127330211b1c269a134ec2aa1631
+      chars: 2980
+    - url: https://www.frithstreetgallery.com/news/364-john-riddy-new-york-times-t-magazine/
+      fetched: '2026-11-29'
+      final_url: https://www.frithstreetgallery.com/news/364-john-riddy-new-york-times-t-magazine/
+      status: read
+      sha256: 42fc16016b92df2cc97c0ebb03f7f32b2b2139253b4408eb121d8806b8e27fb9
+      chars: 3727
+  ovt:9c063775-559e-4ed3-b35a-9c1ead0982bf:
+    name: Huxley Parlour
+    website: https://huxleyparlour.com/
+    pages:
+    - url: https://huxleyparlour.com/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:1fd2f0bc-de8c-4e83-ad1e-f6f5868d994b:
+    name: Jubilee Gardens
+    website: https://linktr.ee/jubileegardens
+    pages:
+    - url: https://linktr.ee/jubileegardens
+      fetched: '2026-11-29'
+      status: 'not read: robots.txt'
+  ovt:1cc51f94-ee0b-424d-8e4d-6b1b4e5317a5:
+    name: National Poetry Library
+    website: http://www.poetrylibrary.org.uk/
+    pages:
+    - url: http://www.poetrylibrary.org.uk/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:9a15d49f-4054-495f-9951-60471379ce76:
+    name: Hayward Gallery
+    website: https://www.southbankcentre.co.uk/venues/hayward-gallery
+    pages:
+    - url: https://www.southbankcentre.co.uk/venues/hayward-gallery
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:2272f8fb-7111-452f-af0c-01b9ff092c26:
+    name: Dorothy Circus Gallery
+    website: http://www.dorothycircusgallery.uk/
+    pages:
+    - url: http://www.dorothycircusgallery.uk/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 520'
+  ovt:ab7afd0a-ceee-41dc-bed2-9007415d72bf:
+    name: Royal Museums Greenwich
+    website: http://www.rmg.co.uk/
+    pages:
+    - url: http://www.rmg.co.uk/
+      fetched: '2026-11-29'
+      final_url: https://www.rmg.co.uk/
+      status: read
+      sha256: 43928a23318c2a14307762679fb9971f30398245ce33ef56a5e429694f88596c
+      chars: 11118
+    - url: https://www.rmg.co.uk/plan-your-visit
+      fetched: '2026-11-29'
+      final_url: https://www.rmg.co.uk/plan-your-visit
+      status: read
+      sha256: a3b0de3354b2222621bea2cfea1a001d3c31678201cbfe6122c7d045f316f975
+      chars: 25792
+    - url: https://www.rmg.co.uk/plan-your-visit/tickets-prices
+      fetched: '2026-11-29'
+      final_url: https://www.rmg.co.uk/plan-your-visit/tickets-prices
+      status: read
+      sha256: dd8cbe0ba283701534e91d8168f93b8f4a203b9f7c394ae903ea112285dbe387
+      chars: 8000
+    - url: https://www.rmg.co.uk/plan-your-visit/getting-here
+      fetched: '2026-11-29'
+      final_url: https://www.rmg.co.uk/plan-your-visit/getting-here
+      status: read
+      sha256: 96b3b21f9eb73ba6a7c5481d5f05fb68197925fb85d41be937784d3bcd67ebac
+      chars: 13886
+  ovt:73671633-8f0c-40e3-acfb-8d0e4c3b6e62:
+    name: artfix Greenwich
+    website: https://www.artfix.org.uk/
+    pages:
+    - url: https://www.artfix.org.uk/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:e00fae2e-cdaa-40bd-bc35-bbf3fb3ba1d5:
+    name: Hamiltons Gallery
+    website: http://www.hamiltonsgallery.com/contact/
+    pages:
+    - url: http://www.hamiltonsgallery.com/contact/
+      fetched: '2026-11-29'
+      final_url: https://hamiltonsgallery.com/contact/
+      status: read
+      sha256: 5f0cf9ebb356d4054b9ae570f44ad49acdff1d1e535fd2bbfca7ee9fed52b233
+      chars: 2352
+    - url: https://hamiltonsgallery.com/accessibility/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 404'
+  ovt:7b3bbfaf-107a-44e0-bc30-61631cca4925:
+    name: MMX Gallery
+    website: http://www.mmxgallery.com/
+    pages:
+    - url: http://www.mmxgallery.com/
+      fetched: '2026-11-29'
+      final_url: https://mmxgallery.com/
+      status: read
+      sha256: 30e0610905f3e564eb29047c992d4ffd951bcfccd5c97aae767b4654869cd3f2
+      chars: 8586
+  ovt:35d1168c-b324-49b9-a8f8-42615a1a652f:
+    name: Meridian Adventure Play Centre
+    website: https://www.better.org.uk
+    pages:
+    - url: https://www.better.org.uk
+      fetched: '2026-11-29'
+      final_url: https://www.better.org.uk
+      status: read
+      sha256: 963866249ec935304bdbea4eb1535ed275c87fe0acd4acc38f522762f38f6766
+      chars: 6705
+    - url: https://www.better.org.uk/zendesk/customer-service-enquiry/tickets/new
+      fetched: '2026-11-29'
+      final_url: https://www.better.org.uk/zendesk/customer-service-enquiry/tickets/new
+      status: read
+      sha256: 4e34b73168bb24448d330dbe8b967400700ae349fda0694cd8865697fd04b30e
+      chars: 23344
+    - url: https://www.better.org.uk/faqs
+      fetched: '2026-11-29'
+      final_url: https://www.better.org.uk/faqs
+      status: read
+      sha256: badba99fec396b5aa6fb6c6afeccc38e1fc78faa41d0395d4ab73794063f9085
+      chars: 2857
+  ovt:81e47608-bc5c-4228-a85c-59471fd76418:
+    name: Thackeray Gallery
+    website: http://www.thackeraygallery.com
+    pages:
+    - url: http://www.thackeraygallery.com
+      fetched: '2026-11-29'
+      final_url: https://thackeraygallery.com/
+      status: read
+      sha256: ca5524d986f9942c6e5309667dfecee905ed54aa96eaccf119ec303a7a264620
+      chars: 4381
+  ovt:e7fcd876-f837-4e9a-b47e-3f7ae332d542:
+    name: Darwin Centre
+    website: http://www.nhm.ac.uk
+    pages:
+    - url: http://www.nhm.ac.uk
+      fetched: '2026-11-29'
+      final_url: https://www.nhm.ac.uk/
+      status: read
+      sha256: f4b90107da4901171f0fc091c24e290b5785dcba9ee3deb12a4fc500eb0a8060
+      chars: 6498
+    - url: https://www.nhm.ac.uk/visit/galleries-and-museum-map/our-gardens.html
+      fetched: '2026-11-29'
+      final_url: https://www.nhm.ac.uk/visit/galleries-and-museum-map/our-gardens.html
+      status: read
+      sha256: e664fc1cf44a13c0c5e4d3276b2a5e6909d3114a9348d0b783686a8aeab05650
+      chars: 8582
+    - url: https://www.nhm.ac.uk/visit.html
+      fetched: '2026-11-29'
+      final_url: https://www.nhm.ac.uk/visit.html
+      status: read
+      sha256: 67e1b8d260a8629e6d1e408ea70b2011e7347decd67c95afeff9996561cca75d
+      chars: 5126
+    - url: https://www.nhm.ac.uk/visit/getting-here.html
+      fetched: '2026-11-29'
+      final_url: https://www.nhm.ac.uk/visit/getting-here.html
+      status: read
+      sha256: c694b72fa5b87fda858204c26a54f851b4edb3d1ea00948162bffe8a9307b670
+      chars: 6436
+  ovt:c32caff2-34f1-4eec-95b7-e34b0db4c5fb:
+    name: The Osborne Studio Gallery
+    website: http://www.osg.uk.com
+    pages:
+    - url: http://www.osg.uk.com
+      fetched: '2026-11-29'
+      final_url: https://osg.uk.com/
+      status: read
+      sha256: 00a958c64632e764f297ce5252d9ad005b5652f4de3089e2287a7100d10564fe
+      chars: 2778
+  ovt:aa51a924-27c9-44d9-b2be-f4b052427694:
+    name: Frameless Immersive Art Experience
+    website: http://www.frameless.com/
+    pages:
+    - url: http://www.frameless.com/
+      fetched: '2026-11-29'
+      final_url: https://frameless.com/
+      status: read
+      sha256: 4475a58cec5e2e1c142284f7182d2ddac0c963fe4b7fde9e631bb81778788c94
+      chars: 4396
+    - url: https://frameless.com/tickets-and-prices/
+      fetched: '2026-11-29'
+      final_url: https://tickets.frameless.com/en/tickets/frameless-an-immersive-art-experience-775034
+      status: read
+      sha256: 41457a58614ae8c7216064586605cdedcc62fc52d5fe8673ffc13ef3d33357c1
+      chars: 3310
+    - url: https://frameless.com/opening-hours/
+      fetched: '2026-11-29'
+      final_url: https://frameless.com/opening-hours/
+      status: read
+      sha256: 39a12fc6bd7af452aeb119b6dd9adb3d978ef06775fb49d28b9ebbab7b5bc4ce
+      chars: 1945
+    - url: https://frameless.com/faqs/
+      fetched: '2026-11-29'
+      final_url: https://frameless.com/faqs/
+      status: read
+      sha256: 9b68743833f08a15abc7fdc7a415f82ca7645c1b2a6079df71298f775f33c2cb
+      chars: 35230
+  ovt:20b21dbb-1a87-4a4c-8171-7ae60dccd12d:
+    name: Thompsons Gallery
+    website: http://www.thompsonsgallery.co.uk
+    pages:
+    - url: http://www.thompsonsgallery.co.uk
+      fetched: '2026-11-29'
+      final_url: https://www.thompsonsgallery.co.uk/
+      status: read
+      sha256: 0db1aa639acd31571ef6adead357078c1a2154469e2247a4f065c4d5531495b4
+      chars: 2903
+  ovt:b2093a8f-9eda-48a9-bb46-b068f3a7ad0d:
+    name: Floating Pocket Park
+    website: http://merchantsquare.co.uk
+    pages:
+    - url: http://merchantsquare.co.uk
+      fetched: '2026-11-29'
+      final_url: https://merchantsquare.co.uk/
+      status: read
+      sha256: 43883faed68b5b75f991398bfcb83d1e8a8674020ffe44a5469f11315d98ef43
+      chars: 2884
+    - url: https://merchantsquare.co.uk/visiting-merchant-square
+      fetched: '2026-11-29'
+      final_url: https://merchantsquare.co.uk/visiting-merchant-square
+      status: read
+      sha256: 34b391358dd3bc4c61f3d345f5792dbae180fa95a0f577c89ffcca667443e51f
+      chars: 5684
+  ovt:1fb9e888-c2ae-4f7e-8674-9ad13c9f30d9:
+    name: Ben Oakley Gallery
+    website: http://www.benoakleygallery.com/
+    pages:
+    - url: http://www.benoakleygallery.com/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:596ed0fb-926a-4f72-bbe0-69169ce264cf:
+    name: The Westcombe Woodlands
+    website: www.westcombewoodlands.org
+    pages:
+    - url: www.westcombewoodlands.org
+      fetched: '2026-11-29'
+      status: 'not read: UnsupportedProtocol'
+  ovt:472749c9-68c8-431a-93c2-fcfaf5dde260:
+    name: Gallery 19
+    website: http://www.gallery19.com
+    pages:
+    - url: http://www.gallery19.com
+      fetched: '2026-11-29'
+      final_url: https://www.gallery19.com/
+      status: read
+      sha256: 6bc201dcd8c1bbb9054450cf53761741151debffaac5e9f21460137d9c9d74e1
+      chars: 1311
+  ovt:5f0156b0-cc8f-44ca-8565-bb88c1190317:
+    name: 54 The Gallery
+    website: https://www.54thegallery.co.uk/
+    pages:
+    - url: https://www.54thegallery.co.uk/
+      fetched: '2026-11-29'
+      status: 'not read: ProxyError'
+  ovt:550a369c-0309-45b4-9bbd-b502fb2f2f62:
+    name: Corpus Christi Catholic Church
+    website: https://corpuschristimaidenlane.org.uk/support/
+    pages:
+    - url: https://corpuschristimaidenlane.org.uk/support/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:8a4e3d88-cc91-4518-84fd-e414a190e23b:
+    name: St Paul's Church
+    website: http://www.actorschurch.org/
+    pages:
+    - url: http://www.actorschurch.org/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 429'
+  ovt:7b6214b6-2c79-4fa4-badb-1b5508f07861:
+    name: St Anne's Church
+    website: http://www.stannes-soho.org.uk
+    pages:
+    - url: http://www.stannes-soho.org.uk
+      fetched: '2026-11-29'
+      final_url: https://www.stannes-soho.org.uk/
+      status: read
+      sha256: e2a1ed15be4a80a0417e9bd4dab5c8504c929dab9c47d3b65ed00480e4948d18
+      chars: 424
+  ovt:a43af190-fbe3-4663-93a7-4d571ba6069d:
+    name: The King’s Chapel of the Savoy
+    website: http://royalchapelsavoy.org/
+    pages:
+    - url: http://royalchapelsavoy.org/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:4cfba81a-9756-4db9-ae1c-7619a9f503a6:
+    name: The Household Cavalry Museum
+    website: https://householdcavalrymuseum.co.uk/
+    pages:
+    - url: https://householdcavalrymuseum.co.uk/
+      fetched: '2026-11-29'
+      final_url: https://householdcavalrymuseum.co.uk/
+      status: read
+      sha256: e45aacc4a612a46f316ae2891a6b787a037a30510418d5dfa937016a868e98f7
+      chars: 8260
+    - url: https://householdcavalrymuseum.co.uk/visit/
+      fetched: '2026-11-29'
+      final_url: https://householdcavalrymuseum.co.uk/visit/
+      status: read
+      sha256: 899366f6ffd744cf9b458f2c83c3e3d6ebed2b1e72abfa4f6850cde90af87df0
+      chars: 13560
+    - url: https://householdcavalrymuseum.co.uk/tickets/
+      fetched: '2026-11-29'
+      final_url: https://householdcavalrymuseum.co.uk/tickets/
+      status: read
+      sha256: 45ca3fef04f72474d8d42aeaa205f54bb241aec871f4850ca3a305223892b6c3
+      chars: 11365
+    - url: https://householdcavalrymuseum.co.uk/visit/group-bookings/
+      fetched: '2026-11-29'
+      final_url: https://householdcavalrymuseum.co.uk/visit/group-bookings/
+      status: read
+      sha256: 051998739f679cd0b8a23f4033bae7c41b6d7f7ed735f132b9fe7629977b9ee2
+      chars: 9151
+  ovt:402b64e8-cfe7-4505-8d66-160946091250:
+    name: Notre Dame de France
+    website: http://www.ndfchurch.org/
+    pages:
+    - url: http://www.ndfchurch.org/
+      fetched: '2026-11-29'
+      final_url: https://www.ndfchurch.org/
+      status: read
+      sha256: 186ca9f3513d7c3d260718e043271ebf31df98430039cfc9b66d6534fb80c99a
+      chars: 1106
+  ovt:bb9fcba5-f68e-48c9-93e2-88e97ba0ae97:
+    name: Charing Cross Library
+    website: http://www.westminster.gov.uk/libraries
+    pages:
+    - url: http://www.westminster.gov.uk/libraries
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:198847f3-511f-44fc-9ec6-015226cf51ce:
+    name: Orange Street Congregational Church
+    website: https://trinitychurchcl.org/
+    pages:
+    - url: https://trinitychurchcl.org/
+      fetched: '2026-11-29'
+      final_url: https://trinitychurchcl.org/
+      status: read
+      sha256: d0889c4d894172f7f62c5e81d0d04f27330dfdb0af8434a626b2cd098e2111b0
+      chars: 2783
+  ovt:f3d3d7ce-c663-4333-a0a9-20fcab56b186:
+    name: Banqueting House
+    website: https://www.hrp.org.uk/banqueting-house/
+    pages:
+    - url: https://www.hrp.org.uk/banqueting-house/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 403'
+  ovt:f6e0d13d-8f50-4001-ab94-d1f7fea359c0:
+    name: The Actors' Church
+    website: http://www.actorschurch.org/
+    pages:
+    - url: http://www.actorschurch.org/
+      fetched: '2026-11-29'
+      status: 'not read: HTTP 429'
+  ovt:e3adb2d2-bfcb-4916-becc-25f0bb413f8c:
+    name: Whitehall Gardens
+    website: www.londontown.com/LondonStreets/whitehall_gardens_dfe.html
+    pages:
+    - url: www.londontown.com/LondonStreets/whitehall_gardens_dfe.html
+      fetched: '2026-11-29'
+      status: 'not read: UnsupportedProtocol'
+  ovt:46f0a83c-64f2-4aad-bb2b-97da87bdf86a:
+    name: Benjamin Franklin House
+    website: http://www.benjaminfranklinhouse.org
+    pages:
+    - url: http://www.benjaminfranklinhouse.org
+      fetched: '2026-11-29'
+      final_url: https://benjaminfranklinhouse.org/
+      status: read
+      sha256: 3b5c3dda037d555a0f034b765f0828e5e4d0aefac96dc7bb30dce683095b943d
+      chars: 5148
+    - url: https://benjaminfranklinhouse.org/visit/buy-tickets/
+      fetched: '2026-11-29'
+      final_url: https://benjaminfranklinhouse.org/visit/buy-tickets/
+      status: read
+      sha256: ed2e6434effdb1da4e5c04100bb3991213b97c03b2f9ed8135a0b85d23fa049d
+      chars: 3280
+    - url: https://benjaminfranklinhouse.org/visit/
+      fetched: '2026-11-29'
+      final_url: https://benjaminfranklinhouse.org/visit/
+      status: read
+      sha256: 52f759385255f2490e35b7bf724dd11ebdfbbcbb003162d719b13f61c02adbd9
+      chars: 5772
+    - url: https://benjaminfranklinhouse.org/visit/historical-experience-architectural-tour/
+      fetched: '2026-11-29'
+      final_url: https://benjaminfranklinhouse.org/visit/historical-experience-architectural-tour/
+      status: read
+      sha256: 7b53e664b47895067dc59c8af91545e1d1e8055386ccd24fa53496a64b83724f
+      chars: 2939
+  ovt:d50e6810-d004-4849-a687-32a256090db9:
+    name: British Council
+    website: http://www.britishcouncil.org
+    pages:
+    - url: http://www.britishcouncil.org
+      fetched: '2026-11-29'
+      status: 'not read: ReadTimeout'
+  ovt:5e08114c-e123-47de-b2f7-85e754f35af4:
+    name: Rhenish Church
+    website: https://trinitychurchcl.org/
+    pages:
+    - url: https://trinitychurchcl.org/
+      fetched: '2026-11-29'
+      final_url: https://trinitychurchcl.org/
+      status: read
+      sha256: d0889c4d894172f7f62c5e81d0d04f27330dfdb0af8434a626b2cd098e2111b0
+      chars: 2783
+  ovt:83c10f8c-9fe5-4ed9-a24c-4375def56e4c:
+    name: Westminster Quaker Meeting House
+    website: http://westminster-meeting-society-of-friends.placestars.com
+    pages:
+    - url: http://westminster-meeting-society-of-friends.placestars.com
+      fetched: '2026-11-29'
+      status: 'not read: ConnectError'
+  ovt:1480bd9d-06b7-4694-9bfe-18bff9c3ecab:
+    name: British Optical Association Museum
+    website: https://www.college-optometrists.org/the-college/museum.html
+    pages:
+    - url: https://www.college-optometrists.org/the-college/museum.html
+      fetched: '2026-11-29'
+      final_url: https://www.college-optometrists.org/the-british-optical-association-museum
+      status: read
+      sha256: 177dea43276620e1191148a538146df6fec4d0ce0ad2a6f9b23d6f5cc39f93d8
+      chars: 9300
+    - url: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+      fetched: '2026-11-29'
+      final_url: https://www.college-optometrists.org/the-british-optical-association-museum/visiting
+      status: read
+      sha256: 7b9e6ffd95c8c3a5f6ebb63ce6c15256eeb54fbeeef178944d74155597c1b2e1
+      chars: 9842
+  ovt:b3bfdb62-489a-4e12-bdb6-36ae3fe10908:
+    name: Royal Victoria and Albert Museum, South Kensington, London, Sat 26th 2017
+    website: http://www.tate.org.uk/visit/tate-modern
+    pages:
+    - url: http://www.tate.org.uk/visit/tate-modern
+      fetched: '2026-11-29'
+      final_url: https://www.tate.org.uk/visit/tate-modern
+      status: read
+      sha256: 9ecd38e7b4d540e61b12b47640762b79ddf8ae322e48bf5c5b93423646c39178
+      chars: 18565
+    - url: https://www.tate.org.uk/visit/tate-modern
+      fetched: '2026-11-29'
+      final_url: https://www.tate.org.uk/visit/tate-modern
+      status: read
+      sha256: 9ecd38e7b4d540e61b12b47640762b79ddf8ae322e48bf5c5b93423646c39178
+      chars: 18565
+    - url: https://www.tate.org.uk/visit/tate-modern/highlights
+      fetched: '2026-11-29'
+      final_url: https://www.tate.org.uk/visit/tate-modern/highlights
+      status: read
+      sha256: 26fa5f8db03f0a66f2494d7c2b04eaa0f7cc6a44f5f1aa06a608845ab2385900
+      chars: 8069
+    - url: https://www.tate.org.uk/visit/tate-modern/5-free-things-to-do-at-tate-modern
+      fetched: '2026-11-29'
+      final_url: https://www.tate.org.uk/visit/tate-modern/5-free-things-to-do-at-tate-modern
+      status: read
+      sha256: e4326554808ac5851256562513f384b95118e8d346b3f0d5aab273622b8c253c
+      chars: 6346
+  ovt:5fef5ac1-be56-4697-9bf1-deadcf5038d8:
+    name: Londra St James's Park
+    website: https://www.royalparks.org.uk/parks/st-jamess-park
+    pages:
+    - url: https://www.royalparks.org.uk/parks/st-jamess-park
+      fetched: '2026-11-29'
+      final_url: https://www.royalparks.org.uk/visit/parks/st-jamess-park
+      status: read
+      sha256: df5c26ad76ed938ca47e06cc764655d076a5212997cff455afd6dc4d5a584d27
+      chars: 6670
+    - url: https://www.royalparks.org.uk/visit/parks/st-jamess-park
+      fetched: '2026-11-29'
+      final_url: https://www.royalparks.org.uk/visit/parks/st-jamess-park
+      status: read
+      sha256: df5c26ad76ed938ca47e06cc764655d076a5212997cff455afd6dc4d5a584d27
+      chars: 6670
+    - url: https://www.royalparks.org.uk/visit/parks/st-jamess-park/map
+      fetched: '2026-11-29'
+      final_url: https://www.royalparks.org.uk/visit/parks/st-jamess-park/map
+      status: read
+      sha256: c3321004181f1b7300612202e27b8d5331642528d8cebfb425aefeacd988160d
+      chars: 4001
+    - url: https://www.royalparks.org.uk/visit/parks/st-jamess-park/faqs
+      fetched: '2026-11-29'
+      final_url: https://www.royalparks.org.uk/visit/parks/st-jamess-park/faqs
+      status: read
+      sha256: 15472590074c59a3d473070b10abda55101d0259869e9163dee1ce478c8d14d8
+      chars: 13826
+  ovt:d592e733-2514-4dcc-92ee-172728bce3ac:
+    name: Crown Family Church
+    website: http://www.crownglobal.com/gathering
+    pages:
+    - url: http://www.crownglobal.com/gathering
+      fetched: '2026-11-29'
+      final_url: https://www.eventbrite.co.uk/e/the-gathering-awaken-london-tickets-1106994021919
+      status: read
+      sha256: 851e54e0a23c4e874db6321b9c6e69e8848dfe2efc10437b2b4521b5727a49cf
+      chars: 2501
+  ovt:273bdc46-b5e6-43d3-b361-d7fad5d3093a:
+    name: St. Jamess Piccadilly
+    website: http://www.st-james-piccadilly.org/
+    pages:
+    - url: http://www.st-james-piccadilly.org/
+      fetched: '2026-11-29'
+      final_url: https://www.hampshireweb.co.uk/st-james-piccadillyorg/
+      status: read
+      sha256: 561c3ec65b6bd69e91e61ae6e96a408f33c6cc121b74cac0f4e9166971b67627
+      chars: 26521
+  ovt:d66c4902-6839-4997-838c-2992e24e03d0:
+    name: Serpentine Gallery, Hyde Park, London
+    website: serpentinegallery.com
+    pages:
+    - url: serpentinegallery.com
+      fetched: '2026-11-29'
+      status: 'not read: UnsupportedProtocol'
+  ovt:16998a3b-a013-4d1e-a258-8861041e1ade:
+    name: Inn The Park
+    website: http://www.royalparks.gov.uk/parks/st_james_park
+    pages:
+    - url: http://www.royalparks.gov.uk/parks/st_james_park
+      fetched: '2026-11-29'
+      status: 'not read: ConnectError'
+  ovt:13d3ef38-0250-4446-8040-6c3a789362bc:
+    name: Library
+    website: http://www.lib-rary.com
+    pages:
+    - url: http://www.lib-rary.com
+      fetched: '2026-11-29'
+      final_url: https://www.top-hotels-london.com/en/lib-rary/
+      status: read
+      sha256: 6543b4dae96542b827c4e9568174d133c31fefe3542993f56f289c49eca7ecb0
+      chars: 27505
+  ovt:a6fac479-4658-4b1a-83f3-6e1ba355ef17:
+    name: Green Park
+    website: https://www.royalparks.org.uk/parks/green-park
+    pages:
+    - url: https://www.royalparks.org.uk/parks/green-park
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park
+      status: read
+      sha256: 011e7aff7ab61ce3c9e049e9c6436074485aa8612e8c238283bfd66c3baac01c
+      chars: 6420
+    - url: https://www.royalparks.org.uk/visit/parks/green-park
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park
+      status: read
+      sha256: 011e7aff7ab61ce3c9e049e9c6436074485aa8612e8c238283bfd66c3baac01c
+      chars: 6420
+    - url: https://www.royalparks.org.uk/visit/parks/green-park/map
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park/map
+      status: read
+      sha256: 8aa95cee21e05f413b70c885620b5968765c78c223c31c5ae9ccdf072aa308b3
+      chars: 3977
+    - url: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+      status: read
+      sha256: e1cafb3aa112d4d900aa2215935170daf74772a23ab845d09c6154ebb9d568ce
+      chars: 13137
+    - &id006
+      url: https://www.royalparks.org.uk/visit/parks
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks
+      status: read
+      sha256: 3839a0bd19029488f28f196fabbf2ba4afe64959212e0e86b73cd5662be14bbd
+      note: 'm380: the Royal Parks'' own directory (Abram verified free entry from it)'
+  ovt:a159565a-43b7-4fbe-a5f1-f3e2e3dd0942:
+    name: Coram's Fields
+    website: http://www.coramsfields.org/
+    pages:
+    - url: http://www.coramsfields.org/
+      fetched: '2026-11-30'
+      final_url: https://coramsfields.org/
+      status: read
+      sha256: 1e9b4bd8ef491c9c119f709b73bf040c32f270b24eb4c5618a5e638479aea535
+      chars: 3243
+    - url: https://coramsfields.org/plan-your-visit/
+      fetched: '2026-11-30'
+      final_url: https://coramsfields.org/plan-your-visit/
+      status: read
+      sha256: 09e91b0e565cf2a9ee60c9234b716b667a423ba6869ca3319375b425b40dff1d
+      chars: 5777
+    - url: https://coramsfields.org/plan-your-visit/park-and-playgrounds/
+      fetched: '2026-11-30'
+      final_url: https://coramsfields.org/plan-your-visit/park-and-playgrounds/
+      status: read
+      sha256: 45828c6ffec4c8fbafe84cd4d9c95414faeaf4ac3eb1473dd9221a1ec0fa93c6
+      chars: 2063
+    - url: https://coramsfields.org/plan-your-visit/sports/
+      fetched: '2026-11-30'
+      final_url: https://coramsfields.org/plan-your-visit/sports/
+      status: read
+      sha256: 7efc193cad2686ab9f7b84ff18b85e258f60f1b23e828aa17f1015bc1e37b8d1
+      chars: 2484
+  ovt:31585cc5-834b-4fb1-8a28-92880b90f21a:
+    name: Victoria Tower Gardens South
+    website: https://www.royalparks.org.uk/parks/victoria-tower-gardens
+    pages:
+    - url: https://www.royalparks.org.uk/parks/victoria-tower-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens
+      status: read
+      sha256: 24166473da9140eb0d3eddce3adb5ec60ea1c2ec5b95a8561e1542c4fcc6d319
+      chars: 6712
+    - url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens
+      status: read
+      sha256: 24166473da9140eb0d3eddce3adb5ec60ea1c2ec5b95a8561e1542c4fcc6d319
+      chars: 6712
+    - url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/map
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/map
+      status: read
+      sha256: 07723906d2b114f3d78290ff847c601250bb151791635536624e866064885ffe
+      chars: 3996
+    - url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs
+      status: read
+      sha256: 7018395da410c9d62b6a6bda01770f2f89c6c9be34205db123ddff3b34dfabcd
+      chars: 12331
+  ovt:18e03e7b-09ef-4d11-9b2f-fc9e9e7a63c7:
+    name: Archbishop's Park
+    website: https://active.lambeth.gov.uk
+    pages:
+    - url: https://active.lambeth.gov.uk
+      fetched: '2026-11-30'
+      status: 'not read: HTTP 403'
+  ovt:341f5135-37a2-40f8-bd4d-91b58dcfbeea:
+    name: Tibetan Peace Garden
+    website: http://www.tibet-foundation.org/ac/tpg.php
+    pages:
+    - url: http://www.tibet-foundation.org/ac/tpg.php
+      fetched: '2026-11-30'
+      status: 'not read: HTTP 403'
+  ovt:cc324b0d-f230-49b8-a818-15ae27771a49:
+    name: Emma Cons Gardens
+    website: https://emmaconsgardens.com/
+    pages:
+    - url: https://emmaconsgardens.com/
+      fetched: '2026-11-30'
+      status: 'not read: HTTP 403'
+  ovt:da0dfbeb-004e-4106-80e9-473a6b1a9195:
+    name: Bazalgette Embankment
+    website: https://www.tideway.london/locations/bazalgette-embankment
+    pages:
+    - url: https://www.tideway.london/locations/bazalgette-embankment
+      fetched: '2026-11-30'
+      final_url: https://www.tideway.london/locations/bazalgette-embankment
+      status: read
+      sha256: 7ccbf305dd50a6e08dbecb8b4981773a824c0d2bab305ee3a2b76d792d0eb561
+      chars: 5856
+  ovt:1769e601-ef63-49ba-9c77-fdf0ec4facdf:
+    name: Mount Street Gardens
+    website: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens
+    pages:
+    - url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens
+      status: read
+      sha256: b582c6e2e0505c0cfa1efbcb5c1b3faa7316c8de5c282f210d9e4816019bf992
+      chars: 9976
+  wcc:soho-square-gardens:
+    name: Soho Square Gardens
+    website: https://www.westminster.gov.uk/parks-and-open-spaces/soho-square-gardens
+    pages:
+    - &id001
+      url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/green-spaces-historic-interest
+      status: read
+      sha256: 25a048c02c68bc60d245b1e2cbda73e19b4c3ac0896519c70d9b31ee02ac74c3
+      chars: 13095
+    - &id002
+      url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/additional-information
+      status: read
+      sha256: 52f45fe966c62f79e7fd7eda5b86e27e9e66a8c53997f15f07f637affed8fe7d
+      chars: 4036
+    - url: https://www.westminster.gov.uk/parks-and-open-spaces/soho-square-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/parks-and-open-spaces/soho-square-gardens
+      status: read
+      sha256: a6436e87bd4af18edb50ac186311bd07e657740733637e66894d07b16550097a
+      chars: 1891
+  wcc:leicester-square-gardens:
+    name: Leicester Square Gardens
+    website: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+    pages:
+    - *id001
+    - *id002
+    - url: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens
+      status: read
+      sha256: fe9445a6d3742b494d715107127dc763b80c147484f488f3a1e2110520bad498
+      chars: 2289
+  wcc:golden-square-gardens:
+    name: Golden Square Gardens
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+    pages:
+    - *id001
+    - *id002
+  wcc:st-anne-s-churchyard:
+    name: St Anne's Churchyard
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+    pages:
+    - &id005
+      url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks
+      status: read
+      sha256: b582c6e2e0505c0cfa1efbcb5c1b3faa7316c8de5c282f210d9e4816019bf992
+      chars: 9976
+    - *id002
+    - url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard
+      status: read
+      sha256: b0ee287caf90e0d53f1436f9456fb0c072d5d9c00d4f102bba186e666e9eb009
+      chars: 2388
+  wcc:covent-garden-inigo-jones-fountain:
+    name: Covent Garden/Inigo Jones Fountain
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+    pages:
+    - *id001
+    - &id003
+      url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/pocket-parks
+      status: read
+      sha256: 313525c07222e154e6734f6a9c03e4ad1707e12aa1b53e963cdd7663a7ca0368
+      chars: 5268
+    - *id002
+  wcc:drury-lane-gardens:
+    name: Drury Lane Gardens
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks
+    pages:
+    - *id003
+    - *id002
+  wcc:christchurch-gardens:
+    name: Christchurch Gardens
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+    pages:
+    - &id004
+      url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/square-gardens
+      status: read
+      sha256: 2d059afe2df5cb62ebb1280432d21430e4e64b5a93f59fd781ce1e7309bb4b99
+      chars: 11351
+    - *id002
+  wcc:hanover-square:
+    name: Hanover Square
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+    pages:
+    - *id004
+    - *id002
+  wcc:berkeley-square-gardens:
+    name: Berkeley Square Gardens
+    website: https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square
+    pages:
+    - *id001
+    - *id004
+    - *id002
+    - url: https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square
+      status: read
+      sha256: b1190697b3994791607e7f03fefb542061f8036a3710b5bafab6b4cbcf910220
+      chars: 1924
+  wcc:cavendish-square-gardens:
+    name: Cavendish Square Gardens
+    website: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+    pages:
+    - *id004
+    - *id002
+    - url: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+      status: read
+      sha256: 54a0e033f130e867a163760e7bf9f0ff96c811ee26ef7f799c366e8c6761db57
+      chars: 1945
+  wcc:millbank-gardens:
+    name: Millbank Gardens
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+    pages:
+    - *id005
+    - *id002
+  wcc:grosvenor-gardens:
+    name: Grosvenor Gardens
+    website: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+    pages:
+    - *id004
+    - *id002
+  rp:kensington-gardens:
+    name: Kensington Gardens
+    website: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+    pages:
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+      status: read
+      sha256: 3cf07638e361af112a43d2480aded67241ce75548f136b171ed1ee297052e745
+      chars: 6442
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/map
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/map
+      status: read
+      sha256: c13178df3bc5394087e5d91add9f06046f0c32967d9720ccf95dbd7b196d7777
+      chars: 4005
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+      status: read
+      sha256: a811273b308467f4dd6788e1f34157f528c01bf0c64c208290b3828a7fb84d81
+      chars: 14668
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do
+      fetched: '2026-11-30'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do
+      status: read
+      sha256: 0b7f8180f0c75e9270e0c76a5eab35999c30f894f608909ea2495dd6135cefa8
+      chars: 7039
+    - *id006
+  postcodes:io:
+    name: postcodes.io (docs)
+    website: https://postcodes.io/
+    pages:
+    - url: https://postcodes.io/docs/licences/
+      fetched: '2026-12-01'
+      final_url: https://postcodes.io/docs/licences/
+      status: read
+      sha256: 40bb92f39ad662c6c5fb9af98ec3b9874ddc33957884aaf61915822ba3e18de9
+      chars: 999
+    - url: https://postcodes.io/docs/overview/
+      fetched: '2026-12-01'
+      final_url: https://postcodes.io/docs/overview/
+      status: read
+      sha256: 46aedfb0757cc7c86355057f6b274e7ff3dea97bbf4cca23176a305eeb0d90cd
+      chars: 6489
+    - url: https://postcodes.io/docs/api/lookup-postcode/
+      fetched: '2026-12-01'
+      final_url: https://postcodes.io/docs/api/lookup-postcode/
+      status: read
+      sha256: 9810e4e57a2e739550cd94ecfab6f4744335bb0a9e2f7617fa6545ae4dab7fbb
+      chars: 1247
+    - url: https://postcodes.io/docs/self-host/
+      fetched: '2026-12-01'
+      final_url: https://postcodes.io/docs/self-host/
+      status: read
+      sha256: c27d51450df65791ab9d5684e5fd930dc4f42652cfc13e645c4ab68154518ffa
+      chars: 4494
+  ons:geography-licences:
+    name: ONS geography licences and postcode products
+    website: https://www.ons.gov.uk/methodology/geography/licences
+    pages:
+    - url: https://www.ons.gov.uk/methodology/geography/licences
+      fetched: '2026-12-01'
+      final_url: https://www.ons.gov.uk/methodology/geography/licences
+      status: read
+      sha256: 040d06408a852826b49b16796599d67d7c506003906ae9f22513f0a140a9dc8e
+      chars: 5932
+    - url: https://www.ons.gov.uk/methodology/geography/geographicalproducts/postcodeproducts
+      fetched: '2026-12-01'
+      final_url: https://www.ons.gov.uk/methodology/geography/geographicalproducts/postcodeproducts
+      status: read
+      sha256: 194a84a7168008d851824617ca0c2bd8754e0745cb6001efa3936c4cff6961ab
+      chars: 4918
+  os:open-data:
+    name: Ordnance Survey open data pages
+    website: https://www.ordnancesurvey.co.uk/products/code-point-open
+    pages:
+    - url: https://www.ordnancesurvey.co.uk/products/code-point-open
+      fetched: '2026-12-01'
+      final_url: https://www.ordnancesurvey.co.uk/products/code-point-open
+      status: read
+      sha256: cc598cf185dc0a745136d766e5a1707279195a56ed309dd1148721cb82ae5010
+      chars: 2231
+    - url: https://www.ordnancesurvey.co.uk/products/os-open-names
+      fetched: '2026-12-01'
+      final_url: https://www.ordnancesurvey.co.uk/products/os-open-names
+      status: read
+      sha256: 6178749b00d825f64f59d351a1336d35f80b8629405bd07d643523f9d6b5eb13
+      chars: 1906
+    - url: https://www.ordnancesurvey.co.uk/customers/public-sector/public-sector-licensing/copyright-acknowledgments
+      fetched: '2026-12-01'
+      final_url: https://www.ordnancesurvey.co.uk/customers/public-sector/public-sector-licensing/copyright-acknowledgments
+      status: read
+      sha256: c3d6372a26d8b60fdd060e67d2c9c97b51898ce011dea78807e9cc17bfddea75
+      chars: 14110
+    - url: https://www.ordnancesurvey.co.uk/products/product-support
+      fetched: '2026-12-01'
+      final_url: https://www.ordnancesurvey.co.uk/products/product-support
+      status: read
+      sha256: e891a32349fe00734d58d6ee3dbcb317211575da21dc8ce0e5793f29d603d52e
+      chars: 7881
+  ogl:nationalarchives:
+    name: Open Government Licence v3.0
+    website: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    pages:
+    - url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+      fetched: '2026-12-01'
+      final_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+      status: read
+      sha256: b5f68ffec48097eb9b4c80acc844ac450e63c278e66cdda068f26cb3e9fc0839
+      chars: 6383
+  wcc:parks-landing:
+    name: Westminster parks and open spaces landing page (b16 admission search)
+    website: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces
+    pages:
+    - url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces
+      fetched: '2026-12-01'
+      final_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces
+      status: read
+      sha256: d3b4431c03dddc1e8b5ff16ed6143da3801bd448e9ca31da35d66406efd1b166
+      chars: 2008
+    - url: https://www.westminster.gov.uk/parks-and-open-spaces/victoria-embankment-gardens
+      fetched: '2026-12-01'
+      final_url: https://www.westminster.gov.uk/parks-and-open-spaces/victoria-embankment-gardens
+      status: read
+      sha256: 205fdb423577c06633a21f821a27e282c3f5f8b1ced99efaf094b0253cb0d801
+      chars: 2195
+  cafe:st-martin-crypt:
+    name: Café in the Crypt, St Martin-in-the-Fields
+    website: https://www.stmartin-in-the-fields.org/visit/cafe-in-the-crypt/
+    pages:
+    - url: https://www.stmartin-in-the-fields.org/visit/cafe-in-the-crypt/
+      fetched: '2026-12-01'
+      final_url: https://www.stmartin-in-the-fields.org/visitor-information/cafe-in-the-crypt/
+      status: read
+      sha256: 550723549476b05f0b1b8c67f9b8876d795268ccde421cffcc3a5f9beeeeafb8
+      chars: 4116
+  cafe:tate-corner:
+    name: Corner, Tate Modern
+    website: https://www.tate.org.uk/visit/tate-modern/corner
+    pages:
+    - url: https://www.tate.org.uk/visit/tate-modern/corner
+      fetched: '2026-12-01'
+      final_url: https://www.tate.org.uk/visit/tate-modern/corner
+      status: read
+      sha256: 424776516eb57809addb2cd4ac5460f16b3ee075f927e144f4add0718f90dfdf
+      chars: 12662
+    - url: https://www.tate.org.uk/visit/tate-modern
+      fetched: '2026-12-01'
+      final_url: https://www.tate.org.uk/visit/tate-modern
+      status: read
+      sha256: 48b478fb42d88f9c0e6c14898fc24ead5b63045f5809bcb2607cf754b0ebbb05
+      chars: 18419
+  cafe:national-gallery-bar-giorgio:
+    name: Bar Giorgio, National Gallery
+    website: https://www.nationalgallery.org.uk/visiting/eat-and-drink
+    pages:
+    - url: https://www.nationalgallery.org.uk/visiting/eat-and-drink
+      fetched: '2026-12-01'
+      final_url: https://www.nationalgallery.org.uk/visiting/eat-and-drink
+      status: read
+      sha256: ad38657062dbfbcb08b2cdfe87f9152450b27cbeb3e699669ffb428e189d95d1
+      chars: 4265
+    - url: https://www.nationalgallery.org.uk/visiting/plan-your-visit
+      fetched: '2026-12-01'
+      final_url: https://www.nationalgallery.org.uk/visiting/plan-your-visit
+      status: read
+      sha256: de25c0611151a480599d2790fbf984c0a3bc655dee9399c9a596e615b4df803f
+      chars: 8953
+  cafe:british-library-origin:
+    name: Origin Coffee Entrance Hall, British Library
+    website: https://www.bl.uk/visit/eat-drink-shop
+    pages:
+    - url: https://www.bl.uk/visit/eat-drink-shop
+      fetched: '2026-12-01'
+      final_url: https://www.bl.uk/visit/eat-drink-shop
+      status: read
+      sha256: cd2a7d77c04f15c995ecc6f9fbf279dde49ad937eb00c49158655fc818e2896d
+      chars: 4215
+    - url: https://www.bl.uk/visit
+      fetched: '2026-12-01'
+      final_url: https://www.bl.uk/visit
+      status: read
+      sha256: 001f3561d668648560e778fa83778be352d27575b4dff934974e5fba3497c3bd
+      chars: 14522
+  cafe:va-main-cafe:
+    name: V&A Main Café
+    website: https://www.vam.ac.uk/info/va-cafe/
+    pages:
+    - url: https://www.vam.ac.uk/info/va-cafe/
+      fetched: '2026-12-01'
+      final_url: https://www.vam.ac.uk/info/va-cafe/
+      status: read
+      sha256: 5df8250132610289a5533b02ececc45a4ce97704b2c6c8b428efee3446cbdac2
+      chars: 5627
+    - url: https://www.vam.ac.uk/south-kensington/visit
+      fetched: '2026-12-01'
+      final_url: https://www.vam.ac.uk/south-kensington/visit
+      status: read
+      sha256: a8f7deeaf1d5f16c5ddbe10b816a25893b246941b02d838ade6ef64e6de406a0
+      chars: 8522
+  cafe:nhm-central:
+    name: Central Cafe, Natural History Museum
+    website: https://www.nhm.ac.uk/visit/eat-drink-and-shop.html
+    pages:
+    - url: https://www.nhm.ac.uk/visit/eat-drink-and-shop.html
+      fetched: '2026-12-01'
+      final_url: https://www.nhm.ac.uk/visit/eat-drink-and-shop.html
+      status: read
+      sha256: 02dfe4af073eccad0c4da59b8fd44aadef56b72affa43e79beb5ac10f9106296
+      chars: 8656
+  cafe:science-museum-energy:
+    name: Energy Café, Science Museum
+    website: https://www.sciencemuseum.org.uk/visit/food-and-drink
+    pages:
+    - url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+      fetched: '2026-12-01'
+      final_url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+      status: read
+      sha256: 9098e41859bb3315ba2e58c09dcd916f9eab7bc4651b94641aa8461809a18519
+      chars: 9391
+  cafe:rmg-parkside:
+    name: Parkside Café, National Maritime Museum
+    website: https://www.rmg.co.uk/plan-your-visit/eat-drink
+    pages:
+    - url: https://www.rmg.co.uk/plan-your-visit/eat-drink
+      fetched: '2026-12-01'
+      final_url: https://www.rmg.co.uk/plan-your-visit/eat-drink
+      status: read
+      sha256: 9a54c57a267a9a1cae9d5d5ec499b07d0183656563d8d93e4c34e5d290435384
+      chars: 9041
+  rp:b16-green-park-kensington:
+    name: Royal Parks, Green Park and Kensington Gardens (b16 access and closures check)
+    website: https://www.royalparks.org.uk/visit/parks/green-park
+    pages:
+    - url: https://www.royalparks.org.uk/visit/parks/green-park
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park
+      status: read
+      sha256: db1da353c4e178e14fb0a2aead841ccfb6741bc62a742a4f4b3c7ee0f485a4cc
+      chars: 6411
+    - url: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park/faqs
+      status: read
+      sha256: e1cafb3aa112d4d900aa2215935170daf74772a23ab845d09c6154ebb9d568ce
+      chars: 13137
+    - url: https://www.royalparks.org.uk/visit/parks/green-park/things-to-do
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/green-park/things-to-do
+      status: read
+      sha256: a0d419f0c061ea94590a76b9096b86306955ee24b1955ff48717ea5f64be43e9
+      chars: 7894
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens
+      status: read
+      sha256: 9a71734f135cec52be88c490f7ef11f201b06ce219c2931ec9a4102812b09977
+      chars: 6433
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs
+      status: read
+      sha256: a811273b308467f4dd6788e1f34157f528c01bf0c64c208290b3828a7fb84d81
+      chars: 14668
+    - url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do
+      status: read
+      sha256: 0b7f8180f0c75e9270e0c76a5eab35999c30f894f608909ea2495dd6135cefa8
+      chars: 7039
+    - url: https://www.royalparks.org.uk/park-closures
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/park-closures
+      status: read
+      sha256: e2bd553318e87059fadbb29ed3f1b344d952f6bbfcfc21f48261c7f37ac56806
+      chars: 3966
+    - url: https://www.royalparks.org.uk/severe-weather
+      fetched: '2026-12-01'
+      final_url: https://www.royalparks.org.uk/severe-weather
+      status: read
+      sha256: b7659ef6d68f108998e243eb58beb83c76cb3c48285169cfc644c2e226c40824
+      chars: 7340
+  rmg:nmm-free-entry:
+    name: Royal Museums Greenwich, National Maritime Museum free entry (b16)
+    website: https://www.rmg.co.uk/national-maritime-museum
+    pages:
+    - url: https://www.rmg.co.uk/national-maritime-museum
+      fetched: '2026-12-01'
+      final_url: https://www.rmg.co.uk/national-maritime-museum
+      status: read
+      sha256: 497a7f7499ee7c0fc2eb764086f650bdd68a3990da874455f0708eee6a9bece5
+      chars: 21942
+    - url: https://www.rmg.co.uk/plan-your-visit/tickets-prices
+      fetched: '2026-12-01'
+      final_url: https://www.rmg.co.uk/plan-your-visit/tickets-prices
+      status: read
+      sha256: 942ce79a39c045e95be7a5fd7e85beae8b1296414a1e67a1717a1c133e4de069
+      chars: 8021
+  cafe:benugo-west-cafe:
+    name: West Café, British Museum (Benugo)
+    website: https://www.benugo.com/sites/cafes/west-cafe/
+    pages:
+    - url: https://www.benugo.com/sites/cafes/west-cafe/
+      fetched: '2026-12-01'
+      final_url: https://www.benugo.com/sites/cafes/west-cafe/
+      status: read
+      sha256: 0ec84c2ea0fcc12e82e2d3f7d4db3bf5f631ec8ddc4c7e217c0b16c087cd6233
+      chars: 9098
+  cafe:southbank-ballroom:
+    name: Ballroom Café, Royal Festival Hall (Southbank Centre)
+    website: https://www.southbankcentre.co.uk/food-and-drink/ballroom-cafe/
+    pages:
+    - url: https://www.southbankcentre.co.uk/food-and-drink/ballroom-cafe/
+      fetched: '2026-12-01'
+      status: 'not read: HTTP 403'
+  cafe:benugo-crypt-cafe:
+    name: Crypt Café at St Paul's Cathedral (Benugo)
+    website: https://www.benugo.com/sites/cafes/crypt-cafe-at-st-pauls-cathedral/
+    pages:
+    - url: https://www.benugo.com/sites/cafes/crypt-cafe/
+      fetched: '2026-12-01'
+      final_url: https://www.benugo.com/sites/cafes/crypt-cafe-at-st-pauls-cathedral/
+      status: read
+      sha256: c4dc7837d6c45266d71385f650d3184334b81643515a1e3870d6215705920326
+      chars: 9799
+    - url: https://www.stpauls.co.uk/visit-us
+      fetched: '2026-12-01'
+      status: 'not read: HTTP 403'
+  cafe:sky-garden:
+    name: Sky Garden ground-floor café
+    website: https://skygarden.london/visit/how-to-visit-2-2/
+    pages:
+    - url: https://skygarden.london/visit/how-to-visit-2-2/
+      fetched: '2026-12-01'
+      final_url: https://skygarden.london/visit/how-to-visit-2-2/
+      status: read
+      sha256: 8f50037beb4dbf627a1d4326bbc9c15d0681807b299380bd01098c51ce57378b
+      chars: 19939
+    - url: https://skygarden.london/gift-shop/
+      fetched: '2026-12-01'
+      final_url: https://skygarden.london/gift-shop/
+      status: read
+      sha256: dd1d44745b6ef08906f136829b2250853253e327b29439a4125b548dc7874333
+      chars: 18340

@@ -1,0 +1,38 @@
+[
+ {
+  "level": "review",
+  "card": "a_portobello_saturday",
+  "check": "closure dates",
+  "detail": "its hours name bank-holiday closures with exceptions; 8 of the next 8 have no structured date"
+ },
+ {
+  "level": "review",
+  "card": "m_bm_great_court",
+  "check": "evidence",
+  "detail": "source is the founder's own experience and no official page is in the checked layer"
+ },
+ {
+  "level": "review",
+  "card": "m_canary_wharf_towers",
+  "check": "evidence",
+  "detail": "source is the founder's own experience and no official page is in the checked layer"
+ },
+ {
+  "level": "review",
+  "card": "m_city_towers_walk",
+  "check": "evidence",
+  "detail": "source is the founder's own experience and no official page is in the checked layer"
+ },
+ {
+  "level": "review",
+  "card": "m_tate_modern",
+  "check": "closure dates",
+  "detail": "its hours mention a festive closure, and the card has no dated hours"
+ },
+ {
+  "level": "review",
+  "card": "a_soho_chinatown_evening + m_chinatown_dim_sum",
+  "check": "duplicate",
+  "detail": "0 m apart at 'Chinatown and Soho' and 'Gerrard Street, Chinatown': two moments at one place, or one twice?"
+ }
+]

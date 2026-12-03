@@ -1,0 +1,292 @@
+# ODYS open-data source and licence register. Accessed 2026-11-29.
+# Rule: only claims from pages fetched in this session; anything else is marked UNVERIFIED.
+# Not legal advice. See source-register.md "Open questions for Abram".
+sources:
+  - id: osm
+    name: OpenStreetMap (planet / Geofabrik Greater London extract / Overpass)
+    licence: Open Database Licence (ODbL) 1.0; OSM documentation is CC BY-SA 2.0
+    licence_url: https://opendatacommons.org/licenses/odbl/1-0/
+    attribution: "Credit OpenStreetMap and make clear the data is under the ODbL. OSMF guideline gives no single mandatory string; accepted forms: '© OpenStreetMap contributors', 'Map data from OpenStreetMap'; for data (non-map) put attribution plus ODbL text or link (e.g. https://www.openstreetmap.org/copyright) in a readme or the data/metadata."
+    share_alike: true
+    commercial_use: allowed   # ODbL permits copying and adapting; share-alike and attribution apply
+    access: "Geofabrik Greater London extract (PBF ~125 MB, SHP/GPKG, .osc.gz change files, free, no key); Overpass API (public instance)"
+    key_required: false
+    rate_limit: "Public Overpass (overpass-api.de): <10,000 queries/day, <1 GB/day, <10 min processing/day; policy says commercial use should use self-hosted or paid Overpass. Geofabrik downloads: no limit stated on the page fetched (UNVERIFIED)."
+    update_frequency: "Geofabrik extract refreshed within hours (page showed file modified 2 h ago, data 13 h old); exact schedule UNVERIFIED"
+    useful_fields: [name, amenity/tourism/leisure/historic tags, opening_hours (where mapped), wheelchair, geometry, footways/paths, parks, cuisine]
+    gaps:
+      - "Tag completeness and opening_hours coverage not measured for London (UNVERIFIED)"
+      - "Geofabrik free extract excludes usernames, uids, changeset IDs"
+    conflicts:
+      - {id: overture_places, reason: "Merging into one deduplicated place table is outside the OSMF Collective Database guideline; risks a Derivative Database (share-alike over the merged table)."}
+      - {id: fsa_fhrs, reason: "FSA ratings attached to OSM places by key/ID = a 'reference'; keep as separate layer to stay a Collective Database."}
+      - {id: historic_england_nhle, reason: "Same: joining NHLE onto OSM features makes a reference; keep separate or accept ODbL on the result."}
+      - {id: wikidata, reason: "CC0 data merged into the same attribute as OSM data (e.g. description) = single-data-type mix; Wikidata IDs in OSM tags are references."}
+    sources:
+      - {url: "https://www.openstreetmap.org/copyright", accessed: "2026-11-29"}
+      - {url: "https://opendatacommons.org/licenses/odbl/1-0/", accessed: "2026-11-29"}
+      - {url: "https://opendatacommons.org/licenses/odbl/summary/", accessed: "2026-11-29"}
+      - {url: "https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline", accessed: "2026-11-29"}
+      - {url: "https://osmfoundation.org/wiki/Licence/Community_Guidelines/Collective_Database_Guideline_Guideline", accessed: "2026-11-29"}
+      - {url: "https://osmfoundation.org/wiki/Licence/Community_Guidelines/Geocoding_-_Guideline", accessed: "2026-11-29"}
+      - {url: "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines", accessed: "2026-11-29"}
+      - {url: "https://wiki.openstreetmap.org/wiki/Overpass_API", accessed: "2026-11-29"}
+      - {url: "https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html", accessed: "2026-11-29"}
+
+  - id: overture_places
+    name: Overture Maps - places theme
+    licence: "Mixed per provider: CDLA Permissive 2.0 (Meta, Microsoft, Birdeye and others), Apache 2.0 (Foursquare, NOTICE.txt required), CC0 1.0 (AllThePlaces)"
+    licence_url: https://docs.overturemaps.org/attribution/
+    attribution: "Per provider, e.g. 'Data from Meta. Available under CDLA Permissive 2.0'; Foursquare: 'Data from Foursquare. Copyright 2024 Foursquare Labs, Inc. All rights reserved. Available under Apache 2.0. Foursquare data was transformed to the Overture schema. Changed: 2026-03-18. NOTICE.txt'; AllThePlaces: 'Data from AllThePlaces. Available under CC0 1.0'. General citation: 'Overture Maps Foundation, overturemaps.org'."
+    share_alike: false
+    commercial_use: allowed  # permissive licences; per-provider attribution; confirm per release
+    access: "GeoParquet on S3 (us-west-2) via DuckDB or `pip install overturemaps` CLI; STAC catalog; no key"
+    key_required: false
+    rate_limit: "None stated on pages fetched (UNVERIFIED)"
+    update_frequency: "Dated releases (example 2026-11-18.0); cadence not stated on page (UNVERIFIED; see /release-calendar/)"
+    useful_fields: [id (GERS), geometry (point), names, basic_category, taxonomy, confidence (0-1), operating_status, websites, socials, phones, emails, brand, addresses]
+    gaps:
+      - "No opening hours field (operating_status is open/closed, not hours)"
+      - "Which provider supplies each London row is in sources[]; per-row licence must be read from it (page example shows sources[0].license null)"
+      - "Confidence/closed-place accuracy for London not measured (UNVERIFIED)"
+    conflicts:
+      - {id: osm, reason: "Permissive places merged with OSM places into one table risks ODbL Derivative Database (see osm)."}
+      - {id: overture_buildings, reason: "Different licence per theme: places permissive, buildings ODbL; do not mix rows from both into one table without tracking theme."}
+    sources:
+      - {url: "https://docs.overturemaps.org/attribution/", accessed: "2026-11-29"}
+      - {url: "https://docs.overturemaps.org/schema/reference/places/place/", accessed: "2026-11-29"}
+      - {url: "https://docs.overturemaps.org/getting-data/", accessed: "2026-11-29"}
+
+  - id: overture_buildings
+    name: Overture Maps - buildings theme
+    licence: ODbL (sources include OSM, Esri Community Maps CC BY 4.0, Google Open Buildings CC BY 4.0, others)
+    licence_url: https://docs.overturemaps.org/attribution/
+    attribution: "Where built wholly or partly from OSM: '© OpenStreetMap contributors, Overture Maps Foundation' under ODbL. Further per-source credits listed on the attribution page."
+    share_alike: true
+    commercial_use: conditions
+    access: "Same as overture_places"
+    key_required: false
+    rate_limit: "None stated (UNVERIFIED)"
+    update_frequency: "Per Overture release (see overture_places)"
+    useful_fields: [footprint geometry, height/levels (field list not fetched, UNVERIFIED)]
+    gaps: ["Field list not fetched this session (UNVERIFIED)", "Marginal value for moment cards"]
+    conflicts:
+      - {id: overture_places, reason: "ODbL theme vs permissive theme; keep separate tables."}
+      - {id: osm, reason: "Same licence family; no conflict."}
+    sources:
+      - {url: "https://docs.overturemaps.org/attribution/", accessed: "2026-11-29"}
+
+  - id: overture_transportation
+    name: Overture Maps - transportation theme
+    licence: ODbL (includes OSM and TomTom data)
+    licence_url: https://docs.overturemaps.org/attribution/
+    attribution: "'© OpenStreetMap contributors, Overture Maps Foundation' plus per-source credits on the attribution page (TomTom wording not extracted: UNVERIFIED)"
+    share_alike: true
+    commercial_use: conditions
+    access: "Same as overture_places"
+    key_required: false
+    rate_limit: "None stated (UNVERIFIED)"
+    update_frequency: "Per Overture release"
+    useful_fields: [road/path segments, connectors (field list not fetched, UNVERIFIED)]
+    gaps: ["Field list not fetched (UNVERIFIED)", "Contains TomTom-sourced data under ODbL; confirm obligations (UNVERIFIED)"]
+    conflicts:
+      - {id: osm, reason: "Same ODbL; derived from OSM so no new conflict."}
+    sources:
+      - {url: "https://docs.overturemaps.org/attribution/", accessed: "2026-11-29"}
+
+  - id: overture_addresses
+    name: Overture Maps - addresses theme
+    licence: "No single licence: per-source open licences (CC BY 4.0, CC0, government open licences, others) mostly via OpenAddresses; UK sources not extracted (UNVERIFIED)"
+    licence_url: https://docs.overturemaps.org/attribution/
+    attribution: "Per source, listed by country/region on the attribution page; UK entries UNVERIFIED"
+    share_alike: partial   # depends on source; UNVERIFIED for UK
+    commercial_use: unverified
+    access: "Same as overture_places"
+    key_required: false
+    rate_limit: "None stated (UNVERIFIED)"
+    update_frequency: "Per Overture release"
+    useful_fields: [number, street, postcode, postal_city, unit, address_levels, country, geometry point]
+    gaps: ["UK source licences not checked; read sources[].license per row before use", "Likely overlaps postcodes.io/ONSPD for postcodes"]
+    conflicts:
+      - {id: postcodes_io, reason: "Both give postcode to point; different attribution regimes (ONS/Royal Mail/OS statements)."}
+    sources:
+      - {url: "https://docs.overturemaps.org/attribution/", accessed: "2026-11-29"}
+      - {url: "https://docs.overturemaps.org/schema/reference/addresses/address/", accessed: "2026-11-29"}
+
+  - id: overture_divisions
+    name: Overture Maps - divisions theme
+    licence: ODbL (includes geoBoundaries, Esri Community Maps, LINZ, all CC BY 4.0)
+    licence_url: https://docs.overturemaps.org/attribution/
+    attribution: "'© OpenStreetMap contributors, Overture Maps Foundation' where OSM-derived, plus per-source credits"
+    share_alike: true
+    commercial_use: conditions
+    access: "Same as overture_places"
+    key_required: false
+    rate_limit: "None stated (UNVERIFIED)"
+    update_frequency: "Per Overture release"
+    useful_fields: [borough/locality/neighbourhood boundaries (field list not fetched, UNVERIFIED)]
+    gaps: ["Field list not fetched (UNVERIFIED)"]
+    conflicts:
+      - {id: london_datastore, reason: "London Datastore boundary datasets carry their own per-dataset licence (usually simpler); prefer one."}
+    sources:
+      - {url: "https://docs.overturemaps.org/attribution/", accessed: "2026-11-29"}
+
+  - id: historic_england_nhle
+    name: Historic England - National Heritage List for England (NHLE)
+    licence: Open Government Licence v3.0 (Open Data Hub terms apply; terms page returned 403 this session)
+    licence_url: https://www.planning.data.gov.uk/dataset/listed-building
+    attribution: "'© Historic England 2026' plus Ordnance Survey credit per planning.data.gov.uk. Exact current wording in Historic England's Open Data Hub terms UNVERIFIED (page 403)."
+    share_alike: false
+    commercial_use: allowed   # per OGL and search-result summary of the Hub terms; Hub terms page itself not fetched (UNVERIFIED)
+    access: "ArcGIS FeatureServer (services-eu1.arcgis.com ... NHLE_v02_VIEW, BNG EPSG:27700); Open Data Hub downloads; planning.data.gov.uk"
+    key_required: "Not stated on api.gov.uk page (UNVERIFIED)"
+    rate_limit: "Not stated (UNVERIFIED; contact gis@historicengland.org.uk)"
+    update_frequency: "Daily (api.gov.uk page)"
+    useful_fields: [listed building name, grade, list entry number, location, listing description (field list: see digital-land spec, not fetched, UNVERIFIED)]
+    gaps: ["Heritage status only, not opening/visiting info", "Coordinates in BNG; need transform"]
+    conflicts:
+      - {id: osm, reason: "OGL data joined to OSM features by ID is a reference; keep as separate layer."}
+    sources:
+      - {url: "https://www.api.gov.uk/he/national-heritage-list-for-england-nhle", accessed: "2026-11-29"}
+      - {url: "https://www.planning.data.gov.uk/dataset/listed-building", accessed: "2026-11-29"}
+      - {url: "https://historicengland.org.uk/terms/website-terms-conditions/open-data-hub/", accessed: "2026-11-29 (403, not read)"}
+
+  - id: tfl_unified_api
+    name: Transport for London Unified API
+    licence: "TfL Transport Data Service licence (stated by a search-result summary to be based on OGL v2.0 with TfL amendments; licence page returned 403, UNVERIFIED)"
+    licence_url: https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service
+    attribution: "UNVERIFIED: search summary says 'Powered by TfL Open Data'; plus Ordnance Survey/Geomni credit where map data included. Do not use TfL brand marks or imply official TfL product (search summary)."
+    share_alike: false
+    commercial_use: unverified
+    access: "REST API at api.tfl.gov.uk; register at api-portal.tfl.gov.uk, subscribe to the '500 requests' data plan, send app_key query parameter (app_id no longer required)"
+    key_required: true
+    rate_limit: "Portal names a '500 requests data plan'; its time period and any other limits UNVERIFIED"
+    update_frequency: "Live for arrivals/status (UNVERIFIED on fetched pages); static data periodic UNVERIFIED"
+    useful_fields: [journey planner times, line/stop status, stop points, bike points (field list UNVERIFIED)]
+    gaps: ["Licence text not read; may change at any time (search summary)", "Some feeds contain third-party data with extra terms (techforum page 403, UNVERIFIED)"]
+    conflicts: []
+    sources:
+      - {url: "https://api-portal.tfl.gov.uk/", accessed: "2026-11-29"}
+      - {url: "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service", accessed: "2026-11-29 (403; only a search summary seen)"}
+
+  - id: fsa_fhrs
+    name: Food Standards Agency - Food Hygiene Rating Scheme data
+    licence: Open Government Licence v3.0 (logos and FHRS images excluded)
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    attribution: "No FSA-specified wording found on pages fetched. OGL v3 requires an attribution statement (OGL text itself returned 403: UNVERIFIED). Suggested: 'Contains public sector information licensed under the Open Government Licence v3.0' (OGL standard wording; UNVERIFIED this session). Must show the current rating or the date the information was updated."
+    share_alike: false
+    commercial_use: allowed   # OGL; accuracy conditions apply
+    access: "API (JSON/XML, no registration, header x-api-version required); daily CSV of all English authorities (~616k businesses); per-authority XML"
+    key_required: false
+    rate_limit: "Not stated on pages fetched (UNVERIFIED)"
+    update_frequency: "CSV and XML daily; API live"
+    useful_fields: [FHRSID, business name, business type, address, postcode, latitude, longitude, rating, rating date, local authority, hygiene/structure/confidence scores, NewRatingPending]
+    gaps: ["Lat/long may be missing for private addresses", "Rating 'Awaiting Publication' during appeals", "Out-of-date ratings must not be shown; showing inaccurate rating may be an offence/civil liability (FSA terms)"]
+    conflicts:
+      - {id: osm, reason: "Match by name/location; keep a separate fhrs table, link by id, to preserve Collective Database status."}
+    sources:
+      - {url: "https://ratings.food.gov.uk/open-data", accessed: "2026-11-29"}
+      - {url: "https://api.ratings.food.gov.uk/help", accessed: "2026-11-29"}
+      - {url: "https://ratings.food.gov.uk/terms-and-conditions", accessed: "2026-11-29"}
+      - {url: "https://ratings.food.gov.uk/crown-copyright", accessed: "2026-11-29"}
+
+  - id: london_datastore
+    name: London Datastore (Greater London Authority)
+    licence: "Per dataset (not stated on site-wide terms); site terms allow use 'for any purpose'"
+    licence_url: https://data.london.gov.uk/terms-and-conditions/
+    attribution: "Site terms: state that the GLA cannot guarantee quality or accuracy; do not suggest GLA endorsement. Per-dataset attribution UNVERIFIED."
+    share_alike: partial   # depends on dataset; UNVERIFIED
+    commercial_use: unverified
+    access: "Download / CKAN-style per dataset (method UNVERIFIED)"
+    key_required: false
+    rate_limit: "UNVERIFIED"
+    update_frequency: "Per dataset"
+    useful_fields: [borough boundaries, open spaces, cultural infrastructure (dataset names not verified, UNVERIFIED)]
+    gaps: ["Licence must be read dataset by dataset; none read this session"]
+    conflicts: []
+    sources:
+      - {url: "https://data.london.gov.uk/terms-and-conditions/", accessed: "2026-11-29"}
+      - {url: "https://data.london.gov.uk/about/", accessed: "2026-11-29"}
+
+  - id: wikidata
+    name: Wikidata
+    licence: CC0 1.0 (main, Property, Lexeme, EntitySchema namespaces)
+    licence_url: https://www.wikidata.org/wiki/Wikidata:Licensing
+    attribution: "Not required; requested (Data access page)"
+    share_alike: false
+    commercial_use: allowed
+    access: "SPARQL endpoint query.wikidata.org/sparql; Linked Data per entity; Action API; dumps. No key."
+    key_required: false
+    rate_limit: "WDQS: 60 s timeout; 60 s processing per 60 s per user-agent+IP; 5 parallel queries per IP; HTTP 429 with Retry-After; descriptive User-Agent required; limits may change"
+    update_frequency: "Live (dumps periodic; cadence UNVERIFIED)"
+    useful_fields: [QID, labels, descriptions, coordinates, heritage designation, opening date, image (Commons file name), Wikipedia sitelinks]
+    gaps: ["Sparse for small venues", "Images referenced are Commons files with their own licences, not CC0", "Interfaces not guaranteed stable"]
+    conflicts: []
+    sources:
+      - {url: "https://www.wikidata.org/wiki/Wikidata:Licensing", accessed: "2026-11-29"}
+      - {url: "https://www.wikidata.org/wiki/Wikidata:Data_access", accessed: "2026-11-29"}
+      - {url: "https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual", accessed: "2026-11-29"}
+
+  - id: open_meteo
+    name: Open-Meteo
+    licence: "API data CC BY 4.0; free API is non-commercial only"
+    licence_url: https://creativecommons.org/licenses/by/4.0/
+    attribution: "Credit, link to licence, indicate changes. Example: 'Weather data by Open-Meteo.com' linked to https://open-meteo.com/"
+    share_alike: false
+    commercial_use: conditions   # free tier excludes apps with subscriptions/ads/commercial products; paid plan required
+    access: "REST API /v1/forecast (lat/long); free without key; commercial uses API key"
+    key_required: "Free: no. Commercial: yes"
+    rate_limit: "Free: 600/min, 5,000/h, 10,000/day, 300,000/month (pricing page); terms page says <10,000/day. Paid: Standard 1M, Professional 5M, Enterprise 50M+ calls/month; paid prices not shown on pages fetched (UNVERIFIED)"
+    update_frequency: "UKMO model for London updates hourly, 7-day horizon"
+    useful_fields: [hourly/daily temperature, precipitation, wind, cloud, UV, sunrise/sunset (variable list on /en/docs)]
+    gaps: ["No uptime guarantee on free tier", "Shared hosting platforms (Vercel, Netlify) may hit limits sooner (terms page)", "Paid price UNVERIFIED"]
+    conflicts: []
+    sources:
+      - {url: "https://open-meteo.com/en/pricing", accessed: "2026-11-29"}
+      - {url: "https://open-meteo.com/en/terms", accessed: "2026-11-29"}
+      - {url: "https://open-meteo.com/en/licence", accessed: "2026-11-29"}
+      - {url: "https://open-meteo.com/en/docs", accessed: "2026-11-29"}
+
+  - id: postcodes_io
+    name: postcodes.io (ONS Postcode Directory, OS Open Names)
+    licence: "Service code MIT (software only). GB postcode data under the OS OpenData licence, which OS says is the Open Government Licence v3.0; the ONSPD (from OS Code-Point Open) is OGL. Northern Ireland (BT) data: non-commercial free, commercial use needs a licence from NI Land & Property Services; do not use."
+    licence_url: https://postcodes.io/docs/licences/
+    attribution: "Contains Ordnance Survey data (OS: 'Contains OS data © Crown copyright and database right [year]'); 'Contains Royal Mail data © Royal Mail copyright and database right [year]'; 'Contains National Statistics data © Crown copyright and database right [year]'; ONS: 'Source: Office for National Statistics licensed under the Open Government Licence v.3.0'. postcodes.io prints year 2025; year to use UNVERIFIED."
+    share_alike: false
+    commercial_use: "allowed for GB under OGL with attribution; NI needs a separate LPS licence (not used)"
+    access: "Free public API (api.postcodes.io, GET /postcodes/:postcode, ONSPD lookup); or self-host the MIT code with the database dump; no key"
+    key_required: false
+    rate_limit: "UNVERIFIED (not on the pages read)"
+    update_frequency: "ONSPD quarterly (Feb, May, Aug, Nov), 'Currently loaded: August 2026'; OS Open Names quarterly"
+    useful_fields: [postcode, lat/long (derived from the ONSPD grid reference, mean of the postcode's addresses), borough/admin district, ward, LSOA, region, parliamentary constituency]
+    gaps: ["Public API SLA and limits not stated: self-host for production (UNVERIFIED trade-off)", "Postcode-level only, not address-level", "OS OpenData licence document itself not fetched (OS pages 404); relies on OS statement that OpenData uses the OGL", "Attribution year UNVERIFIED"]
+    conflicts:
+      - {id: overture_addresses, reason: "Overlapping postcode data under different attribution rules."}
+    sources:
+      - {url: "https://postcodes.io/docs/licences/", accessed: "2026-12-01"}
+      - {url: "https://postcodes.io/docs/overview/", accessed: "2026-12-01"}
+      - {url: "https://postcodes.io/docs/api/lookup-postcode/", accessed: "2026-12-01"}
+      - {url: "https://www.ons.gov.uk/methodology/geography/licences", accessed: "2026-12-01"}
+      - {url: "https://www.ons.gov.uk/methodology/geography/geographicalproducts/postcodeproducts", accessed: "2026-12-01"}
+      - {url: "https://www.ordnancesurvey.co.uk/customers/public-sector/public-sector-licensing/copyright-acknowledgments", accessed: "2026-12-01"}
+      - {url: "https://www.ordnancesurvey.co.uk/products/product-support", accessed: "2026-12-01"}
+      - {url: "https://www.ordnancesurvey.co.uk/products/code-point-open", accessed: "2026-12-01"}
+      - {url: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/", accessed: "2026-12-01"}
+
+  - id: traveltime
+    name: TravelTime
+    licence: "Commercial API terms (full terms at traveltime.com/terms-of-service, not fetched: UNVERIFIED); not an open-data licence"
+    licence_url: https://traveltime.com/terms-of-service
+    attribution: UNVERIFIED
+    share_alike: false
+    commercial_use: conditions   # Basic free tier not for commercial use; Production subscription required
+    access: "REST API with X-Application-Id and X-Api-Key headers; SDKs"
+    key_required: true
+    rate_limit: "Basic: 120 hits/min; 10,000 requests each for geocoding, map tiles, POIs, environmental, demographic. Production: custom HPM; 429 on excess, no overage billing."
+    update_frequency: "N/A (computed on request)"
+    useful_fields: [travel-time matrices, isochrones, routes, geocoding, map tiles, Data API places/transport]
+    gaps: ["Production price not published (minimum 12-month term, quote via form)", "Caching/retention rights only on Production orders; Basic terms silent"]
+    conflicts: []
+    sources:
+      - {url: "https://traveltime.com/pricing", accessed: "2026-11-29"}
+      - {url: "https://docs.traveltime.com/api/overview/introduction", accessed: "2026-11-29"}

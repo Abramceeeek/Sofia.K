@@ -1,0 +1,34 @@
+# m380 (batch 15, experimental): which history experiences are near-copies of each other, as opposed to merely
+# sharing a broad kind (Abram: "The subtheme system should discourage repetition, not automatically prohibit every
+# same-category pairing"; "Distinguish similar experiences from experiences that merely share a broad category").
+# Read only by the `history_similar` planner experiment: at most one card of a near-duplicate group a day. A card in
+# no group is never held back by this rule, so coherent pairs stay possible (the Painted Hall and the Queen's House;
+# the Natural History Museum and the Science Museum). The broad kinds (data/history_kinds.yaml, with the proposed
+# splits) are reported for variety, not enforced. Claude's classification from each card's own text: Abram reviews it.
+similar:
+  painting_galleries:   # standing before paintings and portraits on gallery walls
+    [m_national_gallery, m_courtauld_gallery, m_national_portrait_gallery, m_wallace_collection]
+  writers_houses:       # a writer's Georgian townhouse, room by room
+    [m_dickens_museum, m_dr_johnsons_house]
+  design_museums:       # galleries of design and applied art
+    [m_va_south_kensington, m_young_va]
+# m382 (Abram approved the two levels, 1 Dec 2026): the 14 broad kinds, after the two splits (science and nature into
+# natural history, science and technology, and medicine; ships and transport into ships and the river, and transport).
+# Descriptive only: reported for variety, never a rule. The Millennium Bridge walk and the Somerset House terrace share
+# "streets_landmarks" and are NOT near-copies (Abram: "Their geographical proximity is a reason to recommend them
+# together, not a reason to prevent it").
+broad:
+  paintings: [m_courtauld_gallery, m_national_gallery, m_national_portrait_gallery, m_tate_modern, m_wallace_collection]
+  world_antiquities: [m_bm_great_court]
+  books_archives: [m_british_library_treasures]
+  historic_houses: [m_dickens_museum, m_dr_johnsons_house, m_soane_museum, m_foundling_museum]
+  natural_history: [m_nhm_whale_hall]
+  science_technology: [m_science_museum]
+  medicine: [m_hunterian_museum]
+  design: [m_va_south_kensington, m_young_va]
+  ships_river: [m_cutty_sark, m_national_maritime_museum, m_museum_docklands]
+  transport: [m_transport_museum]
+  architecture_interiors: [m_painted_hall, m_queens_house]
+  streets_landmarks: [m_millennium_bridge_dome, m_leadenhall_market, m_st_dunstan_garden, m_to_river_somerset]
+  living_tradition: [m_evensong_st_pauls]
+  money_trade: [m_bank_of_england_gold]

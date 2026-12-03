@@ -1,0 +1,118 @@
+# m382 (Abram, Batch 16): real venues for the sit-down coffee slot (experiment `coffee`, off by default; see
+# src/brain/coffee.py). Each fact is quoted from the venue's own site, read and stored by the pipeline's fetcher
+# (brain/.cache/pipeline/pages); tests/test_coffee.py checks each quote against that stored page when the cache is
+# present (it isn't kept in git). A venue whose pages don't state seating is never
+# loaded: the slot must not promise a seat no source states. Research: brain/data/pipeline/london/coffee-research.yaml.
+# Fields: id, name, lat, lon (and where they come from), hours {day: ["hh:mm-hh:mm"]} quoted, closed [ISO dates],
+# seating {quote, url}, price {amount, item, quote} or null, url, host_card (the ODYS card it sits inside, or null).
+# m382: of the 8 cafés researched (coffee-research.yaml), only this one's own page states seating; the other 7 stay
+# out until a page does. None states a drink price (their menus are PDFs or images), so the slot says its £ is an
+# estimate. No City café could be read (St Paul's and Sky Garden pages refused the fetcher), so none is near the
+# friends' Friday.
+venues:
+  - id: cafe_science_museum_energy_cafe
+    name: "the Energy Café, Science Museum"
+    host_card: m_science_museum
+    lat: 51.4975         # the host card's position (the museum's main entrance; the page: "next to Energy Hall
+    lon: -0.174722       # near the main entrance")
+    hours:               # "Energy Café, level 0 Opening times: 10.00-17.30 daily"
+      mon: ["10:00-17:30"]
+      tue: ["10:00-17:30"]
+      wed: ["10:00-17:30"]
+      thu: ["10:00-17:30"]
+      fri: ["10:00-17:30"]
+      sat: ["10:00-17:30"]
+      sun: ["10:00-17:30"]
+    closed: ["2026-12-24", "2026-12-25", "2026-12-26"]   # the same page: "Open daily 10.00–18.00 (except for
+                         # 24-26 December)" (the museum; the café is inside it). Later years: re-check
+    entry: null          # not stated: the stop says so (the museum's card says free entry with a pre-booked ticket)
+    seating:
+      quote: "There is additional seating on the mezzanine level, this can be accessed by lift B next to the café"
+      url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+    price: null          # not stated: the slot says its price is an estimate
+    url: https://www.sciencemuseum.org.uk/visit/food-and-drink
+    checked: "2026-12-01"   # the quotes found in the stored page (sha256 9098e418…), read 29 Nov, re-read 1 Dec
+  # m384 (Abram approved for break-slot testing, 1 Dec 2026; validation/pipeline/b17-cafe-research.md)
+  - id: cafe_british_museum_west
+    name: "the West Café, British Museum"
+    host_card: m_bm_great_court
+    lat: 51.51931        # the host card's position (the Great Court; the page: "on the right-hand side of the Great
+    lon: -0.12671        # Court as you enter the museum")
+    hours:               # Benugo's page: "Monday: 10:00 - 17:00 … Sunday: 10:00 - 17:00"
+      mon: ["10:00-17:00"]
+      tue: ["10:00-17:00"]
+      wed: ["10:00-17:00"]
+      thu: ["10:00-17:00"]
+      fri: ["10:00-17:00"]
+      sat: ["10:00-17:00"]
+      sun: ["10:00-17:00"]
+    closed: []           # none stated on the page read (unknown, not confirmed open)
+    seating:
+      quote: "There’s plenty of seating options or you could enjoy your food outside, weather permitting."
+      url: https://www.benugo.com/sites/cafes/west-cafe/
+    entry: null          # not stated on the operator's page: the stop says so
+    price: null          # not stated: the stop says its price is an estimate
+    url: https://www.benugo.com/sites/cafes/west-cafe/
+    checked: "2026-12-01"
+  - id: cafe_southbank_ballroom
+    name: "the Ballroom Café, Royal Festival Hall"
+    host_card: m_rfh_foyers_rest
+    lat: 51.505768       # the host card's position (the Royal Festival Hall; the café is on level 2)
+    lon: -0.1168
+    hours:               # Abram's check: Tue-Sun 10am-8pm, closed Monday
+      tue: ["10:00-20:00"]
+      wed: ["10:00-20:00"]
+      thu: ["10:00-20:00"]
+      fri: ["10:00-20:00"]
+      sat: ["10:00-20:00"]
+      sun: ["10:00-20:00"]
+    hours_dates:         # Abram's check: the Royal Festival Hall closed from 7pm on 1 Dec until 10am on 3 Dec 2026
+      "2026-12-01": ["10:00-19:00"]
+      "2026-12-02": []
+    closed: []
+    seating:             # the Southbank Centre's pages refused ODYS's fetcher (HTTP 403): Abram read the page
+      checked: "the Southbank Centre's page describes it as a place to sit and enjoy refreshments"
+      verified_by: "ODYS's founder on the Southbank Centre's page, 1 Dec 2026"
+      url: https://www.southbankcentre.co.uk/food-and-drink/ballroom-cafe/
+    entry: null
+    price: {amount: 3.75, item: "Americano (tea £2.95, cappuccino or latte £4.00)",
+            verified_by: "ODYS's founder, 1 Dec 2026"}
+    url: https://www.southbankcentre.co.uk/food-and-drink/ballroom-cafe/
+    checked: "2026-12-01"
+
+
+  # m392 (Abram, Batch 19: "Add the Terrace Café as an evidence-backed research candidate… Use the official seating
+  # evidence and published standard hours. Preserve date-specific opening exceptions. Do not claim seats are
+  # guaranteed"). Hours, floor and closures read by ODYS from the Library's own pages on 3 Dec 2026
+  # (https://www.bl.uk/visit/eat-drink-shop: "Monday – Friday 09.30 – 17.00", "Saturday 09.30 – 16.30", "Sunday Closed",
+  # "Bank holidays: Closed", "First Floor", and "The opening times listed below are subject to changes";
+  # https://www.bl.uk/visit/: "Saturday 12 and Sunday 13 December: The full St Pancras site will be closed", "Thursday 24
+  # to Monday 28 December: All sites closed", "Friday 1 January 2027: All sites closed"; on 3 Dec "Upper Ground Floor
+  # Atrium and First Floor walkway will close at 16.00 and seating areas there will be unavailable", the café being on
+  # the first floor, so that day ends at 16:00 here). The seating is the founder's check of the Library's page; ODYS's
+  # reader didn't find seating wording on the pages it read. Bank holidays from https://www.gov.uk/bank-holidays.json
+  # (England and Wales), read 3 Dec 2026. No drink price on the page: the stop says ODYS's estimate.
+  - id: cafe_british_library_terrace
+    name: the Terrace Café, British Library
+    host_card: m_british_library_treasures
+    lat: 51.529444
+    lon: -0.126944
+    hours:
+      mon: ["09:30-17:00"]
+      tue: ["09:30-17:00"]
+      wed: ["09:30-17:00"]
+      thu: ["09:30-17:00"]
+      fri: ["09:30-17:00"]
+      sat: ["09:30-16:30"]
+    hours_dates:
+      '2026-12-03': ["09:30-16:00"]
+    closed: ['2026-12-12', '2026-12-13', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28',
+             '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-03', '2027-05-31']
+    seating:
+      checked: the British Library's page says the Terrace Café has lots of seating, including an outdoor terrace
+      verified_by: ODYS's founder on the British Library's pages, 3 Dec 2026
+      url: https://www.bl.uk/visit/eat-drink-shop
+    entry: null
+    price: null
+    url: https://www.bl.uk/visit/eat-drink-shop
+    checked: '2026-12-03'

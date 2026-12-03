@@ -1,0 +1,70 @@
+id: p_mount_street_gardens
+name: Mount Street Gardens
+kind: park
+area: Mayfair
+official_url: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks
+location:
+  lat: 51.509243
+  lon: -0.150504
+pipeline:
+  key: ovt:1769e601-ef63-49ba-9c77-fdf0ec4facdf
+  gaps:
+  - B3_central_gardens
+  source: overture_places
+notes: 'Only the Mount Street Gardens paragraph of the Westminster City Council parks page is used; the page lists many parks. Opening hours not stated for these gardens (the page only links to "Park opening times"): hours unknown, no hours claim. Price not stated: unknown, never free. No access, toilet or dog information is given for Mount Street Gardens; the phrase "This park has disabled access" on the page belongs to neighbouring park entries and is not used. The description says the gardens are good for a quiet summer afternoon, which does not cover winter. Green Flag awards since 2007 are quoted as the council''s statement.'
+facts:
+- id: msg_identity
+  claim: Mount Street Gardens is an open space in Mayfair, address Mount Street, W1K 2TH
+  fact_type: location
+  status: researched
+  source: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: 'Address: Mount Street, W1K 2TH'
+experiences:
+- id: e_msg_sit
+  title: Sitting among the plane trees
+  what_you_do: Sit on a bench along the paths among the plane trees, lawns and planting beds
+  activity: rest
+  status: draft
+  primary: []
+  secondary:
+  - nature
+  scores:
+    nature:
+      value: 1
+      claims:
+      - msg_features
+  claims:
+  - id: msg_features
+    claim: The gardens have large London Plane trees, formal lawns, planting beds and benches along the paths
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: consisting of many large London Plane trees, formal lawns, planting beds of ornamental bedding plants and shrubs, and benches aligning the paths
+    central: true
+  - id: msg_bench
+    claim: Benches line the paths, so a visitor can sit and rest
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: benches aligning the paths
+  - id: msg_quiet
+    claim: The council describes it as a space for a quiet summer afternoon
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: is a great space to spend a quiet peaceful summers afternoon
+  needs:
+  - Opening hours
+  - Step-free access

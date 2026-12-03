@@ -1,0 +1,98 @@
+id: p_golden_square_gardens
+name: Golden Square Gardens
+kind: park
+area: Soho
+official_url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+location:
+  lat: 51.511411
+  lon: -0.137589
+pipeline:
+  key: wcc:golden-square-gardens
+  gaps:
+  - B4_central_gardens_official
+  source: westminster_council
+notes: 'Only this garden''s part of the council''s listing pages is used; the pages describe many gardens. Location:
+  Overture ovt:1e842e97-eed4-4252-8fd9-01e0b23f3f71 (''Golden Square''). Price not stated: unknown, never free (none
+  of the council pages read says entry is free or gives a charge). The garden has no page of its own among the pages
+  read, so there is no "Open everyday, from 8am" line; hours come from the council''s general page only. Seating
+  is quoted (type and number not stated). Dogs are not allowed. The council calls it a busy and popular square.'
+facts:
+- id: gsg_hours_winter
+  claim: Daily 08:00-16:30 (end of British Summer Time to 15 February)
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: All other parks, gardens and open spaces - 8amClosing timesThe closing times for all our parks, gardens
+    and open spaces vary by the time of year:end of British Summer Time to 15 February - 4:30pm
+  valid: end of British Summer Time to 15 February
+  note: The council's general page gives opening times by park; this garden is not one of the named exceptions (Paddington
+    Recreation Ground 7am, Victoria Embankment Gardens 7:30am, Lower Grosvenor Gardens 10am), so "All other parks,
+    gardens and open spaces - 8am" applies. Closing times change by date range; only the winter period is written
+    as days and times.
+- id: gsg_access
+  claim: The council says the park has disabled access and does not allow dogs
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: 'This park has disabled access and does not allow dogs. Address: Golden Square, W1R 3AD'
+- id: gsg_busy
+  claim: The square is busy and popular
+  fact_type: crowding
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: This busy and popular square
+experiences:
+- id: e_gsg_sit
+  title: Sitting in a formal square with beds and Hornbeam trees
+  what_you_do: Sit in the formal square among the floral displays, shrub and rose beds and Hornbeam trees
+  activity: rest
+  status: draft
+  primary: []
+  secondary:
+  - nature
+  scores:
+    nature:
+      value: 1
+      claims:
+      - gsg_features
+  claims:
+  - id: gsg_features
+    claim: The formal square consists of seating, floral displays, shrub and rose beds and a grass verge
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: The formal square consists of seating, floral displays and shrub and Rose beds and a grass verge.
+    central: true
+  - id: gsg_seating
+    claim: The square has seating
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: consists of seating
+  - id: gsg_hornbeam
+    claim: Four mature Hornbeam trees are a feature of the square
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: Four mature Hornbeam trees are a feature of this square
+  needs:
+  - Entry price (not stated)
+  - How many seats (not stated)

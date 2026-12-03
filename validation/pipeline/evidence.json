@@ -1,0 +1,3255 @@
+[
+ {
+  "record": "p_bazalgette_embankment",
+  "name": "Bazalgette Embankment",
+  "key": "ovt:da0dfbeb-004e-4106-80e9-473a6b1a9195",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 7,
+   "quoted_and_found": 7,
+   "downgraded": 0,
+   "hard_found": 3,
+   "hard_total": 3,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "baz_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.tideway.london/locations/bazalgette-embankment",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "baz_toilets",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.tideway.london/locations/bazalgette-embankment",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "baz_lift",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.tideway.london/locations/bazalgette-embankment",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "baz_views",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.tideway.london/locations/bazalgette-embankment",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "baz_planting",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.tideway.london/locations/bazalgette-embankment",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "baz_seating",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.tideway.london/locations/bazalgette-embankment",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "baz_art",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.tideway.london/locations/bazalgette-embankment",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_benjamin_franklin_house",
+  "name": "Benjamin Franklin House",
+  "key": "ovt:46f0a83c-64f2-4aad-bb2b-97da87bdf86a",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 11,
+   "quoted_and_found": 11,
+   "downgraded": 0,
+   "hard_found": 7,
+   "hard_total": 7,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "bfh_hours_visit",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_hours_tickets",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/buy-tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_friday_tickets",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/buy-tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_prize",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "bfh_closed",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_price_self",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/buy-tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_price_arch",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/buy-tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bfh_only_home",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "bfh_self",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/historical-experience-architectural-tour/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "bfh_arch",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://benjaminfranklinhouse.org/visit/historical-experience-architectural-tour/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "hours not machine-readable: a person writes them as days and times, quoted",
+   "the official pages disagree on hours (bfh_friday_tickets, bfh_hours_tickets): a person decides which is right",
+   "a closure without machine-readable dates (bfh_closed)"
+  ],
+  "stretched": {
+   "bfh_prize": [
+    "literary",
+    "admission",
+    "prices"
+   ],
+   "bfh_price_arch": [
+    "friday",
+    "architectural"
+   ],
+   "bfh_access": [
+    "floors",
+    "stairs",
+    "uneven",
+    "sloping"
+   ]
+  }
+ },
+ {
+  "record": "p_berkeley_square_gardens",
+  "name": "Berkeley Square Gardens",
+  "key": "wcc:berkeley-square-gardens",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 6,
+   "quoted_and_found": 6,
+   "downgraded": 0,
+   "hard_found": 4,
+   "hard_total": 4,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "bsq_hours_line",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bsq_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bsq_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bsq_dogs",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "bsq_trees",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "bsq_shelter",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/berkeley-square",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_boa_museum",
+  "name": "British Optical Association Museum",
+  "key": "ovt:1480bd9d-06b7-4694-9bfe-18bff9c3ecab",
+  "stage": "planner-safe",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 16,
+   "quoted_and_found": 16,
+   "downgraded": 0,
+   "hard_found": 12,
+   "hard_total": 12,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "boa_booking",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_hours_plan",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_closed",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_closed_xmas",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_hours_meeting",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_contact_visiting",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_contact_home",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_college_hours",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_age",
+    "fact_type": "age",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_price_standard",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_price_meeting",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "boa_oldest",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-college/museum.html",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "boa_rooms",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "boa_rooms_sutcliffe",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "boa_duration",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.college-optometrists.org/the-british-optical-association-museum/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [],
+  "stretched": {
+   "boa_hours_plan": [
+    "standard",
+    "booked",
+    "ahead"
+   ],
+   "boa_closed": [
+    "possibly",
+    "afternoon"
+   ],
+   "boa_contact_visiting": [
+    "museum",
+    "contact",
+    "hours",
+    "arranging",
+    "visits"
+   ],
+   "boa_contact_home": [
+    "museum",
+    "contact",
+    "hours"
+   ],
+   "boa_college_hours": [
+    "college",
+    "optometrists",
+    "switchboard",
+    "hours"
+   ],
+   "boa_price_meeting": [
+    "meeting",
+    "hours",
+    "costs"
+   ],
+   "boa_duration": [
+    "standard",
+    "lasts"
+   ]
+  }
+ },
+ {
+  "record": "p_cavendish_square_gardens",
+  "name": "Cavendish Square Gardens",
+  "key": "wcc:cavendish-square-gardens",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 6,
+   "quoted_and_found": 6,
+   "downgraded": 0,
+   "hard_found": 4,
+   "hard_total": 4,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "cvs_hours_line",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cvs_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cvs_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cvs_dogs",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cvs_layout",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "cvs_trees",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no location",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_christchurch_gardens",
+  "name": "Christchurch Gardens",
+  "key": "wcc:christchurch-gardens",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 4,
+   "quoted_and_found": 4,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "ccg_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "ccg_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "ccg_lawns",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "ccg_thoroughfare",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_corams_fields",
+  "name": "Coram's Fields",
+  "key": "ovt:a159565a-43b7-4fbe-a5f1-f3e2e3dd0942",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 10,
+   "quoted_and_found": 10,
+   "downgraded": 0,
+   "hard_found": 9,
+   "hard_total": 9,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "cf_age",
+    "fact_type": "age",
+    "status": "researched",
+    "source": "https://coramsfields.org/plan-your-visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cf_children_only",
+    "fact_type": "age",
+    "status": "researched",
+    "source": "https://coramsfields.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cf_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://coramsfields.org/plan-your-visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cf_hours_home",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://coramsfields.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cf_hours_home_5",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://coramsfields.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cf_hours_current",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://coramsfields.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cf_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://coramsfields.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cf_dogs",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://coramsfields.org/plan-your-visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cf_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://coramsfields.org/plan-your-visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cf_play",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://coramsfields.org/plan-your-visit/park-and-playgrounds/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [
+   "opening times '9 AM to 7PM' on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "hours not machine-readable: a person writes them as days and times, quoted"
+  ],
+  "stretched": {
+   "cf_hours_home_5": [
+    "another",
+    "banner"
+   ]
+  }
+ },
+ {
+  "record": "p_covent_garden_inigo_jones",
+  "name": "Covent Garden/Inigo Jones Fountain",
+  "key": "wcc:covent-garden-inigo-jones-fountain",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 4,
+   "quoted_and_found": 4,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "cgi_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cgi_toilets",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "cgi_benches",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "cgi_grass",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_drury_lane_gardens",
+  "name": "Drury Lane Gardens",
+  "key": "wcc:drury-lane-gardens",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 6,
+   "quoted_and_found": 6,
+   "downgraded": 0,
+   "hard_found": 4,
+   "hard_total": 4,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "dlg_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "dlg_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "dlg_toilets",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "dlg_dogs",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "dlg_facilities",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "dlg_arbour",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/pocket-parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_fan_museum",
+  "name": "The Fan Museum",
+  "key": "ovt:5260798b-8852-4fb2-870d-444311f4a939",
+  "stage": "research-ready",
+  "experiences": 2,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 6,
+   "quoted_and_found": 6,
+   "downgraded": 0,
+   "hard_found": 3,
+   "hard_total": 3,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "fm_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.thefanmuseum.org.uk/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fm_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.thefanmuseum.org.uk/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fm_booking",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "https://www.thefanmuseum.org.uk/visiting",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fm_contents",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.thefanmuseum.org.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fm_houses",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "http://www.thefanmuseum.org.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fm_workshop",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.thefanmuseum.org.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {
+   "fm_price": [
+    "price_kind missing (free, ticketed, donation or unknown)"
+   ]
+  },
+  "missed_facts": [
+   "price \u00a310.00 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free",
+   "hard facts the quote doesn't support: fm_price"
+  ],
+  "stretched": {
+   "fm_hours": [
+    "closed",
+    "sunday",
+    "monday"
+   ],
+   "fm_booking": [
+    "booked",
+    "bought"
+   ]
+  }
+ },
+ {
+  "record": "p_floating_pocket_park",
+  "name": "Floating Pocket Park",
+  "key": "ovt:b2093a8f-9eda-48a9-bb46-b068f3a7ad0d",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 3,
+   "quoted_and_found": 3,
+   "downgraded": 0,
+   "hard_found": 0,
+   "hard_total": 0,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "fpp_park",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://merchantsquare.co.uk",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fpp_calm",
+    "fact_type": "interpretation",
+    "status": "researched",
+    "source": "http://merchantsquare.co.uk",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fpp_listed",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://merchantsquare.co.uk/visiting-merchant-square",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {
+   "fpp_calm": [
+    "an interpretation resting on marketing words"
+   ]
+  },
+  "missed_facts": [
+   "opening times '10.30am \u2013 12pm' on the page, quoted by no claim",
+   "opening times '10am \u2013 6pm' on the page, quoted by no claim",
+   "opening times '11.30am \u2013 3pm' on the page, quoted by no claim",
+   "opening times '2pm- 7pm' on the page, quoted by no claim",
+   "opening times '5:00pm - 8:00pm' on the page, quoted by no claim",
+   "opening times '7am \u2013 8.30am' on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {
+   "fpp_park": [
+    "merchant",
+    "square",
+    "describes",
+    "canal",
+    "paddington",
+    "basin"
+   ],
+   "fpp_calm": [
+    "estate",
+    "calls"
+   ],
+   "fpp_listed": [
+    "listed",
+    "among",
+    "merchant",
+    "square"
+   ]
+  }
+ },
+ {
+  "record": "p_frameless",
+  "name": "Frameless Immersive Art Experience",
+  "key": "ovt:aa51a924-27c9-44d9-b2be-f4b052427694",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 6,
+   "quoted_and_found": 6,
+   "downgraded": 0,
+   "hard_found": 3,
+   "hard_total": 3,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "fr_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://frameless.com/tickets-and-prices/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fr_age",
+    "fact_type": "age",
+    "status": "researched",
+    "source": "https://frameless.com/tickets-and-prices/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fr_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://frameless.com/tickets-and-prices/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fr_contents",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://frameless.com/tickets-and-prices/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fr_immersive",
+    "fact_type": "interpretation",
+    "status": "researched",
+    "source": "https://frameless.com/tickets-and-prices/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fr_duration",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.frameless.com/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {
+   "fr_price": [
+    "price_kind missing (free, ticketed, donation or unknown)",
+    "a 'from' price is the lowest of several tickets, not necessarily an adult's"
+   ]
+  },
+  "missed_facts": [
+   "price \u00a30.00 on the page, quoted by no claim",
+   "price \u00a31.50 on the page, quoted by no claim",
+   "price \u00a310.50 on the page, quoted by no claim",
+   "price \u00a320.00 on the page, quoted by no claim",
+   "price \u00a321.00 on the page, quoted by no claim",
+   "price \u00a322 on the page, quoted by no claim",
+   "price \u00a326 on the page, quoted by no claim",
+   "price \u00a329.50 on the page, quoted by no claim",
+   "price \u00a35 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free",
+   "hard facts the quote doesn't support: fr_price"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_frith_street_gallery",
+  "name": "Frith Street Gallery",
+  "key": "ovt:50d16ab5-791c-45dd-a29f-e1d3eb9b633f",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 3,
+   "quoted_and_found": 3,
+   "downgraded": 0,
+   "hard_found": 1,
+   "hard_total": 1,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "fsg_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "http://www.frithstreetgallery.com/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "fsg_now",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.frithstreetgallery.com/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "fsg_late",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.frithstreetgallery.com/news/365-jaki-irvine-first-wednesdays-soho-extended-hours/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_golden_square_gardens",
+  "name": "Golden Square Gardens",
+  "key": "wcc:golden-square-gardens",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 6,
+   "quoted_and_found": 6,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "gsg_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "gsg_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "gsg_busy",
+    "fact_type": "crowding",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "gsg_features",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "gsg_seating",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "gsg_hornbeam",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/green-spaces-historic-interest",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_green_park",
+  "name": "The Green Park",
+  "key": "ovt:a6fac479-4658-4b1a-83f3-6e1ba355ef17",
+  "stage": "planner-safe",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 11,
+   "quoted_and_found": 11,
+   "downgraded": 0,
+   "hard_found": 8,
+   "hard_total": 8,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "gp_royal_park",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "gp_price",
+    "fact_type": "price",
+    "status": "verified",
+    "source": "https://www.royalparks.org.uk/visit/parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "gp_temporary_closures",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/green-park/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "gp_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/green-park",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "gp_hours_plan",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/green-park/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "gp_toilets",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/green-park/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "gp_dogs",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/green-park/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "gp_cycling",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/green-park/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "gp_kiosks",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/green-park/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "gp_trees",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/green-park",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "gp_nobeds",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/green-park",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [
+   "price \u00a31 on the page, quoted by no claim",
+   "price \u00a325 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [],
+  "stretched": {
+   "gp_price": [
+    "general",
+    "admission",
+    "toilets",
+    "refreshments",
+    "extra"
+   ],
+   "gp_hours_plan": [
+    "every",
+    "entrance"
+   ]
+  }
+ },
+ {
+  "record": "p_grosvenor_gardens",
+  "name": "Grosvenor Gardens (Lower)",
+  "key": "wcc:grosvenor-gardens",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 6,
+   "quoted_and_found": 6,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "grg_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "grg_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "grg_upper",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "grg_lower",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "grg_benches",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "grg_trees",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_hamiltons_gallery",
+  "name": "Hamiltons Gallery",
+  "key": "ovt:e00fae2e-cdaa-40bd-bc35-bbf3fb3ba1d5",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 2,
+   "quoted_and_found": 2,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "hg_free",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "http://www.hamiltonsgallery.com/contact/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hg_nobook",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "http://www.hamiltonsgallery.com/contact/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   }
+  ],
+  "semantic": {
+   "hg_free": [
+    "price_kind missing (free, ticketed, donation or unknown)"
+   ]
+  },
+  "missed_facts": [
+   "opening times '10am - 6pm' on the page, quoted by no claim",
+   "opening times '11am - 4pm' on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free",
+   "hard facts the quote doesn't support: hg_free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_hanover_square",
+  "name": "Hanover Square",
+  "key": "wcc:hanover-square",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 4,
+   "quoted_and_found": 4,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "hsq_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hsq_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hsq_planted",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "hsq_statues",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_household_cavalry_museum",
+  "name": "The Household Cavalry Museum",
+  "key": "ovt:4cfba81a-9756-4db9-ae1c-7619a9f503a6",
+  "stage": "planner-safe",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 16,
+   "quoted_and_found": 16,
+   "downgraded": 0,
+   "hard_found": 13,
+   "hard_total": 13,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "hc_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_closed_dec",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_closed_xmas",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_adult",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_conc",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_family",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_mil",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_group",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/visit/group-bookings/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_price_tour",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/visit/group-bookings/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_access_stairs",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_access_floor",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "hc_busy",
+    "fact_type": "crowding",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/tickets/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "hc_history",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "hc_stables",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://householdcavalrymuseum.co.uk/visit/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [],
+  "stretched": {}
+ },
+ {
+  "record": "p_kensington_gardens",
+  "name": "Kensington Gardens",
+  "key": "rp:kensington-gardens",
+  "stage": "planner-safe",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 15,
+   "quoted_and_found": 15,
+   "downgraded": 0,
+   "hard_found": 10,
+   "hard_total": 10,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "kg_gates",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "kg_gates_plan",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "kg_dusk",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "kg_royal",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "kg_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "kg_toilets",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "kg_dogs",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "kg_cycling",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "kg_closures",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "kg_playground",
+    "fact_type": "age",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens/things-to-do",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "kg_cafes",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "kg_size",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "kg_flowerwalks",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "kg_meadows",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "kg_avenues",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/kensington-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [
+   "opening times '8:30am to 6:30pm' on the page, quoted by no claim",
+   "price \u00a31 on the page, quoted by no claim",
+   "price \u00a311.20 on the page, quoted by no claim",
+   "price \u00a32.00 on the page, quoted by no claim",
+   "price \u00a32.80 on the page, quoted by no claim",
+   "price \u00a320.00 on the page, quoted by no claim",
+   "price \u00a325 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [],
+  "stretched": {
+   "kg_gates_plan": [
+    "currently",
+    "shown"
+   ]
+  }
+ },
+ {
+  "record": "p_leicester_square_gardens",
+  "name": "Leicester Square Gardens",
+  "key": "wcc:leicester-square-gardens",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 8,
+   "quoted_and_found": 8,
+   "downgraded": 0,
+   "hard_found": 4,
+   "hard_total": 4,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "lsg_hours_line",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "lsg_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "lsg_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "lsg_dogs",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "lsg_events",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "lsg_hub",
+    "fact_type": "crowding",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "lsg_trees",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "lsg_floral",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/leicester-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_mall_galleries",
+  "name": "Mall Galleries",
+  "key": "ovt:40ae3c47-3671-4c98-9f3a-be3869e6c09c",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 4,
+   "quoted_and_found": 4,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "mg_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.mallgalleries.org.uk/visit-us/admission",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "mg_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.mallgalleries.org.uk/visit-us/access",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "mg_prog",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.mallgalleries.org.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "mg_now",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.mallgalleries.org.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [
+   "opening times '10am to 5pm' on the page, quoted by no claim",
+   "price \u00a33.50 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {
+   "mg_price": [
+    "charge",
+    "general"
+   ]
+  }
+ },
+ {
+  "record": "p_millbank_gardens",
+  "name": "Millbank Gardens",
+  "key": "wcc:millbank-gardens",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 6,
+   "quoted_and_found": 6,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "mbg_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "mbg_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "mbg_where",
+    "fact_type": "location",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "mbg_lawns",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "mbg_plants",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "mbg_seats",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_mount_street_gardens",
+  "name": "Mount Street Gardens",
+  "key": "ovt:1769e601-ef63-49ba-9c77-fdf0ec4facdf",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 4,
+   "quoted_and_found": 4,
+   "downgraded": 0,
+   "hard_found": 0,
+   "hard_total": 0,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "msg_identity",
+    "fact_type": "location",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "msg_features",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "msg_bench",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "msg_quiet",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/leisure-libraries-and-community/parks-and-open-spaces/parks#mount-street-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {
+   "msg_identity": [
+    "gardens",
+    "mayfair"
+   ],
+   "msg_features": [
+    "gardens",
+    "along"
+   ],
+   "msg_quiet": [
+    "council",
+    "describes"
+   ]
+  }
+ },
+ {
+  "record": "p_national_maritime_museum",
+  "name": "National Maritime Museum",
+  "key": "ovt:ab7afd0a-ceee-41dc-bed2-9007415d72bf",
+  "stage": "planner-safe",
+  "experiences": 2,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 7,
+   "quoted_and_found": 7,
+   "downgraded": 0,
+   "hard_found": 4,
+   "hard_total": 4,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "nmm_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.rmg.co.uk/plan-your-visit",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "nmm_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.rmg.co.uk/plan-your-visit/tickets-prices",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "nmm_booking",
+    "fact_type": "booking",
+    "status": "researched",
+    "source": "http://www.rmg.co.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "nmm_stories",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.rmg.co.uk/plan-your-visit",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "nmm_library",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.rmg.co.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "nmm_astro",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.rmg.co.uk/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "nmm_astro_price",
+    "fact_type": "price",
+    "status": "researched",
+    "source": "https://www.rmg.co.uk/plan-your-visit/tickets-prices",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [
+   "opening times '1.45pm-4.45pm' on the page, quoted by no claim",
+   "opening times '10.30am-12.30pm' on the page, quoted by no claim",
+   "opening times '10.30am-5pm' on the page, quoted by no claim",
+   "opening times '10.30am\u201312.30pm' on the page, quoted by no claim",
+   "opening times '10am-1pm' on the page, quoted by no claim",
+   "opening times '10am-3pm' on the page, quoted by no claim",
+   "opening times '10am-4pm' on the page, quoted by no claim",
+   "opening times '10am-9pm' on the page, quoted by no claim",
+   "opening times '11am-12.30pm' on the page, quoted by no claim",
+   "opening times '11am-1pm' on the page, quoted by no claim",
+   "opening times '11am-3pm' on the page, quoted by no claim",
+   "opening times '11am-4pm' on the page, quoted by no claim",
+   "opening times '2pm-4pm' on the page, quoted by no claim",
+   "opening times '9.30am - 4.45pm' on the page, quoted by no claim",
+   "opening times '9am-5pm' on the page, quoted by no claim",
+   "price \u00a310.00 on the page, quoted by no claim",
+   "price \u00a3106 on the page, quoted by no claim",
+   "price \u00a311 on the page, quoted by no claim",
+   "price \u00a312 on the page, quoted by no claim",
+   "price \u00a314 on the page, quoted by no claim",
+   "price \u00a315 on the page, quoted by no claim",
+   "price \u00a316.50 on the page, quoted by no claim",
+   "price \u00a319 on the page, quoted by no claim",
+   "price \u00a322 on the page, quoted by no claim",
+   "price \u00a3220 on the page, quoted by no claim",
+   "price \u00a3225 on the page, quoted by no claim",
+   "price \u00a325 on the page, quoted by no claim",
+   "price \u00a327 on the page, quoted by no claim",
+   "price \u00a33 on the page, quoted by no claim",
+   "price \u00a33.75 on the page, quoted by no claim",
+   "price \u00a330 on the page, quoted by no claim",
+   "price \u00a333 on the page, quoted by no claim",
+   "price \u00a336 on the page, quoted by no claim",
+   "price \u00a338 on the page, quoted by no claim",
+   "price \u00a341.50 on the page, quoted by no claim",
+   "price \u00a343 on the page, quoted by no claim",
+   "price \u00a347 on the page, quoted by no claim",
+   "price \u00a348 on the page, quoted by no claim",
+   "price \u00a35 on the page, quoted by no claim",
+   "price \u00a35.50 on the page, quoted by no claim",
+   "price \u00a356 on the page, quoted by no claim",
+   "price \u00a358 on the page, quoted by no claim",
+   "price \u00a36 on the page, quoted by no claim",
+   "price \u00a36.00 on the page, quoted by no claim",
+   "price \u00a366 on the page, quoted by no claim",
+   "price \u00a37.50 on the page, quoted by no claim",
+   "price \u00a39 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [],
+  "stretched": {
+   "nmm_astro": [
+    "described",
+    "giving"
+   ]
+  }
+ },
+ {
+  "record": "p_notre_dame_de_france",
+  "name": "Notre Dame de France",
+  "key": "ovt:402b64e8-cfe7-4505-8d66-160946091250",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 3,
+   "quoted_and_found": 3,
+   "downgraded": 0,
+   "hard_found": 1,
+   "hard_total": 1,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "ndf_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "http://www.ndfchurch.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "ndf_address",
+    "fact_type": "location",
+    "status": "researched",
+    "source": "http://www.ndfchurch.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "ndf_french",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.ndfchurch.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "hours not machine-readable: a person writes them as days and times, quoted",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {
+   "ndf_french": [
+    "french",
+    "speaking",
+    "catholic",
+    "church",
+    "london"
+   ]
+  }
+ },
+ {
+  "record": "p_pace_gallery",
+  "name": "Pace Gallery",
+  "key": "ovt:7f383cd3-dea4-452a-8ae1-c0d4fd41f409",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 1,
+   "quoted_and_found": 1,
+   "downgraded": 0,
+   "hard_found": 0,
+   "hard_total": 0,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "pace_now",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.pacegallery.com/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {
+   "pace_now": [
+    "homepage",
+    "lists",
+    "exhibition"
+   ]
+  }
+ },
+ {
+  "record": "p_rangers_house",
+  "name": "Ranger's House",
+  "key": "ovt:70dde2e8-67b3-454b-8cb3-9163575b1bf4",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 4,
+   "quoted_and_found": 4,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "rh_closed",
+    "fact_type": "closure",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "rh_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "rh_collection",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "rh_villa",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {
+   "rh_closed": [
+    "the quote gives uncertain dates, not a closure: record it as unknown hours"
+   ]
+  },
+  "missed_facts": [
+   "opening times '10am-4pm' on the page, quoted by no claim",
+   "opening times '9.30am - 4.30pm' on the page, quoted by no claim",
+   "opening times '9.30am-5pm' on the page, quoted by no claim",
+   "price \u00a312.95 on the page, quoted by no claim",
+   "price \u00a344 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free",
+   "hard facts the quote doesn't support: rh_closed"
+  ],
+  "stretched": {
+   "rh_collection": [
+    "house",
+    "displays",
+    "wernher",
+    "collection",
+    "paintings"
+   ]
+  }
+ },
+ {
+  "record": "p_soho_square_gardens",
+  "name": "Soho Square Gardens",
+  "key": "wcc:soho-square-gardens",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 5,
+   "quoted_and_found": 5,
+   "downgraded": 0,
+   "hard_found": 4,
+   "hard_total": 4,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "ssg_hours_line",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/soho-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "ssg_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "ssg_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/soho-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "ssg_nodogs",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/soho-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "ssg_trees",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/parks-and-open-spaces/soho-square-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_st_annes_churchyard",
+  "name": "St Anne's Churchyard",
+  "key": "wcc:st-anne-s-churchyard",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 6,
+   "quoted_and_found": 6,
+   "downgraded": 0,
+   "hard_found": 4,
+   "hard_total": 4,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "sac_hours_line",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "sac_hours_winter",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "sac_access",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "sac_dogs",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "sac_grass",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "sac_plants",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.westminster.gov.uk/westminster-parks-and-open-spaces/st-annes-churchyard",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_st_annes_soho",
+  "name": "St Anne's Church, Soho",
+  "key": "ovt:7b6214b6-2c79-4fa4-badb-1b5508f07861",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 2,
+   "quoted_and_found": 2,
+   "downgraded": 0,
+   "hard_found": 0,
+   "hard_total": 0,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "sas_address",
+    "fact_type": "location",
+    "status": "researched",
+    "source": "http://www.stannes-soho.org.uk",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "sas_since",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "http://www.stannes-soho.org.uk",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {
+   "sas_since": [
+    "church",
+    "served"
+   ]
+  }
+ },
+ {
+  "record": "p_st_james_piccadilly",
+  "name": "St James's Piccadilly",
+  "key": "ovt:273bdc46-b5e6-43d3-b361-d7fad5d3093a",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 2,
+   "quoted_and_found": 2,
+   "downgraded": 0,
+   "hard_found": 0,
+   "hard_total": 0,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "sjp_address",
+    "fact_type": "location",
+    "status": "researched",
+    "source": "http://www.st-james-piccadilly.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "sjp_come",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.st-james-piccadilly.org/",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [],
+  "not_planner_safe": [
+   "no supported opening hours",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_victoria_tower_gardens",
+  "name": "Victoria Tower Gardens",
+  "key": "ovt:31585cc5-834b-4fb1-8a28-92880b90f21a",
+  "stage": "research-ready",
+  "experiences": 1,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 9,
+   "quoted_and_found": 9,
+   "downgraded": 0,
+   "hard_found": 6,
+   "hard_total": 6,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "vtg_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "vtg_hours_dusk",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "vtg_toilets",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "vtg_cycling",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "vtg_dogs",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "vtg_kiosk",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens/faqs",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "vtg_views",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "vtg_memorials",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "vtg_grass",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [
+   "price \u00a31 on the page, quoted by no claim",
+   "price \u00a325 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "hours not machine-readable: a person writes them as days and times, quoted",
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {}
+ },
+ {
+  "record": "p_wellington_arch",
+  "name": "Wellington Arch",
+  "key": "ovt:8215f655-3d50-4f29-bfce-0baff903e86d",
+  "stage": "research-ready",
+  "experiences": 2,
+  "problems": [],
+  "evidence": {
+   "claims_on_pages": 5,
+   "quoted_and_found": 5,
+   "downgraded": 0,
+   "hard_found": 2,
+   "hard_total": 2,
+   "share_found": 1.0
+  },
+  "claims": [
+   {
+    "claim": "wa_hours",
+    "fact_type": "hours",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/wellington-arch",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "wa_lift",
+    "fact_type": "access",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/wellington-arch",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": true
+   },
+   {
+    "claim": "wa_balcony",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/wellington-arch",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "wa_sculpture",
+    "fact_type": "history",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/wellington-arch",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   },
+   {
+    "claim": "wa_displays",
+    "fact_type": "contents",
+    "status": "researched",
+    "source": "http://www.english-heritage.org.uk/visit/places/wellington-arch",
+    "page_stored": true,
+    "quote": true,
+    "quote_found": true,
+    "hard": false
+   }
+  ],
+  "semantic": {},
+  "missed_facts": [
+   "opening times '10am-4pm' on the page, quoted by no claim",
+   "opening times '9.30am - 4.30pm' on the page, quoted by no claim",
+   "opening times '9.30am-5pm' on the page, quoted by no claim",
+   "price \u00a312.95 on the page, quoted by no claim",
+   "price \u00a344 on the page, quoted by no claim"
+  ],
+  "not_planner_safe": [
+   "no known price (free, donation, or an adult ticket): unknown is never free"
+  ],
+  "stretched": {
+   "wa_hours": [
+    "closed",
+    "monday",
+    "tuesday"
+   ],
+   "wa_displays": [
+    "royal",
+    "regiment",
+    "artillery",
+    "second"
+   ]
+  }
+ }
+]

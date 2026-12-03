@@ -1,0 +1,826 @@
+{
+ "base": [
+  {
+   "sam": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 0.86,
+    "value": 8.51,
+    "shadow_used": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 7.2,
+    "value": 16.28,
+    "shadow_used": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 4.26,
+    "value": 7.24,
+    "shadow_used": []
+   },
+   "jonas": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.0,
+    "value": 2.55,
+    "shadow_used": []
+   },
+   "friends": {
+    "fails": {},
+    "utility": 1.11,
+    "value": 11.29,
+    "shadow_used": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.53,
+    "value": 5.74,
+    "shadow_used": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": -0.78,
+    "value": 1.13,
+    "shadow_used": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 1.61,
+    "value": 10.87,
+    "shadow_used": []
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G2b": 1
+    },
+    "utility": -0.37,
+    "value": 6.79,
+    "shadow_used": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 7.2,
+    "value": 16.28,
+    "shadow_used": []
+   },
+   "family": {
+    "fails": {
+     "G2b": 1,
+     "G11": 2
+    },
+    "utility": 4.26,
+    "value": 7.35,
+    "shadow_used": []
+   },
+   "jonas": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.0,
+    "value": 2.55,
+    "shadow_used": []
+   },
+   "friends": {
+    "fails": {},
+    "utility": 1.11,
+    "value": 11.29,
+    "shadow_used": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.53,
+    "value": 5.74,
+    "shadow_used": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": -0.78,
+    "value": 1.13,
+    "shadow_used": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 1.61,
+    "value": 10.87,
+    "shadow_used": []
+   }
+  }
+ ],
+ "shadow": [
+  {
+   "sam": {
+    "fails": {},
+    "utility": 0.53,
+    "value": 9.58,
+    "shadow_used": [
+     "pl_boa_museum"
+    ]
+   },
+   "priya": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 6.63,
+    "value": 16.48,
+    "shadow_used": [
+     "pl_boa_museum",
+     "pl_green_park"
+    ]
+   },
+   "family": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": 3.6,
+    "value": 7.28,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ]
+   },
+   "jonas": {
+    "fails": {},
+    "utility": 2.17,
+    "value": 4.11,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ]
+   },
+   "friends": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": 1.84,
+    "value": 12.43,
+    "shadow_used": [
+     "pl_green_park"
+    ]
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.53,
+    "value": 5.96,
+    "shadow_used": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.5,
+    "value": 4.16,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ]
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.12,
+    "value": 12.09,
+    "shadow_used": [
+     "pl_green_park"
+    ]
+   }
+  },
+  {
+   "sam": {
+    "fails": {},
+    "utility": 0.85,
+    "value": 9.94,
+    "shadow_used": [
+     "pl_boa_museum"
+    ]
+   },
+   "priya": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 6.63,
+    "value": 16.48,
+    "shadow_used": [
+     "pl_boa_museum",
+     "pl_green_park"
+    ]
+   },
+   "family": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": 3.6,
+    "value": 8.29,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ]
+   },
+   "jonas": {
+    "fails": {},
+    "utility": 2.17,
+    "value": 4.11,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ]
+   },
+   "friends": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": 1.84,
+    "value": 12.43,
+    "shadow_used": [
+     "pl_green_park"
+    ]
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.53,
+    "value": 5.96,
+    "shadow_used": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.5,
+    "value": 4.16,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ]
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 1.7,
+    "value": 11.93,
+    "shadow_used": [
+     "pl_green_park"
+    ]
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "pl_boa_museum",
+   "title": "The standard guided tour of the optical museum",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "British Optical Association Museum",
+    "lat": 51.507925,
+    "lon": -0.125617
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.507925,
+     "lon": -0.125617
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Take a 50 to 60 minute guided tour of two rooms of historic optical and sight-testing objects",
+    "duration_min": [
+     50,
+     60
+    ]
+   },
+   "best_time": {
+    "time_of_day": [
+     "10:00-16:00"
+    ],
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "time_of_day_days": {},
+    "time_of_day_dates": {
+     "2026-12-03": [],
+     "2026-12-08": [],
+     "2026-12-16": [],
+     "2026-12-24": [],
+     "2026-12-25": [],
+     "2026-12-26": [],
+     "2026-12-27": [],
+     "2026-12-28": [],
+     "2026-12-29": [],
+     "2026-12-30": [],
+     "2026-12-31": [],
+     "2027-01-01": [],
+     "2027-01-02": [],
+     "2027-01-03": [],
+     "2027-01-04": []
+    },
+    "book_ahead": "Visits are by guided tour, by appointment made in advance",
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Mon-Fri 10:00-16:00 (Standard Tour appointments, booked ahead)"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 0,
+     "history_culture": 1,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 0.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-11-29",
+   "_default_duration": false,
+   "_what_if": false
+  },
+  {
+   "id": "pl_green_park",
+   "title": "A walk through the park's trees and grassland",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "The Green Park",
+    "lat": 51.503929,
+    "lon": -0.143625
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.503929,
+     "lon": -0.143625
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Walk the paths through mature trees and grassland between Piccadilly and Constitution Hill",
+    "duration_min": 60
+   },
+   "best_time": {
+    "time_of_day": [
+     "05:00-24:00"
+    ],
+    "days": [],
+    "time_of_day_days": {},
+    "time_of_day_dates": {},
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Some gates daily 05:00-24:00 (not every entrance)"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 2,
+     "history_culture": 0,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 0.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-11-30",
+   "_default_duration": true,
+   "_what_if": false
+  },
+  {
+   "id": "pl_household_cavalry_museum",
+   "title": "The museum and the working stables",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "The Household Cavalry Museum",
+    "lat": 51.504907,
+    "lon": -0.127111
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.504907,
+     "lon": -0.127111
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Walk the galleries about the Household Cavalry and watch the working stables through a glass partition",
+    "duration_min": 60
+   },
+   "best_time": {
+    "time_of_day": [
+     "10:00-17:00"
+    ],
+    "days": [],
+    "time_of_day_days": {},
+    "time_of_day_dates": {
+     "2026-12-05": [],
+     "2026-12-06": [],
+     "2026-12-24": [],
+     "2026-12-25": [],
+     "2026-12-26": [],
+     "2026-12-31": [],
+     "2027-01-01": []
+    },
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Mon-Sun 10:00-17:00 (November to March)"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 0,
+     "history_culture": 2,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 11.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-11-29",
+   "_default_duration": true,
+   "_what_if": false
+  },
+  {
+   "id": "pl_kensington_gardens",
+   "title": "A walk along the flower walks and tree avenues",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "Kensington Gardens",
+    "lat": 51.506659,
+    "lon": -0.180373
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.506659,
+     "lon": -0.180373
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Walk the flower walks and tree avenues, sitting at a place to sit on the flower walks",
+    "duration_min": 60
+   },
+   "best_time": {
+    "time_of_day": [
+     "06:00-16:30"
+    ],
+    "days": [],
+    "time_of_day_days": {},
+    "time_of_day_dates": {},
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Pedestrian gates daily 06:00-16:30 (as currently shown)"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 2,
+     "history_culture": 0,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 0.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-12-01",
+   "_default_duration": true,
+   "_what_if": false
+  },
+  {
+   "id": "pl_national_maritime_museum",
+   "title": "The free maritime galleries",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "National Maritime Museum",
+    "lat": 51.480815,
+    "lon": -0.005512
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.480815,
+     "lon": -0.005512
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Walk the free galleries of the National Maritime Museum",
+    "duration_min": 60
+   },
+   "best_time": {
+    "time_of_day": [
+     "10:00-17:00"
+    ],
+    "days": [],
+    "time_of_day_days": {},
+    "time_of_day_dates": {},
+    "book_ahead": "Free, but booking online in advance is suggested",
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Daily 10:00-17:00, last entry 16:15"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 0,
+     "history_culture": 1,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 0.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-11-29",
+   "_default_duration": true,
+   "_what_if": false
+  }
+ ],
+ "skipped": [
+  {
+   "record": "p_bazalgette_embankment",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_benjamin_franklin_house",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted",
+    "the official pages disagree on hours (bfh_friday_tickets, bfh_hours_tickets): a person decides which is right",
+    "a closure without machine-readable dates (bfh_closed)"
+   ]
+  },
+  {
+   "record": "p_berkeley_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_cavendish_square_gardens",
+   "why": [
+    "no location",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_christchurch_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_corams_fields",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted"
+   ]
+  },
+  {
+   "record": "p_covent_garden_inigo_jones",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_drury_lane_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_fan_museum",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: fm_price"
+   ]
+  },
+  {
+   "record": "p_floating_pocket_park",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_frameless",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: fr_price"
+   ]
+  },
+  {
+   "record": "p_frith_street_gallery",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_golden_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_grosvenor_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_hamiltons_gallery",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: hg_free"
+   ]
+  },
+  {
+   "record": "p_hanover_square",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_leicester_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_mall_galleries",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_millbank_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_mount_street_gardens",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_notre_dame_de_france",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_pace_gallery",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_rangers_house",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: rh_closed"
+   ]
+  },
+  {
+   "record": "p_soho_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_st_annes_churchyard",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_st_annes_soho",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_st_james_piccadilly",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_victoria_tower_gardens",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_wellington_arch",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+id: p_wellington_arch
+name: Wellington Arch
+kind: monument
+area: Hyde Park Corner
+official_url: http://www.english-heritage.org.uk/visit/places/wellington-arch
+location:
+  lat: 51.502597
+  lon: -0.150791
+pipeline:
+  key: ovt:8215f655-3d50-4f29-bfce-0baff903e86d
+  gaps:
+  - A_near_hyde_park
+  source: overture_places
+facts:
+- id: wa_hours
+  claim: Wed-Sun 10:00-16:00, last entry 15:30, closed Monday and Tuesday
+  fact_type: hours
+  status: researched
+  source: http://www.english-heritage.org.uk/visit/places/wellington-arch
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Open Wed - Sun, 10am - 4pm (last entry at 3.30pm)
+- id: wa_lift
+  claim: The lift is currently out of order
+  fact_type: access
+  status: researched
+  source: http://www.english-heritage.org.uk/visit/places/wellington-arch
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'Please note: the lift is currently out of order.'
+  note: A current notice on the page; step-free access is otherwise not stated.
+experiences:
+- id: e_balcony_views
+  title: Up to the arch balconies for views over central London
+  what_you_do: Climb up to the balconies of the arch at Hyde Park Corner and look out over central London
+  activity: climb
+  status: draft
+  primary:
+  - views
+  secondary:
+  - architecture
+  - history
+  scores:
+    views:
+      value: 2
+      claims:
+      - wa_balcony
+    architecture:
+      value: 1
+      claims:
+      - wa_sculpture
+    history:
+      value: 1
+      claims:
+      - wa_sculpture
+  claims:
+  - id: wa_balcony
+    claim: Visitors can climb up to the arch balconies, with panoramic views over central London
+    fact_type: contents
+    status: researched
+    source: http://www.english-heritage.org.uk/visit/places/wellington-arch
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Climb up to the arch’s balconies and you’ll get panoramic views over central London.
+    central: true
+  - id: wa_sculpture
+    claim: The arch is crowned by the largest bronze sculpture in Europe, the Angel of Peace descending on the Chariot of War
+    fact_type: history
+    status: researched
+    source: http://www.english-heritage.org.uk/visit/places/wellington-arch
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: 'It’s crowned by the largest bronze sculpture in Europe: the Angel of Peace descending on the Chariot of War.'
+  needs:
+  - Adult price (not on the page read)
+  - Number of steps and whether the lift is back in use
+  - How long a visit takes
+  - Which days or times the Household Cavalry pass beneath
+- id: e_arch_displays
+  title: The displays inside the arch
+  what_you_do: Look at the changing contemporary art and the First World War artillery display inside the arch
+  activity: look
+  status: draft
+  primary: []
+  secondary: []
+  scores:
+    art:
+      value: 1
+      claims:
+      - wa_displays
+  claims:
+  - id: wa_displays
+    claim: Changing displays of contemporary art from the Vigo Gallery on the top two floors, and a display on the Royal Regiment of Artillery 1914-1918 on the second floor
+    fact_type: contents
+    status: researched
+    source: http://www.english-heritage.org.uk/visit/places/wellington-arch
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: On the top two floors you can enjoy changing displays of contemporary art from the Vigo Gallery.
+    central: true
+  needs:
+  - What is on now
+  - Price
+  - Duration

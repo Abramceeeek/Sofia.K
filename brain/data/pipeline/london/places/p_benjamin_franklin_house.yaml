@@ -1,0 +1,148 @@
+id: p_benjamin_franklin_house
+name: Benjamin Franklin House
+kind: historic house
+area: Craven Street
+official_url: http://www.benjaminfranklinhouse.org
+location:
+  lat: 51.507617
+  lon: -0.124939
+pipeline:
+  key: ovt:46f0a83c-64f2-4aad-bb2b-97da87bdf86a
+  gaps:
+  - B2_quiet_free_central
+  source: overture_places
+notes: 'The site''s own pages disagree on times. The Visit page gives self-guided hours of 11am-3:30pm and Friday tours at 11am to 3pm; the Buy Tickets page gives 11am-5pm (last entry 4:30pm) and Friday tours up to 4pm; the Our Tours home block says to drop in between 11am and 4pm. Both hours claims are recorded; the narrower one is the safe plan. The page also lists literary-prize amounts (£750, £500): a competition prize, not an admission price. The page offers "Book Now" and does not say whether drop-in without a ticket is possible.'
+facts:
+- id: bfh_hours_visit
+  claim: 'Wed, Thu, Sat, Sun: self-guided tour 11am-3:30pm; Friday: tours at 11am, 12pm, 1pm, 2pm and 3pm'
+  fact_type: hours
+  status: researched
+  source: https://benjaminfranklinhouse.org/visit/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Wednesday, Thursday, Saturday, & Sunday – Self-guided Tour (11am-3:30pm) Friday – History & Architecture Tour (11am, 12pm, 1pm, 2pm and 3pm)
+  note: The Buy Tickets page gives longer times (see bfh_hours_tickets).
+- id: bfh_hours_tickets
+  claim: Wed, Thu, Sat, Sun 11am-5pm, last entry 4:30pm
+  fact_type: hours
+  conflicts_with: bfh_hours_visit
+  status: researched
+  source: https://benjaminfranklinhouse.org/visit/buy-tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: low
+  quote: 'When Wednesdays, Thursdays, Saturdays, & Sundays: 11am-5pm (last entry 4:30pm) Book Now'
+  note: Conflicts with the Visit page (11am-3:30pm). Treat the Visit page as the safer window.
+- id: bfh_friday_tickets
+  claim: Friday tours run at 11am, 12pm, 1pm, 2pm, 3pm and 4pm
+  fact_type: hours
+  conflicts_with: bfh_hours_visit
+  status: researched
+  source: https://benjaminfranklinhouse.org/visit/buy-tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: low
+  quote: 'When Fridays: 11am, 12pm, 1pm, 2pm, 3pm and 4pm'
+  note: The Visit page lists tours to 3pm only.
+- id: bfh_prize
+  claim: The Literary Prize 2027 (open to UK writers aged 18-25) has a first prize of £750 and a second prize of £500; these are competition prizes, not admission prices
+  fact_type: contents
+  status: researched
+  source: https://benjaminfranklinhouse.org/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: The competition is open exclusively for young writers based in the UK, aged 18-25, with a first prize of £750, and a second prize of £500.
+- id: bfh_closed
+  claim: Closed Monday and Tuesday; private tours on request
+  fact_type: closure
+  status: researched
+  source: https://benjaminfranklinhouse.org/visit/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Monday & Tuesday (Closed) – Private Tours available on request
+- id: bfh_price_self
+  claim: 'Self-guided tour: adults £10, concession £8, 11 and under free'
+  fact_type: price
+  price_kind: ticketed
+  applies_to: adult
+  status: researched
+  source: https://benjaminfranklinhouse.org/visit/buy-tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Tickets Adults – £10 Concession – £8 11 & under – FREE
+- id: bfh_price_arch
+  claim: 'Friday Architectural Tour: adults £14, concessions £10, under 12s free'
+  fact_type: price
+  price_kind: ticketed
+  applies_to: adult
+  status: researched
+  source: https://benjaminfranklinhouse.org/visit/buy-tickets/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Cost Adults – £14 Concessions – £10 Under 12s – Free
+- id: bfh_access
+  claim: There is no wheelchair access, and the floors and stairs are uneven and sloping
+  fact_type: access
+  status: researched
+  source: https://benjaminfranklinhouse.org/visit/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Given the Grade I nature of the building and the different levels of the building, there is no wheelchair access.
+experiences:
+- id: e_bfh_house
+  title: Franklin's London home
+  what_you_do: Walk room by room through the only surviving home of Benjamin Franklin, on a self-guided tour or the Friday architectural tour
+  activity: look
+  status: draft
+  primary:
+  - history
+  secondary:
+  - architecture
+  scores:
+    history:
+      value: 2
+      claims:
+      - bfh_only_home
+    architecture:
+      value: 1
+      claims:
+      - bfh_arch
+  claims:
+  - id: bfh_only_home
+    claim: The house at 36 Craven Street is described as the world's only remaining home of Benjamin Franklin
+    fact_type: history
+    status: researched
+    source: https://benjaminfranklinhouse.org/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Benjamin Franklin House at 36 Craven Street in the heart of London is a heritage 'gem' and the world's only remaining home of Benjamin Franklin.
+    central: true
+  - id: bfh_self
+    claim: The self-guided tour lets visitors trace Franklin's footsteps through the house with a printed guide
+    fact_type: contents
+    status: researched
+    source: https://benjaminfranklinhouse.org/visit/historical-experience-architectural-tour/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Using our Gazette printed guide, you can trace Franklin’s footsteps throughout the House.
+  - id: bfh_arch
+    claim: The Architectural Tour covers the Georgian features of the house, Franklin's residence (1757-1775), the Hewson anatomy school and the conservation project
+    fact_type: contents
+    status: researched
+    source: https://benjaminfranklinhouse.org/visit/historical-experience-architectural-tour/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: The Architectural Tour explores the Georgian features of House, along with its fascinating history encompassing Franklin’s long residence (1757-1775), the Hewson anatomy school, and the comprehensive conservation project that saved it from dereliction.
+  needs:
+  - Which of the two sets of hours is current
+  - Whether tickets must be booked or a drop-in is possible
+  - Duration

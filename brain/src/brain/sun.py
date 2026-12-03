@@ -14,8 +14,18 @@ from zoneinfo import ZoneInfo
 LONDON = (51.5074, -0.1278)
 
 
+def sunrise(day: date, lat: float = LONDON[0], lon: float = LONDON[1], tz: str = "Europe/London") -> str | None:
+    """m382: local sunrise as "hh:mm" (the same equations, the positive hour angle), or None where the sun doesn't
+    rise that day."""
+    return _sun_event(day, lat, lon, tz, rise=True)
+
+
 def sunset(day: date, lat: float = LONDON[0], lon: float = LONDON[1], tz: str = "Europe/London") -> str | None:
     """Local sunset as "hh:mm", or None where the sun doesn't set that day."""
+    return _sun_event(day, lat, lon, tz, rise=False)
+
+
+def _sun_event(day: date, lat: float, lon: float, tz: str, rise: bool) -> str | None:
     doy = day.timetuple().tm_yday
     days_in_year = 366 if (day.year % 4 == 0 and (day.year % 100 != 0 or day.year % 400 == 0)) else 365
     g = 2 * math.pi / days_in_year * (doy - 1 + (18 - 12) / 24)   # fractional year, at 18:00 UTC
@@ -28,7 +38,7 @@ def sunset(day: date, lat: float = LONDON[0], lon: float = LONDON[1], tz: str = 
     if not -1 <= cos_ha <= 1:
         return None
     ha = math.degrees(math.acos(cos_ha))
-    utc_min = 720 - 4 * (lon - ha) - eqtime        # sunset uses the negative hour angle
+    utc_min = 720 - 4 * (lon + ha) - eqtime if rise else 720 - 4 * (lon - ha) - eqtime   # sunset: the negative angle
     utc = datetime(day.year, day.month, day.day, tzinfo=timezone.utc) + timedelta(minutes=utc_min)
     local = (utc + timedelta(seconds=30)).astimezone(ZoneInfo(tz))   # round to the nearest minute
     return local.strftime("%H:%M")
