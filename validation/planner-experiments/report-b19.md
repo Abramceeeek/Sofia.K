@@ -28,9 +28,13 @@ use or friends'-round file changed. Every experiment is off unless it is named i
   - only genuine visitor experiences;
   - each discovery's own figures;
   - an honest early-ending line.
-  - **The evaluation found one more defect, now fixed (m394).** Sam's Friday kept 2 visitor experiences for the 3 he
-    asked for, because the shorter day counted a rest stop as one of them. A discovery that only fills the asked
-    number now meets the ask instead of being judged as optional. Results: section 4.
+  - **The evaluation found a defect, now fixed (m394).** Sam's Friday kept 2 visitor experiences for the 3 he asked
+    for, because the shorter day counted a rest stop as one of them. A discovery that only fills the asked number now
+    meets the ask instead of being judged as optional.
+  - **Measured against `dev_candidate`:** 2 better (jonas+full +0.57, the friends +0.24), 5 unchanged, **1 worse (Sam
+    −0.21)**. No discovery was included and every one tried was offered. Gate 14 / 14 / 14: Full days now end early
+    by design.
+  - **It stays experimental** (section 4).
 - **The family's loved boat** (worker V). A loved swipe gives a card no value of its own. It shifts the traveller's
   shared weights, makes the card a must-do and, under today's rule, cheapens its journey. So an expensive, crowded,
   tag-poor loved place scores low: the family's boat −0.05, Margaret's boat −0.62, the friends' Sky Garden −0.14, Sam's
@@ -180,7 +184,44 @@ Loved places with rich tags score well: Priya's museums, the family's hill, Marg
 
 ## 4. Discovery offer: evaluated on its own
 
-DISC
+**Measured separately:** `dev_candidate` + `discovery_offer` against `dev_candidate` alone, in matched runs, so the
+offer's effect isn't hidden inside the combination.
+
+**Three measurements, because the evaluation found and fixed a defect twice.** Each row is three matched runs plus
+three gate runs.
+
+| Code | Better / unchanged / worse (full cost) | Gate, 3 runs | Sam's Friday |
+|---|---|---|---|
+| `e44a35f` (worker D's fixes) | 3 / 5 / 0 | 14, 15, 15 (G2a 1, G2b 8-9) | **G2a:** 2 visitor experiences for the 3 asked |
+| `7804e9b` (m394: a place that only meets the ask isn't optional) | 2 / 6 / 0 | 14, 14, 14 (G2a 1) | Still G2a: the place that met the ask was in the same rejected try as an unworthy discovery |
+| **`6232479` (m394: re-plan without the optional ones)** | **2 / 5 / 1** | **14, 14, 14 (G2a 0, G2b 9, G11 5)** | G2a fixed; **Sam −0.21, every run agrees** |
+
+**The measured version, `6232479`, against `dev_candidate`:**
+
+| Traveller | Change | Verdict | What happened |
+|---|---|---|---|
+| Sam (Full) | −0.21 | **worse** | Friday keeps the Wellcome Reading Room to meet his ask. Six discoveries are offered instead (British Library −0.32 on its own, Leadenhall −0.57, Old Spitalfields +0.01…) |
+| The friends (Full) | +0.24 | better (depends on how free time is valued) | Villiers Street offered (its own value 0.00; the day −0.41); 2 fewer places, ends 140 min earlier |
+| jonas+full (Full) | +0.57 | better | The St Dunstan garden offered: +0.40 on its own, but the day with it is −0.04 against ending earlier |
+| The five Balanced and Relaxed travellers | 0 | unchanged | The offer only applies to Full days |
+
+**Included:** none, in any run. **Offered:** every discovery tried. Each has its own enjoyment, added journey, its
+effect on the day, its own value, and the reason it was offered ("the day is not better than ending earlier", or "its
+own value is lower than its journey").
+
+**Early finishes:**
+- Each of these Full days ends early: Sam's Friday, the friends' Friday, jonas+full's Friday.
+- They say so: "We've found no additional strong matches that fit the remaining time and your travel preferences.
+  Here is an optional nearby discovery you could consider."
+- The gate counts them as Day Feel failures (G2b 9 a run, against 7). That is correct: an offer never completes a
+  Full day.
+
+**Why Sam is worse, and why it stays experimental:**
+- Switching `discovery_offer` on also widens which places may be extras, to the match engine's classes, as
+  `full_discovery` did. So it isn't a pure "suggest instead of insert" switch.
+- I tried comparing optional discoveries with the day that meets the ask rather than with the shorter day. A one-run
+  check didn't help Sam (about −0.35 for his trip), so I reverted it, as unmeasured changes aren't kept.
+- **Batch 20:** separate the two effects (offer without widening the extras), then measure again.
 
 ## 5. British Library Terrace Café
 
@@ -242,14 +283,14 @@ checklist for you or a lawyer.
 - `b36e6b0`: the loved-value investigation.
 - `9c1084d`, merged: worker D's discovery fixes.
 - `e44a35f`: the bench records offers; the code measured in section 1.
-- `7804e9b` m394: the code measured in section 4.
+- `7804e9b`, `6232479` m394: the discovery fixes; `6232479` is the code measured in section 4.
 
-**Tests:** SUITE.
+**Tests:** the full Brain suite, **889 passed, 0 skipped**, on `6232479` (888 on `e44a35f`).
 
 **The London gate, 3 runs each:**
 - today's planner 15, 14, 14;
 - `dev_candidate` 12, 12, 12;
-- `dev_candidate` + `discovery_offer`: GATE2.
+- `dev_candidate` + `discovery_offer`: 14, 14, 14 on `6232479` (14, 15, 15 on `e44a35f`).
 
 Official report `validation/london-examples/gate.md`; the others are `validation/planner-experiments/gate-*.md`.
 
