@@ -602,6 +602,7 @@ class Brief:
     avoid_slots: tuple[str, ...] = ()   # m384 `meal_route`: meal or café slots ruled out ("dinner@m_x", "m_x#dinner")
     extra_ok: frozenset | None = None   # m384 `full_discovery`: cards that may be an extra place (good discovery or better)
     fast_search: bool = False      # m385 `fast_search` experiment: the same model, encoded for the solver's own checks
+    loved_value: bool = False      # m396 `loved_value` experiment: a loved place's own bounded contribution (preference.py)
     food_in_budget: bool = True    # m217: lunch counts towards the budget unless the person leaves food out of it
     # m387 (Abram, Batch 18): the traveller's own maximum for the day's journeys, in minutes: a hard limit, never
     # exceeded (with or without any experiment: a restriction they set is never ignored)
@@ -1073,6 +1074,9 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     pen = penalty or {}   # m369: a place like one they didn't enjoy loses a little (`similar_penalties`), never banned
     u_hat = {m.id: float(pop.vector(moment_features(m, cond, aspiration_match=asp[m.id])) @ b) - pen.get(m.id, 0.0)
              for m in usable if m.id not in disliked_ids}
+    if brief.loved_value:   # m396 (experiment): a place the person said they loved gets its own bounded contribution
+        from . import preference
+        u_hat = preference.loved_adjust(u_hat, loved_ids, by_id=by_id, pop=pop, b=b)
     off = offset or {}
     # a card the nudge pushes below the floor drops out; if the day can't then be filled, the usual plan is kept
     real = [candidate_for(m, u_hat[m.id] - off.get(m.id, 0.0), brief.weekday, brief.date) for m in usable if m.id not in disliked_ids]

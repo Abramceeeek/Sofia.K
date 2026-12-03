@@ -1899,6 +1899,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                           user.profile, body.history_day) > 2 else (),
                                       history_adjacent=hist_heavy, daylight="daylight" in xp,
                                       fast_search="fast_search" in xp,   # m385
+                                      loved_value="loved_value" in xp,   # m396 (experiment)
                                       travel_max_min=cap, must_go=must_go_ids, travel_v2=v2,   # m387
                                       travel_steep="travel_steep" in xp,
                                       # m201: plans they'll eat during take lunch's place, when they fall in this stretch

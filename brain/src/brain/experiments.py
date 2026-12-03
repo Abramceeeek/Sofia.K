@@ -44,7 +44,7 @@ from collections.abc import Iterable, Mapping
 log = logging.getLogger("brain.experiments")
 
 KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight", "discovery_offer", "fast_search",
-                   "full_discovery", "history",
+                   "full_discovery", "history", "loved_value",
                    "history_heavy", "history_kinds", "history_similar", "meal_route", "recovery", "travel_budget_v2",
                    "travel_said", "travel_steep"})
 # m387 (Abram, Batch 18: approved): `meal_route` (the whole sequence checked for a return, meals included) and
