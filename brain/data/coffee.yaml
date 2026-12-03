@@ -80,3 +80,39 @@ venues:
     url: https://www.southbankcentre.co.uk/food-and-drink/ballroom-cafe/
     checked: "2026-12-01"
 
+
+  # m392 (Abram, Batch 19: "Add the Terrace Café as an evidence-backed research candidate… Use the official seating
+  # evidence and published standard hours. Preserve date-specific opening exceptions. Do not claim seats are
+  # guaranteed"). Hours, floor and closures read by ODYS from the Library's own pages on 3 Dec 2026
+  # (https://www.bl.uk/visit/eat-drink-shop: "Monday – Friday 09.30 – 17.00", "Saturday 09.30 – 16.30", "Sunday Closed",
+  # "Bank holidays: Closed", "First Floor", and "The opening times listed below are subject to changes";
+  # https://www.bl.uk/visit/: "Saturday 12 and Sunday 13 December: The full St Pancras site will be closed", "Thursday 24
+  # to Monday 28 December: All sites closed", "Friday 1 January 2027: All sites closed"; on 3 Dec "Upper Ground Floor
+  # Atrium and First Floor walkway will close at 16.00 and seating areas there will be unavailable", the café being on
+  # the first floor, so that day ends at 16:00 here). The seating is the founder's check of the Library's page; ODYS's
+  # reader didn't find seating wording on the pages it read. Bank holidays from https://www.gov.uk/bank-holidays.json
+  # (England and Wales), read 3 Dec 2026. No drink price on the page: the stop says ODYS's estimate.
+  - id: cafe_british_library_terrace
+    name: the Terrace Café, British Library
+    host_card: m_british_library_treasures
+    lat: 51.529444
+    lon: -0.126944
+    hours:
+      mon: ["09:30-17:00"]
+      tue: ["09:30-17:00"]
+      wed: ["09:30-17:00"]
+      thu: ["09:30-17:00"]
+      fri: ["09:30-17:00"]
+      sat: ["09:30-16:30"]
+    hours_dates:
+      '2026-12-03': ["09:30-16:00"]
+    closed: ['2026-12-12', '2026-12-13', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28',
+             '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-03', '2027-05-31']
+    seating:
+      checked: the British Library's page says the Terrace Café has lots of seating, including an outdoor terrace
+      verified_by: ODYS's founder on the British Library's pages, 3 Dec 2026
+      url: https://www.bl.uk/visit/eat-drink-shop
+    entry: null
+    price: null
+    url: https://www.bl.uk/visit/eat-drink-shop
+    checked: '2026-12-03'

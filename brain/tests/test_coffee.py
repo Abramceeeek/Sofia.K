@@ -104,3 +104,17 @@ def test_a_dated_closure_wins_over_the_day_of_the_week():
     assert coffee.windows(v, "fri", "2026-12-04") == ((600, 1200),)       # the gate's Friday: 10:00-20:00
     assert coffee.windows(v, "mon", "2026-12-07") == ()                   # closed on Mondays
     assert v.seating_by and "checked by" in coffee.seating_line(v) and "checked by" in coffee.price_line(v)
+
+
+def test_the_british_library_terrace_cafe_keeps_its_own_hours_and_closures():
+    """m392 (Abram, Batch 19): the Terrace Café, an evidence-backed candidate; standard hours, Sundays and bank holidays
+    closed, the Library's dated closures kept, and the seat reported as a check, never promised."""
+    v = next(x for x in coffee.venues() if x.id == "cafe_british_library_terrace")
+    assert coffee.windows(v, "fri", "2026-12-04") == ((570, 1020),)       # 09:30-17:00
+    assert coffee.windows(v, "sat", "2026-12-05") == ((570, 990),)        # 09:30-16:30
+    assert coffee.windows(v, "sun", "2026-12-06") == ()                   # closed on Sundays
+    assert coffee.windows(v, "sat", "2026-12-12") == ()                   # the St Pancras site closed
+    assert coffee.windows(v, "fri", "2026-12-25") == () and coffee.windows(v, "mon", "2026-12-28") == ()
+    assert coffee.windows(v, "thu", "2026-12-03") == ((570, 960),)        # first-floor walkway closes at 16:00
+    assert v.seating_by and "checked by" in coffee.seating_line(v)
+    assert v.price_gbp is None and "estimate" in coffee.price_line(v)
