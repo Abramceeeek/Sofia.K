@@ -696,6 +696,7 @@ class PlanNotes:
     # with earlier batches; `value_full` charges every journey its full cost for the person's pace (Abram, Batch 18)
     value_full: float = 0.0
     limit_out: list[str] = field(default_factory=list)   # m387: cards left out by the traveller's own travel limit
+    leg_cost: tuple | None = None   # m393: (legacy, full) penalty callables (travel_min, card id), for each discovery's own journey
 
 
 BUFFER_WALK_MIN, BUFFER_TRANSIT_MIN = 5, 10   # D100 (GUESS): breathing space after a walk / a Tube or bus leg
@@ -729,10 +730,92 @@ EXTRA_MIN_P = 0.65                 # m333: an extra place's chance of Good, at l
 DISCOVERY_MIN_GAIN = 0.1
 
 
-def discoveries_in(stops: list[dict], classes: Mapping[str, str]) -> list[str]:
-    """The good discoveries (the match engine's class) among a day's places."""
+# m393 (Abram, Batch 18 review: "restaurants, cafés, food stops, meal slots, transport, toilets and rest stops are not
+# discoveries; they belong to their own recommendation categories"): what counts as a visitor experience, in one place
+NON_EXPERIENCE_KINDS = frozenset({"restaurant", "cafe", "bakery", "food_street", "toilet", "transport", "station"})
+NON_EXPERIENCE_SLOTS = ("lunch@", "dinner@", "coffee@", "mine")
+
+
+def is_visitor_experience(moment: "Moment | None", kind: str | None = None, key: str | None = None) -> bool:
+    """m393: a genuine visitor experience, from the card's own fields and the catalogue kind. Not: a restaurant,
+    café, bakery or other food stop (the catalogue kind, a meal card, or a card priced as food), a meal or coffee slot
+    ("lunch@", "dinner@", "coffee@", "<card>#lunch", "<card>#dinner"), transport or a toilet, or a rest (a card with
+    the feeling word "Resting", or a park break). A walk, market, view or ride is one."""
+    key = key or (moment.id if moment is not None else "")
+    if key.startswith(NON_EXPERIENCE_SLOTS) or key.endswith(("#lunch", "#dinner")):
+        return False
+    if kind in NON_EXPERIENCE_KINDS:
+        return False
+    if moment is None:
+        return True
+    if moment.meal or moment.cost_kind == "food" or (moment.feel_word or "") == "Resting":
+        return False
+    return "park_break" not in moment.id
+
+
+def discoveries_in(stops: list[dict], classes: Mapping[str, str], cards: Mapping[str, "Moment"] | None = None,
+                   kinds: Mapping[str, str] | None = None) -> list[str]:
+    """The good discoveries (the match engine's class) among a day's places; m393: only visitor experiences, when
+    the cards are given (a food stop, a rest or a slot is judged as an ordinary stop, never as a discovery)."""
     return [_base(st["moment_id"]) for st in stops
-            if st.get("rateable") and classes.get(_base(st["moment_id"])) == "good_discovery"]
+            if st.get("rateable") and classes.get(_base(st["moment_id"])) == "good_discovery"
+            and (cards is None or is_visitor_experience((cards or {}).get(_base(st["moment_id"])),
+                                                        (kinds or {}).get(_base(st["moment_id"])),
+                                                        st.get("key") or st["moment_id"]))]
+
+
+EARLY_END_LINE = ("We've found no additional strong matches that fit the remaining time and your travel "
+                  "preferences.")
+OFFER_LINE = "Here is an optional nearby discovery you could consider."
+
+
+# m393: what each discovery adds, by its own figures (leave-one-out), apart from the whole try's change
+MOVED_MIN = 10   # a place that now starts at least this much earlier or later has moved
+
+
+def discovery_figures(mid: str, stops: list[dict], earlier: list[dict] | None, view, start, legs, *, fit: str | None,
+                      p_good: float | None, own: float, earlier_own: float | None, full: bool) -> dict:
+    """m393: one discovery's own value in the day it was tried in. `stops` is the try, `earlier` the day that ends
+    earlier, `view` the travel estimate the plan used, `legs(travel_min, base_id)` the plan's leg penalty (the full
+    cost under `travel_budget_v2`). The journey it adds is the legs into and out of it less the direct leg that would
+    replace them; `incremental_value` is its enjoyment less that journey's cost; `try_change` the whole try's change
+    against ending earlier (the include/offer test), which is shared by every discovery in that try."""
+    idx = next((i for i, st in enumerate(stops) if _base(st["moment_id"]) == mid and st.get("rateable")), None)
+    st = stops[idx] if idx is not None else {}
+    enjoy = st.get("predicted")
+    leg_in = int(st.get("travel_min") or 0)
+    nxt = stops[idx + 1] if idx is not None and idx + 1 < len(stops) else None
+    leg_out = int(nxt.get("travel_min") or 0) if nxt else 0
+    a = stops[idx - 1].get("pin") if idx else (start.model_dump() if start is not None else None)
+    direct = 0
+    if nxt is not None and a and nxt.get("pin"):
+        direct = int(round(view.minutes(Point(**a), Point(**nxt["pin"]))))
+    elif nxt is not None:
+        direct = max(leg_in, leg_out)   # no pin to measure from: the longer of the two legs, the cautious reading
+    added = max(0, leg_in + leg_out - direct)
+    after = _base(nxt["moment_id"]) if nxt else ""
+    cost = legs(leg_in, mid) + (legs(leg_out, after) if nxt else 0.0) - (legs(direct, after) if nxt else 0.0)
+    pen = round(max(0.0, cost), 4)
+    ids = lambda sts: [_base(x["moment_id"]) for x in sts if x.get("rateable")]   # noqa: E731
+    gone, moved = [], []
+    if earlier is not None:
+        now = {_base(x["moment_id"]): x for x in stops if x.get("rateable")}
+        for x in earlier:
+            b = _base(x["moment_id"])
+            if not x.get("rateable"):
+                continue
+            if b not in now:
+                gone.append(b)
+            elif abs(parse_hhmm(now[b]["arrive"]) - parse_hhmm(x["arrive"])) >= MOVED_MIN:
+                moved.append(b)
+    end_now = max((parse_hhmm(x["depart"]) for x in stops), default=0)
+    end_before = max((parse_hhmm(x["depart"]) for x in earlier or []), default=end_now)
+    return {"fit": fit, "p_good": None if p_good is None else round(p_good, 3),
+            "enjoyment": None if enjoy is None else round(float(enjoy), 3),
+            "added_journey_min": added, "journey_cost": pen, "full_cost": bool(full),
+            "incremental_value": None if enjoy is None else round(float(enjoy) - pen, 3),
+            "effect_on_day": {"dropped": gone, "moved": moved, "ends_later_min": max(0, end_now - end_before)},
+            "try_change": None if earlier_own is None else round(own - earlier_own, 3)}
 
 
 def discovery_worthwhile(own_with: float, own_without: float | None, min_gain: float = DISCOVERY_MIN_GAIN) -> bool:
@@ -1233,6 +1316,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     notes.value_full = round(sum(u_hat.get(_base(st.moment_id), 0.0) - full.penalty(st.travel_min)
                                  for st in plan.stops), 4)
     notes.limit_out = sorted({_base(k) for k in plan.limit_out})
+    notes.leg_cost = (lambda t, c: legacy.penalty(t, c in loved_ids), lambda t, c: full.penalty(t))   # m393
     return plan, stops, left_out, notes
 
 
