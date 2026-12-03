@@ -206,3 +206,16 @@ def test_the_development_candidate_is_fast_search_and_full_cost_travel_and_off_b
     assert "travel_steep" not in xp_.parse("dev_candidate")
     assert xp_.parse(None) == frozenset() and xp_.parse("") == frozenset()
     assert xp_.parse("dev_candidate,discovery_offer") == {"fast_search", "travel_budget_v2", "discovery_offer"}
+
+
+def test_dev_candidate_is_the_development_default_and_legacy_the_rollback():
+    """m396 (Abram, Batch 20): the evaluation scripts plan with dev_candidate unless told otherwise; `legacy` is the
+    previous planner; the server's own setting (production) is untouched by this."""
+    from brain import experiments as xp_
+    assert xp_.development(None) == xp_.development("") == {"fast_search", "travel_budget_v2"}
+    assert xp_.development("legacy") == frozenset() == xp_.parse("legacy")
+    assert xp_.development("dev_candidate,loved_value") == {"fast_search", "travel_budget_v2", "loved_value"}
+    assert xp_.parse(None) == frozenset()                 # the server's default: nothing on
+    import pytest
+    with pytest.raises(ValueError):
+        xp_.parse("legacy,fast_search")

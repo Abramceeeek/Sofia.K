@@ -217,8 +217,26 @@ def break_candidates(pool: list, used: set[str], feel_word) -> list:
     return [m for m in pool if m.id not in used and seated.get(m.id) in ("seated rest", "café")]
 
 
+# m396 (Abram, Batch 20: "Approve dev_candidate as the default development configuration, while retaining the previous
+# planner as a rollback option… This does not authorise production deployment"): the evaluation scripts (the London
+# gate, the bench) plan with DEV_DEFAULT when no experiment is named; `legacy` names the previous planner (no planner
+# experiment) for rollback comparisons. The server reads only BRAIN_PLANNER_EXPERIMENTS, which production never sets,
+# so production is unchanged.
+DEV_DEFAULT = "dev_candidate"
+LEGACY = "legacy"
+
+
+def development(raw: str | None) -> frozenset[str]:
+    """The evaluation scripts' planner: DEV_DEFAULT when nothing is named, none for `legacy`, else as named."""
+    return parse(DEV_DEFAULT if raw is None or not raw.strip() else raw)
+
+
 def parse(raw: str | None) -> frozenset[str]:
     names = {x.strip().lower() for x in (raw or "").split(",") if x.strip()}
+    if LEGACY in names:   # m396: the previous planner, for rollback; never mixed with experiments
+        if names != {LEGACY}:
+            raise ValueError("legacy is the previous planner on its own: name no experiment with it")
+        return frozenset()
     unknown = names - KNOWN - set(BUNDLES)
     if unknown:
         raise ValueError(f"unknown planner experiments: {sorted(unknown)} (known: {sorted(KNOWN | set(BUNDLES))})")
