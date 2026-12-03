@@ -127,3 +127,49 @@ def price_line(v: Venue) -> str:
     if v.price_gbp is not None:
         return f"£{v.price_gbp:.2f} for a hot drink, from the venue's own price list."
     return f"The venue doesn't state its prices: about £{COFFEE_GBP_GUESS:.0f} is our estimate."
+
+
+# ---- m399 (Abram, Batch 20): a requested coffee goes inside the day's longest stretch of activity ---------------------
+TRIES_REQUESTED = 4   # venues tried for a request (near that stretch, nearest its middle first)
+DIET_LINE = ("ODYS doesn't ask about food or drink preferences yet, so this café isn't matched to any: check it suits "
+             "you.")
+
+
+def _key(st) -> str:
+    return str(st.get("key") or st["moment_id"])
+
+
+def longest_stretch(stops: list[dict], seated: dict | None = None) -> dict | None:
+    """The day's longest run of activity without a confirmed break, counted as `breaks.longest_run` counts it (each
+    stop's stay plus the journey to it once the run has started), with where it sits: the keys of its stops, when it
+    starts (the first stop's arrival) and ends (the last stop's departure), and its length. The first of equal runs
+    wins. None when the day holds no activity."""
+    from . import breaks
+    best: dict | None = None
+    run: list[dict] = []
+    length = 0
+    for st in stops:
+        k = breaks.classify(st, seated)
+        if breaks.is_break(k) or k == "own time":
+            run, length = [], 0
+            continue
+        length += breaks._m(st["depart"]) - breaks._m(st["arrive"]) + (int(st.get("travel_min") or 0) if run else 0)
+        run.append(st)
+        if best is None or length > best["minutes"]:
+            best = {"minutes": length, "keys": [_key(x) for x in run],
+                    "start": run[0]["arrive"], "end": run[-1]["depart"]}
+    return best
+
+
+def splits_stretch(stretch: dict, stops: list[dict]) -> bool:
+    """Is the coffee in `stops` between two stops of that stretch (so it breaks the run in two, rather than sitting
+    before it, after it or in a gap elsewhere)? Judged by the stretch's own stops, wherever the new plan put them."""
+    keys = stretch["keys"]
+    order = [_key(st) for st in stops]
+    at = next((i for i, st in enumerate(stops) if str(st["moment_id"]).startswith("coffee@")), None)
+    if at is None:
+        return False
+    before = [i for i, k in enumerate(order) if k in keys and i < at]
+    after = [i for i, k in enumerate(order) if k in keys and i > at]
+    # nothing but the coffee itself may break the run between its first and last remaining stop
+    return bool(before and after)

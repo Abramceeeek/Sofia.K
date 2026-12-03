@@ -462,6 +462,16 @@ class TripDaysIn(BaseModel):
     must_go: list[Tag] = Field(default_factory=list, max_length=10)
 
 
+class AcceptSuggestionIn(BaseModel):
+    """m399 (Abram, Batch 20): the traveller takes up an optional discovery (experiment `discovery_offer`). The trip's own
+    request as it was sent, the day it was offered on, the card, and (so the differences can be shown) the id of the
+    plan that day had. The day is calculated again with the card as a place they asked for; nothing is patched in."""
+    trip: TripDaysIn
+    day: int = Field(ge=0, le=30)
+    moment_id: Tag
+    plan_id: int | None = None      # the day's plan as shown (its `id`), to say what changed
+
+
 class AlternativesIn(BaseModel):
     """m336 (Abram, 24 Nov: "show alternative recommendations when something is unavailable"): up to `count` other
     ways to fill one stop's place in a plan, each a whole plan with the rest kept, and what it changes."""
