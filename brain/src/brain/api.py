@@ -29,7 +29,7 @@ from . import (backup, daybudget, dayplan, db, explain, food, fx, notify, ops, p
 from .categories import category_observation, cohort, load_categories
 from .aspiration import NONE, load_aspiration
 from .config import DATA_DIR, Settings, get_settings
-from .features import Conditions
+from .features import Conditions, moment_features
 from .moments import Moment, Point, load_moments
 from .personal import DeltaPosterior, prior_only
 from .popularity import load_popularity
@@ -37,7 +37,7 @@ from .population import PopulationModel, load_population
 from . import match as match_engine
 from .catalogue import load_checked
 from .experiences import load_places
-from .schemas import (GroupJoinIn, GroupTripIn, AlternativesIn, AnswersIn, CategoriesIn, ChoicesIn, ConditionsIn, CorrectionsIn, CuratedPlanIn, DayFeedbackIn,
+from .schemas import (AcceptSuggestionIn, GroupJoinIn, GroupTripIn, AlternativesIn, AnswersIn, CategoriesIn, ChoicesIn, ConditionsIn, CorrectionsIn, CuratedPlanIn, DayFeedbackIn,
                       PreviewCodeIn,
                       EventIn, FlightSearchIn, InstallIn, InstallOut, PairFeedbackIn, PairIn, PlanFeedbackIn, PlanRequest,
                       ProfileIn, RatingIn, SafetyIn, SafetyReplyIn, StayCompareIn, StaySearchIn, SurveyIn, SwipesIn,
@@ -51,6 +51,7 @@ from .tfl import TflTravel, TravelStore, next_weekday_1pm
 from .ghoidc import GithubOIDC
 from .weather import Forecast
 from . import versions
+from . import suggestions
 
 versions.install_plan_stamp(db.Plan)   # m327: every plan row records the Brain commit and the app build
 
@@ -795,9 +796,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     sum(sw.reaction in ("loved", "fine", "didnt_enjoy", "havent_been") for sw in user.swipes),
                     n_choices, len(rated), len(feelings),
                     sum(a.reaction != "skip" for a in user.categories))}
-        # m386: the person's own value of the day (PlanNotes), for callers that compare two days (`discovery_offer`)
+        # m386: the person's own value of the day (PlanNotes), for callers that compare two days
         plan.own_value, plan.own_value_full = notes.value, notes.value_full
-        plan.leg_cost = notes.leg_cost   # m393: each discovery's own journey cost
         return plan, out, head
 
     @app.post("/v1/me/plans", status_code=201)
@@ -1700,13 +1700,30 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             pins = [Point(**st["pin"]) for st in stops if st.get("pin")]
             if not pins:
                 return best
-            mid = pins[len(pins) // 2]
+            # m399 (Abram, Batch 20): the coffee goes inside the day's longest stretch of activity, so it is the stretch
+            # that is searched (its places' neighbourhood, its middle), and a plan that puts it anywhere else is refused
+            import copy
+            trial0 = copy.deepcopy(stops)
+            dayplan.state_free_time(trial0, brief.start_time, by_ready, brief.end_time, brief.weekday, brief.date)
+            stretch = coffee.longest_stretch(trial0)
+            if stretch is None or len(stretch["keys"]) < 2:
+                if requested:   # nothing to break: the lunch already splits the day's places
+                    head.setdefault("summary", []).append(
+                        "No sit-down coffee today: the day has no stretch of two or more places without a break to "
+                        "put one in.")
+                return best
+            in_run = [Point(**st["pin"]) for st in stops if st.get("pin") and
+                      (st.get("key") or st["moment_id"]) in stretch["keys"]] or pins
+            mid = in_run[len(in_run) // 2]
             at = lambda v: Point(lat=v.lat, lon=v.lon)  # noqa: E731
-            near = sorted((v for v in coffee.venues() if coffee.windows(v, brief.weekday, brief.date)
-                           and min(experiments._km(q, at(v)) for q in pins) <= coffee.NEAR_KM),
-                          key=lambda v: experiments._km(mid, at(v)))[:coffee.TRIES]
+            lo_, hi_ = tripdays.mins(stretch["start"]), tripdays.mins(stretch["end"])
+            open_in = lambda v: any(a < hi_ and lo_ < b - coffee.COFFEE_MIN   # noqa: E731
+                                    for a, b in coffee.windows(v, brief.weekday, brief.date))
+            near = sorted((v for v in coffee.venues() if open_in(v)
+                           and min(experiments._km(q, at(v)) for q in in_run) <= coffee.NEAR_KM),
+                          key=lambda v: experiments._km(mid, at(v)))[:coffee.TRIES_REQUESTED]
             rec = {"date": day.isoformat(), "rule": "coffee", "requested": requested, "longest": longest,
-                   "venues_near": len(near)}
+                   "stretch": [stretch["start"], stretch["end"]], "venues_near": len(near)}
             travel0 = sum(int(st.get("travel_min") or 0) for st in stops)
             wait0 = dayplan.avoidable_wait(stops, brief.start_time, by_ready, brief.end_time, brief.weekday, brief.date)
             util = lambda sts: sum(st["predicted"] for st in sts  # noqa: E731
@@ -1731,7 +1748,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 more_travel = sum(int(st.get("travel_min") or 0) for st in stops2) - travel0
                 more_wait = dayplan.avoidable_wait(stops2, brief.start_time, by_ready, brief.end_time, brief.weekday,
                                                    brief.date) - wait0
-                why = ("run still long" if not requested and after > coffee.RELAXED_LIMIT else
+                why = ("outside the longest stretch" if not coffee.splits_stretch(stretch, stops2) else
+                       "run still long" if not requested and after > coffee.RELAXED_LIMIT else
+                       "run no shorter" if after > longest else
                        "route defect" if defect else
                        "artificial travel" if more_travel > coffee.COFFEE_TRAVEL_MAX else
                        "artificial waiting" if more_wait > 0 else
@@ -1745,15 +1764,59 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 loss, vid, after, chosen = min(ok, key=lambda x: x[0])
                 if outlook:
                     chosen[2]["weather"] = outlook.out()
+                for st in chosen[1]:   # said on the stop: where it sits, and that no food preference is known (D123)
+                    if st["moment_id"] == f"coffee@{vid}":
+                        st.setdefault("notes", []).append(
+                            f"Placed inside your longest stretch without a break ({stretch['start']}-{stretch['end']}). "
+                            + coffee.DIET_LINE)
                 xp_note({**rec, "venue": vid, "kept": True, "longest_after": after, "loss": loss, "tried": tried})
                 return chosen
             xp_note({**rec, "kept": False, "tried": tried})
             if requested:   # m384: the traveller asked: the plan says why there's no coffee, never silently
+                span = f"{stretch['start']}-{stretch['end']}"
                 head.setdefault("summary", []).append(
-                    "No sit-down coffee today: no café with seating we could check fits your route without adding "
-                    "travel or waiting." if near else
-                    "No sit-down coffee today: we don't yet have a café with checked seating near your route.")
+                    f"No sit-down coffee today: none of the cafés with checked seating fits inside your longest "
+                    f"stretch without a break ({span}) without adding travel or waiting. A coffee elsewhere in the "
+                    "day wouldn't break that stretch, so none is added." if near else
+                    f"No sit-down coffee today: we don't yet have a café with checked seating that is open and near "
+                    f"your longest stretch without a break ({span}).")
             return best
+
+        def discover(stops: list[dict], pool: list[Moment], brief: dayplan.Brief, view, part: tripdays.Part, day: date,
+                     i: int) -> list[dict]:
+            """m399: the day's optional discoveries (suggestions.py), from places not in the plan. Reads the finished
+            stops, changes nothing: the plan is as it would be without `discovery_offer`."""
+            t_ = traveller_for(s, user, p, children=tuple(kids or ()), budget_gbp=budget)
+            d_ = match_engine.Day(weekday=brief.weekday, date=brief.date,
+                                  temp_c=brief.temp_c, rain_prob=brief.rain_prob)
+            know_ = place_knowledge(brief.date)
+            if getattr(app.state, "checked_cards", None) is None:
+                app.state.checked_cards = load_checked("london", settings.data_dir).get("cards", {})
+            seen: dict[str, object] = {}
+
+            def judge(m: Moment):
+                if m.id not in seen:
+                    seen[m.id] = match_engine.match(p, t_, m, d_, amap=app.state.amap, know=know_,
+                                                    checked=app.state.checked_cards.get(m.id))
+                return seen[m.id]
+            b_ = p.b_person(post.mean)
+            fields_, cond_ = person_fields(user), Conditions(brief.temp_c, brief.rain_prob)
+            swipes_ = [(sw.item, sw.reaction) for sw in user.swipes if f"place:{sw.item}" not in corrected(user)]
+            pen_ = dayplan.similar_penalties(ready, swipes_, app.state.swipe_cards, know_)
+
+            def utility(m: Moment) -> float:
+                asp = app.state.amap.match(m, fields_) if app.state.amap else 0.0
+                return float(p.vector(moment_features(m, cond_, aspiration_match=asp)) @ b_) - pen_.get(m.id, 0.0)
+            floor_ = p.cutpoints["rating"][1]
+            found = suggestions.suggest(
+                stops, pool=pool, planned={st["moment_id"].split("#")[0] for st in stops}, used=set(used),
+                exclude=set(body.exclude), cards=by_ready, kinds=app.state.card_kinds, classify=judge,
+                utility=utility, p_good=lambda u: explain.p_good(p.scales["rating"], floor_, u), view=view,
+                start=part.start, start_time=part.start_time, end_time=part.end_time, weekday=brief.weekday,
+                date=brief.date, budget_gbp=budget, variant_taken=variant_used)
+            for d in found:   # how the traveller takes one up: the trip day, and the card
+                d["accept"] = {"day": i, "moment_id": d["moment_id"], "endpoint": "/v1/me/trips/days/accept"}
+            return found
 
         def more_time(best: tuple, want: str | None, tag: str, part: tripdays.Part, extra_max: int, own: int,
                       want0: str | None, pool: list[Moment], tries) -> tuple[tuple, str | None]:
@@ -1810,9 +1873,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             # m387: their own maximum for the day, less what an earlier stretch of the day already travelled
             cap = None if hard is None else max(0, hard - earlier)
             limit_hit: list[str] = []   # the day's must-do their limit kept out
-            offers: dict[str, dict] = {}   # m386 `discovery_offer`: discoveries not worth including, offered instead
-            base_own: list[float] = []     # m386: the own value of the day it was compared with (ending earlier)
-            kept_figs: dict[str, dict] = {}   # m393: each kept discovery's own figures, by card
 
             view = est.for_day(day, part.start_time) if isinstance(est, TflTravel) else est
             pool = ready if part.toward is None else [   # D122: the place on the way really is on the way
@@ -1824,8 +1884,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             # recommendation class"): the match engine's class for each place this day; only a must-go, strong match
             # or good discovery may be an extra place on a Full day. Balanced and Relaxed days are unchanged
             extra_ok, cls_ = None, {}
-            offer = "discovery_offer" in xp and day_feel == "full" and not mine   # m386
-            if ("full_discovery" in xp or offer) and day_feel == "full" and not mine:
+            if "full_discovery" in xp and day_feel == "full" and not mine:
                 t_ = traveller_for(s, user, p, children=tuple(kids or ()), budget_gbp=budget)
                 d_ = match_engine.Day(weekday=day.strftime("%a").lower(), date=day.isoformat())
                 know_ = place_knowledge(day.isoformat())
@@ -1852,11 +1911,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             def travel_of(sts: list[dict]) -> int:
                 return sum(int(st.get("travel_min") or 0) for st in sts)
 
-            def _offer(m_id: str, fig: dict, travel: int, why: str) -> None:
-                offers.setdefault(m_id, {"title": by_ready[m_id].display_title() if m_id in by_ready else m_id,
-                                         "net_value": fig["try_change"], "day_travel_min": travel, "why_offered": why,
-                                         **fig})
-
             def tries(base_s: float) -> tuple[tuple | None, str | None]:
                 """The stretch's stop counts, each searched for base_s (the extra tries for half): the best plan, and
                 the loved place still asked for."""
@@ -1873,7 +1927,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 return best, want
 
             def one(n: int, base_s: float, best: tuple | None, want: str | None,
-                    cap: int | None = cap, skip: tuple = ()) -> tuple[tuple | None, str | None]:
+                    cap: int | None = cap) -> tuple[tuple | None, str | None]:
                 """One stop count's search: the better of `best` and this plan, by what's still wrong with it."""
                 outlook = app.state.forecast.for_window(day, part.start_time, part.end_time)   # Stage 1
                 # m326: the extra tries search for half as long, so a trip still plans in seconds
@@ -1907,7 +1961,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       temp_c=outlook.temp_c if outlook else None,
                                       rain_prob=outlook.rain_prob if outlook else None,
                                       lunch_gbp=daybudget.choose_lunch(budget).gbp)   # m217: lunch fits the budget
-                plan, stops, head = personal_day(s, user, p, brief, pool, familiar=False, exclude=sorted(used | set(skip)),
+                plan, stops, head = personal_day(s, user, p, brief, pool, familiar=False, exclude=sorted(used),
                                                  must_do=want if want in {m.id for m in pool} else None,
                                                  post=post, feelings=feelings or None, fallback=False, travel=view,
                                                  children=kids, geo_penalty=geo)
@@ -1930,54 +1984,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 # places is kept only if no journey in it is longer than the visit it leads to (30 min always allowed)
                 if n > part.stops and dayplan.disproportionate(stops, loved_cards):
                     return best, want
-                # m386 `discovery_offer`: a try that adds a good discovery is compared with ending the day earlier,
-                # by the person's own value of the whole day; not worth it, it is offered, never included
-                own = plan.own_value_full if brief.travel_v2 else plan.own_value
-                # the day that ends earlier: the best plan so far (fewer places), by the same measure
-                earlier_own = (best[0].own_value_full if brief.travel_v2 else best[0].own_value) \
-                    if best is not None else None
-                base_own[:] = [earlier_own] if earlier_own is not None else []
-                # only the discoveries this try adds to the day that ends earlier are judged
-                had = {st["moment_id"].split("#")[0] for st in best[1]} if best is not None else set()
-                # m393: only visitor experiences are discoveries; a food stop, rest or slot is judged as before
-                disc = [m_ for m_ in dayplan.discoveries_in(stops, cls_, by_ready, app.state.card_kinds) if m_ not in had] \
-                    if offer and n > part.stops else []
-                meets: list[str] = []
-                if disc and best is not None and brief.base_stops:   # m394: filling the traveller's own ask isn't optional
-                    left_ = dayplan.beyond_the_ask(disc, best[1], stops, brief.base_stops, by_ready, app.state.card_kinds)
-                    meets, disc = [m_ for m_ in disc if m_ not in left_], left_
-                if disc:
-                    # m393: each discovery's own figures, and the whole try's change apart (the include/offer test)
-                    legs_ = getattr(plan, "leg_cost", None)
-                    pen = (legs_[1] if brief.travel_v2 else legs_[0]) if legs_ else (lambda t, c: 0.0)
-                    earlier_stops = best[1] if best is not None else None
-                    figs = {m_: {"moment_id": m_, **dayplan.discovery_figures(
-                        m_, stops, earlier_stops, view, brief.start, pen, fit=cls_.get(m_),
-                        p_good=next((explain.p_good(p.scales["rating"], p.cutpoints["rating"][1], st["predicted"])
-                                     for st in stops if st["moment_id"].split("#")[0] == m_
-                                     and st.get("predicted") is not None), None),
-                        own=own, earlier_own=earlier_own, full=brief.travel_v2)} for m_ in disc}
-                    ok = dayplan.discovery_worthwhile(own, earlier_own)
-                    # a try with several discoveries credits none of them with the whole change: if some are worth
-                    # their own journey and some are not, the same stretch is searched once more without the others
-                    bad = [m_ for m_ in disc if (figs[m_]["incremental_value"] or 0) <= 0]
-                    if len(disc) > 1 and bad and len(bad) < len(disc) and not skip:
-                        for m_ in bad:
-                            _offer(m_, figs[m_], travel_of(stops), "its own value is lower than its journey")
-                        again, want2 = one(n, base_s, best, want, cap, skip=tuple(bad))
-                        if again is not best:
-                            return again, want2
-                    if not ok:
-                        for m_ in disc:
-                            _offer(m_, figs[m_], travel_of(stops), "the day is not better than ending earlier")
-                        # m394: places that only meet the traveller's ask stay: the same stretch is searched once more
-                        # without the optional discoveries, so the ask isn't lost with them
-                        if meets and not skip:
-                            again, want2 = one(n, base_s, best, want, cap, skip=tuple(disc))
-                            if again is not best:
-                                return again, want2
-                        return best, want
-                    kept_figs.update(figs)
                 if best is None or excess < best[3]:
                     best = (plan, stops, head, excess, brief, outlook)
                 return best, want
@@ -2029,36 +2035,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             elif "coffee_auto" in xp and not mine and day_feel == "relaxed":   # automatic, only on a long Relaxed run
                 best = add_coffee(best, want, part, pool, view, day)
             plan, stops, head, _, brief, outlook = best
-            if offer:   # m386 `discovery_offer`: optional, labelled, never added on the traveller's behalf
-                planned = {st["moment_id"].split("#")[0] for st in stops}
-                head["discoveries"] = [
-                    {**o, "label": "Something to discover",
-                     "text": f"{o['title']}: something to discover if you'd like a fuller day. ODYS left it out because "
-                             "it fits your answers less closely than your other stops and wouldn't make the day better "
-                             "for you once the journey is counted."}
-                    for o in offers.values() if o["moment_id"] not in planned]
-                # m393: each discovery in the day, planned or offered, with its own figures (never the whole try's)
-                head["discovery_values"] = [{**f, "status": "included"} for m_, f in kept_figs.items() if m_ in planned] + \
-                    [{**{k: v for k, v in o.items() if k not in ("title", "net_value", "day_travel_min")},
-                      "status": "offered"} for o in head["discoveries"]]
-                if offers:
+            if "discovery_offer" in xp and day_feel == "full" and not mine:
+                # m399 (Abram, Batch 20): the plan is final here. The suggestions are worked out from a copy of it,
+                # added to the day's header only, and never change a stop (tests/test_discovery_offer.py)
+                found = discover(stops, pool, brief, view, part, day, i)
+                head["discoveries"] = found
+                if found:
                     xp_note({"date": day.isoformat(), "rule": "discovery_offer",
-                             "offered": [o["moment_id"] for o in offers.values()],
-                             "net": [o["net_value"] for o in offers.values()]})
-                # m393 (C): a Full day that ends early says why, and an offer is never a planned stop
+                             "suggested": [d["moment_id"] for d in found]})
+                # a Full day that ends early says why; the optional sentence only when a suggestion exists
                 if stops and tripdays.mins(part.end_time) - max(tripdays.mins(st["depart"]) for st in stops) \
                         > dayplan.EARLY_MAX_MIN:
-                    head.setdefault("summary", []).append(dayplan.EARLY_END_LINE + (
-                        " " + dayplan.OFFER_LINE if head["discoveries"] else ""))
+                    head.setdefault("summary", []).append(suggestions.EARLY_END_LINE)
+                if found:   # said only when a suggestion exists
+                    head.setdefault("summary", []).append(suggestions.OFFER_LINE)
             # m384 (`full_discovery`): an extra place that is a good discovery, not a strong match, says so (Abram:
             # "the traveller understands when ODYS suggests a discovery rather than a strong personal match")
             if extra_ok is not None and brief.extra and brief.base_stops:
                 places = [st for st in stops if st.get("rateable") and "#" not in str(st.get("key") or "")]
                 n_extra = len(places) - brief.base_stops
                 for st in sorted((st for st in places if cls_.get(st["moment_id"]) == "good_discovery"
-                                  and (not offer or dayplan.is_visitor_experience(   # m393
-                                      by_ready.get(st["moment_id"].split("#")[0]),
-                                      app.state.card_kinds.get(st["moment_id"].split("#")[0]), st["moment_id"]))),
+                                  ),
                                  key=lambda st: st.get("predicted") or 0)[:max(0, n_extra)]:
                     st["discovery"] = True
                     st.setdefault("notes", []).append(
@@ -2184,6 +2181,47 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         s.commit()
         return {"total_days": total, "days": out, "start": start_name, "day_feel": day_feel,
                 "used": sorted(used)}   # sent back as `exclude` when planning the later days
+
+    @app.post("/v1/me/trips/days/accept", status_code=201)
+    def accept_suggestion(body: AcceptSuggestionIn, user: db.User = Depends(current_user),
+                          s: Session = Depends(session), p: PopulationModel = Depends(pop)):
+        """m399 (Abram, Batch 20): the traveller takes up an optional discovery from a day (experiment
+        `discovery_offer`, Brain only: no app shows suggestions yet). The day is calculated again from the trip's own
+        request, with the card as a place they asked for, so the new day is a real itinerary (opening hours, journeys,
+        budget, the same rules) and not the old one with a stop pushed in. It says whether the card made it, and
+        against the plan the day had (`plan_id`): what left, what moved by 10 minutes or more, when the day now ends,
+        and the cost and travel. Nothing about the other days changes."""
+        if "discovery_offer" not in settings.planner_experiments:
+            raise HTTPException(404, "not found")
+        old = s.get(db.Plan, body.plan_id) if body.plan_id is not None else None
+        if body.plan_id is not None and (old is None or old.user_id != user.id):
+            raise HTTPException(404, "no such plan")
+        trip = body.trip.model_copy(update={
+            "days": [body.day], "must_go": list(dict.fromkeys([*body.trip.must_go, body.moment_id])),
+            "compare_to": {body.day: body.plan_id} if old is not None else {}})
+        got = trip_days(trip, user, s, p)
+        entry = next((d for d in got["days"] if d["index"] == body.day), None)
+        if entry is None:
+            raise HTTPException(422, "that day can't be planned")
+        new = s.get(db.Plan, entry["plan"]["id"]) if entry.get("plan") else None
+        included = bool(new) and any(st.get("rateable") and st["moment_id"].split("#")[0] == body.moment_id
+                                     for st in new.stops)
+        out = {"accepted": body.moment_id, "included": included, "day": entry}
+        if not included:
+            out["note"] = ("It no longer fits once the day is calculated again with it (opening hours, journeys or "
+                           "your limits), so the day is planned without it.")
+        if old is not None and new is not None:
+            base = lambda st: st["moment_id"].split("#")[0]   # noqa: E731
+            now = {base(st): st for st in new.stops if st.get("rateable")}
+            was = [st for st in old.stops if st.get("rateable")]
+            end = lambda sts: max((dayplan.parse_hhmm(st["depart"]) for st in sts), default=0)   # noqa: E731
+            out["changes"] = {
+                **dayplan.plan_change(old.stops, new.stops),
+                "dropped": [base(st) for st in was if base(st) not in now],
+                "moved": [base(st) for st in was if base(st) in now and dayplan.parse_hhmm(now[base(st)]["arrive"])
+                          - dayplan.parse_hhmm(st["arrive"]) >= suggestions.MOVED_MIN],
+                "ends_later_min": max(0, end(new.stops) - end(old.stops))}
+        return out
 
     # ---- group trips (m358) ---------------------------------------------------------------
     GROUP_MAX = 6
