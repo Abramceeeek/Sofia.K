@@ -764,6 +764,25 @@ def discoveries_in(stops: list[dict], classes: Mapping[str, str], cards: Mapping
                                                         st.get("key") or st["moment_id"]))]
 
 
+def beyond_the_ask(disc: list[str], earlier: list[dict], tried: list[dict], asked: int,
+                   cards: Mapping[str, "Moment"] | None = None, kinds: Mapping[str, str] | None = None) -> list[str]:
+    """m394 (Batch 19's evaluation: Sam's Friday kept 2 visitor experiences for the 3 asked when its extra tries were
+    offered rather than included, because the shorter day counted a rest stop as one of them): a discovery that only
+    brings the day up to the number of places the traveller asked for meets their request and isn't optional, so it
+    isn't judged as a discovery. Of `disc` (the try's added discoveries), the best by predicted enjoyment, up to the
+    earlier-ending day's shortfall of visitor experiences against `asked`, are taken out; the rest are returned."""
+    def main(st):
+        b = _base(st["moment_id"])
+        return st.get("rateable") and is_visitor_experience((cards or {}).get(b), (kinds or {}).get(b),
+                                                            st.get("key") or st["moment_id"])
+    short = max(0, asked - sum(1 for st in earlier if main(st)))
+    if not short or not disc:
+        return list(disc)
+    pred = {_base(st["moment_id"]): st.get("predicted") or 0.0 for st in tried}
+    meets = set(sorted(disc, key=lambda m: -pred.get(m, 0.0))[:short])
+    return [m for m in disc if m not in meets]
+
+
 EARLY_END_LINE = ("We've found no additional strong matches that fit the remaining time and your travel "
                   "preferences.")
 OFFER_LINE = "Here is an optional nearby discovery you could consider."

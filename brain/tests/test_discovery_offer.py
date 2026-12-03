@@ -109,3 +109,22 @@ def test_an_offer_is_never_a_stop_and_off_means_no_change(tmp_path, test_moments
 def test_the_summary_words():
     assert "Here is an optional nearby discovery" in dayplan.OFFER_LINE
     assert dayplan.EARLY_END_LINE.startswith("We've found no additional strong matches")
+
+
+def test_a_discovery_that_only_meets_the_ask_is_not_judged_as_optional():
+    """m394: Sam's Friday kept 2 visitor experiences for the 3 asked when the shorter day counted a rest stop as one;
+    the try's best discovery up to that shortfall meets the ask, the rest are still discoveries."""
+    from brain.moments import load_moments
+    from brain.config import DATA_DIR
+    cards = {m.id: m for m in load_moments(DATA_DIR / "moments")}
+    earlier = [{"moment_id": "m_wahaca_southbank", "rateable": True}, {"moment_id": "m_rfh_foyers_rest", "rateable": True},
+               {"moment_id": "m_borough_market_graze", "rateable": True}, {"moment_id": "a_kings_cross_canal", "rateable": True}]
+    tried = earlier + [{"moment_id": "m_wellcome_reading_room", "rateable": True, "predicted": -0.08},
+                       {"moment_id": "m_british_library_treasures", "rateable": True, "predicted": -0.32}]
+    kinds = dayplan.load_card_kinds(DATA_DIR / "catalogue" / "london.yaml")
+    main = sum(1 for st in earlier if dayplan.is_visitor_experience(cards.get(st["moment_id"]), kinds.get(st["moment_id"]),
+                                                                     st["moment_id"]))
+    disc = ["m_wellcome_reading_room", "m_british_library_treasures"]
+    left = dayplan.beyond_the_ask(disc, earlier, tried, main + 1, cards, kinds)
+    assert left == ["m_british_library_treasures"]          # the better one meets the ask; the other stays optional
+    assert dayplan.beyond_the_ask(disc, earlier, tried, main, cards, kinds) == disc   # no shortfall: both judged

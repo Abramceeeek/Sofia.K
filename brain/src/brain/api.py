@@ -1941,6 +1941,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 # m393: only visitor experiences are discoveries; a food stop, rest or slot is judged as before
                 disc = [m_ for m_ in dayplan.discoveries_in(stops, cls_, by_ready, app.state.card_kinds) if m_ not in had] \
                     if offer and n > part.stops else []
+                if disc and best is not None and brief.base_stops:   # m394: filling the traveller's own ask isn't optional
+                    disc = dayplan.beyond_the_ask(disc, best[1], stops, brief.base_stops, by_ready, app.state.card_kinds)
                 if disc:
                     # m393: each discovery's own figures, and the whole try's change apart (the include/offer test)
                     legs_ = getattr(plan, "leg_cost", None)
