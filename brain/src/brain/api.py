@@ -1941,8 +1941,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 # m393: only visitor experiences are discoveries; a food stop, rest or slot is judged as before
                 disc = [m_ for m_ in dayplan.discoveries_in(stops, cls_, by_ready, app.state.card_kinds) if m_ not in had] \
                     if offer and n > part.stops else []
+                meets: list[str] = []
                 if disc and best is not None and brief.base_stops:   # m394: filling the traveller's own ask isn't optional
-                    disc = dayplan.beyond_the_ask(disc, best[1], stops, brief.base_stops, by_ready, app.state.card_kinds)
+                    left_ = dayplan.beyond_the_ask(disc, best[1], stops, brief.base_stops, by_ready, app.state.card_kinds)
+                    meets, disc = [m_ for m_ in disc if m_ not in left_], left_
                 if disc:
                     # m393: each discovery's own figures, and the whole try's change apart (the include/offer test)
                     legs_ = getattr(plan, "leg_cost", None)
@@ -1967,6 +1969,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     if not ok:
                         for m_ in disc:
                             _offer(m_, figs[m_], travel_of(stops), "the day is not better than ending earlier")
+                        # m394: places that only meet the traveller's ask stay: the same stretch is searched once more
+                        # without the optional discoveries, so the ask isn't lost with them
+                        if meets and not skip:
+                            again, want2 = one(n, base_s, best, want, cap, skip=tuple(disc))
+                            if again is not best:
+                                return again, want2
                         return best, want
                     kept_figs.update(figs)
                 if best is None or excess < best[3]:
