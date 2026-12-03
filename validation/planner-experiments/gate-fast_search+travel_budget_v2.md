@@ -1,6 +1,6 @@
 # The London gate (m326)
 
-Run on 2 Dec 2026, from Brain commit 9d60250.
+Run on 3 Dec 2026, from Brain commit e44a35f.
 
 **An experiment, not the planner as it is:** planner experiments fast_search, travel_budget_v2 on (m376). Nothing live changes.
 
@@ -32,7 +32,7 @@ Failures in total (run 1): G1 0, G2a 0, G2b 7, G2c 0, G3 0, G3b 0, G4 0, G5 0, G
 | Run | G1 | G2a | G2b | G2c | G3 | G3b | G4 | G5 | G6 | G7 | G8 | G9 | G10 | G11 | G11h | G12 | G13 | G14 | G15 | G2 original (six; all eight) | Unused time | Waits mid-day | Days over the travel budget | Minutes over it | Different places |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 9; 12 | 1731 min | 0, 0 min | 10 of 16 | 208 min | 84 |
-| 2 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 9; 12 | 1731 min | 0, 0 min | 10 of 16 | 208 min | 84 |
+| 2 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 9; 12 | 1718 min | 0, 0 min | 11 of 16 | 219 min | 84 |
 | 3 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 9; 12 | 1731 min | 0, 0 min | 10 of 16 | 208 min | 84 |
 
 ## Quality measures (reviewed, not pass or fail)
