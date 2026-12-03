@@ -47,6 +47,9 @@ def dq(stops, cards, loved):
     day = (STATE.get("days") or [])[i] if i < len(STATE.get("days") or []) else {}
     date = day.get("date")
     q["travel_budget"] = (day.get("plan") or {}).get("travel_budget")
+    # m393: the discovery offer's own record: what was offered (never a stop) and each discovery's figures
+    q["discovery_offers"] = [o.get("moment_id") for o in ((day.get("plan") or {}).get("discoveries") or [])]
+    q["discovery_values"] = (day.get("plan") or {}).get("discovery_values")
     q["places_pred"] = [(st["moment_id"].split("#")[0], STATE.get("pred", {}).get((date, st["moment_id"].split("#")[0])),
                          STATE.get("chance", {}).get((date, st["moment_id"].split("#")[0])))
                         for st in stops if st.get("rateable")]
