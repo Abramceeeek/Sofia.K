@@ -50,6 +50,14 @@ def dq(stops, cards, loved):
     q["places_pred"] = [(st["moment_id"].split("#")[0], STATE.get("pred", {}).get((date, st["moment_id"].split("#")[0])),
                          STATE.get("chance", {}).get((date, st["moment_id"].split("#")[0])))
                         for st in stops if st.get("rateable")]
+    # m392 (Abram, Batch 19: "Keep separate measurements for individual experience appeal, journey time and monetary
+    # cost, hard constraint compliance…"): the day's experience value (its stops' predicted enjoyment, the model's
+    # estimate, never real satisfaction) and its journey burden in the same units (every journey at full cost:
+    # experience value less PlanNotes.value_full), apart from minutes and money
+    exp = [STATE.get("pred", {}).get((date, st["moment_id"].split("#")[0])) for st in stops]
+    q["experience_value"] = round(sum(v for v in exp if v is not None), 3) if stops else 0.0
+    q["journey_burden"] = (round(q["experience_value"] - q["own_value_full"], 3)
+                           if q.get("own_value_full") is not None else None)
     # m386: every stop for scripts/traveller_report.py (its `stops_detail` input)
     q["stops_detail"] = [{"id": st["moment_id"], "rateable": bool(st.get("rateable")),
                           "predicted": STATE.get("pred", {}).get((date, st["moment_id"].split("#")[0])) if st.get("rateable") else None,

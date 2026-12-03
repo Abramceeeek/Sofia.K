@@ -196,3 +196,13 @@ def test_a_place_below_good_discovery_is_never_an_extra():
                                           weak_ids=frozenset({"x"}), **{**kw, "weak_max": 0}).stops}
     assert "x" not in held and {"a", "b"} <= held               # low confidence or poor: never an extra
     assert xp.parse("full_discovery") == {"full_discovery"}
+
+
+def test_the_development_candidate_is_fast_search_and_full_cost_travel_and_off_by_default():
+    """m392 (Abram, Batch 19): fast_search + travel_budget_v2 together, each its own flag; never travel_steep;
+    nothing on unless named."""
+    from brain import experiments as xp_
+    assert xp_.parse("dev_candidate") == {"fast_search", "travel_budget_v2"}
+    assert "travel_steep" not in xp_.parse("dev_candidate")
+    assert xp_.parse(None) == frozenset() and xp_.parse("") == frozenset()
+    assert xp_.parse("dev_candidate,discovery_offer") == {"fast_search", "travel_budget_v2", "discovery_offer"}

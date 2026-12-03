@@ -168,6 +168,11 @@ def trip(row: dict, util: dict | None, floor: float, scale: float, targets: dict
     fails = row.get("fails") or {}
     return {"days": len(days), "own": sum(own) if own and all(v is not None for v in own) else None,
             "enjoyment": sum(d.get("utility") or 0 for d in days), "places": n_places,
+            # m392: the journey burden in model units (every journey at full cost), and days that are a must-go's
+            # accepted exception to the soft target
+            "burden": (sum(d["journey_burden"] for d in days) if days and all(d.get("journey_burden") is not None
+                                                                              for d in days) else None),
+            "exceptions": sum(((d.get("travel_budget") or {}).get("exception") == "must_go") for d in days),
             "places_set": places, "travel": travel,
             "money": sum(money) if money and all(v is not None for v in money) else None,
             "left": sum(d.get("left_at_end_min") or 0 for d in days),
@@ -247,8 +252,8 @@ def build(configs: list[tuple[str, list[dict]]], baseline: str, util: dict | Non
                 continue
             ts = T[key]
             row = {"n": len(ts), **{m: _mean_sd([t[m] for t in ts]) for m in
-                                     ("own", "enjoyment", "places", "travel", "money", "left", "discoveries",
-                                      "over_min", "over_days", "hard", "G11", "G12", "fails")},
+                                     ("own", "enjoyment", "burden", "places", "travel", "money", "left", "discoveries",
+                                      "over_min", "over_days", "hard", "exceptions", "G11", "G12", "fails")},
                    "days": max(t["days"] for t in ts), "same_trip": len({t["stops"] for t in ts}) == 1,
                    "derived_budget": any(t["derived_budget"] for t in ts)}
             if name != baseline and key in A:
@@ -262,7 +267,8 @@ def build(configs: list[tuple[str, list[dict]]], baseline: str, util: dict | Non
                     row["vs"]["delta_floor"] = mean(bf) - mean(af)
                     row["vs"]["zero_dependent"] = (row["vs"]["verdict"] != "unchanged" and
                                                    (row["vs"]["delta_floor"] > 0) != (row["vs"]["delta"] > 0))
-                for m in ("enjoyment", "places", "travel", "money", "left", "over_min", "hard", "G11", "G12"):
+                for m in ("enjoyment", "burden", "places", "travel", "money", "left", "over_min", "hard", "exceptions",
+                          "G11", "G12"):
                     av, bv = [t[m] for t in a], [t[m] for t in b]
                     row.setdefault("d", {})[m] = (mean(bv) - mean(av)) if all(
                         v is not None for v in av + bv) else None
@@ -421,9 +427,10 @@ def markdown(rep: dict) -> str:
             continue
         L += ["", f"## {name} against {base}, by traveller", "",
               "| Traveller | Runs | Own value, baseline | Own value | Change | Unchanged within | Verdict | Runs agree | "
-              "Δ at floor zero | Δ enjoyment | Δ places | Δ journey min | Δ £ an adult | Δ min left at end | "
-              "Over target: days (min) | Hard limit days | G11 | G12 | Added places (weak) |",
-              "|---|" + "---|" * 18]
+              "Δ at floor zero | Δ experience value | Δ journey burden | Δ places | Δ journey min | Δ £ an adult | "
+              "Δ min left at end | Over target: days (min) | Hard limit days | Must-go exception days | G11 | G12 | "
+              "Added places (weak) |",
+              "|---|" + "---|" * 20]
         for key, t in c["trav"].items():
             b0 = rep["configs"][base]["trav"].get(key)
             v, d = t.get("vs"), t.get("d", {})
@@ -433,10 +440,11 @@ def markdown(rep: dict) -> str:
                      f"{('**' + v['verdict'] + '**') if v and v['verdict'] == 'worse' else (v['verdict'] if v else 'n/a')}"
                      f"{' (zero-dependent)' if v and v['zero_dependent'] else ''} | "
                      f"{('yes' if v['agree'] else 'no') if v else 'n/a'} | {_f(v['delta_floor'], sign=True) if v else 'n/a'} | "
-                     f"{_f(d.get('enjoyment'), sign=True)} | {_f(d.get('places'), 1, sign=True)} | "
+                     f"{_f(d.get('enjoyment'), sign=True)} | {_f(d.get('burden'), sign=True)} | "
+                     f"{_f(d.get('places'), 1, sign=True)} | "
                      f"{_f(d.get('travel'), 0, sign=True)} | {_f(d.get('money'), 0, sign=True)} | "
                      f"{_f(d.get('left'), 0, sign=True)} | {_ms(t['over_days'], 1)} ({_ms(t['over_min'], 0)}) | "
-                     f"{_ms(t['hard'], 1)} | {_ms(t['G11'], 1)} | {_ms(t['G12'], 1)} | "
+                     f"{_ms(t['hard'], 1)} | {_ms(t['exceptions'], 1)} | {_ms(t['G11'], 1)} | {_ms(t['G12'], 1)} | "
                      f"{len(ad)} ({sum(a['weak'] is True for a in ad)})" + " |")
         lines = []
         for key, t in c["trav"].items():

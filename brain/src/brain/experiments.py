@@ -67,8 +67,13 @@ APPROVED = frozenset({"meal_route", "travel_said"})
 # - history_v2: a cap of three for a stated history interest, four different experiences on a requested history-heavy
 #   day, near-copies one a day (data/history_similar.yaml); the 14 broad kinds are descriptive only.
 # - history_v1: the same, but at most one of each broad kind a day (data/history_kinds.yaml, the 11 kinds).
+# m392 (Abram, Batch 19: "Use fast_search and travel_budget_v2 together as the preferred development configuration.
+# Keep both controlled by explicit feature flags. Do not enable them in production"): `dev_candidate` names the two
+# together, each still its own flag; nothing is on unless named in BRAIN_PLANNER_EXPERIMENTS, which production never
+# sets. `travel_steep` is not part of it (rejected).
 BUNDLES = {"history_v2": frozenset({"history", "history_heavy", "history_similar"}),
-           "history_v1": frozenset({"history", "history_heavy", "history_kinds"})}
+           "history_v1": frozenset({"history", "history_heavy", "history_kinds"}),
+           "dev_candidate": frozenset({"fast_search", "travel_budget_v2"})}
 
 # ---- anchor ---------------------------------------------------------------------------------------------------------
 ANCHOR_MIN = 20          # minutes from the day's start to the loved place above which the day is built around it
