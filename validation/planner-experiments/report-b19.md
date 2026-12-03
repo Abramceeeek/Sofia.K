@@ -263,4 +263,46 @@ is deployed. `render.yaml`, the apps, CI and the friends' round build are unchan
 
 ## 8. Batch 20 recommendation
 
-NEXT
+**Release blockers that remain:**
+- The London gate fails in every configuration.
+- No real ratings exist yet.
+- TfL's terms are unread by anyone.
+- The model undervalues expensive, crowded loved places.
+
+**Recommended for Batch 20, in this order** (Claude's hours; your time is decisions only unless stated):
+
+1. **Your decision: make `dev_candidate` the branch's default planner.** Still not production; production needs its own
+   approval and a deploy plan.
+   - **The evidence:** two sessions now agree that no traveller is worse on the full-cost measure (Batch 18: 2 better /
+     6 unchanged / 0 worse; Batch 19: 3 / 5 / 0).
+   - Gate failures 12 a run against 14-15.
+   - Every plan identical across runs.
+   - About 1 h, then a full suite and gate.
+2. **A deterministic evaluation mode,** a solution limit instead of the wall-clock limit, for benchmarks only. Today's
+   per-traveller verdicts can flip between sessions; the control found a false "worse" on the old measure. About 2 h.
+3. **The discovery offer:**
+   - One more session to confirm, since a per-traveller change should count only if it repeats.
+   - Then your decision on showing offers in the apps, which is traveller-facing, so it isn't built.
+   - The early-ending line should also fire only when ODYS actually tried and rejected a discovery, not on every early
+     Full day. About 2 h, plus the app work if approved.
+4. **Loved experiences:**
+   - Option E, wording such as "kept because you said you loved it". Traveller-facing, so it needs your approval;
+     about 1-2 h.
+   - Option B, a stated-love term, only as a labelled guess until the friends' round's real ratings can size it
+     (option D).
+5. **A hidden-taste traveller panel:** 100-200 synthetic travellers whose tastes are hidden from the planner, each
+   planned at all three day feels. It would settle whether changes favour travellers with more high-scoring places.
+   About 5 h.
+6. **Recovery:**
+   - A requested coffee should go inside the day's longest run (Batch 18's defect), about 2 h.
+   - Then the friends' Relaxed Saturday re-tested with the Terrace Café and any further verified venues near London
+     Fields or King's Cross.
+7. **TfL, your step:** about 20 min with the checklist in `tfl-licence-matrix.md`, then a lawyer's confirmation.
+   After that, the 39-leg journey check runs with your key.
+
+**Not recommended:**
+- `travel_steep`.
+- Automatic coffee.
+- The eastbound boat.
+- `full_discovery` as an automatic filler.
+- Any change to production defaults before the decisions above.
