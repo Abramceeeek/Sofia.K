@@ -54,8 +54,10 @@ KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight",
 #   fuller day, plus what the day's meals add (a "near X" lunch nothing, a dinner its bonus, a named food card the
 #   person's own liking for it: the values the solver ranks one meal against another by; a meal's value doesn't move
 #   with the bar, so at a higher bar a dinner counts for more against an extra place), less every journey in full.
-#   The day at the number of places they asked for is the starting point; a fuller day replaces it only if it is
-#   worth more and holds no fewer places (`better_day`). On a try with extra places the solver is paid no per-place
+#   The try kept is the one that holds the most of the places they asked for and, among those, is worth the most
+#   (`better_day`). A place is a main place: a meal, their own time, a coffee and a seated rest are not (the gate's
+#   G2a), so where the day as asked spends a stop on a rest, a try with one stop more that holds every place asked
+#   for is kept instead. On a try with extra places the solver is paid no per-place
 #   bonus, so the tries themselves change too, not only the choice between them: the bonus only made the solver add
 #   places the choice would then refuse. The bar is a chance of Good, by day feel (EXTRA_BAR_P; BRAIN_EXTRA_BAR_P
 #   for a sweep): 0.65 is today's "strong match", 0.5 the floor, and never below the floor. It is Abram's to set.
@@ -128,11 +130,12 @@ def worth_more(new: float | None, best: float | None) -> bool:
 
 def better_day(new_places: int, new_value: float | None, best_places: int, best_value: float | None,
                need: int) -> bool:
-    """m403 (`value_choice`): does a try replace the best day so far? `need` is the number of places in the day at
-    the number they asked for (or that number itself, when that day couldn't be planned). A day short of `need`
-    never replaces one that holds more of it, whatever it is worth: the places a traveller asked for are never
-    reduced. Between days that hold as much of it, the one worth more to the person wins. Places beyond `need`
-    count only through what they are worth, so the result doesn't depend on the order of the tries."""
+    """m403 (`value_choice`): does a try replace the best day so far? `need` is the number of places they asked
+    for, and a day's places are its main places: a meal, their own time, a coffee and a seated rest are not. A day
+    short of `need` never replaces one that holds more of it, whatever it is worth: the places a traveller asked
+    for are never reduced, and a day that holds more of them replaces one that holds fewer. Between days that hold
+    as much of it, the one worth more to the person wins. Places beyond `need` count only through what they are
+    worth, so the result doesn't depend on the order of the tries."""
     new_held, best_held = min(new_places, need), min(best_places, need)
     if new_held != best_held:
         return new_held > best_held

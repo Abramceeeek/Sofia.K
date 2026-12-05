@@ -1982,7 +1982,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             by_value = "value_choice" in xp and tag != "before" and not mine
             bar_p = {**experiments.EXTRA_BAR_P, **(settings.extra_bar_p or {})}[day_feel] if by_value else None
             extra_top = (settings.extra_top or experiments.EXTRA_TOP) if "extra_top" in xp else None
-            asked_places: list[int] = []   # m403: the places in the day at the number they asked for
 
             def tries(base_s: float) -> tuple[tuple | None, str | None]:
                 """The stretch's stop counts, each searched for base_s (the extra tries for half): the best plan, and
@@ -2064,14 +2063,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 if n > part.stops and dayplan.disproportionate(stops, loved_cards):
                     return best, want
                 if by_value:
-                    # m403: the day at the number of places they asked for is the starting point (that number is
-                    # theirs). A try with extra places replaces the best so far only if it is worth more to the
-                    # person and holds at least as many places as that first day (experiments.better_day): so the
-                    # order of the tries doesn't matter, and the fullest day wins only when it is also the most
-                    # valuable one. If that first day couldn't be planned, the number they asked for stands in
-                    if n <= part.stops and not asked_places:
-                        asked_places.append(plan.choice_places)
-                    need = asked_places[0] if asked_places else brief.base_stops
+                    # m403: the number of places they asked for is theirs. Of the stretch's tries, the one that
+                    # holds the most of that number is kept, and among those that hold it the one worth the most
+                    # to the person (experiments.better_day): so the order of the tries doesn't matter, and the
+                    # fullest day wins only when it is also the most valuable one. The number is the one they
+                    # asked for, not what the first try managed: where that try spends one of its stops on a
+                    # seated rest, a try with a stop more that holds every place asked for is kept instead
+                    need = brief.base_stops or part.stops
                     took = best is None or experiments.better_day(
                         plan.choice_places, plan.choice_value, best[0].choice_places, best[0].choice_value, need)
                     if not probe:   # the travel-limit probe plans nothing: it isn't one of the stretch's tries
@@ -2132,8 +2130,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         # back to is what the fix removes. What it did to the day's places and worth is logged, so
                         # the evaluation can count it
                         fewer2 = not experiments.holds_the_places(
-                            plan2.choice_places, best[0].choice_places,
-                            asked_places[0] if asked_places else best[4].base_stops)
+                            plan2.choice_places, best[0].choice_places, best[4].base_stops or part.stops)
                         keep2 = keep2 and not fewer2
                         xp_note({"date": day.isoformat(), "part": tag, "rule": "value_choice", "step": "back_replan",
                                  "kept": keep2, "fewer_places": fewer2,

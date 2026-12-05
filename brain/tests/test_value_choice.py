@@ -21,7 +21,7 @@ from fastapi.testclient import TestClient
 from brain import dayplan
 from brain import experiments as xp
 from brain.config import DATA_DIR, Settings, _extra_bar_p
-from brain.moments import Point
+from brain.moments import Point, load_moments
 from brain.personal import prior_only
 from brain.population import load_population
 from brain.travel import LondonEstimate
@@ -231,8 +231,13 @@ def _trip(tmp_path, key, flags, bar=None, spy=None, log=None, **trip):
             xp.log.setLevel(level)
 
 
+RESTS = {m.id for m in load_moments(DATA_DIR / "moments") if (m.feel_word or "") == "Resting"}
+
+
 def _places(day):
-    return [k for k in day if not k.startswith(("lunch@", "dinner@", "coffee@", "mine")) and "#" not in k]
+    """A day's main places, as the gate's G2a counts them: not a meal, their own time, a coffee or a seated rest."""
+    return [k for k in day if not k.startswith(("lunch@", "dinner@", "coffee@", "mine")) and "#" not in k
+            and k not in RESTS]
 
 
 def _stretches(log):
@@ -297,13 +302,33 @@ def test_a_day_worth_more_with_fewer_places_than_asked_is_never_taken(tmp_path):
     assert len(_places(dict(days)["2026-12-05"])) == 3
 
 
+def test_a_seated_rest_is_not_one_of_the_places_asked_for(tmp_path):
+    """Found on the gate (5 Dec, after three reviews): sam asked for three places; the day as asked held two and a
+    seated rest in the Royal Festival Hall foyers, passed for three, and was kept over a day of four places. A rest
+    is part of the day and of its worth, but not one of the places asked for (the gate's G2a): the try that holds
+    them is kept, though it is worth less."""
+    log: list[dict] = []
+    seen: list[dict] = []
+    days = _trip(tmp_path, "sam", BASE + ",value_choice", log=log, spy=seen)
+    assert RESTS == {"m_rfh_foyers_rest"}
+    tries = _stretches(log)[("2026-12-04", "main")]
+    asked = tries[0]
+    assert not asked["extra"] and (asked["places"], asked["need"]) == (2, 3)
+    assert [r for r in seen if r["date"] == "2026-12-04" and not r["extra"] and r["value"] == asked["worth"]
+            and RESTS & set(r["stops"])]                              # that try is the one with the rest in it
+    kept = [t for t in tries if t["took"]][-1]
+    assert kept["extra"] and kept["places"] >= 3 and kept["worth"] < asked["worth"]
+    assert len(_places(dict(days)["2026-12-04"])) >= 3
+
+
 def test_better_day_puts_the_places_asked_for_before_what_the_day_is_worth():
     # the day as asked holds 3: a try with 2 never replaces it, however much it is worth
     assert not xp.better_day(2, 9.0, 3, -1.0, need=3)
     # at least as many: the one worth more wins, and a tie keeps the earlier (shorter) day
     assert xp.better_day(4, 1.1, 3, 1.0, need=3) and not xp.better_day(4, 1.0, 3, 1.0, need=3)
     assert not xp.better_day(5, 0.9, 4, 1.0, need=3)                  # places beyond those asked count only by worth
-    # the day as asked couldn't be planned (need is then the number asked): the try that holds more of it wins
+    # the day as asked fell short of the number asked (a stop spent on a rest, or nothing else fitted): the try
+    # that holds more of it wins, whatever each is worth
     assert xp.better_day(3, 0.1, 2, 5.0, need=3) and not xp.better_day(2, 9.0, 4, 2.0, need=3)
     assert xp.better_day(2, 1.0, 1, 5.0, need=3)
     # and a day re-planned after the choice holds as many of them as the day chosen, or it isn't kept

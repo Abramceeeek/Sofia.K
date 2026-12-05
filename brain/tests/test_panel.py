@@ -139,11 +139,22 @@ def test_scoring_one_trip_keeps_the_three_kinds_of_measure_apart():
                {"id": READY[0], "arrive": "10:00", "depart": "11:00", "travel_min": 50},
                {"id": f"lunch@{READY[0]}", "arrive": "12:00", "depart": "12:45", "travel_min": 5},
                {"id": f"{READY[1]}#lunch", "arrive": "13:00", "depart": "14:00", "travel_min": 40}]}]}
+    assert pb.score(rec, t, seg | {"trip": seg["trip"] | {"day_start": "10:00", "day_end": "16:00"}}, {}, {"gentle": 60},
+                    answered=set())["days_short"] is None                                        # a run with no stop keys
+    for st, rest in zip(rec["days"][0]["stops"], (False, False, False)):
+        st |= {"key": st["id"], "rest": rest}
     seg["trip"] |= {"day_start": "10:00", "day_end": "16:00"}
     s = pb.score(rec, t, seg, {}, {"gentle": 60}, answered={READY[0]})
     assert s["n_places"] == 2 and s["exp_mean"] == 3.0 and (s["great"], s["poor"]) == (1, 1)      # the meal slot isn't a place
     assert (s["great_day"], s["poor_day"], s["places_day"], s["peak"]) == (1.0, 1.0, 2.0, 5.0)    # per day, and the best
-    assert s["asked"] == 1                                                                         # 2 stops, one the meal
+    # two places a day asked (lunch is extra on a trip day); the food card planned as the lunch is not a main place
+    assert (s["asked"], s["n_main"], s["days_short"]) == (2, 1, 1)
+    rec["days"][0]["stops"].append({"id": READY[2], "key": READY[2], "rest": True, "arrive": "14:10", "depart": "14:40",
+                                    "travel_min": 0})
+    assert pb.score(rec, t, seg, {}, {"gentle": 60}, answered=set())["n_main"] == 1                # nor is a seated rest
+    rec["days"][0]["stops"][-1]["rest"] = False
+    assert pb.score(rec, t, seg, {}, {"gentle": 60}, answered=set())["days_short"] == 0
+    rec["days"][0]["stops"].pop()
     assert s["travel_min"] == 95 and s["days_over_target"] == 1 and s["days_over_own_limit"] == 1
     assert (s["must_go_planned"], s["must_go"]) == (1, 1) and s["gate_fails"] == 1                # G11x is listed, not counted
     assert s["new_ndcg10"] != s["ndcg10"] or s["ndcg10"] is not None                              # the answered card left out

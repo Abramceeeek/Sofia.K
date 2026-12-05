@@ -714,7 +714,8 @@ class PlanNotes:
     # m401 `det_search`: a counted search ran into its time cap, so this plan may not repeat (planner.DayPlan)
     search_capped: bool = False
     # m403 `value_choice`: what this day is worth to the person against the bar for an extra place, and how many
-    # places it holds (meals, the person's own time and a coffee are not places). None with no experiment
+    # places it holds (meals, the person's own time, a coffee and a seated rest are not places). None with no
+    # experiment
     choice_value: float | None = None
     choice_places: int = 0
 
@@ -1419,7 +1420,10 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                   and not st.moment_id.startswith("coffee@") and _base(st.moment_id) in u_hat]
         meals = sum(by_cand[st.moment_id].utility + off.get(_base(st.moment_id), 0.0) for st in plan.stops
                     if by_cand[st.moment_id].lunch or by_cand[st.moment_id].dinner)
-        notes.choice_places = len(places)
+        # A seated rest (the feeling word "Resting") is part of the day and of its worth, but it is not one of the
+        # places they asked for (the gate's G2a, m346): counted as one, a day of two places and a rest passed for
+        # the three asked (found on the gate, 5 Dec: sam, 4 Dec)
+        notes.choice_places = sum(not by_cand[st.moment_id].rest for st in places)
         notes.choice_value = round(float(sum(u_hat[_base(st.moment_id)] - bar + float(b[idx["packed_pace"]]) / 2.0
                                              for st in places) + meals
                                          - sum(full.penalty(st.travel_min) for st in plan.stops)), 4)

@@ -215,7 +215,10 @@ def run_one(c, t: dict, seg: dict, ins: dict, start, cards_at, captured: list, n
     rec["appeal"] = {k: round(v, 4) for k, v in appeal.items()}
     rec["days"] = [{"date": d["date"], "part": k,
                     "stops": [{"id": st["moment_id"], "arrive": st["arrive"], "depart": st["depart"],
-                               "travel_min": st["travel_min"]} for st in d[k]["stops"]]}
+                               "travel_min": st["travel_min"],
+                               # m403: what tells a main place from a named meal ("<card>#lunch") and a seated rest
+                               "key": st.get("key") or st["moment_id"],
+                               "rest": (st.get("feel_word") or "") == "Resting"} for st in d[k]["stops"]]}
                    for d in body["days"] for k in ("before", "plan") if d.get(k)]
     rec["body"] = body                        # the gate's checks read the whole answer; dropped after scoring
     return rec
@@ -355,6 +358,13 @@ def base(mid: str) -> str:
     return mid.split("#")[0]
 
 
+def main_place(st: dict) -> bool:
+    """m403: is a recorded stop one of the day's main places? Not a meal or coffee slot, the person's own time, a
+    named food card planned as the meal ("<card>#lunch", "<card>#dinner") or a seated rest (the gate's G2a)."""
+    key = st["key"]
+    return not (key.startswith(SLOTS) or key.endswith(("#lunch", "#dinner")) or st.get("rest"))
+
+
 def _expected_gains(order_key: dict[str, float], gain: dict[str, float], ids: list[str], k: int) -> list[float]:
     """The gain expected at each of the first k places of the model's order, when cards the model scores the same
     are in any order among themselves: each tied block's mean gain at every place the block spans. (An order by card
@@ -406,10 +416,19 @@ def score(rec: dict, t: dict, seg: dict, key_cards: dict[int, list[str]], target
     places = [c for day in days for c in by_day[day]]
     rated = [truth[c] for c in places if c in truth]
     n_days = max(1, len(days))
-    lunch = dayplan.spans_lunch(dayplan.parse_hhmm(seg["trip"]["day_start"]), dayplan.parse_hhmm(seg["trip"]["day_end"]))
-    asked = (seg["trip"]["stops_per_day"] - (1 if lunch else 0)) * len(days)     # the places asked for, the meal apart
+    # The places asked for: a trip day holds their places a day and lunch is extra (D122). Until Batch 22 this took
+    # one off for the lunch, as a single day plan's stop count does, and so understated the number asked by one a day
+    per_day = seg["trip"]["stops_per_day"]
+    asked = per_day * len(days)
+    # m403: a day's main places, as the gate's G2a counts them (not a meal, a coffee, their own time or a seated
+    # rest), and the days that hold fewer than the number asked. None for a run recorded before stops carried a key
+    keyed = all("key" in st for d in rec["days"] for st in d["stops"])
+    main = {day: sum(main_place(st) for d in rec["days"] if d["date"] == day for st in d["stops"])
+            for day in days} if keyed else None
     peaks = [max(truth[c] for c in by_day[day] if c in truth) for day in days if any(c in truth for c in by_day[day])]
     out |= {"n_places": len(places), "asked": asked, "days": len(days),
+            "n_main": sum(main.values()) if main is not None else None,
+            "days_short": sum(v < per_day for v in main.values()) if main is not None else None,
             "exp_mean": sum(rated) / len(rated) if rated else None,
             "great": sum(r >= 4 for r in rated), "poor": sum(r <= 2 for r in rated),
             # per day, so an arm that plans more places is not judged by a mean it diluted or a mean it concentrated
@@ -618,11 +637,15 @@ def report(files: list[Path], out: Path) -> None:
                  f"{tot(rows, 'days_over_own_limit')} | "
                  f"{num(mean(rows, 'free_end_min'), '.1f')} |")
     L += ["", "## Constraint compliance and coverage", "",
-          "| Arm | Places planned / asked (meals apart) | Gate failures | Travellers with none | Disliked places planned | "
-          "Must-go planned | Loved places planned | Mean hidden rating of the loved places planned |", "|---|---|---|---|---|---|---|---|"]
+          "| Arm | Main places planned / asked | Days short of the places asked | Gate failures | Travellers with none | "
+          "Disliked places planned | Must-go planned | Loved places planned | Mean hidden rating of the loved places planned |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for m, rows in arms:
         lt = [x for r in rows for x in r.get("loved_truth") or []]
-        L.append(f"| {m['arm']} | {tot(rows, 'n_places')} / {tot(rows, 'asked')} | {tot(rows, 'gate_fails')} | "
+        keyed = all(r.get("n_main") is not None for r in rows if r.get("planned"))
+        L.append(f"| {m['arm']} | {tot(rows, 'n_main') if keyed else '–'} / {tot(rows, 'asked')} | "
+                 f"{str(tot(rows, 'days_short')) + ' of ' + str(tot(rows, 'days')) if keyed else '–'} | "
+                 f"{tot(rows, 'gate_fails')} | "
                  f"{sum(1 for r in rows if r.get('planned') and not r.get('gate_fails'))} | {tot(rows, 'disliked_planned')} | "
                  f"{tot(rows, 'must_go_planned')}/{tot(rows, 'must_go')} | {tot(rows, 'loved_planned')}/{tot(rows, 'loved_places')} | "
                  f"{(sum(lt) / len(lt) if lt else float('nan')):.2f} |")
@@ -633,6 +656,10 @@ def report(files: list[Path], out: Path) -> None:
             L.append(f"| {m['arm']} | " + " | ".join(str(sum((r.get("gate") or {}).get(g, 0) for r in rows)) for g in gates) + " |")
         L += ["", "The gate's checks were written for its own six travellers. A loved place counts for the gate only "
               "when it was swiped; G11x (over the travel target for a place asked for by name) is listed, not counted.", ""]
+    L += ["A main place is a planned stop that is not a meal (a slot, or a food card planned as the lunch or dinner), "
+          "a coffee, the person's own time or a seated rest; the number asked is their places a day (lunch is extra). "
+          "A day is short when it holds fewer main places than that. The experience measures above count every card "
+          "with a hidden rating, a food card planned as the meal included.", ""]
     # m403 (Batch 22): by day feel, plain means. A day's fullness is the founder's question, so the means sit by arm and
     # feel; the intervals stay in the all-panel tables, where the scenarios are the independent units.
     feel_of = {r["key"]: segs[r["segment"]].get("day_feel") for _, rows in arms for r in rows}
@@ -699,18 +726,23 @@ def report(files: list[Path], out: Path) -> None:
     chosen = [m for m, _ in arms if any(r.get("choice_log") for r in raw[m["arm"]].values())]
     if chosen:   # m403: `value_choice`'s own log: which try each stretch kept, and what the later re-plan did
         L += ["## How each day was chosen (arms with `value_choice`)", "",
-              "From the experiment's own log. A stretch is one planned part of a day; its first try holds the number "
-              "of places asked for, the others up to the day feel's extra places. \"Fuller\" counts the stretches "
-              "where a try with more places was worth more to the traveller and was kept. \"Short\" is a stretch "
-              "where nothing could be planned at the number asked. \"By minutes, another day\" counts the stretches "
+              "From the experiment's own log. A stretch is one planned part of a day; its first try has the number "
+              "of stops asked for, the others up to the day feel's extra places. A place is a main place (not a "
+              "meal, a coffee, their own time or a seated rest). \"Fuller\" counts the stretches where a try with "
+              "more places than they asked for was worth more to the traveller and was kept. \"The places asked, "
+              "from a later try\" is a try with more stops that holds exactly the number asked: kept because the "
+              "first try fell short of it (a stop spent on a rest), or because it was worth more. \"Short\" is a "
+              "stretch where the day kept holds fewer places than they asked for: no try held them all. \"By "
+              "minutes, another day\" counts the stretches "
               "where the rule without the experiment (the fewest minutes wrong) would have kept a different one of "
               "these same tries. \"Refused, fewer places\" counts tries that were worth more than the day kept but "
-              "held fewer places than the day as asked (the number asked for is never reduced). The last four "
+              "held fewer of the places asked for (the number asked for is never reduced). The last four "
               "columns are the re-plan that removes a crossing back across London, which still judges by minutes "
               "and runs after the choice, so the day delivered can differ from the try kept: how often it was kept, "
               "how often it dropped a place or lowered the day's worth, and the mean change in worth (utility "
               "units; 0.25 is about £10 at the population's cost weight).", "",
-              "| Arm | Day feel | Stretches | Kept as asked | Fuller: +1 | Fuller: +2 or more | Same number, other places | "
+              "| Arm | Day feel | Stretches | Kept as asked | Fuller: +1 | Fuller: +2 or more | "
+              "The places asked, from a later try | "
               "Short | By minutes, another day | Tries with extra places | Refused, fewer places | Re-plans kept | "
               "dropped a place | worth fell | Mean change in worth |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -735,10 +767,11 @@ def report(files: list[Path], out: Path) -> None:
                         kept = [t for t in tries if t["took"]][-1]
                         more = kept["places"] - kept["need"]
                         c["n"] += 1
-                        c[("asked" if kept["n"] >= kept.get("asked", kept["n"]) else "short") if not kept["extra"]
-                          else "more" if more > 1 else "one" if more == 1 else "same" if more == 0 else "short"] += 1
+                        c["short" if more < 0 else "asked" if not kept["extra"]
+                          else "more" if more > 1 else "one" if more == 1 else "same"] += 1
                         c["extra"] += sum(t["extra"] for t in tries)
-                        c["refused"] += sum(t["extra"] and not t["took"] and t["worth"] > kept["worth"] + 1e-9
+                        c["refused"] += sum(t["worth"] > kept["worth"] + 1e-9
+                                            and min(t["places"], t["need"]) < min(kept["places"], kept["need"])
                                             for t in tries)
                         if "wrong_min" in kept:
                             other = by_minutes(tries)
