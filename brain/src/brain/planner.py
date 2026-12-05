@@ -29,6 +29,7 @@ plans had two in a row). Lunch doesn't count, and a lunch between two of them br
 from __future__ import annotations
 
 import math
+import time
 from dataclasses import dataclass, field, replace
 
 from ortools.constraint_solver import pywrapcp, routing_enums_pb2
@@ -37,6 +38,8 @@ from .features import leg_features, moment_features
 from .moments import Moment, Point
 from .travel import TravelTimes
 
+DET_CAP_MIN_S = 10.0   # m401 (Batch 21): with a solution count, the time limit is only a safety cap: at least this long
+DET_CAP_FACTOR = 20    # ... and at least this many times the limit it replaces
 SCALE = 1000  # utility units → integer solver cost; travel adds 1 per minute as a tie-breaker
 MINE_BONUS = 50.0   # m200: the person's own time outweighs any place (lunch's bonus is 5)
 FLOOR_SPARES = 3    # m206 (GUESS): when the floor is lowered to fill a day, this many more of the best cards come in
@@ -153,6 +156,9 @@ class DayPlan:
     status: str = "ok"
     objective: int | None = None      # the solver's own cost (lower is better): compares two searches of one model
     limit_out: list[str] = field(default_factory=list)   # m387: must-do stops left out by the traveller's travel limit
+    # m401 (Batch 21): a solution-count search (`solutions_per_s`) ran into its time cap instead of its count, so the
+    # plan is not guaranteed to be the same on another run. Always False for the usual wall-clock search.
+    search_capped: bool = False
 
 
 def hhmm(minutes: int) -> str:
@@ -259,6 +265,7 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
            strategy: str = "PARALLEL_CHEAPEST_INSERTION", seeded: bool = False,
            travel_budget_min: int | None = None, weak_below: float | None = None,
            weak_max: int | None = None, weak_ids: frozenset[str] = frozenset(),
+           solutions_per_s: float | None = None,
            fast: bool = False, travel_max_min: int | None = None, soft_skip: frozenset[str] = frozenset(),
            steep_cost: int = 0) -> DayPlan | None:
     n = len(cands)
@@ -510,6 +517,16 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
     params.first_solution_strategy = getattr(routing_enums_pb2.FirstSolutionStrategy, strategy)
     params.local_search_metaheuristic = routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
     params.time_limit.FromMilliseconds(int(time_limit_s * 1000))
+    cap_s = None
+    if solutions_per_s:
+        # m401 (Batch 21, Abram m396: "controlled search limits"): the search stops after a fixed number of solutions,
+        # not after a fixed time, so the plan no longer depends on how busy the machine is. The count is a rate per
+        # second of the time limit it replaces, so every split of that limit (the portfolio, the half-time tries, the
+        # limit probe) stays a proportional count. The time limit stays only as a safety cap.
+        params.solution_limit = max(1, round(solutions_per_s * time_limit_s))
+        cap_s = max(DET_CAP_MIN_S, DET_CAP_FACTOR * time_limit_s)
+        params.time_limit.FromMilliseconds(int(cap_s * 1000))
+    started = time.perf_counter()
     sol = None
     if seeded and forced_last is None:
         # m216 (Abram, 7 Nov): stage 1, a valid day built step by step; stage 2, the solver improves it within the
@@ -526,6 +543,8 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
             sol = routing.SolveFromAssignmentWithParameters(initial, params) or initial
     if sol is None:
         sol = routing.SolveWithParameters(params)
+    # m401: reaching the cap means the count didn't end the search, so a repeat run may differ
+    capped = cap_s is not None and time.perf_counter() - started >= 0.98 * cap_s
     if sol is None:
         return None
 
@@ -549,7 +568,8 @@ def _solve(cands: list[Candidate], start_point: Point, day_start: int, day_end: 
         [s for s in stops if s.moment_id not in own]
     peak = max(peaks, key=lambda s: s.utility).moment_id if peaks else None
     return DayPlan(stops, round(value, 3), peak, False,
-                   dropped=[c.moment_id for c in cands if c.moment_id not in visited], objective=sol.ObjectiveValue())
+                   dropped=[c.moment_id for c in cands if c.moment_id not in visited], objective=sol.ObjectiveValue(),
+                   search_capped=capped)
 
 
 def _weak(c: Candidate, weak_below: float | None, weak_ids: frozenset[str] = frozenset()) -> bool:
@@ -680,7 +700,11 @@ def _solve_best(usable: list[Candidate], args: dict) -> DayPlan | None:
     plans = [_solve(usable, forced_last=None, **{**args, "seeded": False, "time_limit_s": limit * PORTFOLIO_SPLIT}),
              _solve(usable, forced_last=None, **{**args, "seeded": True, "time_limit_s": limit * (1 - PORTFOLIO_SPLIT)})]
     found = [p for p in plans if p is not None]
-    return min(found, key=lambda p: p.objective) if found else None
+    if not found:
+        return None
+    best = min(found, key=lambda p: p.objective)
+    best.search_capped = any(p.search_capped for p in found)   # m401: either search hitting its cap taints the choice
+    return best
 
 
 def _counted(p: "DayPlan", cands: list) -> int:
@@ -701,7 +725,8 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
              travel_budget_min: int | None = None, weak_below: float | None = None,
              weak_max: int | None = None, extra_bonus: float | None = None,
              weak_ids: frozenset[str] = frozenset(), fast: bool = False, travel_max_min: int | None = None,
-             soft_skip: frozenset[str] = frozenset(), steep_cost: int = 0) -> DayPlan:
+             soft_skip: frozenset[str] = frozenset(), steep_cost: int = 0,
+             solutions_per_s: float | None = None, fill_fix: bool = False) -> DayPlan:
     """Choose and order the stops for one day.
 
     Candidates below the floor or with no feasible time window are left out before solving,
@@ -712,6 +737,10 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
     m387: `travel_max_min` is the traveller's own maximum for the day's journeys, never exceeded: a must-do stop that
     can't fit within it is left out, and `limit_out` names it when the limit is why (`status` says so too).
     `soft_skip` and `steep_cost` are `travel_budget_v2`'s (see `_solve`).
+
+    m401 (Batch 21): `solutions_per_s` replaces the wall-clock search limit by a solution count (see `_solve`), so a
+    plan is the same on a busy machine. `fill_fix` makes two fallbacks count real places only: the floor relaxation
+    ignores dinner and coffee slots, and the bonus ladder returns its fullest plan, not its last. Both default off.
     """
     must = frozenset(must_include)
     if min_stops:
@@ -719,7 +748,10 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
         # never leave a day short of its places. In simulation about 1 person in 8 had only 0-2 cards above it, so
         # their day had 0-2 places (and Test B's pair would differ in length). Then the person's own best cards come
         # in instead. A place they said they didn't enjoy never does: dayplan leaves those out before this.
-        places = sorted((c.utility for c in cands if not c.lunch and not c.mine and _start_ranges(c, day_start, day_end)),
+        # m401 (Batch 21, `fill_fix`): dinner and coffee slots are not places. Counted as places they always clear the
+        # floor, so the relaxation below never fired on a day that carried them and a short day stayed short.
+        places = sorted((c.utility for c in cands if not c.lunch and not c.mine and _start_ranges(c, day_start, day_end)
+                         and not (fill_fix and (c.dinner or c.moment_id.startswith("coffee@")))),
                         reverse=True)
         # m206 (WS7 benchmark): with spares. Letting in exactly `min_stops` cards left a day short whenever those
         # couldn't fit together (an evening after three places that close at 18:00 gave one place, not three).
@@ -743,7 +775,8 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
                 theme_adjacent=theme_adjacent,
                 fixed_count=bool(min_stops) and min_stops >= max_stops, seeded=seeded,
                 travel_budget_min=travel_budget_min, weak_below=weak_below, weak_max=weak_max, weak_ids=weak_ids,
-                fast=fast, travel_max_min=travel_max_min, soft_skip=frozenset(soft_skip), steep_cost=steep_cost)
+                fast=fast, travel_max_min=travel_max_min, soft_skip=frozenset(soft_skip), steep_cost=steep_cost,
+                solutions_per_s=solutions_per_s)
     status = "ok"
     if min_stops and not retry_min:
         # m331: a try with extra places (dayplan's Brief.extra): no hard minimum, which defeats the first-solution
@@ -760,14 +793,22 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
         # The hard minimum can defeat the first-solution heuristic. Drop it and instead add a
         # growing per-stop bonus (in utility units) until the plan has enough stops.
         args["min_stops"] = None
+        rungs: list[tuple[float, DayPlan]] = []
         for bonus in (0.0, 0.5, 1.0, 2.0, 4.0):
             best = _solve_best(usable, {**args, "stop_bonus": bonus})
+            if best is not None:
+                rungs.append((bonus, best))
             if best is not None and _counted(best, usable) >= min_stops:
                 break
         if best is not None and _counted(best, usable) >= min_stops:
             args["stop_bonus"] = bonus
         else:
             status = f"could not fit {min_stops} stops"
+            if fill_fix and rungs:
+                # m401 (Batch 21, `fill_fix`): no rung reached the number, so keep the fullest plan any rung found
+                # (the smallest bonus on a tie, which accepts the shortest journeys), not whatever the last rung
+                # gave: that one carries the largest per-stop bonus and could be empty
+                best = max(rungs, key=lambda r: (_counted(r[1], usable), -r[0]))[1]
     limit_out: list[str] = []
     if best is None and args["must_include"]:
         musts = args["must_include"]
