@@ -6,7 +6,7 @@ new question, and nothing in the frozen friends' round changes.
 turned into the chance of "Good" or better) and the line shown beside it. The quality perspectives and data confidence
 (quality.py) are computed, not stored yet: storing them with each stop is a later step, for Abram (no new table).
 
-**After the experience** (stored today): the 1-5 rating after a stop (Good or better = 4 or 5), "Would you bring
+**After the experience** (stored today): the 1-5 rating after a stop (Good or better = 3, 4 or 5), "Would you bring
 someone here?", and at the end of a day "Was it worth what you spent?" and "Would you do this day again?".
 Not collected (and not to be added without Abram's approval, never into the frozen round): whether a stop matched
 expectations (approved to investigate after the round, m260) and whether the person would recommend it (deferred):
@@ -24,7 +24,14 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-GOOD_RATING = 4                    # "Good" or better on the 1-5 scale (dayplan's match words use the same line)
+# m401 (Batch 21, a defect found by the algorithm review): the event that is predicted and the event that is scored
+# must be the same one. The app's scale is 1 Disappointing, 2 Fine, 3 Good, 4 Great, 5 Unforgettable, and the model's
+# "chance of Good or better" is P(rating >= 3): the cutpoint between Fine and Good, `cutpoints["rating"][GOOD_CUT]`
+# (explain.p_good; the planner's floor and the internal bands use the same cutpoint). This line was 4, so a stop
+# predicted at 0.68 was scored against an event the model itself gives 0.32, and the first real calibration read-out
+# would have shown over-confidence that isn't there. Both names are read from here by the scripts, never re-typed.
+GOOD_RATING = 3                    # "Good" or better on the 1-5 scale: Good, Great or Unforgettable
+GOOD_CUT = GOOD_RATING - 2         # its cutpoint's index in the rating model's four (Fine | Good)
 
 
 @dataclass(frozen=True)

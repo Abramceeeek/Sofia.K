@@ -167,3 +167,29 @@ def test_the_milestone_read_out_runs_on_a_real_export_and_says_how_little_it_can
     assert "after onboarding (exploratory): 1 rated stops from 1 people" in text
     assert "after the first rating (exploratory): 1 rated stops from 1 people" in text
     assert "after 20 ratings: no rated stops yet." in text and "gain" in text
+
+
+def test_the_scored_event_is_the_one_the_model_predicts():
+    """m401: ratings drawn from the rating model itself must come out calibrated. "Good or better" is rating >= 3 (the
+    app's scale: 1 Disappointing, 2 Fine, 3 Good, 4 Great, 5 Unforgettable), the event behind the model's chance, the
+    planner's floor and the internal bands. Scored as rating >= 4 (as it was), the same ratings look over-confident by
+    about 0.3."""
+    from brain import evaluation, explain
+    from brain.config import DATA_DIR
+    from brain.population import load_population
+    pop = load_population(DATA_DIR / "priors.yaml")
+    scale, cuts = pop.scales["rating"], pop.cutpoints["rating"]
+    assert evaluation.GOOD_RATING == 3 and cuts[evaluation.GOOD_CUT] == -0.75   # Fine | Good, the planner's floor
+    rng = np.random.default_rng(7)
+    preds, outs = [], []
+    for i in range(4000):
+        u = float(rng.normal(0.0, 1.2))
+        latent = scale * u + float(rng.logistic())
+        rating = 1 + sum(latent > c for c in cuts)                             # the ordered logit's own draw
+        preds.append(Prediction(i, f"m{i}", explain.p_good(scale, cuts[evaluation.GOOD_CUT], u)))
+        outs.append(Outcome(i, f"m{i}", rating))
+    r = evaluate(preds, outs, synthetic=True)
+    assert abs(r["mean_predicted"] - r["observed_good"]) < 0.03
+    assert all(abs(b["predicted"] - b["observed"]) < 0.06 for b in r["calibration"] if b["n"] >= 200)
+    great = sum(o.rating >= 4 for o in outs) / len(outs)                       # the event it used to be scored against
+    assert r["mean_predicted"] - great > 0.2

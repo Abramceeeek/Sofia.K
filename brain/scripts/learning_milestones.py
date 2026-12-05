@@ -30,6 +30,7 @@ spec = importlib.util.spec_from_file_location("testb_report", HERE / "testb_repo
 tb = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tb)
 
+from brain import evaluation  # noqa: E402
 from brain.aspiration import NONE, load_aspiration  # noqa: E402
 from brain.config import DATA_DIR  # noqa: E402
 from brain.evaluation import (MIN_PER_MILESTONE, Outcome, PlanMade, learning_by_milestone, p_from_utility,  # noqa: E402
@@ -47,7 +48,7 @@ def baseline(plans: list[dict], users: dict[str, dict]) -> dict[tuple[int, str],
     cards = {m.id: m for m in load_moments(DATA_DIR / "moments")}
     asp = DATA_DIR / "aspiration.yaml"
     amap = load_aspiration(asp) if asp.exists() else None
-    scale, cut = pop.scales["rating"], pop.cutpoints["rating"][1]
+    scale, cut = pop.scales["rating"], pop.cutpoints["rating"][evaluation.GOOD_CUT]
     out = {}
     for p in plans:
         w = (p.get("intent") or {}).get("weather") or {}
@@ -69,7 +70,7 @@ def read_out(export: dict) -> list[str]:
     visitors = {u for u, c in (export.get("cohorts") or {}).items() if c == "visitor"}
     plans = [p for p in export.get("plans", []) if p.get("user_id") not in visitors and p.get("kind") == "personal"]
     users = {u["id"]: u for u in export.get("users", [])}
-    preds = predictions_from_plans(plans, pop.scales["rating"], pop.cutpoints["rating"][1])
+    preds = predictions_from_plans(plans, pop.scales["rating"], pop.cutpoints["rating"][evaluation.GOOD_CUT])
     ratings = [r for r in export.get("ratings", []) if r.get("user_id") not in visitors]
     outs = [Outcome(r["plan_id"], r["moment_id"], r["rating"]) for r in ratings if r.get("plan_id") is not None]
     made = {p["id"]: PlanMade(p["user_id"], p["created_at"]) for p in plans if p.get("created_at")}
