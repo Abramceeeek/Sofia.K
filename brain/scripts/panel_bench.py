@@ -157,6 +157,7 @@ def _worker(args: tuple) -> list[dict]:
                               planner_experiments=xp.parse(flags), det_solutions_per_s=rate))
     out = []
     with TestClient(app) as c:
+        app.state.limiter.hit = lambda *a, **k: None   # one process plays many phones: the rate limits don't apply
         for t in people:
             if t["key"] not in keys:
                 continue

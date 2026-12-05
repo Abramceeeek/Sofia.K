@@ -358,7 +358,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if key not in cache:
             tagged = observations_tagged(s, user, p) + [
                 preference.Tagged(o) for f in extra if (o := reasons.feeling_observation(p, f))]
-            cache[key] = preference.fit_person(p, tagged, place_sd=preference.PLACE_SD if places else None,
+            cache[key] = preference.fit_person(p, tagged, place_share=preference.PLACE_SHARE if places else None,
                                                centre=app.state.tag_means if level else None)
         return cache[key]
 

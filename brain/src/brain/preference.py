@@ -6,17 +6,23 @@ What a swipe or a rating says today. One answer about one place moves only the p
 the boat" lifts every card with the boat's tags and says nothing about the boat itself, and "didn't enjoy" sinks a whole
 family of places. The family's loved boat scored -0.05 (validation/planner-experiments/loved-value-b19.md).
 
-1. A place effect (`loved_value`). The latent appeal of place j to this person is
-       U_j = x_j · (b_pop + δ) + α_j + e,      α_j ~ N(0, PLACE_SD²),  e logistic,
-   a crossed random effect: person × place, on top of person × kind-of-place. α_j appears in every answer this person
-   gave about place j (the swipe, and each rating of one of its cards) and nowhere else. δ and every α are fitted
-   together, by the same Newton step and the same priors as today (`personal.fit_delta`, on a design with one extra
-   column per place), so each answer's evidence is split between "this place" and "this kind of place" by the model
-   rather than counted in both. Three properties follow, and the tests pin them:
-     - bounded: one answer moves α_j by at most PLACE_SD² × the answer's scale, and `PLACE_CAP` clips it regardless;
-     - surprise, not a constant: a loved place the shared weights already predict gets almost nothing, and one they
-       predict against (dear, crowded) gets more; the same holds, with the sign turned, for "fine";
-     - no double count: with α in the model the same answer moves δ less than it does today, so similar cards move less.
+1. A place effect (`loved_value`). Today's fit explains an answer about place j by the person's shared weights and
+   leaves the rest, r, to chance: U_j = x_j · (b_pop + δ) + r, r logistic. Part of that rest is not chance: it is
+   this person's own liking of that place, and it would be there again on the next visit. So r is split,
+       r = α_j + e,      Var(α_j) = PLACE_SHARE × Var(r),
+   a crossed random effect: person × place, beside person × kind-of-place. α_j appears in every answer this person
+   gave about place j (the swipe, and each rating of one of its cards) and nowhere else. The split keeps Var(r) as
+   it was fitted (priors.yaml: the swipe cutpoints come from real answers), so the model's chances of "loved",
+   "fine" and "didn't enjoy" are unchanged; only how the rest is read changes. It is fitted as a random effect is:
+   δ first, from the answers with the place effects integrated out, which is today's fit exactly; then each α_j
+   given δ̂, from that place's own answers. Properties, each pinned by a test:
+     - bounded: one answer moves α_j by less than `one_answer_bound()` (1.7 at the share used), and `PLACE_CAP`
+       clips it however many answers there are;
+     - surprise, not a constant: α_j is close to PLACE_SHARE × what the answer said beyond the tags. A loved place
+       the shared weights already predict gets almost nothing; one they predict against (dear, crowded) gets more;
+     - no double count: the shared weights take from the answer exactly what they take today (a card at a place
+       never answered about scores as before, to the last digit), and the place takes a share of what they left
+       unexplained, never the same evidence twice. In the linear case this is exactly E[appeal | the answers].
    The card's price and every journey to it are still charged in full; α is appeal only.
 
 2. Level-free tastes (`level_free`). Every tag is 0 or more, so today a person who answers generously raises every tag
@@ -27,11 +33,15 @@ family of places. The family's loved boat scored -0.05 (validation/planner-exper
    plan never reads), and tastes only re-order the cards. The population part of the score is unchanged, so a person
    with no answers scores exactly as before.
 
-Sizes are GUESSES until real ratings exist, and say so. PLACE_SD = 1.5 is anchored on the one place-specific size Abram
-has approved: at 1.5 a "didn't enjoy" gives α between -1.3 and -1.8 on the gate's travellers, the match engine's
-DISLIKE_PLACE (1.5, m369). A "loved" then gives +0.4 to +0.9 (it is the common answer, 55% on the swipe page, so it
-carries less surprise). The refit (decisions/after-9-nov.md) estimates it from people who swiped a place and later
-rated it: the correlation of the two residuals is its share of the variance.
+Sizes are GUESSES until real ratings exist, and say so. PLACE_SHARE = 0.4 is anchored on the one place-specific size
+Abram has approved: at 0.4 a "didn't enjoy" gives the gate's travellers an α between -1.0 and -1.5 (mean -1.3), the
+size of the match engine's DISLIKE_PLACE (1.5, m369). A "loved" then gives +0.2 to +0.6 (it is the common answer, 55%
+on the swipe page, so it carries less surprise) and a "fine" 0 to -0.5. The share is what a refit estimates first once
+people rate places they swiped: it is the correlation between what the swipe and the rating each said beyond the tags.
+
+A known limit, the same as today's: several answers about one place are each still read by the shared weights as
+separate evidence about its tags (step 1 is today's fit). With one answer a place, which is nearly every case now, the
+two steps are the model's own answer; a refit that treats a place's answers together is the later, fuller version.
 
 numpy only, no database: the same code can run on the phone beside `personal.py` (Area 17).
 """
@@ -40,16 +50,18 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+import math
 
 import numpy as np
 
 from .features import moment_features
 from .moments import Moment
-from .personal import DeltaPosterior, Observation, fit_delta
+from .personal import DeltaPosterior, Observation, apply_delta, fit_delta, loglik_terms
 from .population import PopulationModel
 
-PLACE_SD = 1.5          # GUESS (see the note above): the sd of a person's own liking of one place, beyond its tags
+PLACE_SHARE = 0.4       # GUESS (see the note above): the share of an answer's unexplained part that is the place's own
 PLACE_CAP = 1.5         # a place effect never counts for more than this, either way (match.DISLIKE_PLACE's size)
+LOGISTIC_VAR = math.pi ** 2 / 3   # the variance of the fitted error of one answer
 RATING_LEVEL_SD = 1.0   # GUESS: how far one person's ratings sit above or below another's for the same appeal
 TAG_GROUPS = ("place", "moment")   # the feature groups that describe a place (priors.yaml); these are centred
 
@@ -111,27 +123,41 @@ def place_keys(swipe_cards: Mapping, moments: Iterable[Moment]) -> tuple[dict[st
     return key_of, cards_of
 
 
-def fit_person(pop: PopulationModel, tagged: list[Tagged], *, place_sd: float | None = None,
+def place_sd(pop: PopulationModel, share: float) -> float:
+    """The prior sd of a place effect, in appeal units, that is `share` of a swipe's fitted error variance."""
+    return math.sqrt(share * LOGISTIC_VAR) / pop.scales["swipe"]
+
+
+def one_answer_bound(pop: PopulationModel, share: float = PLACE_SHARE) -> float:
+    """The most one answer can move its place: prior variance × the answer's scale (an ordered logit's score is
+    below 1 in size). 1.7 at a share of 0.4; `PLACE_CAP` (1.5) is the bound that holds for any number of answers."""
+    return place_sd(pop, share) ** 2 * pop.scales["swipe"] / math.sqrt(1.0 - share)
+
+
+def fit_person(pop: PopulationModel, tagged: list[Tagged], *, place_share: float | None = None,
                centre: np.ndarray | None = None, cap: float = PLACE_CAP) -> PersonFit:
-    """δ and the place effects, fitted together. `place_sd` None leaves the place effects out; `centre` (x̄ from
-    `tag_means`) None leaves the tags uncentred. With both None this is `scoring.update_person` exactly.
+    """The person's shared weights δ, then each answered place's own effect given them. `place_share` None leaves the
+    place effects out; `centre` (x̄ from `tag_means`) None leaves the tags uncentred. With both None this is
+    `scoring.update_person` exactly.
 
-    The design gains columns and `personal.fit_delta` is used as it is: one fixed column carrying x̄ · b_pop (so the
-    population part of an answer about a place is unchanged by the centring), one personal column for the rating
-    level, and one personal column per place answered about."""
+    Two steps, as a random effect is fitted: the shared weights from the answers with the place effects integrated
+    out, then each place effect given those weights.
+    1. δ. An answer's fitted error already holds the place effect (it was fitted without one), so the model for δ
+       is today's, unchanged, and with `place_share` alone δ is today's δ to the last digit. Under `centre` the
+       design gains a fixed column carrying x̄ · b_pop (so the population part of an answer about a place is unchanged
+       by the centring) and a personal column for the rating level; `personal.fit_delta` is used as it is.
+    2. α_j for each place answered about, given δ̂: the mode of its own answers' likelihood under the split error
+       (the answer's scale and cutpoints divided by √(1 − share), the place's prior variance share × the fitted
+       variance). One concave problem in one unknown per place, solved by Newton's method."""
+    if place_share is not None and not 0.0 < place_share < 1.0:
+        raise ValueError("place_share is a share of the fitted variance: between 0 and 1")
     K = len(pop.names)
-    places = sorted({t.place for t in tagged if t.place is not None}) if place_sd else []
     use_level = centre is not None and any(t.rating for t in tagged)
-    c_off = K                                   # fixed weight 1: carries x̄ · b_pop
-    c_lvl = K + 1                               # the person's rating level
-    c_place = {key: K + 2 + j for j, key in enumerate(places)}
-    n_cols = K + 2 + len(places)
-
-    b_pop = np.concatenate([pop.b_pop, [1.0, 0.0], np.zeros(len(places))])
-    extra_idx = ([c_lvl] if use_level else []) + [c_place[k] for k in places]
-    extra_sd = ([RATING_LEVEL_SD] if use_level else []) + [float(place_sd or 0.0)] * len(places)
+    c_off, c_lvl, n_cols = K, K + 1, K + 2      # a fixed weight 1 carrying x̄ · b_pop; the person's rating level
+    b_pop = np.concatenate([pop.b_pop, [1.0, 0.0]])
+    extra_idx = [c_lvl] if use_level else []
     pidx = np.concatenate([pop.personal_idx, np.array(extra_idx, dtype=int)])
-    prior_sd = np.concatenate([pop.delta_prior_sd, np.array(extra_sd, dtype=float)])
+    prior_sd = np.concatenate([pop.delta_prior_sd, np.array([RATING_LEVEL_SD] * len(extra_idx), dtype=float)])
     log_mask = np.concatenate([pop.log_mask, np.zeros(len(extra_idx), dtype=bool)])
     offset = float(centre @ pop.b_pop) if centre is not None else 0.0
 
@@ -144,29 +170,42 @@ def fit_person(pop: PopulationModel, tagged: list[Tagged], *, place_sd: float | 
             x[c_off] = offset
         if use_level and t.rating:
             x[c_lvl] = 1.0
-        if t.place is not None and t.place in c_place:
-            x[c_place[t.place]] = 1.0
         design.append(Observation(x=x, y=t.obs.y, scale=t.obs.scale, cutpoints=t.obs.cutpoints))
 
     joint = fit_delta(b_pop, pidx, prior_sd, design, log_mask=log_mask)
     P = len(pop.personal_idx)
     mean, prec = joint.mean, joint.precision
-    if len(extra_idx):
-        # δ's own posterior with the extra terms integrated out: the Schur complement of the joint precision
+    if extra_idx:   # δ's own posterior with the rating level integrated out: the Schur complement
         A, B, C = prec[:P, :P], prec[:P, P:], prec[P:, P:]
-        marginal = A - B @ np.linalg.solve(C, B.T)
-        cov_extra = np.linalg.inv(prec)[P:, P:]
-    else:
-        marginal, cov_extra = prec, np.zeros((0, 0))
-    posterior = DeltaPosterior(mean[:P].copy(), marginal, joint.iterations, joint.n_obs)
+        prec = A - B @ np.linalg.solve(C, B.T)
+    posterior = DeltaPosterior(mean[:P].copy(), prec, joint.iterations, joint.n_obs)
+    level = float(centre @ (pop.b_person(posterior.mean) - pop.b_pop)) if centre is not None else 0.0
 
-    first_place = P + (1 if use_level else 0)
-    place = {k: float(np.clip(mean[first_place + j], -cap, cap)) for j, k in enumerate(places)}
-    sds = {k: float(np.sqrt(max(cov_extra[(1 if use_level else 0) + j, (1 if use_level else 0) + j], 0.0)))
-           for j, k in enumerate(places)}
-    level = 0.0
-    if centre is not None:
-        level = float(centre @ (pop.b_person(posterior.mean) - pop.b_pop))
+    place: dict[str, float] = {}
+    sds: dict[str, float] = {}
+    if place_share:
+        b = apply_delta(b_pop, pidx, mean, log_mask)
+        sharpen = 1.0 / math.sqrt(1.0 - place_share)
+        prior_var = place_sd(pop, place_share) ** 2
+        by_place: dict[str, list[tuple[float, Observation]]] = {}
+        for t, o in zip(tagged, design):
+            if t.place is not None and o.cutpoints is not None:
+                split = Observation(o.x, o.y, o.scale * sharpen, tuple(c * sharpen for c in o.cutpoints))
+                by_place.setdefault(t.place, []).append((float(o.x @ b), split))
+        for key in sorted(by_place):
+            a, curv = 0.0, -1.0 / prior_var
+            for _ in range(50):   # concave in α: the ordered logit is log-concave and the prior is Gaussian
+                g, curv = -a / prior_var, -1.0 / prior_var
+                for eta, o in by_place[key]:
+                    _, d1, d2 = loglik_terms(o.scale * (eta + a), o)
+                    g += o.scale * d1
+                    curv += o.scale ** 2 * d2
+                step = -g / curv
+                a += step
+                if abs(step) < 1e-10:
+                    break
+            place[key] = float(np.clip(a, -cap, cap))
+            sds[key] = float(math.sqrt(-1.0 / curv))
     return PersonFit(posterior, place, sds, level, float(mean[P]) if use_level else 0.0)
 
 

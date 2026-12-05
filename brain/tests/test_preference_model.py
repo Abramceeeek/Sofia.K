@@ -69,7 +69,7 @@ def test_with_both_experiments_off_the_fit_is_todays_exactly():
 
 
 def test_a_loved_place_gets_its_own_bounded_positive_effect_and_only_its_own_cards_carry_it():
-    fit = pf.fit_person(POP, swipes(FAMILY), place_sd=pf.PLACE_SD)
+    fit = pf.fit_person(POP, swipes(FAMILY), place_share=pf.PLACE_SHARE)
     assert 0.2 < fit.place[f"item:{BOAT}"] <= pf.PLACE_CAP                      # positive, and bounded
     assert all(abs(a) <= pf.PLACE_CAP for a in fit.place.values())
     assert fit.place["item:7"] < 0 < fit.place[f"item:{PARK}"]                   # didn't enjoy below, loved above
@@ -81,36 +81,60 @@ def test_a_loved_place_gets_its_own_bounded_positive_effect_and_only_its_own_car
 
 
 def test_one_answer_can_never_move_a_place_by_more_than_the_prior_allows():
-    """Bounded by construction: one answer's pull on its place is at most PLACE_SD² × the answer's scale; the cap is a
-    second, explicit bound for the day there are many answers."""
+    """Bounded by construction: one answer's pull on its place is below `one_answer_bound` (the place's prior variance
+    × the answer's scale); the cap is a second, explicit bound for the day there are many answers."""
+    assert 1.5 < pf.one_answer_bound(POP) < 1.75
     for reaction in ("loved", "fine", "didnt_enjoy"):
-        a = pf.fit_person(POP, swipes({BOAT: reaction}), place_sd=pf.PLACE_SD, cap=99.0).place[f"item:{BOAT}"]
-        assert abs(a) <= pf.PLACE_SD ** 2 * POP.scales["swipe"]
+        a = pf.fit_person(POP, swipes({BOAT: reaction}), place_share=pf.PLACE_SHARE, cap=99.0).place[f"item:{BOAT}"]
+        assert abs(a) < pf.one_answer_bound(POP)
     many = swipes({BOAT: "loved"}) + [rated(BOAT_DAY, 5)] * 6                   # six five-star boat trips
-    assert pf.fit_person(POP, many, place_sd=pf.PLACE_SD).place[f"item:{BOAT}"] == pf.PLACE_CAP
+    free = pf.fit_person(POP, many, place_share=pf.PLACE_SHARE, cap=99.0).place[f"item:{BOAT}"]
+    assert 0 < free and pf.fit_person(POP, many, place_share=pf.PLACE_SHARE).place[f"item:{BOAT}"] == min(free, pf.PLACE_CAP)
+    assert pf.fit_person(POP, many, place_share=pf.PLACE_SHARE, cap=0.25).place[f"item:{BOAT}"] == 0.25   # the cap clips
+    harsh = [rated(BOAT_DAY, 1)] * 6                                            # and six one-star trips, the other way
+    assert pf.fit_person(POP, harsh, place_share=pf.PLACE_SHARE).place[f"item:{BOAT}"] >= -pf.PLACE_CAP
+    with pytest.raises(ValueError):
+        pf.fit_person(POP, many, place_share=1.0)
 
 
-def test_no_double_count_the_same_answer_moves_the_shared_weights_less_once_the_place_has_its_own_term():
-    """m396: "don't double-count the swipe through both the place term and the general weights". One answer's evidence
-    is split between the place and the kind of place by the one fit, so it pulls the shared weights less than it does
-    today, and cards that merely resemble the boat move less."""
-    only = swipes({BOAT: "loved"})                                # a person whose one answer is "loved the boat"
-    none = appeal(pf.fit_person(POP, []), place=False)
-    today = appeal(pf.fit_person(POP, only), place=False)
-    split = appeal(pf.fit_person(POP, only, place_sd=pf.PLACE_SD), place=False)
-    others = [c for c in none if KEY_OF[c] != f"item:{BOAT}"]
-    spill = lambda u: float(np.mean([abs(u[c] - none[c]) for c in others]))  # noqa: E731
-    assert 0 < spill(split) < 0.9 * spill(today)
-    assert abs(split["m_burlington_arcade"] - none["m_burlington_arcade"]) < \
-        abs(today["m_burlington_arcade"] - none["m_burlington_arcade"])   # loved-value-b19, Q1's example
-    # the family's five answers: the shared weights sit closer to the population's once each place has its own term
-    norm = lambda sd: float(np.linalg.norm(pf.fit_person(POP, swipes(FAMILY), place_sd=sd).posterior.mean))  # noqa: E731
-    assert norm(pf.PLACE_SD) < norm(None)
-    # and a wider place term takes more of the answer: the split follows the model, not a constant added on top
-    wide = pf.fit_person(POP, only, place_sd=2 * pf.PLACE_SD, cap=99.0)
-    usual = pf.fit_person(POP, only, place_sd=pf.PLACE_SD, cap=99.0)
-    assert wide.place[f"item:{BOAT}"] > usual.place[f"item:{BOAT}"]
-    assert np.linalg.norm(wide.posterior.mean) < np.linalg.norm(usual.posterior.mean)
+def test_no_double_count_the_shared_weights_are_todays_and_the_place_takes_a_share_of_what_they_left():
+    """m396: "don't double-count the swipe through both the place term and the general weights". The shared weights
+    are fitted as today (the answer's fitted error already held the place effect), so general taste is untouched: a
+    card at a place never answered about scores exactly as before. The place then takes a share of what the weights
+    left unexplained in its own answers: never the same evidence twice."""
+    today = update_person(POP, [t.obs for t in swipes(FAMILY)])
+    fit = pf.fit_person(POP, swipes(FAMILY), place_share=pf.PLACE_SHARE)
+    assert np.array_equal(fit.posterior.mean, today.mean) and np.array_equal(fit.posterior.precision, today.precision)
+    u0, u1 = appeal(pf.fit_person(POP, swipes(FAMILY))), appeal(fit)
+    answered = {c for i in FAMILY for c in SWIPE_CARDS[i][1]}
+    assert all(u1[c] == u0[c] for c in u0 if c not in answered)                 # general taste: untouched
+    assert all(u1[c] != u0[c] for c in answered if c in u0)                     # only the places they answered about
+    assert u1["m_burlington_arcade"] == u0["m_burlington_arcade"]               # loved-value-b19, Q1's example
+    # a share of what was left unexplained: the place effect is that share of the answer's surprise, so a larger share
+    # gives a larger effect, and no share at all gives none
+    by_share = [pf.fit_person(POP, swipes(FAMILY), place_share=sh, cap=99.0).place[f"item:{BOAT}"] for sh in (0.1, 0.4, 0.7)]
+    assert 0 < by_share[0] < by_share[1] < by_share[2]
+    # and what the shared weights already explain is not paid again: the better they predict "loved", the less is added
+    from brain.personal import loglik_terms
+    b = POP.b_person(fit.posterior.mean)
+    surprise = {t.place: loglik_terms(float(t.obs.x @ b), t.obs)[1] for t in swipes(FAMILY) if t.obs.y == 2}
+    loved = sorted(surprise, key=surprise.get)
+    assert [fit.place[k] for k in loved] == sorted(fit.place[k] for k in loved)
+
+
+def test_the_models_own_chances_of_each_answer_are_unchanged_by_the_split():
+    """The swipe cutpoints were fitted on real answers with no place effect, so the fitted error already holds it. The
+    split keeps that error's variance: averaged over the place effect, the chance of each answer stays within a
+    couple of points of the fitted model's."""
+    F = lambda z: 1.0 / (1.0 + np.exp(-z))  # noqa: E731
+    c = POP.cutpoints["swipe"]
+    g = np.random.default_rng(3).normal(0.0, pf.place_sd(POP, pf.PLACE_SHARE), 200_000)
+    k = 1.0 / np.sqrt(1.0 - pf.PLACE_SHARE)
+    for eta in (-0.5, 0.0, 0.7):
+        fitted = np.array([F(c[0] - eta), F(c[1] - eta) - F(c[0] - eta), 1 - F(c[1] - eta)])
+        split = np.array([F(k * (c[0] - eta - g)).mean(), (F(k * (c[1] - eta - g)) - F(k * (c[0] - eta - g))).mean(),
+                          (1 - F(k * (c[1] - eta - g))).mean()])
+        assert np.max(np.abs(split - fitted)) < 0.02
 
 
 def test_loved_with_low_category_preference_counts_for_more_than_a_love_the_tastes_already_explain():
@@ -118,28 +142,28 @@ def test_loved_with_low_category_preference_counts_for_more_than_a_love_the_tast
     run against museums says more about that museum than the same answer from a museum lover."""
     against = {MUSEUM: "loved", 1: "didnt_enjoy", 12: "didnt_enjoy", 8: "fine"}       # other history: not for them
     typical = {MUSEUM: "loved", 1: "loved", 12: "loved", 8: "loved"}                  # other history: loved too
-    a_against = pf.fit_person(POP, swipes(against), place_sd=pf.PLACE_SD).place[f"item:{MUSEUM}"]
-    a_typical = pf.fit_person(POP, swipes(typical), place_sd=pf.PLACE_SD).place[f"item:{MUSEUM}"]
+    a_against = pf.fit_person(POP, swipes(against), place_share=pf.PLACE_SHARE).place[f"item:{MUSEUM}"]
+    a_typical = pf.fit_person(POP, swipes(typical), place_share=pf.PLACE_SHARE).place[f"item:{MUSEUM}"]
     assert a_against > a_typical > 0
     # and the loved museum now outranks, for the person who is against museums, a museum they never answered about
-    u = appeal(pf.fit_person(POP, swipes(against), place_sd=pf.PLACE_SD))
+    u = appeal(pf.fit_person(POP, swipes(against), place_share=pf.PLACE_SHARE))
     assert u["m_bm_great_court"] > u["m_national_gallery"]
 
 
 def test_conflicting_history_a_loved_place_later_rated_low_loses_its_bonus_and_one_rated_high_keeps_it_bounded():
     loved = swipes(FAMILY)
-    alone = pf.fit_person(POP, loved, place_sd=pf.PLACE_SD).place[f"item:{BOAT}"]
-    soured = pf.fit_person(POP, loved + [rated(BOAT_DAY, 1)], place_sd=pf.PLACE_SD).place[f"item:{BOAT}"]
-    again = pf.fit_person(POP, loved + [rated(BOAT_DAY, 5)], place_sd=pf.PLACE_SD).place[f"item:{BOAT}"]
+    alone = pf.fit_person(POP, loved, place_share=pf.PLACE_SHARE).place[f"item:{BOAT}"]
+    soured = pf.fit_person(POP, loved + [rated(BOAT_DAY, 1)], place_share=pf.PLACE_SHARE).place[f"item:{BOAT}"]
+    again = pf.fit_person(POP, loved + [rated(BOAT_DAY, 5)], place_share=pf.PLACE_SHARE).place[f"item:{BOAT}"]
     assert soured < 0 < alone < again <= pf.PLACE_CAP
     # the night boat is the same place: a low rating of the day boat reaches it too
-    assert pf.fit_person(POP, loved + [rated(BOAT_DAY, 1)], place_sd=pf.PLACE_SD).cards(CARDS_OF)[BOAT_NIGHT] == soured
+    assert pf.fit_person(POP, loved + [rated(BOAT_DAY, 1)], place_share=pf.PLACE_SHARE).cards(CARDS_OF)[BOAT_NIGHT] == soured
 
 
 def test_loved_but_expensive_the_price_is_still_charged_in_full():
     """The place term is appeal only. The card's price term is exactly the cost weight × its price, as before, and a
     place dear enough stays under the planner's floor however much it was loved."""
-    fit = pf.fit_person(POP, swipes(FAMILY), place_sd=pf.PLACE_SD)
+    fit = pf.fit_person(POP, swipes(FAMILY), place_share=pf.PLACE_SHARE)
     b = POP.b_person(fit.posterior.mean)
     boat = BY_ID[BOAT_DAY]
     u = appeal(fit)[BOAT_DAY]
