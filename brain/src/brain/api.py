@@ -604,6 +604,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(404, "no such moment")
         return card(Moment.model_validate(row.record))
 
+    def today_is() -> date:
+        """m400: "today" for the planning paths: London's date, or the evaluation clock when one is set
+        (`settings.today`, never in production), so a pinned benchmark trip plans the same on any later day."""
+        return settings.today or datetime.now(ZoneInfo("Europe/London")).date()
+
     def place_knowledge(day_iso: str | None = None) -> match_engine.Knowledge:
         """m369: the place records and kinds both the planner and the engine judge similarity with. A swipe place
         with no card counts by its own kind ("swipe:N")."""
@@ -611,7 +616,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.place_records = load_places(settings.data_dir / "places")
         kinds = {**app.state.card_kinds,
                  **{f"swipe:{i}": t[0] for i, t in app.state.swipe_types.items() if t}}
-        return match_engine.Knowledge.build(app.state.place_records, kinds, day_iso or date.today().isoformat())
+        return match_engine.Knowledge.build(app.state.place_records, kinds, day_iso or today_is().isoformat())
 
     def explicit_kinds(user: db.User) -> list[str]:
         """m369: kinds the person said aren't for them: a visitor's "Not for me" on a kinds-of-places card, or "no"
@@ -890,7 +895,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                              rain_prob=rain_prob, window=window)
         if getattr(app.state, "checked_cards", None) is None:
             app.state.checked_cards = load_checked("london", settings.data_dir).get("cards", {})
-        know = place_knowledge((day or date.today()).isoformat())   # m369: the planner's own
+        know = place_knowledge((day or today_is()).isoformat())   # m369: the planner's own
         out = match_engine.rank([match_engine.match(p, t, m, d, amap=app.state.amap, know=know,
                                                     checked=app.state.checked_cards.get(m.id)) for m in ready])
         counts = {c: sum(r.cls == c for r in out) for c in match_engine.CLASSES}
@@ -1496,7 +1501,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         dest = _destination(body.destination)
         if not dest.day_plans:
             raise HTTPException(422, "day plans aren't ready for that destination yet")
-        today = datetime.now(ZoneInfo("Europe/London")).date()
+        today = today_is()
         kids = tuple(body.party.children) if body.party and body.party.children else None   # m358: age rules
         if body.start_date + timedelta(days=body.nights) < today:   # a trip under way can still plan its later days
             raise HTTPException(422, "this trip has ended")

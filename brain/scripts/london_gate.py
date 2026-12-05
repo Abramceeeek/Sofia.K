@@ -660,7 +660,7 @@ def travellers() -> list[dict]:
 def one_run() -> dict:
     """Every traveller once, through a fresh app and database."""
     tmp = tempfile.mkdtemp()
-    settings = Settings(database_url=f"sqlite:///{tmp}/gate.db", data_dir=DATA_DIR, admin_token="x",
+    settings = Settings(today=ex.START, database_url=f"sqlite:///{tmp}/gate.db", data_dir=DATA_DIR, admin_token="x",
                         alert_webhook_url=None, planner_time_limit_s=TIME_LIMIT_S,
                         planner_experiments=EXPERIMENTS)
     rows, total, orig = [], {g: 0 for g in GATES}, {"six": 0, "all": 0}

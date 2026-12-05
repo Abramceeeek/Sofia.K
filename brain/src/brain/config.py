@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
@@ -41,6 +42,11 @@ class Settings:
     # m376 (batch 13): planner experiments, each off unless named (experiments.py): anchor, history, recovery.
     # BRAIN_PLANNER_EXPERIMENTS=anchor,history turns two on. Never set in Render until Abram adopts one.
     planner_experiments: frozenset = frozenset()
+    # m400 (Batch 21, the evaluation clock): the date the planning paths take as "today", for evaluation and tests
+    # only (BRAIN_EVAL_TODAY=2026-12-04). The gate's travellers are pinned to Fri 4 Dec 2026, and the API refuses a
+    # trip that has ended, so from 5 Dec the gate, the benches and five tests could no longer run. Unset (as in
+    # Render, always) means the real date. It never touches stored timestamps, flights, stays or the Test B pair.
+    today: date | None = None
 
 
 def driver_url(raw: str) -> str:
@@ -78,6 +84,10 @@ def _file(path: Path) -> str | None:
         return None
 
 
+def _eval_today(raw: str | None) -> date | None:
+    return date.fromisoformat(raw.strip()) if raw and raw.strip() else None
+
+
 def _experiments(raw: str | None) -> frozenset:
     from .experiments import parse
     return parse(raw)
@@ -102,4 +112,5 @@ def get_settings() -> Settings:
         api_docs=os.environ.get("BRAIN_API_DOCS", "") == "1",
         planner_adaptive=os.environ.get("BRAIN_PLANNER_ADAPTIVE", "0") == "1",
         planner_experiments=_experiments(os.environ.get("BRAIN_PLANNER_EXPERIMENTS")),
+        today=_eval_today(os.environ.get("BRAIN_EVAL_TODAY")),
     )

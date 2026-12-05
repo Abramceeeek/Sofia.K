@@ -496,7 +496,7 @@ def capture_utilities(experiments: str = "") -> dict:
     dp._personal_plan, dp.plan_day = wrapped, stub
     try:
         tmp = tempfile.mkdtemp()
-        settings = Settings(database_url=f"sqlite:///{tmp}/u.db", data_dir=ROOT / "data", admin_token="x",
+        settings = Settings(today=ex.START, database_url=f"sqlite:///{tmp}/u.db", data_dir=ROOT / "data", admin_token="x",
                             alert_webhook_url=None, planner_time_limit_s=1.0, planner_adaptive=False,
                             planner_experiments=parse(experiments))
         with TestClient(create_app(settings)) as c:

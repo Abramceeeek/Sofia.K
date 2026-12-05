@@ -121,7 +121,7 @@ def main() -> None:
         arm = frozenset({"coffee"}) if a.mode == "request" else frozenset({"coffee_auto"})
         for exps in (shared, shared | arm):
             tmp = tempfile.mkdtemp()
-            s = Settings(database_url=f"sqlite:///{tmp}/p.db", data_dir=gate.DATA_DIR, admin_token="x",
+            s = Settings(today=ex.START, database_url=f"sqlite:///{tmp}/p.db", data_dir=gate.DATA_DIR, admin_token="x",
                          alert_webhook_url=None, planner_time_limit_s=gate.TIME_LIMIT_S, planner_experiments=exps)
             rec.rows.clear()
             with TestClient(create_app(s)) as c:

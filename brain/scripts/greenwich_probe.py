@@ -56,7 +56,7 @@ def main() -> None:
     budget = gate.TRAVEL_BUDGET.get(p["profile"].get("activity"), 90)
     rows = []
     for k in range(a.repeat):
-        s = Settings(database_url=f"sqlite:///{tempfile.mkdtemp()}/g.db", data_dir=gate.DATA_DIR, admin_token="x",
+        s = Settings(today=ex.START, database_url=f"sqlite:///{tempfile.mkdtemp()}/g.db", data_dir=gate.DATA_DIR, admin_token="x",
                      alert_webhook_url=None, planner_time_limit_s=gate.TIME_LIMIT_S, planner_experiments=xp)
         with TestClient(create_app(s)) as c:
             r = c.post("/v1/installs", json={"channel": "stranger", "src": "greenwich", "consent": {

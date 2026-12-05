@@ -63,9 +63,10 @@ def _trip(c, key, flags_on=True, **extra):
 
 
 def _app(tmp_path, flags):
+    import london_gate as gate
     from brain.api import create_app
     return TestClient(create_app(Settings(
-        database_url=f"sqlite:///{tmp_path}/c.db", data_dir=DATA_DIR, admin_token="x", alert_webhook_url=None,
+        today=gate.ex.START, database_url=f"sqlite:///{tmp_path}/c.db", data_dir=DATA_DIR, admin_token="x", alert_webhook_url=None,
         planner_time_limit_s=0.4, planner_experiments=xp.parse(flags))))
 
 

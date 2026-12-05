@@ -178,7 +178,7 @@ def runs():
         for name, flags in (("off", "dev_candidate"), ("on", "dev_candidate,discovery_offer")):
             mode["on"] = name == "on"
             n0 = len(mode["calls"])
-            settings = Settings(database_url=f"sqlite:///{Path(__import__('tempfile').mkdtemp())}/d.db",
+            settings = Settings(today=gate.ex.START, database_url=f"sqlite:///{Path(__import__('tempfile').mkdtemp())}/d.db",
                                 data_dir=DATA_DIR, admin_token="x", alert_webhook_url=None, planner_time_limit_s=0.2,
                                 planner_experiments=xp.parse(flags))
             from brain.api import create_app
@@ -255,7 +255,7 @@ def test_sams_asked_number_of_main_places_is_never_reduced(runs):
 def test_accepting_a_suggestion_plans_the_day_again_and_says_what_changed(tmp_path):
     import london_gate as gate
     from brain.api import create_app
-    settings = Settings(database_url=f"sqlite:///{tmp_path}/a.db", data_dir=DATA_DIR, admin_token="x",
+    settings = Settings(today=gate.ex.START, database_url=f"sqlite:///{tmp_path}/a.db", data_dir=DATA_DIR, admin_token="x",
                         alert_webhook_url=None, planner_time_limit_s=0.3,
                         planner_experiments=xp.parse("dev_candidate,discovery_offer"))
     p = next(x for x in gate.travellers() if x["key"] == "friends")
