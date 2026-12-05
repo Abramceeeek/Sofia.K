@@ -634,8 +634,18 @@ def quality(qual: list) -> list[str]:
 import os as _os  # noqa: E402
 from brain.experiments import parse as _parse_xp  # noqa: E402
 EXPERIMENTS = _parse_xp(_os.environ.get("BRAIN_PLANNER_EXPERIMENTS"))
+# m403: `value_choice`'s bar for an extra place, when the run is at another setting than the one in the code
+# (BRAIN_EXTRA_BAR_P, as the Brain reads it). Said in the report and in its file name
+from brain.config import _extra_bar_p  # noqa: E402
+EXTRA_BAR_P = _extra_bar_p(_os.environ.get("BRAIN_EXTRA_BAR_P")) if "value_choice" in EXPERIMENTS else None
 RUNS = 3              # m333 (Abram, 24 Nov: "consistent configuration, repeatable runs and exact commit identifiers")
 TIME_LIMIT_S = 1.0    # the solver's limit per search, as in production (BRAIN_PLANNER_TIME_LIMIT_S)
+
+
+def _bar_said() -> str:
+    """The bar of this run in words for the report: one number when every day feel has the same."""
+    vals = sorted(set((EXTRA_BAR_P or {}).values()))
+    return f"{vals[0]:g}" if len(vals) == 1 else ", ".join(f"{k} {v:g}" for k, v in sorted((EXTRA_BAR_P or {}).items()))
 
 
 def chances(app, uid: str) -> dict:
@@ -662,7 +672,7 @@ def one_run() -> dict:
     tmp = tempfile.mkdtemp()
     settings = Settings(today=ex.START, database_url=f"sqlite:///{tmp}/gate.db", data_dir=DATA_DIR, admin_token="x",
                         alert_webhook_url=None, planner_time_limit_s=TIME_LIMIT_S,
-                        planner_experiments=EXPERIMENTS)
+                        planner_experiments=EXPERIMENTS, extra_bar_p=EXTRA_BAR_P)
     rows, total, orig = [], {g: 0 for g in GATES}, {"six": 0, "all": 0}
     qual: list = []
     detail = []
@@ -738,7 +748,9 @@ def main(runs: int = RUNS) -> int:
     out = ["# The London gate (m326)", "",
            f"Run on {date.today():%-d %b %Y}, from {ex.built_from()}.", "",
            *([f"**An experiment, not the planner as it is:** planner experiments {', '.join(sorted(EXPERIMENTS))} "
-              "on (m376). Nothing live changes.", ""] if EXPERIMENTS else []),
+              "on (m376). Nothing live changes."
+              + (f" An extra place needs a chance of Good of {_bar_said()} (not the setting in the code)."
+                 if EXTRA_BAR_P else ""), ""] if EXPERIMENTS else []),
            f"**{'PASSED' if ok else 'NOT PASSED'}.** Six synthetic travellers, and two more Day Feel combinations, "
            "through the real planner (`scripts/london_gate.py`). London passes only when every check passes in every "
            "run.", "",
@@ -770,7 +782,8 @@ def main(runs: int = RUNS) -> int:
            "check green (Abram, 24 Nov).", "", "## Each failure (run 1)", "", *first["detail"]]
     path = HERE.parents[1] / "validation" / "london-examples" / "gate.md"
     if EXPERIMENTS:
-        path = HERE.parents[1] / "validation" / "planner-experiments" / f"gate-{'+'.join(sorted(EXPERIMENTS))}.md"
+        path = HERE.parents[1] / "validation" / "planner-experiments" / (
+            f"gate-{'+'.join(sorted(EXPERIMENTS))}" + (f"-bar{_bar_said().replace('.', '')}" if EXTRA_BAR_P else "") + ".md")
         path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out[:12] + rep))
