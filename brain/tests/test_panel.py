@@ -159,6 +159,10 @@ def test_scoring_one_trip_keeps_the_three_kinds_of_measure_apart():
     by_day = pb.score(rec | {"asked_by_day": {"2026-12-04": 2, "2026-12-05": 3, "2026-12-06": None}}, t, seg, {},
                       {"gentle": 60}, answered=set())
     assert (by_day["asked"], by_day["n_main"], by_day["days_short"], by_day["days_asked"]) == (5, 1, 2, 2)
+    # a place on the way in, before check-in, isn't one of the places asked of the day's window (as the gate counts)
+    way_in = {"date": "2026-12-04", "part": "before", "stops": [
+        {"id": READY[3], "key": READY[3], "rest": False, "arrive": "08:30", "depart": "09:00", "travel_min": 0}]}
+    assert pb.score(rec | {"days": [way_in, *rec["days"]]}, t, seg, {}, {"gentle": 60}, answered=set())["n_main"] == 1
     assert s["travel_min"] == 95 and s["days_over_target"] == 1 and s["days_over_own_limit"] == 1
     assert (s["must_go_planned"], s["must_go"]) == (1, 1) and s["gate_fails"] == 1                # G11x is listed, not counted
     assert s["new_ndcg10"] != s["ndcg10"] or s["ndcg10"] is not None                              # the answered card left out
@@ -215,7 +219,8 @@ CHOICE_LOG = [
     _try("d4", 4, 3, 1.0, 90, True), _try("d4", 6, 5, 3.0, 10, True),          # two places more
     _try("d5", 4, 3, 1.0, 0, True),                                           # as asked
     # no try held the three asked: planned again with the rest left out, which holds them
-    _try("d6", 4, 2, 1.0, 40, True), _try("d6", 5, 2, 1.2, 10, True), _try("d6", 4, 3, 0.7, 60, True) | {"no_rest": True},
+    # (it has the fewest minutes wrong of the three, and still isn't a day the minutes rule could have kept)
+    _try("d6", 4, 2, 1.0, 40, True), _try("d6", 5, 2, 1.2, 30, True), _try("d6", 4, 3, 0.7, 5, True) | {"no_rest": True},
     {"date": "d2", "part": "main", "rule": "value_choice", "step": "back_replan", "kept": True, "fewer_places": False,
      "places_before": 4, "places_after": 3, "worth_before": 2.5, "worth_after": 2.0},
     {"date": "d4", "part": "main", "rule": "value_choice", "step": "back_replan", "kept": False, "fewer_places": True,

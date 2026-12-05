@@ -1982,12 +1982,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             by_value = "value_choice" in xp and tag != "before" and not mine
             bar_p = {**experiments.EXTRA_BAR_P, **(settings.extra_bar_p or {})}[day_feel] if by_value else None
             extra_top = (settings.extra_top or experiments.EXTRA_TOP) if "extra_top" in xp else None
-            rest_ids = {m.id for m in pool if (m.feel_word or "") == "Resting"} if by_value else set()
+            # m403: the seated rests a try may be planned without (never one they asked for by name, nor the
+            # day's loved place), and those some try of this stretch planned
+            rest_out = {m.id for m in pool if (m.feel_word or "") == "Resting"} - set(must_go_ids) - {want0} \
+                if by_value else set()
+            rest_seen: set[str] = set()
 
             def tries(base_s: float) -> tuple[tuple | None, str | None]:
                 """The stretch's stop counts, each searched for base_s (the extra tries for half): the best plan, and
                 the loved place still asked for."""
                 best, want = None, want0
+                rest_seen.clear()
                 for n in dict.fromkeys((part.stops, *more, part.stops - 1)):
                     if n < 1 or (best is not None and n < part.stops):
                         continue
@@ -1999,13 +2004,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     if n > part.stops and len(ready) - len(used) - n < (total - i - 1) * body.stops_per_day:
                         break
                     best, want = one(n, base_s, best, want)
-                # m403 (`value_choice`): a seated rest never takes one of the places they asked for. Where no try
-                # holds them all (the day as asked spent a stop on a rest, and the tries with more stops, which
-                # nothing obliges to fill, came back no fuller), the day as asked is planned once more with the
-                # rests left out. It is kept only if it holds more of the places asked for (`better_day`)
-                if by_value and best is not None and rest_ids - used and \
+                # m403 (`value_choice`): a seated rest never takes one of the places they asked for. Where a try
+                # of this stretch spent a stop on a rest and no try holds the places asked for (the tries with
+                # more stops, which nothing obliges to fill, came back no fuller), the day as asked is planned
+                # once more with the rests left out. It is kept only if it holds more of the places asked for
+                # (`better_day`); not kept, it says nothing about the day they get, so the loved place still
+                # asked for and the note that their limit kept it out stay as the kept tries left them
+                if by_value and best is not None and rest_seen and \
                         best[0].choice_places < (best[4].base_stops or part.stops):
-                    best, want = one(part.stops, base_s, best, want, no_rest=True)
+                    hit = list(limit_hit)
+                    again, want2 = one(part.stops, base_s, best, want, no_rest=True)
+                    if again is best:
+                        limit_hit[:] = hit
+                    else:
+                        best, want = again, want2
                 return best, want
 
             def one(n: int, base_s: float, best: tuple | None, want: str | None,
@@ -2048,10 +2060,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       rain_prob=outlook.rain_prob if outlook else None,
                                       lunch_gbp=daybudget.choose_lunch(budget).gbp)   # m217: lunch fits the budget
                 plan, stops, head = personal_day(s, user, p, brief, pool, familiar=False,
-                                                 exclude=sorted(used | rest_ids) if no_rest else sorted(used),
+                                                 exclude=sorted(used | rest_out) if no_rest else sorted(used),
                                                  must_do=want if want in {m.id for m in pool} else None,
                                                  post=post, feelings=feelings or None, fallback=False, travel=view,
                                                  children=kids, geo_penalty=geo)
+                if not probe:
+                    rest_seen.update(st["moment_id"] for st in stops if st["moment_id"] in rest_out)
                 if want and want not in {st["moment_id"].split("#")[0] for st in stops}:
                     if want in {k.split("#")[0] for k in plan.limit_out} and want not in limit_hit:
                         limit_hit.append(want)   # m387: their own travel limit is why: said on the day

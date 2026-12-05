@@ -58,9 +58,10 @@ KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight",
 #   (`better_day`). A place is a main place: a meal, their own time, a coffee and a seated rest are not (the gate's
 #   G2a), so where the day as asked spends a stop on a rest, a try with one stop more that holds every place asked
 #   for is kept instead, when there is one: a Relaxed day has no tries with more stops, and a try can be refused
-#   for a journey out of proportion or for what later days need. Where no try holds the places asked for, the day
-#   as asked is planned once more with the seated rests left out, and kept if it holds more of them: so a Relaxed
-#   day changes too, where a rest had taken one of its places. On a try with extra places the solver is paid no
+#   for a journey out of proportion or for what later days need. Where a try spent a stop on a rest and no try
+#   holds the places asked for, the day as asked is planned once more with the seated rests left out (never a rest
+#   they asked for by name), and kept if it holds more of them: so a Relaxed day changes too, where a rest had
+#   taken one of its places. On a try with extra places the solver is paid no
 #   per-place bonus, so the tries themselves change too, not only the choice between them: the bonus only made the
 #   solver add places the choice would then refuse. The bar is a chance of Good, by day feel (EXTRA_BAR_P; BRAIN_EXTRA_BAR_P
 #   for a sweep): 0.65 is today's "strong match", 0.5 the floor, and never below the floor. It is Abram's to set.

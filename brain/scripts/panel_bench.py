@@ -443,7 +443,8 @@ def score(rec: dict, t: dict, seg: dict, key_cards: dict[int, list[str]], target
     # m403: a day's main places, as the gate's G2a counts them (not a meal, a coffee, their own time or a seated
     # rest), and the days that hold fewer than the number asked. None for a run recorded before stops carried a key
     keyed = all("key" in st for d in rec["days"] for st in d["stops"])
-    main = {day: sum(main_place(st) for d in rec["days"] if d["date"] == day for st in d["stops"])
+    # (the main stretch only, as the gate counts: a place on the way in, before check-in, isn't asked of the window)
+    main = {day: sum(main_place(st) for d in rec["days"] if d["date"] == day and d["part"] == "plan" for st in d["stops"])
             for day in asked_by} if keyed else None
     peaks = [max(truth[c] for c in by_day[day] if c in truth) for day in days if any(c in truth for c in by_day[day])]
     out |= {"n_places": len(places), "asked": asked, "days": len(days),
@@ -504,7 +505,8 @@ def choice_counts(recs) -> dict:
     another of the same tries (the try with the rests left out is not one of those: that rule has no such try).
     `extra`: tries with extra stops. `refused`: tries worth more than the day kept that held fewer of the places
     asked for. `back`, `dropped`, `fell`, `change`: the crossing-back re-plans kept, those that dropped a place or
-    lowered the day's worth, and the mean change in worth (None with none)."""
+    lowered the day's worth, and the mean change in worth (None with none). Each stretch's tries are taken to have
+    run once: the adaptive search (off in the panel) runs them again and would be counted as one longer stretch."""
     c = dict.fromkeys(("n", "asked", "rest_out", "one", "more", "same", "short", "minutes", "extra", "refused", "back",
                        "dropped", "fell"), 0)
     change: list[float] = []

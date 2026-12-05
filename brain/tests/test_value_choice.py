@@ -426,6 +426,61 @@ def test_where_a_rest_took_a_place_asked_for_the_day_is_planned_again_without_it
     assert len(_places(day)) == 3 and not RESTS & set(day)
 
 
+def test_a_rest_they_asked_for_by_name_is_never_left_out(tmp_path):
+    """The rest-free try protects a must-go: asked for by name, the seated rest stays in the day, and the day is
+    not planned again without it (its place in the day is the traveller's own choice)."""
+    log: list[dict] = []
+    day = dict(_trip(tmp_path, "sam", BASE + ",value_choice", log=log, day_feel="relaxed",
+                     must_go=sorted(RESTS)))["2026-12-04"]
+    tries = _stretches(log)[("2026-12-04", "main")]
+    assert RESTS & set(day) and not any(t["no_rest"] for t in tries)
+    assert tries[-1]["places"] < tries[-1]["need"]                    # short, and still not planned without it
+
+
+def test_a_short_day_with_no_rest_in_it_is_not_planned_again(tmp_path):
+    """The fifth review: the rest-free try ran on every short stretch, a full search that could not help where no
+    rest was in the day (their own travel limit is why these days are short)."""
+    log: list[dict] = []
+    seen: list[dict] = []
+    _trip(tmp_path, "friends", BASE + ",value_choice", log=log, spy=seen, day_feel="relaxed", travel_max_min=35)
+    by = _stretches(log)
+    assert by and all(t["places"] < t["need"] and not t["no_rest"] for tries in by.values() for t in tries)
+    assert not any(RESTS & set(r["stops"]) for r in seen)
+
+
+def test_a_rest_free_try_that_is_not_kept_leaves_the_loved_place_asked_for_alone(tmp_path, monkeypatch):
+    """The fifth review: a try that isn't kept says nothing about the day they get. Sam's first day (Relaxed) asks
+    for the loved Borough Market; the rest-free try is made to come back with one place and without it, so it is
+    not kept. The day is then told it crosses back to the canal, and the re-plan must still be asked for the
+    loved place (it was dropped from the asking: the re-plan was free to leave it out)."""
+    state = {"rest_free": 0, "asked_of_replan": [], "back": 0}
+    real = dayplan.personal_plan
+
+    def plan(pop, post, moments, brief, *a, **k):
+        if brief.date == "2026-12-04" and RESTS & set(k.get("exclude") or ()):
+            state["rest_free"] += 1
+            moments = [m for m in moments if m.id == "m_hunterian_museum"]
+            k = k | {"must_do": None}
+        elif brief.date == "2026-12-04" and state["back"]:
+            state["asked_of_replan"].append(k.get("must_do"))
+        return real(pop, post, moments, brief, *a, **k)
+
+    def back(stops, *a, **k):                                         # the day chosen "crosses back" to the canal
+        ids = [st["moment_id"] for st in stops]
+        if state["rest_free"] and not state["back"] and "a_kings_cross_canal" in ids:
+            state["back"] = 1
+            return ["a_kings_cross_canal"]
+        return []
+    monkeypatch.setattr(dayplan, "personal_plan", plan)
+    monkeypatch.setattr(dayplan, "backtracks", back)
+    log: list[dict] = []
+    _trip(tmp_path, "sam", BASE + ",value_choice", log=log, day_feel="relaxed")
+    first, again = _stretches(log)[("2026-12-04", "main")]
+    assert again["no_rest"] and not again["took"] and again["places"] < first["places"]
+    assert state["back"] == 1 and state["asked_of_replan"]
+    assert set(state["asked_of_replan"]) == {"m_borough_market_graze"}
+
+
 def test_a_relaxed_day_that_holds_its_places_is_unchanged_by_the_experiment(tmp_path):
     """A Relaxed day has no extra places, so where the day as asked holds the places asked for there is nothing to
     choose between."""
