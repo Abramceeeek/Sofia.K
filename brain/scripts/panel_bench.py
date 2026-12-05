@@ -443,6 +443,18 @@ def score(rec: dict, t: dict, seg: dict, key_cards: dict[int, list[str]], target
     return out
 
 
+def by_minutes(tries: list[dict]) -> dict:
+    """m403: of one stretch's logged tries, the one the choice without `value_choice` would keep: the fewest minutes
+    wrong, the tries with extra places looked at only while some minutes are left (m331)."""
+    best = tries[0]
+    for t in tries[1:]:
+        if best["wrong_min"] <= 0:
+            break
+        if t["wrong_min"] < best["wrong_min"]:
+            best = t
+    return best
+
+
 def added_dropped(base_rec: dict, arm_rec: dict, truth: dict[str, int]) -> dict:
     """m403 (Batch 22): what an arm put into the trip and took out of it, against the baseline's plan of the same
     traveller. A place is a planned stop that is not a slot (a meal or coffee slot, or the traveller's own stop); the two
@@ -689,18 +701,23 @@ def report(files: list[Path], out: Path) -> None:
         L += ["## How each day was chosen (arms with `value_choice`)", "",
               "From the experiment's own log. A stretch is one planned part of a day; its first try holds the number "
               "of places asked for, the others up to the day feel's extra places. \"Fuller\" counts the stretches "
-              "where a try with more places was worth more to the traveller and was kept. \"Refused, fewer places\" "
-              "counts tries that were worth more than the day kept but held fewer places than the day as asked (the "
-              "number asked for is never reduced). The last three columns are the re-plan that removes a crossing "
-              "back across London, which still judges by minutes: how often it ran and was kept, how often it "
-              "lowered the day's worth, and the mean change in worth when kept (utility units; 0.25 is about £10 "
-              "at the population's cost weight).", "",
+              "where a try with more places was worth more to the traveller and was kept. \"Short\" is a stretch "
+              "where nothing could be planned at the number asked. \"By minutes, another day\" counts the stretches "
+              "where the rule without the experiment (the fewest minutes wrong) would have kept a different one of "
+              "these same tries. \"Refused, fewer places\" counts tries that were worth more than the day kept but "
+              "held fewer places than the day as asked (the number asked for is never reduced). The last four "
+              "columns are the re-plan that removes a crossing back across London, which still judges by minutes "
+              "and runs after the choice, so the day delivered can differ from the try kept: how often it was kept, "
+              "how often it dropped a place or lowered the day's worth, and the mean change in worth (utility "
+              "units; 0.25 is about £10 at the population's cost weight).", "",
               "| Arm | Day feel | Stretches | Kept as asked | Fuller: +1 | Fuller: +2 or more | Same number, other places | "
-              "Tries with extra places | Refused, fewer places | Re-plans kept | of which worth fell | "
-              "Mean change in worth |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+              "Short | By minutes, another day | Tries with extra places | Refused, fewer places | Re-plans kept | "
+              "dropped a place | worth fell | Mean change in worth |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for m in chosen:
             for fe in ("all",) + FEELS:
-                c = dict.fromkeys(("n", "asked", "one", "more", "same", "extra", "refused", "back", "fell"), 0)
+                c = dict.fromkeys(("n", "asked", "one", "more", "same", "short", "minutes", "extra", "refused",
+                                   "back", "dropped", "fell"), 0)
                 change: list[float] = []
                 for key, rec in raw[m["arm"]].items():
                     if fe != "all" and feel_of.get(key) != fe:
@@ -711,19 +728,25 @@ def report(files: list[Path], out: Path) -> None:
                             by.setdefault((e["date"], e["part"]), []).append(e)
                         elif e["step"] == "back_replan" and e["kept"]:
                             c["back"] += 1
+                            c["dropped"] += e.get("places_after", 0) < e.get("places_before", 0)
                             c["fell"] += e["worth_after"] < e["worth_before"] - 1e-9
                             change.append(e["worth_after"] - e["worth_before"])
                     for tries in by.values():
                         kept = [t for t in tries if t["took"]][-1]
-                        more = kept["places"] - tries[0]["places"]
+                        more = kept["places"] - kept["need"]
                         c["n"] += 1
-                        c["asked" if not kept["extra"] else "one" if more == 1 else "more" if more > 1 else "same"] += 1
+                        c[("asked" if kept["n"] >= kept.get("asked", kept["n"]) else "short") if not kept["extra"]
+                          else "more" if more > 1 else "one" if more == 1 else "same" if more == 0 else "short"] += 1
                         c["extra"] += sum(t["extra"] for t in tries)
                         c["refused"] += sum(t["extra"] and not t["took"] and t["worth"] > kept["worth"] + 1e-9
                                             for t in tries)
+                        if "wrong_min" in kept:
+                            other = by_minutes(tries)
+                            c["minutes"] += (other["places"], other["worth"]) != (kept["places"], kept["worth"])
                 if c["n"]:
                     L.append(f"| {m['arm']} | {fe} | {c['n']} | {c['asked']} | {c['one']} | {c['more']} | {c['same']} | "
-                             f"{c['extra']} | {c['refused']} | {c['back']} | {c['fell']} | "
+                             f"{c['short']} | {c['minutes']} | {c['extra']} | {c['refused']} | {c['back']} | "
+                             f"{c['dropped']} | {c['fell']} | "
                              f"{num(sum(change) / len(change) if change else None, '+.3f')} |")
         L.append("")
     if len(arms) > 1:   # every scenario, every arm: where a change helps and where it hurts (m396: "results by segment")

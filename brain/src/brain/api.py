@@ -2002,7 +2002,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 return best, want
 
             def one(n: int, base_s: float, best: tuple | None, want: str | None,
-                    cap: int | None = cap) -> tuple[tuple | None, str | None]:
+                    cap: int | None = cap, probe: bool = False) -> tuple[tuple | None, str | None]:
                 """One stop count's search: the better of `best` and this plan, by what's still wrong with it."""
                 outlook = app.state.forecast.for_window(day, part.start_time, part.end_time)   # Stage 1
                 # m326: the extra tries search for half as long, so a trip still plans in seconds
@@ -2074,9 +2074,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     need = asked_places[0] if asked_places else brief.base_stops
                     took = best is None or experiments.better_day(
                         plan.choice_places, plan.choice_value, best[0].choice_places, best[0].choice_value, need)
-                    xp_note({"date": day.isoformat(), "part": tag, "rule": "value_choice", "step": "try", "n": n,
-                             "extra": n > part.stops, "places": plan.choice_places, "need": need,
-                             "worth": plan.choice_value, "took": took})
+                    if not probe:   # the travel-limit probe plans nothing: it isn't one of the stretch's tries
+                        # `wrong_min` is what the choice without the experiment goes by: the evaluation counts the
+                        # stretches where the two disagree
+                        xp_note({"date": day.isoformat(), "part": tag, "rule": "value_choice", "step": "try", "n": n,
+                                 "asked": part.stops, "extra": n > part.stops, "places": plan.choice_places,
+                                 "need": need, "worth": plan.choice_value, "wrong_min": excess, "took": took})
                     if took:
                         best = (plan, stops, head, excess, brief, outlook)
                     return best, want
@@ -2090,7 +2093,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             beyond.update(limit_hit)
             if best is None:
                 if cap is not None:   # m387: nothing planned: said only when their limit is why (asked once)
-                    probe, _ = one(part.stops, settings.planner_time_limit_s / 2, None, want0, cap=None)
+                    probe, _ = one(part.stops, settings.planner_time_limit_s / 2, None, want0, cap=None, probe=True)
                     if probe is not None and sum(int(st.get("travel_min") or 0) for st in probe[1]) > cap:
                         limit_notes[(i, tag)] = dayplan.nothing_fits_line(hard)
                 return None
@@ -2124,15 +2127,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     keep2 = excess2 <= best[3] + BACK_EXCESS_MAX
                     if by_value:
                         # m403 (`value_choice`): the re-plan is still judged by minutes (it removes a route defect),
-                        # but it never leaves fewer places than the day chosen, up to the number they asked for (a
-                        # try with extra places has no minimum, so its re-plan could). What it did to the day's
-                        # worth is logged, so the evaluation can count it
+                        # but it never leaves fewer than the places they asked for (a try with extra places has no
+                        # minimum, so its re-plan could). It may still drop an extra place: the place a day crosses
+                        # back to is what the fix removes. What it did to the day's places and worth is logged, so
+                        # the evaluation can count it
                         fewer2 = not experiments.holds_the_places(
                             plan2.choice_places, best[0].choice_places,
                             asked_places[0] if asked_places else best[4].base_stops)
                         keep2 = keep2 and not fewer2
                         xp_note({"date": day.isoformat(), "part": tag, "rule": "value_choice", "step": "back_replan",
                                  "kept": keep2, "fewer_places": fewer2,
+                                 "places_before": best[0].choice_places, "places_after": plan2.choice_places,
                                  "worth_before": best[0].choice_value, "worth_after": plan2.choice_value})
                     if keep2:
                         if best[5]:

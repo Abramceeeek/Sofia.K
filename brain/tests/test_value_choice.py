@@ -245,14 +245,19 @@ def _stretches(log):
 
 
 def test_the_day_kept_is_the_most_valuable_try_that_holds_the_places_asked_for(tmp_path):
-    """The trip planner's half of the experiment (the first review: no test would have failed with it switched off).
-    Every try of each stretch is logged with what it held and what it was worth. The try taken last must hold as
-    many of the places asked for as any try, and be worth most among those: not the fewest minutes wrong, and the
-    same whatever order the tries with extra places came in."""
+    """The trip planner's half of the experiment (the first review: no test would have failed with it switched off;
+    the third: nor with the day still chosen by minutes behind an honest log). Every try of each stretch is logged
+    with what it held and what it was worth, and every plan the day planner returned is recorded. The try taken
+    last must hold as many of the places asked for as any try and be worth most among those, whatever order the
+    tries with extra places came in; the day the traveller gets must be that try's own stops; and on at least one
+    day it is not the try the fewest minutes wrong would have kept."""
+    import panel_bench
     log: list[dict] = []
-    days = _trip(tmp_path, "sam", BASE + ",value_choice", bar=0.5, log=log)
+    seen: list[dict] = []
+    days = _trip(tmp_path, "sam", BASE + ",value_choice", bar=0.5, log=log, spy=seen)
     by = _stretches(log)
-    assert len(by) == len(days) == 2
+    assert len(by) == len(days) == 2 and not [e for e in log if e["step"] == "back_replan" and e["kept"]]
+    differs = 0
     for (date, _), tries in by.items():
         assert len(tries) >= 3 and not tries[0]["extra"]              # the tries with extra places were all looked at
         kept = [t for t in tries if t["took"]][-1]
@@ -264,8 +269,16 @@ def test_the_day_kept_is_the_most_valuable_try_that_holds_the_places_asked_for(t
                 if xp.better_day(t["places"], t["worth"], best["places"], best["worth"], t["need"]):
                     best = t
             assert key(best) == key(kept)
+        # the day they get is that try's own plan, not another try's
         day = next(d for when, d in days if when == date)
-        assert len(_places(day)) == kept["places"]                    # and that try is the day they get
+        plans = [r["stops"] for r in seen if r["date"] == date and r["value"] is not None]
+        assert day in [r["stops"] for r in seen if r["date"] == date and r["value"] == kept["worth"]
+                       and r["places"] == kept["places"]], (date, day, kept)
+        other = [r["stops"] for r in seen if r["date"] == date and r["value"] is not None
+                 and r["value"] != kept["worth"]]
+        assert day not in other and plans
+        differs += key(panel_bench.by_minutes(tries)) != key(kept)
+    assert differs >= 1                                               # by minutes, another day would have been kept
     assert any(t["took"] and t["extra"] for tries in by.values() for t in tries)   # a fuller day did win somewhere
 
 
@@ -299,16 +312,48 @@ def test_better_day_puts_the_places_asked_for_before_what_the_day_is_worth():
 
 
 def test_the_back_across_london_replan_is_logged_with_what_it_did_to_the_days_worth(tmp_path):
-    """Steps after the choice still judge by minutes; under the experiment the re-plan never leaves fewer places, and
-    the day's worth before and after is logged so the evaluation can count it (the second review)."""
+    """Steps after the choice still judge by minutes; the day's places and worth before and after are logged so the
+    evaluation can count what the re-plan did (the second review)."""
     log: list[dict] = []
     days = _trip(tmp_path, "friends+relaxed", BASE + ",value_choice", log=log)
     back = [e for e in log if e["step"] == "back_replan"]
-    assert back and all({"kept", "fewer_places", "worth_before", "worth_after"} <= set(e) for e in back)
-    assert not any(e["kept"] and e["fewer_places"] for e in back)
+    assert back and all({"kept", "fewer_places", "places_before", "places_after", "worth_before", "worth_after"}
+                        <= set(e) for e in back)
     for e in back:
         need = _stretches(log)[(e["date"], e["part"])][0]["need"]
         assert len(_places(dict(days)[e["date"]])) >= need
+
+
+def test_a_replan_after_the_choice_never_leaves_fewer_places_than_asked(tmp_path, monkeypatch):
+    """The re-plan's own guard, on a forced case (the third review: no test failed without it). Priya's first day
+    is told that it crosses back to its first place, the re-plan is given two cards to choose from, and its minutes
+    are never the reason to refuse it: only the places guard can keep the day that was chosen."""
+    import brain.api as api
+    monkeypatch.setattr(api, "BACK_EXCESS_MAX", 10 ** 6)
+    state = {"back": 0, "left": ()}
+
+    def back(stops, *a, **k):                                         # the first day checked "crosses back"; no other
+        state["back"] += 1
+        if state["back"] > 1:
+            return []
+        first, *rest = [st["moment_id"] for st in stops if st.get("rateable")]
+        state["left"] = tuple(rest[:2])                               # all the re-plan will have to plan with
+        return [first]
+
+    real = dayplan.personal_plan
+
+    def thin(pop, post, moments, brief, *a, **k):
+        if state["back"] == 1:
+            moments = [m for m in moments if m.id in state["left"]]
+        return real(pop, post, moments, brief, *a, **k)
+    monkeypatch.setattr(dayplan, "backtracks", back)
+    monkeypatch.setattr(dayplan, "personal_plan", thin)
+    log: list[dict] = []
+    days = _trip(tmp_path, "priya", BASE + ",value_choice", log=log, nights=0)
+    (e,) = [e for e in log if e["step"] == "back_replan"]
+    need = _stretches(log)[(e["date"], e["part"])][0]["need"]
+    assert e["places_after"] < need <= e["places_before"] and e["fewer_places"] and not e["kept"]
+    assert len(_places(days[0][1])) == e["places_before"]             # the day chosen is the day they get
 
 
 def test_a_higher_bar_never_adds_places_and_the_places_asked_for_are_never_reduced(tmp_path):

@@ -52,18 +52,20 @@ KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight",
 # - `value_choice`: a stretch's tries (the places asked for, then up to the day feel's extra places) are compared by
 #   the person's own value: each place's appeal over the bar an extra place must clear, plus their own weight on a
 #   fuller day, plus what the day's meals add (a "near X" lunch nothing, a dinner its bonus, a named food card the
-#   person's own liking for it: the solver's own values), less every journey in full. The day at the number of
-#   places they asked for is the starting point; a fuller day replaces it only if it is worth more and holds no
-#   fewer places (`better_day`). On a try with extra places the solver is paid no per-place bonus, so the tries
-#   themselves change too, not only the choice between them: the bonus only made the solver add places the choice
-#   would then refuse. The bar is a chance of Good, by day feel (EXTRA_BAR_P; BRAIN_EXTRA_BAR_P for a sweep): 0.65
-#   is today's "strong match", 0.5 the floor, and never below the floor. It is Abram's to set. For someone who
-#   dislikes packed days the bar in force is higher than the one named (their own weight comes off each place in the
-#   choice); it is never lower, because the solver holds every extra place to the named bar.
+#   person's own liking for it: the values the solver ranks one meal against another by; a meal's value doesn't move
+#   with the bar, so at a higher bar a dinner counts for more against an extra place), less every journey in full.
+#   The day at the number of places they asked for is the starting point; a fuller day replaces it only if it is
+#   worth more and holds no fewer places (`better_day`). On a try with extra places the solver is paid no per-place
+#   bonus, so the tries themselves change too, not only the choice between them: the bonus only made the solver add
+#   places the choice would then refuse. The bar is a chance of Good, by day feel (EXTRA_BAR_P; BRAIN_EXTRA_BAR_P
+#   for a sweep): 0.65 is today's "strong match", 0.5 the floor, and never below the floor. It is Abram's to set.
+#   For someone who dislikes packed days the bar in force is higher than the one named (their own weight comes off
+#   each place in the choice); it is never lower, because the solver holds every extra place to the named bar.
 #   A first version priced free time by the hour; the review found that paid a place for being long, so the bar is
 #   per place. Steps after the choice still judge by minutes: the re-plan that removes a crossing back (m353; under
-#   this experiment it also never leaves fewer places than the day chosen, and logs the day's worth before and
-#   after), the recovery break and the coffee stop (other experiments), and the adaptive search when it is on.
+#   this experiment it never leaves fewer than the places asked for, though it may drop an extra place and lower
+#   the day's worth, and it logs the places and worth before and after), the recovery break and the coffee stop
+#   (other experiments), and the adaptive search when it is on. So the day delivered can differ from the try chosen.
 # - `extra_top`: an extra place must also be among the person's own best EXTRA_TOP cards. Written for `level_free`,
 #   which lets more cards over the bar (the places it added were ordinary ones, Batch 21). The two may be named
 #   together: the bar and the best-cards rule both apply.

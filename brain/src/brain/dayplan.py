@@ -1408,11 +1408,13 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
         # m403: each place counts for its appeal over the bar, plus the person's own weight on a fuller day (the
         # term the solver pays per place when the number isn't fixed; half the "packed day" weight, as it is two
         # more places in the question that estimates it), less every journey in full. Planned lengths and appeals
-        # only: a stay lengthened after the solve earns nothing. A meal counts for what the solver was offered for
-        # it, by the person's own weights (the popularity nudge added back): a "lunch near X" slot nothing, a dinner
-        # its bonus (m334), a named food card the person's liking for it. Without that a try whose dinner is a food
-        # place they like, a journey away, looked worse than one with a "dinner near X" slot, and a try with no
-        # dinner looked best of all (the second review, 5 Dec).
+        # only: a stay lengthened after the solve earns nothing. A meal counts for the value the solver ranks one
+        # meal against another by, on the person's own weights (the popularity nudge added back): a "lunch near X"
+        # slot nothing, a dinner its bonus (m334), a named food card the person's liking for it. Without that a try
+        # whose dinner is a food place they like, a journey away, looked worse than one with a "dinner near X"
+        # slot, and a try with no dinner looked best of all (the second review, 5 Dec). The solver's bonus for
+        # having a lunch at all is left out (nearly every try has one), and a meal is not measured against the
+        # bar: the bar is for places.
         places = [st for st in plan.stops if (c := by_cand[st.moment_id]) and not (c.lunch or c.dinner or c.mine)
                   and not st.moment_id.startswith("coffee@") and _base(st.moment_id) in u_hat]
         meals = sum(by_cand[st.moment_id].utility + off.get(_base(st.moment_id), 0.0) for st in plan.stops
