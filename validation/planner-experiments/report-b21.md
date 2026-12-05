@@ -120,7 +120,22 @@ The place effect behaves as you asked. A dear loved place earns its ticket. A fa
 - **Whole suite: 953 passed** on commit `1cb1b2b`. Before this batch there were 901 tests, five of them failing since 5 December (the expired dates). New: `test_eval_clock` (4), `test_preference_model` (23), `test_planner_det` (9), `test_planner_fill` (8), `test_panel` (7), one in `test_evaluation`.
 - **Production unchanged with no flag named:** a reviewer planned a single day and a two-day trip for two gate travellers on the commit before this batch and on this one, with a repeatable search patched into both; the API's JSON was identical byte for byte. The Test B pair cannot see any new flag.
 - **Independent review:** three reviewers (the statistics, the wiring, the panel). Each finding was reproduced with a script. The model's maths held. Fixed before any result here was produced: a loved place's journey was still discounted under `loved_value` alone; a calibration bias under `level_free`; stored plans gaining an empty key; six flaws in the panel harness (different cards compared between arms, a provenance flag that never fired, means compared across days of different length, named cases that were not in the cast, ties decided by the alphabet, an interval that counted variance twice).
-- **Same search, wall clock:** see "Confirmation" below.
+- **On the ordinary 1-second search:** see "Confirmation on the ordinary search" below.
+
+## Confirmation on the ordinary search
+
+The comparisons above use the counted search so that they repeat. To check they are not an artefact of it, three arms were run through the gate on production's own 1-second wall-clock search, three runs each, on a quiet machine:
+
+| Arm (1 s wall clock) | Failures a run | G2b day feel | G11 travel target | G15 | Days over the travel budget | Minutes over | Places | Runs identical |
+|---|---|---|---|---|---|---|---|---|
+| `dev_candidate` | 12, 12, 12 | 7 | 5 | 0 | 10 of 16 | 208 | 84 | yes |
+| + `loved_value` + `fill_fix` (recommendation 1 and 4) | 11, 11, 11 | 5 | 6 | 0 | 9 of 16 | 244 | 87 | yes |
+| + `loved_value` + `level_free` | 11, 11, 11 | 3 | 7 or 8 | 1 or 0 | 11 of 16 | 322 to 352 | 91 or 92 | no |
+
+- `dev_candidate` gives the 12 that Batch 19 recorded, so the baseline has not moved.
+- The direction holds on the ordinary search: the recommended arm has one fewer failure, two fewer day-feel failures and one more travel-target failure. As with every arm here, it trades a fuller day for some travel.
+- The wall-clock runs of the third arm differ from one another, which is the reason for the counted search.
+- **The one traveller whose searches hit their time cap** was planned again on a quiet machine: the same plan, stop for stop, with the same six capped searches. So those plans did repeat; the cap is still worth closing (#113).
 
 ## What failed, and what is still weak
 
