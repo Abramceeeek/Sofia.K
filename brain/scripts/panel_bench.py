@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import logging
 import math
 import os
 import random
@@ -243,6 +244,15 @@ def _worker(args: tuple) -> list[dict]:
         return out
     facts = card_facts()
     dayplan.personal_plan = spy
+    choice: list[dict] = []                   # m403: `value_choice`'s own log: each try, and the day kept
+
+    class Grab(logging.Handler):
+        def emit(self, record):
+            entry = getattr(record, "experiment", None)
+            if entry and entry.get("rule") == "value_choice":
+                choice.append(dict(entry))
+    xp.log.addHandler(Grab())
+    xp.log.setLevel(logging.INFO)
     tmp = tempfile.mkdtemp(prefix="panel-")
     app = create_app(Settings(today=gate.ex.START, database_url=f"sqlite:///{tmp}/panel.db", data_dir=DATA_DIR,
                               admin_token="x", alert_webhook_url=None, planner_time_limit_s=TIME_LIMIT_S,
@@ -257,8 +267,11 @@ def _worker(args: tuple) -> list[dict]:
             if t["key"] not in keys:
                 continue
             seg = segs[t["segment"]]
+            choice.clear()
             rec = run_one(c, t, seg, ins, gate.ex.START, cards_at, captured, no_answers, facts, noise)
             rec["case_card"] = case_card(t, seg, facts)
+            if choice:
+                rec["choice_log"] = list(choice)
             if "body" in rec:                 # constraint compliance by the gate's own checks, on the real answer
                 p = {"key": t["key"], "profile": rec["profile"], "swipes": rec["swipes"], "trip": rec["trip"]}
                 # the gate looks a party up by its own six travellers' names: give it this traveller's
@@ -306,6 +319,12 @@ def run(arm: str, flags: str, out: Path, workers: int, only: str | None, no_answ
         rate: float | None = None, noise: float = 0.0, bar: float | None = None, extra_top: int | None = None) -> None:
     if bar is not None and "value_choice" not in flags:
         raise SystemExit("--bar is value_choice's: name the experiment too")
+    from brain import experiments
+    if bar is not None and not (experiments.EXTRA_BAR_MIN <= bar <= experiments.EXTRA_BAR_MAX):   # nan fails too
+        raise SystemExit(f"--bar: a chance of Good from {experiments.EXTRA_BAR_MIN} (the floor) to "
+                         f"{experiments.EXTRA_BAR_MAX}, got {bar}")
+    if extra_top is not None and extra_top < 1:
+        raise SystemExit(f"--extra-top: a number of cards, 1 or more, got {extra_top}")
     if extra_top is not None and "extra_top" not in flags:
         raise SystemExit("--extra-top is extra_top's: name the experiment too")
     people, _ = load_panel()
@@ -664,6 +683,48 @@ def report(files: list[Path], out: Path) -> None:
                          f"{num(sum(r >= 4 for r in add) / len(add) if add else None, '.0%')} | "
                          f"{num(sum(r <= 2 for r in add) / len(add) if add else None, '.0%')} | {len(drop)} | "
                          f"{num(av(drop), '.2f')} | {len(keep)} | {num(av(keep), '.2f')} |")
+        L.append("")
+    chosen = [m for m, _ in arms if any(r.get("choice_log") for r in raw[m["arm"]].values())]
+    if chosen:   # m403: `value_choice`'s own log: which try each stretch kept, and what the later re-plan did
+        L += ["## How each day was chosen (arms with `value_choice`)", "",
+              "From the experiment's own log. A stretch is one planned part of a day; its first try holds the number "
+              "of places asked for, the others up to the day feel's extra places. \"Fuller\" counts the stretches "
+              "where a try with more places was worth more to the traveller and was kept. \"Refused, fewer places\" "
+              "counts tries that were worth more than the day kept but held fewer places than the day as asked (the "
+              "number asked for is never reduced). The last three columns are the re-plan that removes a crossing "
+              "back across London, which still judges by minutes: how often it ran and was kept, how often it "
+              "lowered the day's worth, and the mean change in worth when kept (utility units; 0.25 is about £10 "
+              "at the population's cost weight).", "",
+              "| Arm | Day feel | Stretches | Kept as asked | Fuller: +1 | Fuller: +2 or more | Same number, other places | "
+              "Tries with extra places | Refused, fewer places | Re-plans kept | of which worth fell | "
+              "Mean change in worth |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for m in chosen:
+            for fe in ("all",) + FEELS:
+                c = dict.fromkeys(("n", "asked", "one", "more", "same", "extra", "refused", "back", "fell"), 0)
+                change: list[float] = []
+                for key, rec in raw[m["arm"]].items():
+                    if fe != "all" and feel_of.get(key) != fe:
+                        continue
+                    by: dict = {}
+                    for e in rec.get("choice_log") or []:
+                        if e["step"] == "try":
+                            by.setdefault((e["date"], e["part"]), []).append(e)
+                        elif e["step"] == "back_replan" and e["kept"]:
+                            c["back"] += 1
+                            c["fell"] += e["worth_after"] < e["worth_before"] - 1e-9
+                            change.append(e["worth_after"] - e["worth_before"])
+                    for tries in by.values():
+                        kept = [t for t in tries if t["took"]][-1]
+                        more = kept["places"] - tries[0]["places"]
+                        c["n"] += 1
+                        c["asked" if not kept["extra"] else "one" if more == 1 else "more" if more > 1 else "same"] += 1
+                        c["extra"] += sum(t["extra"] for t in tries)
+                        c["refused"] += sum(t["extra"] and not t["took"] and t["worth"] > kept["worth"] + 1e-9
+                                            for t in tries)
+                if c["n"]:
+                    L.append(f"| {m['arm']} | {fe} | {c['n']} | {c['asked']} | {c['one']} | {c['more']} | {c['same']} | "
+                             f"{c['extra']} | {c['refused']} | {c['back']} | {c['fell']} | "
+                             f"{num(sum(change) / len(change) if change else None, '+.3f')} |")
         L.append("")
     if len(arms) > 1:   # every scenario, every arm: where a change helps and where it hurts (m396: "results by segment")
         for k, title in (("exp_mean", "mean rating of planned places"), ("great_day", "Great-or-better places a day"),

@@ -10,6 +10,7 @@ A first version priced free time by the hour. The independent review found it pa
 100-minute place below the floor got into a Balanced day), so the bar is per place; a test below pins that.
 
 `extra_top`: an extra place must also be among the person's own best cards (written for `level_free`)."""
+import logging
 import math
 import sys
 from pathlib import Path
@@ -101,6 +102,54 @@ def test_a_stay_lengthened_after_the_solve_earns_nothing():
     assert slow.choice_value == quick.choice_value and slow.choice_places == quick.choice_places
 
 
+def test_a_meal_counts_for_what_the_solver_was_offered_for_it():
+    """The second review: meals counted for nothing but their journeys, so a try with a dinner looked worse than one
+    without, and a named food place worse than a "dinner near X" slot. A "lunch near X" slot is worth nothing, a
+    dinner its bonus plus the person's own liking for food, a food card served as dinner their liking for it too."""
+    import numpy as np
+    from brain.personal import DeltaPosterior
+    from brain.scoring import score_moment
+    names = list(POP.personal_names)
+    mean = np.zeros(len(names))
+    mean[names.index("food")] = mean[names.index("local_novel")] = 0.5   # someone who likes food and local places
+    eater = DeltaPosterior(mean, np.eye(len(names)) * 100.0, 0, 30)
+    b = POP.b_person(eater.mean)
+    grill = make_moment("t_grill", 51.5078, -0.1290, tags=dict(food=2, local_novel=2), cost=18,
+                        window="18:00-22:00", minutes=60)
+    by = {m.id: m for m in _cards() + [grill]}
+
+    def day(start, end, cards=None):
+        brief = dayplan.Brief("Start", START, start, end, 5, time_limit_s=0.3, pace="medium", lunch=True,
+                              fast_search=True, travel_v2=True, extra=True, base_stops=1, extra_bar_p=0.65)
+        plan, _, _, notes = dayplan.personal_plan(POP, eater, cards or _cards(), brief, LondonEstimate())
+        return [s.moment_id for s in plan.stops], notes
+
+    food_pull = max(0.0, float(b[POP.names.index("food")]))
+    pp = float(b[POP.names.index("packed_pace")])
+    u = lambda i: score_moment(POP, b, by[i.split("#")[0]])           # noqa: E731
+    places = lambda ids: [i for i in ids if i in by]                  # noqa: E731
+    worth = lambda ids: sum(u(i) - bar_of(0.65) + pp / 2 for i in places(ids))   # noqa: E731
+    # the day's journeys, from the planner's own full-cost value (every card's appeal less every journey)
+    legs = lambda ids, notes: sum(u(i) for i in ids if i.split("#")[0] in by) - notes.value_full   # noqa: E731
+
+    ids, notes = day("10:00", "17:00")                                # lunch, no evening: the lunch slot adds nothing
+    assert any(i.startswith("lunch@") for i in ids) and not any("dinner" in i for i in ids)
+    assert notes.choice_value == pytest.approx(worth(ids) - legs(ids, notes), abs=0.01)
+    ids, notes = day("10:00", "21:30")                                # the same cards into the evening: a dinner slot
+    assert any(i.startswith("dinner@") for i in ids)
+    assert notes.choice_value == pytest.approx(worth(ids) + dayplan.DINNER_BONUS + food_pull - legs(ids, notes),
+                                               abs=0.01)
+    assert notes.choice_places == len(places(ids))                    # a meal is never one of the places
+    # a food place they like, open only in the evening, on a day with room for one hour there: it is served as the
+    # dinner, and counts for their liking for it (the ordinary dinner's money given back) and the dinner's bonus
+    ids, notes = day("15:30", "19:30", _cards() + [grill])
+    assert "t_grill#dinner" in ids and "t_grill" not in ids
+    credit = -float(b[POP.names.index("cost_per_10gbp")]) / 10.0 * min(18.0, round(15.0 * dayplan.DINNER_OF_LUNCH))
+    assert notes.choice_value == pytest.approx(
+        worth(ids) + u("t_grill") + credit + dayplan.DINNER_BONUS - legs(ids, notes), abs=0.01)
+    assert notes.choice_places == len(places(ids))
+
+
 def test_the_bar_only_changes_tries_with_extra_places():
     args = (POP, prior_only(POP.delta_prior_sd), _cards())
     brief = dict(start_name="Start", start=START, start_time="10:00", end_time="17:00", stops=3, time_limit_s=0.3,
@@ -130,7 +179,20 @@ def test_extra_top_keeps_extras_to_the_persons_best_cards_over_all_their_cards()
 BASE = "dev_candidate,det_search,fill_fix"
 
 
-def _trip(tmp_path, key, flags, bar=None, spy=None, **trip):
+class _Grab(logging.Handler):
+    """The experiment's own log (api.xp_note): what each try held, what it was worth, and whether it was taken."""
+
+    def __init__(self, rows: list):
+        super().__init__()
+        self.rows = rows
+
+    def emit(self, record):
+        entry = getattr(record, "experiment", None)
+        if entry and entry.get("rule") == "value_choice":
+            self.rows.append(entry)
+
+
+def _trip(tmp_path, key, flags, bar=None, spy=None, log=None, **trip):
     import london_gate as gate
     from brain.api import create_app
     p = next(x for x in gate.travellers() if x["key"] == key)
@@ -147,6 +209,11 @@ def _trip(tmp_path, key, flags, bar=None, spy=None, **trip):
                         "places": out[3].choice_places, "stops": [s.moment_id for s in out[0].stops]})
             return out
         dayplan.personal_plan = watch
+    grab = _Grab(log) if log is not None else None
+    level = xp.log.level
+    if grab:
+        xp.log.addHandler(grab)
+        xp.log.setLevel(logging.INFO)
     try:
         with TestClient(app) as c:
             r = c.post("/v1/installs", json={"channel": "stranger", "src": "gate", "consent": {
@@ -159,27 +226,89 @@ def _trip(tmp_path, key, flags, bar=None, spy=None, **trip):
             return [(d["date"], [st["key"] for st in d["plan"]["stops"]]) for d in out.json()["days"]]
     finally:
         dayplan.personal_plan = inner
+        if grab:
+            xp.log.removeHandler(grab)
+            xp.log.setLevel(level)
 
 
 def _places(day):
     return [k for k in day if not k.startswith(("lunch@", "dinner@", "coffee@", "mine")) and "#" not in k]
 
 
+def _stretches(log):
+    """The log by stretch: {(date, part): its tries in order}."""
+    out: dict = {}
+    for e in log:
+        if e["step"] == "try":
+            out.setdefault((e["date"], e["part"]), []).append(e)
+    return out
+
+
 def test_the_day_kept_is_the_most_valuable_try_that_holds_the_places_asked_for(tmp_path):
-    """The trip planner's half of the experiment (the review: no test would have failed with it switched off). Every
-    try of each day is recorded; the day returned must be the try worth most to the person among those holding at
-    least as many places as the day at the number asked for, and not the one with the fewest minutes wrong."""
-    seen: list[dict] = []
-    days = _trip(tmp_path, "sam", BASE + ",value_choice", bar=0.5, spy=seen)
-    assert len({r["date"] for r in seen}) == len(days) == 2
-    for date, kept in days:
-        tries = [r for r in seen if r["date"] == date and r["value"] is not None and r["stops"]]
-        asked = next(r for r in tries if not r["extra"])
-        eligible = [r for r in tries if not r["extra"] or r["places"] >= asked["places"]]
-        best = max(r["value"] for r in eligible)
-        winners = [r["stops"] for r in eligible if r["value"] >= best - 1e-9]
-        assert kept in winners, (date, kept, [(r["extra"], r["places"], r["value"]) for r in tries])
-        assert len(tries) >= 3                                        # the tries with extra places were all looked at
+    """The trip planner's half of the experiment (the first review: no test would have failed with it switched off).
+    Every try of each stretch is logged with what it held and what it was worth. The try taken last must hold as
+    many of the places asked for as any try, and be worth most among those: not the fewest minutes wrong, and the
+    same whatever order the tries with extra places came in."""
+    log: list[dict] = []
+    days = _trip(tmp_path, "sam", BASE + ",value_choice", bar=0.5, log=log)
+    by = _stretches(log)
+    assert len(by) == len(days) == 2
+    for (date, _), tries in by.items():
+        assert len(tries) >= 3 and not tries[0]["extra"]              # the tries with extra places were all looked at
+        kept = [t for t in tries if t["took"]][-1]
+        key = lambda t: (min(t["places"], t["need"]), t["worth"])     # noqa: E731
+        assert key(kept) == max(key(t) for t in tries)
+        for order in (tries, [tries[0], *reversed(tries[1:])]):
+            best = order[0]
+            for t in order[1:]:
+                if xp.better_day(t["places"], t["worth"], best["places"], best["worth"], t["need"]):
+                    best = t
+            assert key(best) == key(kept)
+        day = next(d for when, d in days if when == date)
+        assert len(_places(day)) == kept["places"]                    # and that try is the day they get
+    assert any(t["took"] and t["extra"] for tries in by.values() for t in tries)   # a fuller day did win somewhere
+
+
+def test_a_day_worth_more_with_fewer_places_than_asked_is_never_taken(tmp_path):
+    """The standing rule (the places a traveller asked for are never reduced), on the case the second review found
+    untested: the family's second day as asked holds three places, one of them a weak fill; every try with extra
+    places holds two and is worth more. The three-place day is kept. Both halves are asserted, so this fails if the
+    case stops arising as well as if the guard goes."""
+    log: list[dict] = []
+    days = _trip(tmp_path, "family", BASE + ",value_choice", log=log)
+    tries = _stretches(log)[("2026-12-05", "main")]
+    asked = tries[0]
+    assert not asked["extra"] and asked["took"] and asked["places"] == asked["need"] == 3
+    short = [t for t in tries[1:] if t["places"] < asked["places"] and t["worth"] > asked["worth"]]
+    assert short and not any(t["took"] for t in short)
+    assert len(_places(dict(days)["2026-12-05"])) == 3
+
+
+def test_better_day_puts_the_places_asked_for_before_what_the_day_is_worth():
+    # the day as asked holds 3: a try with 2 never replaces it, however much it is worth
+    assert not xp.better_day(2, 9.0, 3, -1.0, need=3)
+    # at least as many: the one worth more wins, and a tie keeps the earlier (shorter) day
+    assert xp.better_day(4, 1.1, 3, 1.0, need=3) and not xp.better_day(4, 1.0, 3, 1.0, need=3)
+    assert not xp.better_day(5, 0.9, 4, 1.0, need=3)                  # places beyond those asked count only by worth
+    # the day as asked couldn't be planned (need is then the number asked): the try that holds more of it wins
+    assert xp.better_day(3, 0.1, 2, 5.0, need=3) and not xp.better_day(2, 9.0, 4, 2.0, need=3)
+    assert xp.better_day(2, 1.0, 1, 5.0, need=3)
+    # and a day re-planned after the choice holds as many of them as the day chosen, or it isn't kept
+    assert xp.holds_the_places(3, 3, need=3) and xp.holds_the_places(3, 5, need=3)
+    assert not xp.holds_the_places(2, 3, need=3) and not xp.holds_the_places(2, 4, need=3)
+
+
+def test_the_back_across_london_replan_is_logged_with_what_it_did_to_the_days_worth(tmp_path):
+    """Steps after the choice still judge by minutes; under the experiment the re-plan never leaves fewer places, and
+    the day's worth before and after is logged so the evaluation can count it (the second review)."""
+    log: list[dict] = []
+    days = _trip(tmp_path, "friends+relaxed", BASE + ",value_choice", log=log)
+    back = [e for e in log if e["step"] == "back_replan"]
+    assert back and all({"kept", "fewer_places", "worth_before", "worth_after"} <= set(e) for e in back)
+    assert not any(e["kept"] and e["fewer_places"] for e in back)
+    for e in back:
+        need = _stretches(log)[(e["date"], e["part"])][0]["need"]
+        assert len(_places(dict(days)[e["date"]])) >= need
 
 
 def test_a_higher_bar_never_adds_places_and_the_places_asked_for_are_never_reduced(tmp_path):

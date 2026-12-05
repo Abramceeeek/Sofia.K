@@ -2066,12 +2066,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 if by_value:
                     # m403: the day at the number of places they asked for is the starting point (that number is
                     # theirs). A try with extra places replaces the best so far only if it is worth more to the
-                    # person and holds at least as many places as that first day: so the order of the tries doesn't
-                    # matter, and the fullest day wins only when it is also the most valuable one
+                    # person and holds at least as many places as that first day (experiments.better_day): so the
+                    # order of the tries doesn't matter, and the fullest day wins only when it is also the most
+                    # valuable one. If that first day couldn't be planned, the number they asked for stands in
                     if n <= part.stops and not asked_places:
                         asked_places.append(plan.choice_places)
-                    fewer = n > part.stops and bool(asked_places) and plan.choice_places < asked_places[0]
-                    if best is None or (not fewer and experiments.worth_more(plan.choice_value, best[0].choice_value)):
+                    need = asked_places[0] if asked_places else brief.base_stops
+                    took = best is None or experiments.better_day(
+                        plan.choice_places, plan.choice_value, best[0].choice_places, best[0].choice_value, need)
+                    xp_note({"date": day.isoformat(), "part": tag, "rule": "value_choice", "step": "try", "n": n,
+                             "extra": n > part.stops, "places": plan.choice_places, "need": need,
+                             "worth": plan.choice_value, "took": took})
+                    if took:
                         best = (plan, stops, head, excess, brief, outlook)
                     return best, want
                 if best is None or excess < best[3]:
@@ -2115,7 +2121,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     excess2 = max(0, early2 - dayplan.EARLY_MAX_MIN) + dayplan.avoidable_wait(
                         stops2, best[4].start_time, by_ready, best[4].end_time, best[4].weekday, best[4].date) + \
                         over_of(stops2, best[4])
-                    if excess2 <= best[3] + BACK_EXCESS_MAX:
+                    keep2 = excess2 <= best[3] + BACK_EXCESS_MAX
+                    if by_value:
+                        # m403 (`value_choice`): the re-plan is still judged by minutes (it removes a route defect),
+                        # but it never leaves fewer places than the day chosen, up to the number they asked for (a
+                        # try with extra places has no minimum, so its re-plan could). What it did to the day's
+                        # worth is logged, so the evaluation can count it
+                        fewer2 = not experiments.holds_the_places(
+                            plan2.choice_places, best[0].choice_places,
+                            asked_places[0] if asked_places else best[4].base_stops)
+                        keep2 = keep2 and not fewer2
+                        xp_note({"date": day.isoformat(), "part": tag, "rule": "value_choice", "step": "back_replan",
+                                 "kept": keep2, "fewer_places": fewer2,
+                                 "worth_before": best[0].choice_value, "worth_after": plan2.choice_value})
+                    if keep2:
                         if best[5]:
                             head2["weather"] = best[5].out()
                         best = (plan2, stops2, head2, excess2, best[4], best[5])

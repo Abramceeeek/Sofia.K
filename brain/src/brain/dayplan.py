@@ -1408,13 +1408,19 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
         # m403: each place counts for its appeal over the bar, plus the person's own weight on a fuller day (the
         # term the solver pays per place when the number isn't fixed; half the "packed day" weight, as it is two
         # more places in the question that estimates it), less every journey in full. Planned lengths and appeals
-        # only: a stay lengthened after the solve earns nothing. Meals are in every day, so they count for nothing
-        # here beyond their journeys.
+        # only: a stay lengthened after the solve earns nothing. A meal counts for what the solver was offered for
+        # it, by the person's own weights (the popularity nudge added back): a "lunch near X" slot nothing, a dinner
+        # its bonus (m334), a named food card the person's liking for it. Without that a try whose dinner is a food
+        # place they like, a journey away, looked worse than one with a "dinner near X" slot, and a try with no
+        # dinner looked best of all (the second review, 5 Dec).
         places = [st for st in plan.stops if (c := by_cand[st.moment_id]) and not (c.lunch or c.dinner or c.mine)
                   and not st.moment_id.startswith("coffee@") and _base(st.moment_id) in u_hat]
+        meals = sum(by_cand[st.moment_id].utility + off.get(_base(st.moment_id), 0.0) for st in plan.stops
+                    if by_cand[st.moment_id].lunch or by_cand[st.moment_id].dinner)
         notes.choice_places = len(places)
-        notes.choice_value = round(sum(u_hat[_base(st.moment_id)] - bar + float(b[idx["packed_pace"]]) / 2.0
-                                       for st in places) - sum(full.penalty(st.travel_min) for st in plan.stops), 4)
+        notes.choice_value = round(float(sum(u_hat[_base(st.moment_id)] - bar + float(b[idx["packed_pace"]]) / 2.0
+                                             for st in places) + meals
+                                         - sum(full.penalty(st.travel_min) for st in plan.stops)), 4)
     notes.leg_cost = (lambda t, c: legacy.penalty(t, c in loved_ids), lambda t, c: full.penalty(t))   # m393
     return plan, stops, left_out, notes
 
