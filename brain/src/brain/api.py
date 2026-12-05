@@ -2068,11 +2068,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     # to the person (experiments.better_day): so the order of the tries doesn't matter, and the
                     # fullest day wins only when it is also the most valuable one. The number is the one they
                     # asked for, not what the first try managed: where that try spends one of its stops on a
-                    # seated rest, a try with a stop more that holds every place asked for is kept instead
+                    # seated rest, a try with a stop more that holds every place asked for is kept instead, when
+                    # there is one (a Relaxed day has no such tries, and a try can be refused for its journeys)
                     need = brief.base_stops or part.stops
                     took = best is None or experiments.better_day(
                         plan.choice_places, plan.choice_value, best[0].choice_places, best[0].choice_value, need)
-                    if not probe:   # the travel-limit probe plans nothing: it isn't one of the stretch's tries
+                    if not probe:   # a travel-limit probe plans nothing: it isn't one of the stretch's tries
                         # `wrong_min` is what the choice without the experiment goes by: the evaluation counts the
                         # stretches where the two disagree
                         xp_note({"date": day.isoformat(), "part": tag, "rule": "value_choice", "step": "try", "n": n,
@@ -2185,7 +2186,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if cap is not None and dayplan.counted_stops(stops) < part.stops:
                 # m387: a day shorter than asked, said to be the limit's doing only when it is: the same stretch
                 # without the limit holds more stops and travels past it (asked once, only on this path)
-                probe, _ = one(part.stops, settings.planner_time_limit_s / 2, None, want0, cap=None)
+                probe, _ = one(part.stops, settings.planner_time_limit_s / 2, None, want0, cap=None, probe=True)
                 if probe is not None and dayplan.counted_stops(probe[1]) > dayplan.counted_stops(stops) and \
                         sum(int(st.get("travel_min") or 0) for st in probe[1]) > cap:
                     lines.append(dayplan.fewer_line(hard))

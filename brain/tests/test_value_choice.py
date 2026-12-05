@@ -321,6 +321,24 @@ def test_a_seated_rest_is_not_one_of_the_places_asked_for(tmp_path):
     assert len(_places(dict(days)["2026-12-04"])) >= 3
 
 
+def test_a_travel_limit_probe_is_not_logged_as_one_of_the_days_tries(tmp_path):
+    """The fourth review: a day shorter than asked under the traveller's own travel limit is planned once more
+    without the limit, only to say whether the limit is why. That probe was logged as a try that was taken, so the
+    log's last "kept" entry was a day nobody got (three places logged, one delivered)."""
+    log: list[dict] = []
+    days = _trip(tmp_path, "priya", BASE + ",value_choice", log=log, travel_max_min=35)
+    by = _stretches(log)
+    replanned = {e["date"] for e in log if e["step"] == "back_replan" and e["kept"]}
+    short = 0
+    for (date, _), tries in by.items():
+        assert sum(not t["extra"] and t["n"] == t["asked"] for t in tries) == 1      # the day as asked, once
+        kept = [t for t in tries if t["took"]][-1]
+        if date not in replanned:
+            assert len(_places(dict(days)[date])) == kept["places"], (date, tries)
+        short += kept["places"] < kept["need"]
+    assert short >= 1                                                 # the case is here: their limit left a day short
+
+
 def test_better_day_puts_the_places_asked_for_before_what_the_day_is_worth():
     # the day as asked holds 3: a try with 2 never replaces it, however much it is worth
     assert not xp.better_day(2, 9.0, 3, -1.0, need=3)

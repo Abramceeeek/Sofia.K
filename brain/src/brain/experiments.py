@@ -57,9 +57,10 @@ KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight",
 #   The try kept is the one that holds the most of the places they asked for and, among those, is worth the most
 #   (`better_day`). A place is a main place: a meal, their own time, a coffee and a seated rest are not (the gate's
 #   G2a), so where the day as asked spends a stop on a rest, a try with one stop more that holds every place asked
-#   for is kept instead. On a try with extra places the solver is paid no per-place
-#   bonus, so the tries themselves change too, not only the choice between them: the bonus only made the solver add
-#   places the choice would then refuse. The bar is a chance of Good, by day feel (EXTRA_BAR_P; BRAIN_EXTRA_BAR_P
+#   for is kept instead, when there is one: a Relaxed day has no tries with more stops, and a try can be refused
+#   for a journey out of proportion or for what later days need. On a try with extra places the solver is paid no
+#   per-place bonus, so the tries themselves change too, not only the choice between them: the bonus only made the
+#   solver add places the choice would then refuse. The bar is a chance of Good, by day feel (EXTRA_BAR_P; BRAIN_EXTRA_BAR_P
 #   for a sweep): 0.65 is today's "strong match", 0.5 the floor, and never below the floor. It is Abram's to set.
 #   For someone who dislikes packed days the bar in force is higher than the one named (their own weight comes off
 #   each place in the choice); it is never lower, because the solver holds every extra place to the named bar.
@@ -68,6 +69,9 @@ KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight",
 #   this experiment it never leaves fewer than the places asked for, though it may drop an extra place and lower
 #   the day's worth, and it logs the places and worth before and after), the recovery break and the coffee stop
 #   (other experiments), and the adaptive search when it is on. So the day delivered can differ from the try chosen.
+#   Those three do not check the places asked for: `recovery` puts its break in the place of a stop by its own
+#   rule (RECOVERY_EXTRA_SLOT), so named together with this experiment a day can still come out a place short.
+#   Not measured together here.
 # - `extra_top`: an extra place must also be among the person's own best EXTRA_TOP cards. Written for `level_free`,
 #   which lets more cards over the bar (the places it added were ordinary ones, Batch 21). The two may be named
 #   together: the bar and the best-cards rule both apply.

@@ -155,6 +155,10 @@ def test_scoring_one_trip_keeps_the_three_kinds_of_measure_apart():
     rec["days"][0]["stops"][-1]["rest"] = False
     assert pb.score(rec, t, seg, {}, {"gentle": 60}, answered=set())["days_short"] == 0
     rec["days"][0]["stops"].pop()
+    # each day's own number when the run recorded it, a day with nothing planned included (the fourth review)
+    by_day = pb.score(rec | {"asked_by_day": {"2026-12-04": 2, "2026-12-05": 3, "2026-12-06": None}}, t, seg, {},
+                      {"gentle": 60}, answered=set())
+    assert (by_day["asked"], by_day["n_main"], by_day["days_short"], by_day["days_asked"]) == (5, 1, 2, 2)
     assert s["travel_min"] == 95 and s["days_over_target"] == 1 and s["days_over_own_limit"] == 1
     assert (s["must_go_planned"], s["must_go"]) == (1, 1) and s["gate_fails"] == 1                # G11x is listed, not counted
     assert s["new_ndcg10"] != s["ndcg10"] or s["ndcg10"] is not None                              # the answered card left out
@@ -195,6 +199,53 @@ def test_added_dropped_compares_sets_of_cards_and_leaves_the_slots_out():
     assert pb.added_dropped(a, a, truth) == {"added": [], "dropped": [], "kept": [5, 4]}
 
 
+def _try(date, n, places, worth, wrong, took, need=3, asked=4):
+    return {"date": date, "part": "main", "rule": "value_choice", "step": "try", "n": n, "asked": asked,
+            "extra": n > asked, "places": places, "need": need, "worth": worth, "wrong_min": wrong, "took": took}
+
+
+CHOICE_LOG = [
+    # the first try spent a stop on a rest (two places for the three asked): a later try holding the three is kept,
+    # though worth less. The first try is then one "refused for fewer places"
+    _try("d1", 4, 2, 1.0, 100, True), _try("d1", 5, 3, 0.5, 20, True),
+    # a fuller day is worth more: kept, where the fewest minutes wrong would have stopped at the first try
+    _try("d2", 4, 3, 2.0, 0, True), _try("d2", 5, 4, 2.5, 30, True),
+    # no try holds the three asked: short
+    _try("d3", 4, 2, 1.0, 50, True), _try("d3", 5, 2, 0.4, 60, False),
+    _try("d4", 4, 3, 1.0, 90, True), _try("d4", 6, 5, 3.0, 10, True),          # two places more
+    _try("d5", 4, 3, 1.0, 0, True),                                           # as asked
+    {"date": "d2", "part": "main", "rule": "value_choice", "step": "back_replan", "kept": True, "fewer_places": False,
+     "places_before": 4, "places_after": 3, "worth_before": 2.5, "worth_after": 2.0},
+    {"date": "d4", "part": "main", "rule": "value_choice", "step": "back_replan", "kept": False, "fewer_places": True,
+     "places_before": 5, "places_after": 2, "worth_before": 3.0, "worth_after": 1.0}]
+
+
+def test_the_choice_log_is_counted_stretch_by_stretch():
+    """The fourth review: nothing tested the table the report draws from `value_choice`'s log."""
+    c = pb.choice_counts([{"choice_log": CHOICE_LOG[:4]}, {"choice_log": CHOICE_LOG[4:]}, {"choice_log": []}, {}])
+    assert (c["n"], c["asked"], c["one"], c["more"], c["same"], c["short"]) == (5, 1, 1, 1, 1, 1)
+    assert (c["extra"], c["refused"], c["minutes"]) == (4, 1, 1)
+    assert (c["back"], c["dropped"], c["fell"]) == (1, 1, 1) and c["change"] == pytest.approx(-0.5)
+    assert pb.choice_counts([])["n"] == 0 and pb.choice_counts([])["change"] is None
+    # a day kept as its first try but short of the places asked is short, not "as asked"
+    assert pb.choice_counts([{"choice_log": [_try("d", 4, 2, 1.0, 0, True)]}])["short"] == 1
+
+
+def test_a_stop_is_recorded_with_what_tells_a_main_place_from_a_meal_and_a_rest():
+    st = {"moment_id": "m_x", "key": "m_x#lunch", "arrive": "12:00", "depart": "13:00", "travel_min": 5,
+          "feel_word": "Resting", "title": "not kept"}
+    assert pb.stop_record(st) == {"id": "m_x", "key": "m_x#lunch", "arrive": "12:00", "depart": "13:00",
+                                  "travel_min": 5, "rest": True}
+    plain = pb.stop_record({k: v for k, v in st.items() if k not in ("key", "feel_word")})
+    assert plain["key"] == "m_x" and plain["rest"] is False and pb.main_place(plain)
+    assert not pb.main_place(pb.stop_record(st)) and not pb.main_place(plain | {"rest": True})
+    assert not pb.main_place(plain | {"key": "m_x#dinner"}) and not pb.main_place(plain | {"key": "coffee@m_x"})
+    # the places asked for on a day, from its window as the gate reads it: lunch is extra when the window spans it
+    assert pb.asked_places({"start": "10:00", "end": "18:00", "stops": 4}) == 3
+    assert pb.asked_places({"start": "14:30", "end": "18:00", "stops": 2}) == 2
+    assert pb.asked_places({"start": "10:00", "end": "18:00", "stops": 1}) == 1 and pb.asked_places(None) is None
+
+
 def test_the_report_has_the_day_feel_and_added_dropped_sections_and_no_nan_in_them(tmp_path):
     people, segs = pb.load_panel()
     two = people[:2]
@@ -204,7 +255,7 @@ def test_the_report_has_the_day_feel_and_added_dropped_sections_and_no_nan_in_th
     files = []
     for arm, ids in (("base", (READY[0], READY[1])), ("more", (READY[1], READY[2]))):
         recs = [_rec(t["key"], t["segment"], [_day("2026-12-04", (ids[0], "10:00", "11:00"), (ids[1], "12:00", "13:30"))])
-                for t in two]
+                | ({"choice_log": CHOICE_LOG} if arm == "more" else {}) for t in two]
         f = tmp_path / f"{arm}.json"
         f.write_text(json.dumps({"manifest": man | {"arm": arm}, "travellers": recs}), encoding="utf-8")
         files.append(f)
@@ -219,3 +270,10 @@ def test_the_report_has_the_day_feel_and_added_dropped_sections_and_no_nan_in_th
     new = text[text.index(heads[0]):text.index("## Each arm against")] + text[text.index(heads[1]):text.index("## By scenario")]
     assert "nan" not in new.lower()
     assert "–" in new                                                      # a day feel with no traveller prints a dash
+    # the table drawn from `value_choice`'s log: only for the arm that has one, every stretch of both travellers
+    chosen = text[text.index("## How each day was chosen"):text.index("## By scenario")]
+    row = next(ln for ln in chosen.splitlines() if ln.startswith("| more | all |"))
+    assert [x.strip() for x in row.split("|")[3:9]] == ["10", "2", "2", "2", "2", "2"] and "| base |" not in chosen
+    # stops recorded before Batch 22 carry no key: main places and short days print a dash, never a wrong count
+    comp = text[text.index("## Constraint compliance"):text.index("## By day feel")]
+    assert all("| – /" in ln and "| – |" in ln for ln in comp.splitlines() if ln.startswith(("| base |", "| more |")))

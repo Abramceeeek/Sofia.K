@@ -213,13 +213,11 @@ def run_one(c, t: dict, seg: dict, ins: dict, start, cards_at, captured: list, n
             appeal.setdefault(cid, u)
     rec["capped"] = sum(n["capped"] for n in captured)   # counted searches that ran into their time cap (det_search)
     rec["appeal"] = {k: round(v, 4) for k, v in appeal.items()}
-    rec["days"] = [{"date": d["date"], "part": k,
-                    "stops": [{"id": st["moment_id"], "arrive": st["arrive"], "depart": st["depart"],
-                               "travel_min": st["travel_min"],
-                               # m403: what tells a main place from a named meal ("<card>#lunch") and a seated rest
-                               "key": st.get("key") or st["moment_id"],
-                               "rest": (st.get("feel_word") or "") == "Resting"} for st in d[k]["stops"]]}
+    rec["days"] = [{"date": d["date"], "part": k, "stops": [stop_record(st) for st in d[k]["stops"]]}
                    for d in body["days"] for k in ("before", "plan") if d.get(k)]
+    # m403: the places asked for on each day, from the day's own window as the gate reads it (a day with nothing
+    # planned is in here too, so it counts as short)
+    rec["asked_by_day"] = {d["date"]: asked_places(d.get("window")) for d in body["days"]}
     rec["body"] = body                        # the gate's checks read the whole answer; dropped after scoring
     return rec
 
@@ -358,6 +356,24 @@ def base(mid: str) -> str:
     return mid.split("#")[0]
 
 
+def stop_record(st: dict) -> dict:
+    """What the panel keeps of one planned stop. `key` and `rest` (m403) tell a main place from a food card planned
+    as the meal ("<card>#lunch") and from a seated rest (the feeling word "Resting", as the gate reads it)."""
+    return {"id": st["moment_id"], "arrive": st["arrive"], "depart": st["depart"], "travel_min": st["travel_min"],
+            "key": st.get("key") or st["moment_id"], "rest": (st.get("feel_word") or "") == "Resting"}
+
+
+def asked_places(window: dict | None) -> int | None:
+    """m403: the places asked for on one trip day, from its window (the gate's G2a): the window's stops, less the
+    lunch when the window spans it. None for a day with no window of its own (nothing was asked of it)."""
+    from brain import dayplan
+    if not window:
+        return None
+    stops = int(window["stops"])
+    lunch = dayplan.spans_lunch(dayplan.parse_hhmm(window["start"]), dayplan.parse_hhmm(window["end"]))
+    return stops - (1 if lunch and stops > 1 else 0)
+
+
 def main_place(st: dict) -> bool:
     """m403: is a recorded stop one of the day's main places? Not a meal or coffee slot, the person's own time, a
     named food card planned as the meal ("<card>#lunch", "<card>#dinner") or a seated rest (the gate's G2a)."""
@@ -417,18 +433,23 @@ def score(rec: dict, t: dict, seg: dict, key_cards: dict[int, list[str]], target
     rated = [truth[c] for c in places if c in truth]
     n_days = max(1, len(days))
     # The places asked for: a trip day holds their places a day and lunch is extra (D122). Until Batch 22 this took
-    # one off for the lunch, as a single day plan's stop count does, and so understated the number asked by one a day
+    # one off for the lunch, as a single day plan's stop count does, and so understated the number asked by one a
+    # day. Each day's own number comes from its window when the run recorded it (m403), a day with nothing planned
+    # included; an older run has their places a day for every planned day
     per_day = seg["trip"]["stops_per_day"]
-    asked = per_day * len(days)
+    asked_by = {day: n for day, n in (rec.get("asked_by_day") or {}).items() if n is not None} \
+        or {day: per_day for day in days}
+    asked = sum(asked_by.values())
     # m403: a day's main places, as the gate's G2a counts them (not a meal, a coffee, their own time or a seated
     # rest), and the days that hold fewer than the number asked. None for a run recorded before stops carried a key
     keyed = all("key" in st for d in rec["days"] for st in d["stops"])
     main = {day: sum(main_place(st) for d in rec["days"] if d["date"] == day for st in d["stops"])
-            for day in days} if keyed else None
+            for day in asked_by} if keyed else None
     peaks = [max(truth[c] for c in by_day[day] if c in truth) for day in days if any(c in truth for c in by_day[day])]
     out |= {"n_places": len(places), "asked": asked, "days": len(days),
             "n_main": sum(main.values()) if main is not None else None,
-            "days_short": sum(v < per_day for v in main.values()) if main is not None else None,
+            "days_short": sum(main[day] < n for day, n in asked_by.items()) if main is not None else None,
+            "days_asked": len(asked_by),
             "exp_mean": sum(rated) / len(rated) if rated else None,
             "great": sum(r >= 4 for r in rated), "poor": sum(r <= 2 for r in rated),
             # per day, so an arm that plans more places is not judged by a mean it diluted or a mean it concentrated
@@ -472,6 +493,42 @@ def by_minutes(tries: list[dict]) -> dict:
         if t["wrong_min"] < best["wrong_min"]:
             best = t
     return best
+
+
+def choice_counts(recs) -> dict:
+    """m403: what `value_choice`'s log says of some travellers' stretches. `n` stretches, of which the day kept is:
+    `asked` (the first try, holding the places asked for), `one` / `more` (a try with one / two or more places
+    beyond those asked), `same` (a later try holding exactly the number asked), `short` (fewer places than asked,
+    whichever try). `minutes`: stretches where the fewest minutes wrong would have kept another of the same tries.
+    `extra`: tries with extra stops. `refused`: tries worth more than the day kept that held fewer of the places
+    asked for. `back`, `dropped`, `fell`, `change`: the crossing-back re-plans kept, those that dropped a place or
+    lowered the day's worth, and the mean change in worth (None with none)."""
+    c = dict.fromkeys(("n", "asked", "one", "more", "same", "short", "minutes", "extra", "refused", "back", "dropped",
+                       "fell"), 0)
+    change: list[float] = []
+    for rec in recs:
+        by: dict = {}
+        for e in rec.get("choice_log") or []:
+            if e["step"] == "try":
+                by.setdefault((e["date"], e["part"]), []).append(e)
+            elif e["step"] == "back_replan" and e["kept"]:
+                c["back"] += 1
+                c["dropped"] += e.get("places_after", 0) < e.get("places_before", 0)
+                c["fell"] += e["worth_after"] < e["worth_before"] - 1e-9
+                change.append(e["worth_after"] - e["worth_before"])
+        for tries in by.values():
+            kept = [t for t in tries if t["took"]][-1]
+            more = kept["places"] - kept["need"]
+            c["n"] += 1
+            c["short" if more < 0 else "asked" if not kept["extra"]
+              else "more" if more > 1 else "one" if more == 1 else "same"] += 1
+            c["extra"] += sum(t["extra"] for t in tries)
+            c["refused"] += sum(t["worth"] > kept["worth"] + 1e-9
+                                and min(t["places"], t["need"]) < min(kept["places"], kept["need"]) for t in tries)
+            if "wrong_min" in kept:
+                other = by_minutes(tries)
+                c["minutes"] += (other["places"], other["worth"]) != (kept["places"], kept["worth"])
+    return c | {"change": sum(change) / len(change) if change else None}
 
 
 def added_dropped(base_rec: dict, arm_rec: dict, truth: dict[str, int]) -> dict:
@@ -644,7 +701,7 @@ def report(files: list[Path], out: Path) -> None:
         lt = [x for r in rows for x in r.get("loved_truth") or []]
         keyed = all(r.get("n_main") is not None for r in rows if r.get("planned"))
         L.append(f"| {m['arm']} | {tot(rows, 'n_main') if keyed else '–'} / {tot(rows, 'asked')} | "
-                 f"{str(tot(rows, 'days_short')) + ' of ' + str(tot(rows, 'days')) if keyed else '–'} | "
+                 f"{str(tot(rows, 'days_short')) + ' of ' + str(tot(rows, 'days_asked')) if keyed else '–'} | "
                  f"{tot(rows, 'gate_fails')} | "
                  f"{sum(1 for r in rows if r.get('planned') and not r.get('gate_fails'))} | {tot(rows, 'disliked_planned')} | "
                  f"{tot(rows, 'must_go_planned')}/{tot(rows, 'must_go')} | {tot(rows, 'loved_planned')}/{tot(rows, 'loved_places')} | "
@@ -657,8 +714,9 @@ def report(files: list[Path], out: Path) -> None:
         L += ["", "The gate's checks were written for its own six travellers. A loved place counts for the gate only "
               "when it was swiped; G11x (over the travel target for a place asked for by name) is listed, not counted.", ""]
     L += ["A main place is a planned stop that is not a meal (a slot, or a food card planned as the lunch or dinner), "
-          "a coffee, the person's own time or a seated rest; the number asked is their places a day (lunch is extra). "
-          "A day is short when it holds fewer main places than that. The experience measures above count every card "
+          "a coffee, the person's own time or a seated rest; the number asked is each day's own (their places a day; "
+          "lunch is extra). A day is short when it holds fewer main places than that, a day with nothing planned "
+          "included. The experience measures above count every card "
           "with a hidden rating, a food card planned as the meal included.", ""]
     # m403 (Batch 22): by day feel, plain means. A day's fullness is the founder's question, so the means sit by arm and
     # feel; the intervals stay in the all-panel tables, where the scenarios are the independent units.
@@ -748,39 +806,11 @@ def report(files: list[Path], out: Path) -> None:
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for m in chosen:
             for fe in ("all",) + FEELS:
-                c = dict.fromkeys(("n", "asked", "one", "more", "same", "short", "minutes", "extra", "refused",
-                                   "back", "dropped", "fell"), 0)
-                change: list[float] = []
-                for key, rec in raw[m["arm"]].items():
-                    if fe != "all" and feel_of.get(key) != fe:
-                        continue
-                    by: dict = {}
-                    for e in rec.get("choice_log") or []:
-                        if e["step"] == "try":
-                            by.setdefault((e["date"], e["part"]), []).append(e)
-                        elif e["step"] == "back_replan" and e["kept"]:
-                            c["back"] += 1
-                            c["dropped"] += e.get("places_after", 0) < e.get("places_before", 0)
-                            c["fell"] += e["worth_after"] < e["worth_before"] - 1e-9
-                            change.append(e["worth_after"] - e["worth_before"])
-                    for tries in by.values():
-                        kept = [t for t in tries if t["took"]][-1]
-                        more = kept["places"] - kept["need"]
-                        c["n"] += 1
-                        c["short" if more < 0 else "asked" if not kept["extra"]
-                          else "more" if more > 1 else "one" if more == 1 else "same"] += 1
-                        c["extra"] += sum(t["extra"] for t in tries)
-                        c["refused"] += sum(t["worth"] > kept["worth"] + 1e-9
-                                            and min(t["places"], t["need"]) < min(kept["places"], kept["need"])
-                                            for t in tries)
-                        if "wrong_min" in kept:
-                            other = by_minutes(tries)
-                            c["minutes"] += (other["places"], other["worth"]) != (kept["places"], kept["worth"])
+                c = choice_counts(rec for key, rec in raw[m["arm"]].items() if fe == "all" or feel_of.get(key) == fe)
                 if c["n"]:
                     L.append(f"| {m['arm']} | {fe} | {c['n']} | {c['asked']} | {c['one']} | {c['more']} | {c['same']} | "
                              f"{c['short']} | {c['minutes']} | {c['extra']} | {c['refused']} | {c['back']} | "
-                             f"{c['dropped']} | {c['fell']} | "
-                             f"{num(sum(change) / len(change) if change else None, '+.3f')} |")
+                             f"{c['dropped']} | {c['fell']} | {num(c['change'], '+.3f')} |")
         L.append("")
     if len(arms) > 1:   # every scenario, every arm: where a change helps and where it hurts (m396: "results by segment")
         for k, title in (("exp_mean", "mean rating of planned places"), ("great_day", "Great-or-better places a day"),
