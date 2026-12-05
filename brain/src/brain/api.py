@@ -849,6 +849,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     sum(a.reaction != "skip" for a in user.categories))}
         # m386: the person's own value of the day (PlanNotes), for callers that compare two days
         plan.own_value, plan.own_value_full = notes.value, notes.value_full
+        plan.choice_value, plan.choice_places = notes.choice_value, notes.choice_places   # m403 (`value_choice`)
         return plan, out, head
 
     @app.post("/v1/me/plans", status_code=201)
@@ -1976,16 +1977,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 return sum(int(st.get("travel_min") or 0) for st in sts)
 
             # m403 `value_choice` (experiment): the tries are compared by what the day is worth to the person, not by
-            # the fewest minutes wrong: each place's appeal less the value of the free time it uses, less every
-            # journey in full. What a free hour is worth follows the day feel (experiments.FREE_HOUR_VALUE)
+            # the fewest minutes wrong: each place's appeal over the bar an extra place must clear, less every
+            # journey in full (dayplan.PlanNotes.choice_value). The bar follows the day feel (experiments.EXTRA_BAR_P)
             by_value = "value_choice" in xp and tag != "before" and not mine
-            free_v = {**experiments.FREE_HOUR_VALUE, **(settings.free_hour_value or {})}[day_feel] if by_value else None
+            bar_p = {**experiments.EXTRA_BAR_P, **(settings.extra_bar_p or {})}[day_feel] if by_value else None
             extra_top = (settings.extra_top or experiments.EXTRA_TOP) if "extra_top" in xp else None
-
-            def worth(plan, stops: list[dict]) -> float:
-                hours = sum(tripdays.mins(st["depart"]) - tripdays.mins(st["arrive"]) for st in stops
-                            if st["rateable"]) / 60.0
-                return float(plan.own_value_full) - free_v * hours
+            asked_places: list[int] = []   # m403: the places in the day at the number they asked for
 
             def tries(base_s: float) -> tuple[tuple | None, str | None]:
                 """The stretch's stop counts, each searched for base_s (the extra tries for half): the best plan, and
@@ -2035,7 +2032,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       level_free="level_free" in xp,     # m401 (experiment)
                                       solutions_per_s=(settings.det_solutions_per_s or experiments.DET_SOLUTIONS_PER_S) if "det_search" in xp else None,
                                       fill_fix="fill_fix" in xp,         # m401 (experiment)
-                                      free_hour_value=free_v, extra_top=extra_top,   # m403 (experiments)
+                                      extra_bar_p=bar_p, extra_top=extra_top,   # m403 (experiments)
                                       travel_max_min=cap, must_go=must_go_ids, travel_v2=v2,   # m387
                                       travel_steep="travel_steep" in xp,
                                       # m201: plans they'll eat during take lunch's place, when they fall in this stretch
@@ -2067,12 +2064,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 if n > part.stops and dayplan.disproportionate(stops, loved_cards):
                     return best, want
                 if by_value:
-                    # m403: kept if it is worth more to the person than the best so far. A try with extra places
-                    # never holds fewer places than the day at the number they asked for (that number is theirs)
-                    places = sum(1 for st in stops if st["rateable"])
-                    plan.choice_value, plan.choice_places = worth(plan, stops), places
-                    if best is None or (plan.choice_value > best[0].choice_value + 1e-9
-                                        and (n <= part.stops or places >= best[0].choice_places)):
+                    # m403: the day at the number of places they asked for is the starting point (that number is
+                    # theirs). A try with extra places replaces the best so far only if it is worth more to the
+                    # person and holds at least as many places as that first day: so the order of the tries doesn't
+                    # matter, and the fullest day wins only when it is also the most valuable one
+                    if n <= part.stops and not asked_places:
+                        asked_places.append(plan.choice_places)
+                    fewer = n > part.stops and bool(asked_places) and plan.choice_places < asked_places[0]
+                    if best is None or (not fewer and experiments.worth_more(plan.choice_value, best[0].choice_value)):
                         best = (plan, stops, head, excess, brief, outlook)
                     return best, want
                 if best is None or excess < best[3]:

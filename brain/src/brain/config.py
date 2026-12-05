@@ -50,10 +50,10 @@ class Settings:
     # m401 (Batch 21): `det_search`'s budget, for an evaluation run that wants a lighter or deeper search than
     # experiments.DET_SOLUTIONS_PER_S (BRAIN_DET_SOLUTIONS_PER_S). Read only when `det_search` is named.
     det_solutions_per_s: float | None = None
-    # m403 (Batch 22): `value_choice`'s free-hour value and `extra_top`'s number, for an evaluation sweep
-    # (BRAIN_FREE_HOUR_VALUE="-0.75" for every day feel, or "balanced:-0.75,full:-1.25"; BRAIN_EXTRA_TOP=13). Read only
-    # when their experiment is named; unset, experiments.FREE_HOUR_VALUE and EXTRA_TOP.
-    free_hour_value: dict | None = None
+    # m403 (Batch 22): `value_choice`'s bar for an extra place and `extra_top`'s number, for an evaluation sweep
+    # (BRAIN_EXTRA_BAR_P="0.5" for every day feel, or "balanced:0.65,full:0.5"; BRAIN_EXTRA_TOP=13). Read only when
+    # their experiment is named; unset, experiments.EXTRA_BAR_P and EXTRA_TOP.
+    extra_bar_p: dict | None = None
     extra_top: int | None = None
 
 
@@ -96,18 +96,29 @@ def _eval_today(raw: str | None) -> date | None:
     return date.fromisoformat(raw.strip()) if raw and raw.strip() else None
 
 
-def _free_hour_value(raw: str | None) -> dict | None:
-    """ "-0.75" (every day feel) or "balanced:-0.75,full:-1.25" (the others keep their default). """
+def _extra_bar_p(raw: str | None) -> dict | None:
+    """ "0.5" (every day feel) or "balanced:0.65,full:0.5" (the others keep their default). A chance of Good from the
+    floor (0.5) to 0.95: an extra place under the floor is never worth adding. """
+    import math
     if not raw or not raw.strip():
         return None
+
+    def chance(text: str) -> float:
+        try:
+            v = float(text)
+        except ValueError:
+            raise ValueError(f"BRAIN_EXTRA_BAR_P: {text.strip()!r} is not a number") from None
+        if not math.isfinite(v) or not 0.5 <= v <= 0.95:
+            raise ValueError(f"BRAIN_EXTRA_BAR_P: {text.strip()!r} is not a chance of Good from 0.5 to 0.95")
+        return v
     if ":" not in raw:
-        return {k: float(raw) for k in ("relaxed", "balanced", "full")}
+        return {k: chance(raw) for k in ("relaxed", "balanced", "full")}
     out = {}
-    for part in raw.split(","):
-        k, v = part.split(":")
-        if k.strip() not in ("relaxed", "balanced", "full"):
-            raise ValueError(f"BRAIN_FREE_HOUR_VALUE: unknown day feel {k.strip()!r}")
-        out[k.strip()] = float(v)
+    for part in (x for x in raw.split(",") if x.strip()):
+        k, sep, v = part.partition(":")
+        if not sep or k.strip() not in ("relaxed", "balanced", "full"):
+            raise ValueError(f"BRAIN_EXTRA_BAR_P: {part.strip()!r} is not 'relaxed', 'balanced' or 'full' and a chance")
+        out[k.strip()] = chance(v)
     return out
 
 
@@ -138,6 +149,6 @@ def get_settings() -> Settings:
         today=_eval_today(os.environ.get("BRAIN_EVAL_TODAY")),
         det_solutions_per_s=float(os.environ["BRAIN_DET_SOLUTIONS_PER_S"])
         if os.environ.get("BRAIN_DET_SOLUTIONS_PER_S") else None,
-        free_hour_value=_free_hour_value(os.environ.get("BRAIN_FREE_HOUR_VALUE")),
+        extra_bar_p=_extra_bar_p(os.environ.get("BRAIN_EXTRA_BAR_P")),
         extra_top=int(os.environ["BRAIN_EXTRA_TOP"]) if os.environ.get("BRAIN_EXTRA_TOP") else None,
     )

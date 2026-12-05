@@ -50,13 +50,17 @@ KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight",
 # m403 (Batch 22; Batch 18's finding, section 1.3: a trip day was chosen by the fewest "minutes wrong", never by what
 # the day is worth to the person, and that explained 73% of the value travellers lost). Both off by default.
 # - `value_choice`: a stretch's tries (the places asked for, then up to the day feel's extra places) are compared by
-#   the person's own value: each place's appeal, less the value of the free time it uses, less every journey in
-#   full. The same sum is what the solver is paid on a try with extra places, so the two agree. An extra place is
-#   worth adding only if it beats the free time it takes; the 0.65 "strong match" bar and the per-place bonus don't
-#   apply on those tries. The places asked for are never reduced. What a free hour is worth is Abram's to set, by
-#   day feel (FREE_HOUR_VALUE; BRAIN_FREE_HOUR_VALUE for a sweep).
+#   the person's own value: each place's appeal over the bar an extra place must clear, plus their own weight on a
+#   fuller day, less every journey in full. The day at the number of places they asked for is the starting point; a
+#   fuller day replaces it only if it is worth more and holds no fewer places. On a try with extra places the solver
+#   is paid no per-place bonus. The bar is a chance of Good, by day feel (EXTRA_BAR_P; BRAIN_EXTRA_BAR_P for a
+#   sweep): 0.65 is today's "strong match", 0.5 the floor, and never below the floor. It is Abram's to set.
+#   A first version priced free time by the hour; the review found that paid a place for being long, so the bar is
+#   per place. Steps after the choice (the re-plan that removes a crossing back, the adaptive search when it is on)
+#   still judge by minutes: they remove a defect, they don't choose the day.
 # - `extra_top`: an extra place must also be among the person's own best EXTRA_TOP cards. Written for `level_free`,
-#   which lets more cards over the 0.65 bar (the places it added were ordinary ones, Batch 21).
+#   which lets more cards over the bar (the places it added were ordinary ones, Batch 21). The two may be named
+#   together: the bar and the best-cards rule both apply.
 # m401 (Batch 21, the person × place model; all off by default, production unchanged):
 # - `loved_value` (m396's experiment, now built): each place the person answered about gets its own bounded effect,
 #   a bounded share of what their shared weights left unexplained, so a loved place counts as that place and not
@@ -97,13 +101,20 @@ APPROVED = frozenset({"meal_route", "travel_said"})
 # Keep both controlled by explicit feature flags. Do not enable them in production"): `dev_candidate` names the two
 # together, each still its own flag; nothing is on unless named in BRAIN_PLANNER_EXPERIMENTS, which production never
 # sets. `travel_steep` is not part of it (rejected).
-# m403: what an hour left free is worth, in appeal units, by day feel: the appeal of an hour-long stop that is exactly
-# as good as doing nothing. GUESSES, from Batch 18's example ("Relaxed: an hour free is worth a strong match;
-# Balanced: the 0.5 chance-of-Good floor; Full: the floor less a margin"): -0.13 is a 0.65 chance of Good, -0.75 the
-# floor, -1.25 a 0.38 chance. Lower means a fuller day. The decision is Abram's (report-b22.md shows what each buys).
-FREE_HOUR_VALUE = {"relaxed": -0.13, "balanced": -0.75, "full": -1.25}
+# m403: `value_choice`'s bar: the chance of Good an extra place needs, by day feel, to be worth adding rather than
+# leaving the time free. Both start at 0.65, today's "strong match" line (m333), so the experiment on its own changes
+# only how the day is chosen; the sweep in report-b22.md shows what a lower or higher bar buys. A Relaxed day has no
+# extra places, so it has no bar. Never below 0.5: an extra place under the floor is a weaker recommendation (m374).
+EXTRA_BAR_P = {"relaxed": 0.65, "balanced": 0.65, "full": 0.65}
+EXTRA_BAR_MIN, EXTRA_BAR_MAX = 0.5, 0.95
 # m403: `extra_top`'s number: a person with no answers has 13 of the 74 ready cards over the 0.65 bar
 EXTRA_TOP = 13
+
+
+def worth_more(new: float | None, best: float | None) -> bool:
+    """m403 (`value_choice`): is a day worth more to the person than the best so far? A tie keeps the earlier try,
+    which holds fewer places."""
+    return new is not None and (best is None or new > best + 1e-9)
 
 # m401: `det_search`'s budget: 400 solutions for each second of the usual limit (so the half-time tries get 200). At
 # 400, 93% of the gate's solves are no worse than the 1 s wall-clock search and the mean gap is nil, in about the same
