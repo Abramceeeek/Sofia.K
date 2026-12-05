@@ -603,6 +603,9 @@ class Brief:
     extra_ok: frozenset | None = None   # m384 `full_discovery`: cards that may be an extra place (good discovery or better)
     fast_search: bool = False      # m385 `fast_search` experiment: the same model, encoded for the solver's own checks
     loved_value: bool = False      # m396 `loved_value` experiment: a loved place's own bounded contribution (preference.py)
+    level_free: bool = False       # m401 `level_free` experiment: tastes read against the average card (preference.py)
+    solutions_per_s: float | None = None   # m401 `det_search`: the search ends on a count of solutions, not the clock
+    fill_fix: bool = False         # m401 `fill_fix`: the two fallback fixes in planner.plan_day
     food_in_budget: bool = True    # m217: lunch counts towards the budget unless the person leaves food out of it
     # m387 (Abram, Batch 18): the traveller's own maximum for the day's journeys, in minutes: a hard limit, never
     # exceeded (with or without any experiment: a restriction they set is never ignored)
@@ -698,6 +701,9 @@ class PlanNotes:
     value_full: float = 0.0
     limit_out: list[str] = field(default_factory=list)   # m387: cards left out by the traveller's own travel limit
     leg_cost: tuple | None = None   # m393: (legacy, full) penalty callables (travel_min, card id), for each discovery's own journey
+    # m402: every candidate card's predicted appeal on this day, as the solver was given it less the variety nudge
+    # (the panel reads the order the model puts the cards in; kept in memory for the request only)
+    appeal: dict[str, float] = field(default_factory=dict)
 
 
 BUFFER_WALK_MIN, BUFFER_TRANSIT_MIN = 5, 10   # D100 (GUESS): breathing space after a walk / a Tube or bus leg
@@ -1014,19 +1020,23 @@ def personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mome
                   familiar: bool = False, keep: set[str] | frozenset[str] = frozenset(),
                   exclude: set[str] | frozenset[str] = frozenset(), popularity: Mapping[str, float] | None = None,
                   cap: float = NUDGE_CAP, penalty: Mapping[str, float] | None = None,
+                  place: Mapping[str, float] | None = None, level: float = 0.0,
                   ) -> tuple[DayPlan, list[dict], list[dict], PlanNotes]:
     """The personalised plan (see `_personal_plan`). D113: with `popularity` (card → reference share of plans), a
     second plan is made with each card's utility lowered by NUDGE_GAMMA × its share, and it is kept only if, by the
-    person's own estimated weights, it loses at most `cap` against the usual plan and is no less feasible."""
+    person's own estimated weights, it loses at most `cap` against the usual plan and is no less feasible.
+    m401 (experiments): `place` is each card's own place effect and `level` the person's answering level, both from
+    `preference.fit_person`; with neither, the plan is exactly as before."""
     args = (pop, post, moments, brief, travel, must_do, amap, fields, end_window, loved, disliked, familiar,
             keep, exclude)
-    usual = _personal_plan(*args, penalty=penalty)
+    own = dict(penalty=penalty, place=place, level=level)
+    usual = _personal_plan(*args, **own)
     if not popularity:
         return usual
     # the second solve only looks for near-ties, so it gets half the time (at least 0.3 s): a plan request stays quick
     quick = replace(brief, time_limit_s=max(0.3, brief.time_limit_s / 2))
     nudged = _personal_plan(*args[:3], quick, *args[4:], offset={k: NUDGE_GAMMA * v for k, v in popularity.items()},
-                            penalty=penalty)
+                            **own)
     plan0, notes0 = usual[0], usual[3]
     plan1, notes1 = nudged[0], nudged[3]
     feasible = bool(plan1.stops) and (plan1.status == "ok" or plan0.status != "ok")
@@ -1045,6 +1055,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                    disliked: list[tuple[str, list[str]]], familiar: bool, keep: set[str] | frozenset[str],
                    exclude: set[str] | frozenset[str], offset: Mapping[str, float] | None = None,
                    penalty: Mapping[str, float] | None = None,
+                   place: Mapping[str, float] | None = None, level: float = 0.0,
                    ) -> tuple[DayPlan, list[dict], list[dict], PlanNotes]:
     """The personalised plan. `end_window` (earliest, latest end in minutes) keeps it ending within
     30 min of the generic plan (D97); if that can't be met, it plans without it and says so in `status`.
@@ -1074,9 +1085,14 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     pen = penalty or {}   # m369: a place like one they didn't enjoy loses a little (`similar_penalties`), never banned
     u_hat = {m.id: float(pop.vector(moment_features(m, cond, aspiration_match=asp[m.id])) @ b) - pen.get(m.id, 0.0)
              for m in usable if m.id not in disliked_ids}
-    if brief.loved_value:   # m396 (experiment): a place the person said they loved gets its own bounded contribution
+    # m396, m401 (experiments `loved_value`, `level_free`): the person × place model. Each card at a place the person
+    # answered about carries that place's own effect, and their answering level comes off every card, so appeal is
+    # "this place, for this person", apart from general taste. The price is still in x · b and journeys are untouched.
+    place_fx = dict(place or {}) if brief.loved_value else {}
+    level_fx = float(level) if brief.level_free else 0.0
+    if place_fx or level_fx:
         from . import preference
-        u_hat = preference.loved_adjust(u_hat, loved_ids, by_id=by_id, pop=pop, b=b)
+        u_hat = preference.adjust(u_hat, place=place_fx, level=level_fx)
     off = offset or {}
     # a card the nudge pushes below the floor drops out; if the day can't then be filled, the usual plan is kept
     real = [candidate_for(m, u_hat[m.id] - off.get(m.id, 0.0), brief.weekday, brief.date) for m in usable if m.id not in disliked_ids]
@@ -1145,6 +1161,8 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                   seeded=SEEDED_WITH_BLOCKS and bool(brief.mine), relax_floor=not brief.extra,
                   retry_min=not brief.extra,   # m331: an extra place fits at once, or the try is dropped
                   extra_bonus=brief.extra_bonus if brief.extra else None, fast=brief.fast_search,
+                  **({"solutions_per_s": brief.solutions_per_s} if brief.solutions_per_s else {}),   # m401 `det_search`
+                  **({"fill_fix": True} if brief.fill_fix else {}),                                  # m401 `fill_fix`
                   # m387: the traveller's own maximum, always; the must-go exception and the steeper cost past the
                   # target's allowance only with `travel_budget_v2`
                   travel_max_min=brief.travel_max_min,
@@ -1152,7 +1170,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                   steep_cost=STEEP_OVER_COST if brief.travel_v2 and brief.travel_steep and brief.pace else 0)
     base_must = ({must_do} if must_do else set()) | {k for k in keep if k in by_cand}
     kept_loved = {k for k in base_must if _base(k) in loved_ids}
-    notes = PlanNotes(pace=pace_of(pop, post))
+    notes = PlanNotes(pace=pace_of(pop, post), appeal=dict(u_hat))
     targets = dwell_targets(by_id, [c.moment_id for c in real]) if notes.pace == "relaxed" or brief.relaxed else {}
 
     def solve(sub: list, must: set[str]) -> DayPlan:
@@ -1263,6 +1281,8 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
         else:
             m = by_id[_base(st.moment_id)]
             worth = value_gbp(pop, b, m, cond, aspiration_match=asp[m.id])   # "worth about £V to you" (D88, D112)
+            if place_fx or level_fx:   # m401: the same appeal the plan was chosen on, in pounds at their cost weight
+                worth += (place_fx.get(m.id, 0.0) - level_fx) * 10.0 / -float(b[idx["cost_per_10gbp"]])
             stop = {"worth_gbp": round(worth) if worth >= 1 else None,   # D127: kept for the curve's heights only
                     "match": None,   # m275: the app's line is reasons.factor_line (api.py); never a chance of Good
                     "feel_word": feel_word(m), "reveal": is_reveal(m),   # D119: "How the day moves", "The reveal"
@@ -1281,6 +1301,9 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                     "hours": clean(m.best_time.hours),
                     "best_windows": m.best_windows(_sunset(brief)), "queue": m.experience.queue_min or 0,
                     "moment_id": m.id, "predicted": round(u_hat[m.id], 3),
+                    # m401: the part of `predicted` that is this place's own effect (kept with the stored plan for
+                    # the evaluation, never sent: api.PRIVATE_STOP_KEYS)
+                    "predicted_place": round(place_fx[m.id], 3) if m.id in place_fx else None,
                     "why": contributions(pop, b, moment_features(m, cond, st.travel_min, asp[m.id])),
                     "travel_text": leg_text(st.travel_min, mode, prev_name, prev_exit, m.approach.from_, not stops, route)}
             nxt = (m.end(), m.leave_name(), m.exit_station())

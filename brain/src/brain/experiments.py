@@ -43,10 +43,25 @@ from collections.abc import Iterable, Mapping
 
 log = logging.getLogger("brain.experiments")
 
-KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight", "discovery_offer", "fast_search",
-                   "full_discovery", "history", "loved_value",
+KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight", "det_search", "discovery_offer",
+                   "fast_search", "fill_fix", "full_discovery", "history", "level_free", "loved_choice", "loved_value",
                    "history_heavy", "history_kinds", "history_similar", "meal_route", "recovery", "travel_budget_v2",
                    "travel_said", "travel_steep"})
+# m401 (Batch 21, the person × place model; all off by default, production unchanged):
+# - `loved_value` (m396's experiment, now built): each place the person answered about gets its own bounded effect,
+#   fitted together with their shared weights, so a loved place counts as that place and not only as its tags
+#   (preference.py). Its price and its journeys are charged in full as before.
+# - `level_free`: tastes are read against the average card, so answering generously or harshly no longer lifts or
+#   sinks every card; it re-orders them (preference.py).
+# - `loved_choice` (m396: "Don't convert Loved into Must-go"): a loved place is no longer the day's must-do or the
+#   single-day plan's forced favourite; it is planned when its own value earns its place. A place the traveller
+#   explicitly asked for (must-go) is unchanged.
+# m401 (the evaluation's search, m396 "controlled search limits"): `det_search` ends each search on a count of
+# solutions (DET_SOLUTIONS_PER_S per second of the usual limit) instead of the clock, so the same request gives
+# the same plan on any machine and under any load. For evaluation; production's wall-clock limit is unchanged.
+# m401 `fill_fix`: two defects in filling a day (planner.plan_day): meal and coffee slots were counted as places when
+# deciding whether too few cards clear the floor, and when no retry reached the asked number the last retry's plan was
+# returned rather than the best one.
 # m387 (Abram, Batch 18: approved): `meal_route` (the whole sequence checked for a return, meals included) and
 # `travel_said` (a day over its travel target says so, and why) are now the planner's normal behaviour, always on.
 # Their names stay accepted here as harmless no-ops, so older scripts and settings that name them still run.
@@ -71,6 +86,11 @@ APPROVED = frozenset({"meal_route", "travel_said"})
 # Keep both controlled by explicit feature flags. Do not enable them in production"): `dev_candidate` names the two
 # together, each still its own flag; nothing is on unless named in BRAIN_PLANNER_EXPERIMENTS, which production never
 # sets. `travel_steep` is not part of it (rejected).
+# m401: `det_search`'s budget: 400 solutions for each second of the usual limit (so the half-time tries get 200). At
+# 400, 93% of the gate's solves are no worse than the 1 s wall-clock search and the mean gap is nil, in about the same
+# time; 1000 reaches 100% at three times the time (validation/planner-experiments/search-budget-b21.md).
+DET_SOLUTIONS_PER_S = 400.0
+
 BUNDLES = {"history_v2": frozenset({"history", "history_heavy", "history_similar"}),
            "history_v1": frozenset({"history", "history_heavy", "history_kinds"}),
            "dev_candidate": frozenset({"fast_search", "travel_budget_v2"})}

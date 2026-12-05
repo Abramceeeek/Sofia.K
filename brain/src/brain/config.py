@@ -47,6 +47,9 @@ class Settings:
     # trip that has ended, so from 5 Dec the gate, the benches and five tests could no longer run. Unset (as in
     # Render, always) means the real date. It never touches stored timestamps, flights, stays or the Test B pair.
     today: date | None = None
+    # m401 (Batch 21): `det_search`'s budget, for an evaluation run that wants a lighter or deeper search than
+    # experiments.DET_SOLUTIONS_PER_S (BRAIN_DET_SOLUTIONS_PER_S). Read only when `det_search` is named.
+    det_solutions_per_s: float | None = None
 
 
 def driver_url(raw: str) -> str:
@@ -113,4 +116,6 @@ def get_settings() -> Settings:
         planner_adaptive=os.environ.get("BRAIN_PLANNER_ADAPTIVE", "0") == "1",
         planner_experiments=_experiments(os.environ.get("BRAIN_PLANNER_EXPERIMENTS")),
         today=_eval_today(os.environ.get("BRAIN_EVAL_TODAY")),
+        det_solutions_per_s=float(os.environ["BRAIN_DET_SOLUTIONS_PER_S"])
+        if os.environ.get("BRAIN_DET_SOLUTIONS_PER_S") else None,
     )
