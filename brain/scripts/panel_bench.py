@@ -49,12 +49,14 @@ TIME_LIMIT_S = 1.0
 # per-day lines were added with the review's fairer measures, again before a full run. With 32 scenarios the panel
 # can detect a mean difference of about half the interval's width, which the report prints beside each line.
 MID = {"exp_mean": 0.10, "great_day": 0.25, "poor_day": 0.25, "peak": 0.25, "places_day": 0.25,
-       "ndcg10": 0.02, "top4": 0.10, "new_ndcg10": 0.02, "new_top4": 0.10, "travel_min": 5.0}
+       "ndcg10": 0.02, "top4": 0.10, "new_ndcg10": 0.02, "new_top4": 0.10, "travel_min": 5.0,
+       "free_end_min": 15.0}   # m403 (Batch 22): a quarter of an hour at the end of a day is the smallest free time felt
 LABEL = {"exp_mean": "Mean rating of planned places", "great_day": "Great or better (4-5), places a day",
          "poor_day": "Fine or worse (1-2), places a day", "peak": "The day's best place", "places_day": "Places a day",
          "ndcg10": "NDCG@10 of the model's order", "top4": "Mean rating of its top four",
          "new_ndcg10": "NDCG@10, places never answered about", "new_top4": "Top four, places never answered about",
-         "travel_min": "Minutes travelled a day"}
+         "travel_min": "Minutes travelled a day", "free_end_min": "Minutes left at the end of the day"}
+FEELS = ("relaxed", "balanced", "full")   # the scenarios' "day_feel" (segments.json), in the order a person reads them
 TRAVEL_SLACK = 20
 SLOTS = ("lunch@", "dinner@", "coffee@", "mine")
 
@@ -378,6 +380,13 @@ def score(rec: dict, t: dict, seg: dict, key_cards: dict[int, list[str]], target
             "great_day": sum(r >= 4 for r in rated) / n_days, "poor_day": sum(r <= 2 for r in rated) / n_days,
             "places_day": len(places) / n_days, "peak": sum(peaks) / len(peaks) if peaks else None,
             "good_share": sum(r >= 3 for r in rated) / len(rated) if rated else None}
+    # m403 (Batch 22): the free time at the end of each day, from the last stop's departure (over every part of the day)
+    # to the day's end; a day that runs past its end counts as none, not as a debt that cancels another day's free time
+    day_end = dayplan.parse_hhmm(seg["trip"]["day_end"])
+    left = [max(0, day_end - max(dayplan.parse_hhmm(st["depart"]) for d in rec["days"] if d["date"] == day
+                                 for st in d["stops"]))
+            for day in days if any(d["date"] == day and d["stops"] for d in rec["days"])]
+    out["free_end_min"] = sum(left) / len(left) if left else None
     travel = {day: sum(st["travel_min"] or 0 for d in rec["days"] if d["date"] == day for st in d["stops"]) for day in days}
     target = targets.get(seg["activity"], 90)
     out |= {"travel_min": sum(travel.values()) / n_days,
@@ -396,6 +405,18 @@ def score(rec: dict, t: dict, seg: dict, key_cards: dict[int, list[str]], target
             "gate_fails": sum(n for g, n in (rec.get("gate") or {}).items() if g != "G11x"),   # the blocking checks
             "gate": rec.get("gate") or {}, "secs": rec["secs"]}
     return out
+
+
+def added_dropped(base_rec: dict, arm_rec: dict, truth: dict[str, int]) -> dict:
+    """m403 (Batch 22): what an arm put into the trip and took out of it, against the baseline's plan of the same
+    traveller. A place is a planned stop that is not a slot (a meal or coffee slot, or the traveller's own stop); the two
+    plans are compared as sets of card ids over the whole trip, a "#lunch" card counting as its card. The lists hold the
+    traveller's hidden ratings of those cards (a card with no hidden rating is left out)."""
+    def places(rec: dict) -> set[str]:
+        return {base(st["id"]) for d in rec.get("days") or [] for st in d["stops"] if not st["id"].startswith(SLOTS)}
+    a, b = places(base_rec), places(arm_rec)
+    rate = lambda ids: [truth[c] for c in sorted(ids) if c in truth]  # noqa: E731
+    return {"added": rate(b - a), "dropped": rate(a - b), "kept": rate(a & b)}
 
 
 def _boot(d_by_seg: dict[str, list[float]], draws: int = 4000, seed: int = 20261205) -> tuple[float, float]:
@@ -481,6 +502,8 @@ def report(files: list[Path], out: Path) -> None:
                                      for r in d["travellers"]]))
     mean = lambda rows, k: (lambda v: sum(v) / len(v) if v else float("nan"))(  # noqa: E731
         [r[k] for r in rows if r.get(k) is not None])
+    def num(v, spec: str) -> str:   # an empty group prints an en dash, never nan
+        return "–" if v is None or v != v else format(v, spec)
     tot = lambda rows, k: sum(r.get(k) or 0 for r in rows)  # noqa: E731
     base_m, base_rows = arms[0]
     n_segs = len({r["segment"] for r in base_rows})
@@ -533,11 +556,12 @@ def report(files: list[Path], out: Path) -> None:
           "the cards at every place the traveller swiped as visited or rated before, the same cards in every arm: "
           "it is inference, not memory. Cards the model scores the same count as their average over any order.", "",
           "## Journey burden (lower is lighter)", "",
-          "| Arm | Minutes travelled a day | Days over the pace's target + 20 | Days over the traveller's own limit |",
-          "|---|---|---|---|"]
+          "| Arm | Minutes travelled a day | Days over the pace's target + 20 | Days over the traveller's own limit | "
+          "Minutes left at the end of the day |", "|---|---|---|---|---|"]
     for m, rows in arms:
         L.append(f"| {m['arm']} | {mean(rows, 'travel_min'):.1f} | {tot(rows, 'days_over_target')} of {tot(rows, 'days')} | "
-                 f"{tot(rows, 'days_over_own_limit')} |")
+                 f"{tot(rows, 'days_over_own_limit')} | "
+                 f"{num(mean(rows, 'free_end_min'), '.1f')} |")
     L += ["", "## Constraint compliance and coverage", "",
           "| Arm | Places planned / asked (meals apart) | Gate failures | Travellers with none | Disliked places planned | "
           "Must-go planned | Loved places planned | Mean hidden rating of the loved places planned |", "|---|---|---|---|---|---|---|---|"]
@@ -554,11 +578,29 @@ def report(files: list[Path], out: Path) -> None:
             L.append(f"| {m['arm']} | " + " | ".join(str(sum((r.get("gate") or {}).get(g, 0) for r in rows)) for g in gates) + " |")
         L += ["", "The gate's checks were written for its own six travellers. A loved place counts for the gate only "
               "when it was swiped; G11x (over the travel target for a place asked for by name) is listed, not counted.", ""]
+    # m403 (Batch 22): by day feel, plain means. A day's fullness is the founder's question, so the means sit by arm and
+    # feel; the intervals stay in the all-panel tables, where the scenarios are the independent units.
+    feel_of = {r["key"]: segs[r["segment"]].get("day_feel") for _, rows in arms for r in rows}
+    L += ["", "## By day feel", "",
+          "Plain means over the travellers of each day feel (the scenarios' own \"day_feel\"), a description with no "
+          "interval: the groups hold a few scenarios each, so a difference between them is a pattern to look at, not a "
+          "test.", "",
+          "| Arm | Day feel | Travellers | Places a day | Mean rating of planned places | Great or better a day | "
+          "Fine or worse a day | The day's best place | Minutes left at the end of the day | Minutes travelled a day |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for m, rows in arms:
+        for fe in FEELS:
+            g = [r for r in rows if feel_of.get(r["key"]) == fe]
+            L.append(f"| {m['arm']} | {fe} | {len(g)} | " + " | ".join(
+                num(mean(g, k) if g else None, f) for k, f in (
+                    ("places_day", ".2f"), ("exp_mean", ".3f"), ("great_day", ".2f"), ("poor_day", ".2f"),
+                    ("peak", ".2f"), ("free_end_min", ".0f"), ("travel_min", ".0f"))) + " |")
     L += ["", f"## Each arm against `{base_m['arm']}`, traveller by traveller", "",
           "Mean paired difference with a 95% interval from a cluster bootstrap (scenarios drawn with replacement, each "
           "keeping its travellers). \"Detectable\" is half the interval's width: a true difference smaller than that "
           "can't be told from none on this panel. Better / same / worse count travellers beyond the line for that measure.", ""]
     order = ("exp_mean", "great_day", "poor_day", "peak", "places_day", "ndcg10", "top4", "new_ndcg10", "new_top4", "travel_min")
+    order = order[:5] + ("free_end_min",) + order[5:]   # after "Places a day"
     for m, rows in arms[1:]:
         L += [f"### `{m['arm']}` minus `{base_m['arm']}`", "",
               "| Measure | Mean difference | 95% interval | Detectable | Line | Better | Same | Worse | 5th percentile | Worst |",
@@ -569,6 +611,33 @@ def report(files: list[Path], out: Path) -> None:
                 continue
             L.append(f"| {LABEL[k]} | {p['mean']:+.3f} | {p['lo']:+.3f} to {p['hi']:+.3f} | {(p['hi'] - p['lo']) / 2:.3f} | "
                      f"{MID[k]:g} | {p['better']} | {p['same']} | {p['worse']} | {p['p05']:+.2f} | {p['worst']:+.2f} |")
+        L.append("")
+    if len(arms) > 1:   # m403 (Batch 22): what each arm adds to and drops from the baseline's plan, by hidden rating
+        L += [f"## What each arm adds and drops, against `{base_m['arm']}`", "",
+              "A place is a planned stop that is not a meal or coffee slot, compared as sets of cards over the whole "
+              "trip, traveller by traveller (travellers planned in both arms). The ratings are each traveller's hidden "
+              "ratings of those cards; \"Great or better\" is 4-5 and \"Fine or worse\" 1-2, as a share of the "
+              "places added. The day-feel rows describe a few scenarios each; they are not tests.", "",
+              "| Arm | Day feel | Travellers | Added | Mean rating added | Great or better | Fine or worse | Dropped | "
+              "Mean rating dropped | Kept | Mean rating kept |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        base_raw = raw[base_m["arm"]]
+        av = lambda v: sum(v) / len(v) if v else None  # noqa: E731
+        for m, _ in arms[1:]:
+            for fe in ("all",) + FEELS:
+                add, drop, keep, n = [], [], [], 0
+                for key, rec in raw[m["arm"]].items():
+                    b = base_raw.get(key)
+                    if b is None or rec["status"] != 201 or b["status"] != 201 or (fe != "all" and feel_of.get(key) != fe):
+                        continue
+                    ad = added_dropped(b, rec, by_key[key]["truth"])
+                    add += ad["added"]
+                    drop += ad["dropped"]
+                    keep += ad["kept"]
+                    n += 1
+                L.append(f"| {m['arm']} | {fe} | {n} | {len(add)} | {num(av(add), '.2f')} | "
+                         f"{num(sum(r >= 4 for r in add) / len(add) if add else None, '.0%')} | "
+                         f"{num(sum(r <= 2 for r in add) / len(add) if add else None, '.0%')} | {len(drop)} | "
+                         f"{num(av(drop), '.2f')} | {len(keep)} | {num(av(keep), '.2f')} |")
         L.append("")
     if len(arms) > 1:   # every scenario, every arm: where a change helps and where it hurts (m396: "results by segment")
         for k, title in (("exp_mean", "mean rating of planned places"), ("great_day", "Great-or-better places a day"),

@@ -147,3 +147,64 @@ def test_scoring_one_trip_keeps_the_three_kinds_of_measure_apart():
     assert s["travel_min"] == 95 and s["days_over_target"] == 1 and s["days_over_own_limit"] == 1
     assert (s["must_go_planned"], s["must_go"]) == (1, 1) and s["gate_fails"] == 1                # G11x is listed, not counted
     assert s["new_ndcg10"] != s["ndcg10"] or s["ndcg10"] is not None                              # the answered card left out
+
+
+def _rec(key, seg, days):
+    """A hand-made run record: a status, the stops of each day, and a flat appeal over every ready card."""
+    return {"key": key, "segment": seg, "status": 201, "secs": 1.0, "swipes": {}, "rated": [], "trip": {},
+            "appeal": {c: 0.0 for c in READY}, "days": days}
+
+
+def _day(date, *stops, part="plan"):
+    return {"date": date, "part": part, "stops": [{"id": i, "arrive": a, "depart": d, "travel_min": 10} for i, a, d in stops]}
+
+
+def test_free_end_min_counts_each_day_from_its_last_stop_to_the_days_end_and_floors_at_zero():
+    """m403 (Batch 22): one day ends 30 minutes early and one runs past the day's end; the late day counts as none,
+    not as a debt, so the traveller's average is 15."""
+    t = {"key": "x-1", "segment": "x", "truth": {c: 3 for c in READY}, "must_go": []}
+    seg = {"activity": "gentle", "trip": {"stops_per_day": 2, "day_start": "10:00", "day_end": "18:00"}}
+    rec = _rec("x-1", "x", [
+        _day("2026-12-04", (READY[0], "10:00", "12:00"), part="before"),
+        _day("2026-12-04", (READY[1], "14:00", "17:30")),                      # the later part of the day sets the end
+        _day("2026-12-05", (READY[0], "10:00", "18:20"))])                     # runs 20 minutes past the end
+    s = pb.score(rec, t, seg, {}, {"gentle": 60}, answered=set())
+    assert s["free_end_min"] == pytest.approx(15.0)
+    assert pb.MID["free_end_min"] == 15.0 and "free_end_min" in pb.LABEL
+
+
+def test_added_dropped_compares_sets_of_cards_and_leaves_the_slots_out():
+    truth = {READY[0]: 5, READY[1]: 4, READY[2]: 2, READY[3]: 1}
+    a = _rec("x-1", "x", [_day("2026-12-04", (READY[0], "10:00", "11:00"), (f"lunch@{READY[0]}", "12:00", "13:00"),
+                               (READY[1], "14:00", "15:00"))])
+    b = _rec("x-1", "x", [_day("2026-12-04", (READY[1], "10:00", "11:00"), (f"{READY[2]}#lunch", "12:00", "13:00"),
+                               ("lunch@elsewhere", "13:00", "14:00"), (READY[3], "14:00", "15:00"))])
+    r = pb.added_dropped(a, b, truth)
+    assert r == {"added": [2, 1], "dropped": [5], "kept": [4]}       # the "#lunch" card is its card; the slot isn't
+    assert pb.added_dropped(a, a, truth) == {"added": [], "dropped": [], "kept": [5, 4]}
+
+
+def test_the_report_has_the_day_feel_and_added_dropped_sections_and_no_nan_in_them(tmp_path):
+    people, segs = pb.load_panel()
+    two = people[:2]
+    man = {"experiments": "none", "no_answers": False, "answer_noise": 0.0, "commit": "x", "dirty": False,
+           "panel_inputs": "test", "evaluation_date": "2026-12-04", "ortools": "0", "cpus": 1, "wall_s": 1,
+           "capped_searches": 0}
+    files = []
+    for arm, ids in (("base", (READY[0], READY[1])), ("more", (READY[1], READY[2]))):
+        recs = [_rec(t["key"], t["segment"], [_day("2026-12-04", (ids[0], "10:00", "11:00"), (ids[1], "12:00", "13:30"))])
+                for t in two]
+        f = tmp_path / f"{arm}.json"
+        f.write_text(json.dumps({"manifest": man | {"arm": arm}, "travellers": recs}), encoding="utf-8")
+        files.append(f)
+    out = tmp_path / "report.md"
+    pb.report(files, out)
+    text = out.read_text(encoding="utf-8")
+    heads = ("## By day feel", "## What each arm adds and drops, against `base`")
+    for h in heads:
+        assert h in text
+    assert text.index(heads[0]) < text.index("## Each arm against `base`") < text.index(heads[1])
+    assert "Minutes left at the end of the day" in text
+    new = text[text.index(heads[0]):text.index("## Each arm against")] + text[text.index(heads[1]):text.index("## By scenario")]
+    assert "nan" not in new.lower()
+    assert "–" in new                                                      # a day feel with no traveller prints a dash
