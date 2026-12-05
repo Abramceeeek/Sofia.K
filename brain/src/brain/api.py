@@ -1982,6 +1982,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             by_value = "value_choice" in xp and tag != "before" and not mine
             bar_p = {**experiments.EXTRA_BAR_P, **(settings.extra_bar_p or {})}[day_feel] if by_value else None
             extra_top = (settings.extra_top or experiments.EXTRA_TOP) if "extra_top" in xp else None
+            rest_ids = {m.id for m in pool if (m.feel_word or "") == "Resting"} if by_value else set()
 
             def tries(base_s: float) -> tuple[tuple | None, str | None]:
                 """The stretch's stop counts, each searched for base_s (the extra tries for half): the best plan, and
@@ -1998,10 +1999,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     if n > part.stops and len(ready) - len(used) - n < (total - i - 1) * body.stops_per_day:
                         break
                     best, want = one(n, base_s, best, want)
+                # m403 (`value_choice`): a seated rest never takes one of the places they asked for. Where no try
+                # holds them all (the day as asked spent a stop on a rest, and the tries with more stops, which
+                # nothing obliges to fill, came back no fuller), the day as asked is planned once more with the
+                # rests left out. It is kept only if it holds more of the places asked for (`better_day`)
+                if by_value and best is not None and rest_ids - used and \
+                        best[0].choice_places < (best[4].base_stops or part.stops):
+                    best, want = one(part.stops, base_s, best, want, no_rest=True)
                 return best, want
 
             def one(n: int, base_s: float, best: tuple | None, want: str | None,
-                    cap: int | None = cap, probe: bool = False) -> tuple[tuple | None, str | None]:
+                    cap: int | None = cap, probe: bool = False, no_rest: bool = False) -> tuple[tuple | None, str | None]:
                 """One stop count's search: the better of `best` and this plan, by what's still wrong with it."""
                 outlook = app.state.forecast.for_window(day, part.start_time, part.end_time)   # Stage 1
                 # m326: the extra tries search for half as long, so a trip still plans in seconds
@@ -2039,7 +2047,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       temp_c=outlook.temp_c if outlook else None,
                                       rain_prob=outlook.rain_prob if outlook else None,
                                       lunch_gbp=daybudget.choose_lunch(budget).gbp)   # m217: lunch fits the budget
-                plan, stops, head = personal_day(s, user, p, brief, pool, familiar=False, exclude=sorted(used),
+                plan, stops, head = personal_day(s, user, p, brief, pool, familiar=False,
+                                                 exclude=sorted(used | rest_ids) if no_rest else sorted(used),
                                                  must_do=want if want in {m.id for m in pool} else None,
                                                  post=post, feelings=feelings or None, fallback=False, travel=view,
                                                  children=kids, geo_penalty=geo)
@@ -2078,7 +2087,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         # stretches where the two disagree
                         xp_note({"date": day.isoformat(), "part": tag, "rule": "value_choice", "step": "try", "n": n,
                                  "asked": part.stops, "extra": n > part.stops, "places": plan.choice_places,
-                                 "need": need, "worth": plan.choice_value, "wrong_min": excess, "took": took})
+                                 "need": need, "worth": plan.choice_value, "wrong_min": excess, "took": took,
+                                 "no_rest": no_rest})
                     if took:
                         best = (plan, stops, head, excess, brief, outlook)
                     return best, want

@@ -331,7 +331,7 @@ def test_a_travel_limit_probe_is_not_logged_as_one_of_the_days_tries(tmp_path):
     replanned = {e["date"] for e in log if e["step"] == "back_replan" and e["kept"]}
     short = 0
     for (date, _), tries in by.items():
-        assert sum(not t["extra"] and t["n"] == t["asked"] for t in tries) == 1      # the day as asked, once
+        assert sum(not t["extra"] and not t["no_rest"] and t["n"] == t["asked"] for t in tries) == 1   # as asked, once
         kept = [t for t in tries if t["took"]][-1]
         if date not in replanned:
             assert len(_places(dict(days)[date])) == kept["places"], (date, tries)
@@ -400,18 +400,38 @@ def test_a_replan_after_the_choice_never_leaves_fewer_places_than_asked(tmp_path
 
 
 def test_a_higher_bar_never_adds_places_and_the_places_asked_for_are_never_reduced(tmp_path):
-    asked = _trip(tmp_path, "sam", BASE, day_feel="relaxed")          # a Relaxed day has no extra places: as asked
     counts = []
     for bar in (0.5, 0.65, 0.9):
-        days = _trip(tmp_path, "sam", BASE + ",value_choice", bar=bar)
+        log: list[dict] = []
+        days = _trip(tmp_path, "sam", BASE + ",value_choice", bar=bar, log=log)
         counts.append(sum(len(_places(d)) for _, d in days))
-        assert all(len(_places(d)) >= len(_places(a)) for (_, d), (_, a) in zip(days, asked))
-    assert counts[0] >= counts[1] >= counts[2]
-    assert _trip(tmp_path, "sam", BASE + ",value_choice", bar=0.9) == asked   # nothing clears it: the day as asked
+        need = {date: tries[0]["need"] for (date, _), tries in _stretches(log).items()}
+        assert all(len(_places(d)) >= need[date] == 3 for date, d in days)
+    assert counts[0] >= counts[1] >= counts[2] == 6                   # at 0.9 nothing clears it: the places asked for
 
 
-def test_a_relaxed_day_has_no_extra_places_so_the_experiment_changes_nothing_for_it(tmp_path):
-    assert _trip(tmp_path, "margaret", BASE + ",value_choice") == _trip(tmp_path, "margaret", BASE)
+def test_where_a_rest_took_a_place_asked_for_the_day_is_planned_again_without_it(tmp_path):
+    """A Relaxed day has no tries with more stops, so the day as asked is all there is: sam's holds two places and
+    the seated rest for the three asked, with or without the experiment's choice. With the experiment the day is
+    planned once more with the rests left out, and that day, three places, is kept though it is worth less: a rest
+    never takes one of the places asked for. (On the panel this is most of the days that come out a place short.)"""
+    plain = dict(_trip(tmp_path, "sam", BASE, day_feel="relaxed"))["2026-12-04"]
+    assert RESTS & set(plain) and len(_places(plain)) == 2
+    log: list[dict] = []
+    day = dict(_trip(tmp_path, "sam", BASE + ",value_choice", log=log, day_feel="relaxed"))["2026-12-04"]
+    first, again = _stretches(log)[("2026-12-04", "main")]
+    assert (first["places"], first["need"], first["no_rest"]) == (2, 3, False)
+    assert again["no_rest"] and again["took"] and again["places"] == 3 and again["worth"] < first["worth"]
+    assert not again["extra"] and again["n"] == first["n"]            # the same number of stops: nothing is added
+    assert len(_places(day)) == 3 and not RESTS & set(day)
+
+
+def test_a_relaxed_day_that_holds_its_places_is_unchanged_by_the_experiment(tmp_path):
+    """A Relaxed day has no extra places, so where the day as asked holds the places asked for there is nothing to
+    choose between."""
+    log: list[dict] = []
+    assert _trip(tmp_path, "margaret", BASE + ",value_choice", log=log) == _trip(tmp_path, "margaret", BASE)
+    assert all(len(tries) == 1 and not tries[0]["no_rest"] for tries in _stretches(log).values())
 
 
 # ---- the names and the settings -----------------------------------------------------------------------------------

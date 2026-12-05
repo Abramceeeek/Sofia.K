@@ -497,14 +497,16 @@ def by_minutes(tries: list[dict]) -> dict:
 
 def choice_counts(recs) -> dict:
     """m403: what `value_choice`'s log says of some travellers' stretches. `n` stretches, of which the day kept is:
-    `asked` (the first try, holding the places asked for), `one` / `more` (a try with one / two or more places
-    beyond those asked), `same` (a later try holding exactly the number asked), `short` (fewer places than asked,
-    whichever try). `minutes`: stretches where the fewest minutes wrong would have kept another of the same tries.
+    `asked` (the first try, holding the places asked for), `rest_out` (the day as asked planned again with the
+    seated rests left out, because no try held the places asked for, and holding them), `one` / `more` (a try with
+    one / two or more places beyond those asked), `same` (a later try holding exactly the number asked), `short`
+    (fewer places than asked, whichever try). `minutes`: stretches where the fewest minutes wrong would have kept
+    another of the same tries (the try with the rests left out is not one of those: that rule has no such try).
     `extra`: tries with extra stops. `refused`: tries worth more than the day kept that held fewer of the places
     asked for. `back`, `dropped`, `fell`, `change`: the crossing-back re-plans kept, those that dropped a place or
     lowered the day's worth, and the mean change in worth (None with none)."""
-    c = dict.fromkeys(("n", "asked", "one", "more", "same", "short", "minutes", "extra", "refused", "back", "dropped",
-                       "fell"), 0)
+    c = dict.fromkeys(("n", "asked", "rest_out", "one", "more", "same", "short", "minutes", "extra", "refused", "back",
+                       "dropped", "fell"), 0)
     change: list[float] = []
     for rec in recs:
         by: dict = {}
@@ -520,13 +522,13 @@ def choice_counts(recs) -> dict:
             kept = [t for t in tries if t["took"]][-1]
             more = kept["places"] - kept["need"]
             c["n"] += 1
-            c["short" if more < 0 else "asked" if not kept["extra"]
+            c["short" if more < 0 else "rest_out" if kept.get("no_rest") else "asked" if not kept["extra"]
               else "more" if more > 1 else "one" if more == 1 else "same"] += 1
             c["extra"] += sum(t["extra"] for t in tries)
             c["refused"] += sum(t["worth"] > kept["worth"] + 1e-9
                                 and min(t["places"], t["need"]) < min(kept["places"], kept["need"]) for t in tries)
             if "wrong_min" in kept:
-                other = by_minutes(tries)
+                other = by_minutes([t for t in tries if not t.get("no_rest")])
                 c["minutes"] += (other["places"], other["worth"]) != (kept["places"], kept["worth"])
     return c | {"change": sum(change) / len(change) if change else None}
 
@@ -789,7 +791,9 @@ def report(files: list[Path], out: Path) -> None:
               "meal, a coffee, their own time or a seated rest). \"Fuller\" counts the stretches where a try with "
               "more places than they asked for was worth more to the traveller and was kept. \"The places asked, "
               "from a later try\" is a try with more stops that holds exactly the number asked: kept because the "
-              "first try fell short of it (a stop spent on a rest), or because it was worth more. \"Short\" is a "
+              "first try fell short of it (a stop spent on a rest), or because it was worth more. \"As asked, the "
+              "rest left out\": no try held the places asked for, so the day as asked was planned once more "
+              "without the seated rests, and that day holds them. \"Short\" is a "
               "stretch where the day kept holds fewer places than they asked for: no try held them all. \"By "
               "minutes, another day\" counts the stretches "
               "where the rule without the experiment (the fewest minutes wrong) would have kept a different one of "
@@ -799,16 +803,17 @@ def report(files: list[Path], out: Path) -> None:
               "and runs after the choice, so the day delivered can differ from the try kept: how often it was kept, "
               "how often it dropped a place or lowered the day's worth, and the mean change in worth (utility "
               "units; 0.25 is about £10 at the population's cost weight).", "",
-              "| Arm | Day feel | Stretches | Kept as asked | Fuller: +1 | Fuller: +2 or more | "
-              "The places asked, from a later try | "
+              "| Arm | Day feel | Stretches | Kept as asked | As asked, the rest left out | Fuller: +1 | "
+              "Fuller: +2 or more | The places asked, from a later try | "
               "Short | By minutes, another day | Tries with extra places | Refused, fewer places | Re-plans kept | "
               "dropped a place | worth fell | Mean change in worth |",
-              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for m in chosen:
             for fe in ("all",) + FEELS:
                 c = choice_counts(rec for key, rec in raw[m["arm"]].items() if fe == "all" or feel_of.get(key) == fe)
                 if c["n"]:
-                    L.append(f"| {m['arm']} | {fe} | {c['n']} | {c['asked']} | {c['one']} | {c['more']} | {c['same']} | "
+                    L.append(f"| {m['arm']} | {fe} | {c['n']} | {c['asked']} | {c['rest_out']} | {c['one']} | {c['more']} | "
+                             f"{c['same']} | "
                              f"{c['short']} | {c['minutes']} | {c['extra']} | {c['refused']} | {c['back']} | "
                              f"{c['dropped']} | {c['fell']} | {num(c['change'], '+.3f')} |")
         L.append("")

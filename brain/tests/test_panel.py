@@ -214,6 +214,8 @@ CHOICE_LOG = [
     _try("d3", 4, 2, 1.0, 50, True), _try("d3", 5, 2, 0.4, 60, False),
     _try("d4", 4, 3, 1.0, 90, True), _try("d4", 6, 5, 3.0, 10, True),          # two places more
     _try("d5", 4, 3, 1.0, 0, True),                                           # as asked
+    # no try held the three asked: planned again with the rest left out, which holds them
+    _try("d6", 4, 2, 1.0, 40, True), _try("d6", 5, 2, 1.2, 10, True), _try("d6", 4, 3, 0.7, 60, True) | {"no_rest": True},
     {"date": "d2", "part": "main", "rule": "value_choice", "step": "back_replan", "kept": True, "fewer_places": False,
      "places_before": 4, "places_after": 3, "worth_before": 2.5, "worth_after": 2.0},
     {"date": "d4", "part": "main", "rule": "value_choice", "step": "back_replan", "kept": False, "fewer_places": True,
@@ -223,8 +225,10 @@ CHOICE_LOG = [
 def test_the_choice_log_is_counted_stretch_by_stretch():
     """The fourth review: nothing tested the table the report draws from `value_choice`'s log."""
     c = pb.choice_counts([{"choice_log": CHOICE_LOG[:4]}, {"choice_log": CHOICE_LOG[4:]}, {"choice_log": []}, {}])
-    assert (c["n"], c["asked"], c["one"], c["more"], c["same"], c["short"]) == (5, 1, 1, 1, 1, 1)
-    assert (c["extra"], c["refused"], c["minutes"]) == (4, 1, 1)
+    assert (c["n"], c["asked"], c["rest_out"], c["one"], c["more"], c["same"], c["short"]) == (6, 1, 1, 1, 1, 1, 1)
+    # refused for fewer places: d1's first try, and both of d6's tries with the rest in. By minutes: d2 would have
+    # stopped at its first try and d6 would have kept its second (the try with the rest left out is not minutes')
+    assert (c["extra"], c["refused"], c["minutes"]) == (5, 3, 2)
     assert (c["back"], c["dropped"], c["fell"]) == (1, 1, 1) and c["change"] == pytest.approx(-0.5)
     assert pb.choice_counts([])["n"] == 0 and pb.choice_counts([])["change"] is None
     # a day kept as its first try but short of the places asked is short, not "as asked"
@@ -273,7 +277,7 @@ def test_the_report_has_the_day_feel_and_added_dropped_sections_and_no_nan_in_th
     # the table drawn from `value_choice`'s log: only for the arm that has one, every stretch of both travellers
     chosen = text[text.index("## How each day was chosen"):text.index("## By scenario")]
     row = next(ln for ln in chosen.splitlines() if ln.startswith("| more | all |"))
-    assert [x.strip() for x in row.split("|")[3:9]] == ["10", "2", "2", "2", "2", "2"] and "| base |" not in chosen
+    assert [x.strip() for x in row.split("|")[3:10]] == ["12", "2", "2", "2", "2", "2", "2"] and "| base |" not in chosen
     # stops recorded before Batch 22 carry no key: main places and short days print a dash, never a wrong count
     comp = text[text.index("## Constraint compliance"):text.index("## By day feel")]
     assert all("| – /" in ln and "| – |" in ln for ln in comp.splitlines() if ln.startswith(("| base |", "| more |")))
