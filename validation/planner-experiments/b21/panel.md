@@ -60,19 +60,19 @@ An arm that plans more places can lower its mean by adding ordinary ones, and on
 
 The best four cards by each traveller's own hidden ratings average 4.43 (a ceiling no plan can reach: it ignores hours, journeys and money). "Never answered about" leaves out the cards at every place the traveller swiped as visited or rated before, the same cards in every arm: it is inference, not memory. Cards the model scores the same count as their average over any order.
 
-## Journey burden (lower is lighter)
+## Journey burden, and the time left at the end of the day
 
-| Arm | Minutes travelled a day | Days over the pace's target + 20 | Days over the traveller's own limit |
-|---|---|---|---|
-| dev | 88.8 | 79 of 338 | 0 |
-| none | 68.6 | 12 of 340 | 0 |
-| legacy | 88.5 | 76 of 338 | 0 |
-| place | 88.8 | 80 of 338 | 0 |
-| level | 91.1 | 84 of 340 | 0 |
-| both | 91.3 | 84 of 340 | 0 |
-| both_choice | 85.4 | 53 of 340 | 0 |
-| place_choice | 81.5 | 41 of 338 | 0 |
-| fill | 88.4 | 79 of 340 | 0 |
+| Arm | Minutes travelled a day | Days over the pace's target + 20 | Days over the traveller's own limit | Minutes left at the end of the day |
+|---|---|---|---|---|
+| dev | 88.8 | 79 of 338 | 0 | 68.8 |
+| none | 68.6 | 12 of 340 | 0 | 77.8 |
+| legacy | 88.5 | 76 of 338 | 0 | 68.9 |
+| place | 88.8 | 80 of 338 | 0 | 68.4 |
+| level | 91.1 | 84 of 340 | 0 | 58.4 |
+| both | 91.3 | 84 of 340 | 0 | 57.8 |
+| both_choice | 85.4 | 53 of 340 | 0 | 55.5 |
+| place_choice | 81.5 | 41 of 338 | 0 | 68.4 |
+| fill | 88.4 | 79 of 340 | 0 | 69.0 |
 
 ## Constraint compliance and coverage
 
@@ -103,19 +103,54 @@ The best four cards by each traveller's own hidden ratings average 4.43 (a ceili
 The gate's checks were written for its own six travellers. A loved place counts for the gate only when it was swiped; G11x (over the travel target for a place asked for by name) is listed, not counted.
 
 
+## By day feel
+
+Plain means over the travellers of each day feel (the scenarios' own "day_feel"), a description with no interval: the groups hold a few scenarios each, so a difference between them is a pattern to look at, not a test.
+
+| Arm | Day feel | Travellers | Places a day | Mean rating of planned places | Great or better a day | Fine or worse a day | The day's best place | Minutes left at the end of the day | Minutes travelled a day |
+|---|---|---|---|---|---|---|---|---|---|
+| dev | relaxed | 30 | 2.58 | 3.079 | 0.80 | 0.69 | 3.73 | 109 | 59 |
+| dev | balanced | 85 | 4.44 | 2.855 | 1.32 | 1.59 | 3.79 | 66 | 87 |
+| dev | full | 45 | 5.71 | 2.797 | 1.63 | 2.33 | 4.00 | 46 | 113 |
+| none | relaxed | 30 | 2.33 | 2.572 | 0.35 | 1.22 | 3.06 | 148 | 37 |
+| none | balanced | 85 | 4.78 | 2.519 | 0.67 | 2.50 | 3.44 | 69 | 67 |
+| none | full | 45 | 5.93 | 2.411 | 0.81 | 3.32 | 3.60 | 48 | 92 |
+| legacy | relaxed | 30 | 2.58 | 3.107 | 0.86 | 0.68 | 3.73 | 112 | 58 |
+| legacy | balanced | 85 | 4.45 | 2.849 | 1.31 | 1.60 | 3.76 | 66 | 86 |
+| legacy | full | 45 | 5.67 | 2.767 | 1.57 | 2.41 | 3.98 | 46 | 114 |
+| place | relaxed | 30 | 2.58 | 3.075 | 0.79 | 0.71 | 3.73 | 112 | 58 |
+| place | balanced | 85 | 4.47 | 2.870 | 1.36 | 1.58 | 3.78 | 65 | 87 |
+| place | full | 45 | 5.76 | 2.790 | 1.62 | 2.37 | 3.99 | 45 | 114 |
+| level | relaxed | 30 | 2.55 | 3.095 | 0.89 | 0.70 | 3.78 | 110 | 58 |
+| level | balanced | 85 | 4.68 | 2.872 | 1.36 | 1.82 | 3.83 | 51 | 90 |
+| level | full | 45 | 5.92 | 2.875 | 1.66 | 2.31 | 4.13 | 38 | 116 |
+| both | relaxed | 30 | 2.53 | 3.100 | 0.87 | 0.68 | 3.78 | 111 | 58 |
+| both | balanced | 85 | 4.70 | 2.882 | 1.39 | 1.80 | 3.84 | 50 | 90 |
+| both | full | 45 | 5.90 | 2.851 | 1.61 | 2.37 | 4.12 | 36 | 116 |
+| both_choice | relaxed | 30 | 2.56 | 2.988 | 0.72 | 0.79 | 3.62 | 106 | 53 |
+| both_choice | balanced | 85 | 4.83 | 2.837 | 1.29 | 1.94 | 3.78 | 51 | 84 |
+| both_choice | full | 45 | 6.04 | 2.789 | 1.61 | 2.54 | 4.03 | 31 | 110 |
+| place_choice | relaxed | 30 | 2.63 | 2.985 | 0.64 | 0.78 | 3.57 | 112 | 50 |
+| place_choice | balanced | 85 | 4.59 | 2.804 | 1.23 | 1.79 | 3.68 | 65 | 80 |
+| place_choice | full | 45 | 5.86 | 2.746 | 1.56 | 2.55 | 3.95 | 46 | 104 |
+| fill | relaxed | 30 | 2.58 | 3.079 | 0.80 | 0.69 | 3.73 | 109 | 59 |
+| fill | balanced | 85 | 4.45 | 2.849 | 1.31 | 1.59 | 3.79 | 66 | 86 |
+| fill | full | 45 | 5.71 | 2.792 | 1.61 | 2.33 | 4.00 | 47 | 112 |
+
 ## Each arm against `dev`, traveller by traveller
 
-Mean paired difference with a 95% interval from a cluster bootstrap (scenarios drawn with replacement, each keeping its travellers). "Detectable" is half the interval's width: a true difference smaller than that can't be told from none on this panel. Better / same / worse count travellers beyond the line for that measure.
+Mean paired difference with a 95% interval from a cluster bootstrap (scenarios drawn with replacement, each keeping its travellers). "Detectable" is half the interval's width: a true difference smaller than that can't be told from none on this panel. Higher / same / lower count the travellers whose own difference is beyond the line for that measure; higher is not always better (more Fine-or-worse places, more minutes travelled), and whether more free time at the end of a day is good is the founder's to say.
 
 ### `none` minus `dev`
 
-| Measure | Mean difference | 95% interval | Detectable | Line | Better | Same | Worse | 5th percentile | Worst |
+| Measure | Mean difference | 95% interval | Detectable | Line | Higher | Same | Lower | 5th percentile | Lowest |
 |---|---|---|---|---|---|---|---|---|---|
 | Mean rating of planned places | -0.382 | -0.463 to -0.303 | 0.080 | 0.1 | 27 | 20 | 113 | -1.29 | -1.75 |
 | Great or better (4-5), places a day | -0.660 | -0.818 to -0.511 | 0.153 | 0.25 | 18 | 39 | 103 | -2.00 | -3.50 |
 | Fine or worse (1-2), places a day | +0.866 | +0.691 to +1.050 | 0.180 | 0.25 | 107 | 31 | 22 | -1.00 | -1.67 |
 | The day's best place | -0.427 | -0.537 to -0.319 | 0.109 | 0.25 | 25 | 40 | 95 | -1.50 | -3.00 |
 | Places a day | +0.198 | +0.047 to +0.354 | 0.154 | 0.25 | 66 | 44 | 50 | -1.00 | -2.00 |
+| Minutes left at the end of the day | +9.053 | -0.691 to +18.897 | 9.794 | 15 | 74 | 47 | 39 | -80.00 | -148.50 |
 | NDCG@10 of the model's order | -0.115 | -0.142 to -0.087 | 0.028 | 0.02 | 33 | 9 | 118 | -0.39 | -0.55 |
 | Mean rating of its top four | -0.354 | -0.471 to -0.240 | 0.115 | 0.1 | 38 | 23 | 99 | -1.50 | -2.40 |
 | NDCG@10, places never answered about | -0.097 | -0.122 to -0.072 | 0.025 | 0.02 | 39 | 9 | 112 | -0.39 | -0.53 |
@@ -124,13 +159,14 @@ Mean paired difference with a 95% interval from a cluster bootstrap (scenarios d
 
 ### `legacy` minus `dev`
 
-| Measure | Mean difference | 95% interval | Detectable | Line | Better | Same | Worse | 5th percentile | Worst |
+| Measure | Mean difference | 95% interval | Detectable | Line | Higher | Same | Lower | 5th percentile | Lowest |
 |---|---|---|---|---|---|---|---|---|---|
 | Mean rating of planned places | -0.007 | -0.029 to +0.015 | 0.022 | 0.1 | 18 | 124 | 18 | -0.31 | -0.46 |
 | Great or better (4-5), places a day | -0.013 | -0.058 to +0.035 | 0.047 | 0.25 | 13 | 131 | 16 | -0.50 | -1.00 |
 | Fine or worse (1-2), places a day | +0.027 | -0.029 to +0.082 | 0.056 | 0.25 | 18 | 128 | 14 | -0.50 | -2.00 |
 | The day's best place | -0.022 | -0.050 to +0.003 | 0.027 | 0.25 | 4 | 147 | 9 | -0.50 | -1.00 |
 | Places a day | -0.007 | -0.046 to +0.032 | 0.039 | 0.25 | 18 | 125 | 17 | -0.50 | -1.00 |
+| Minutes left at the end of the day | +0.104 | -2.363 to +2.490 | 2.426 | 15 | 16 | 129 | 15 | -24.00 | -94.00 |
 | NDCG@10 of the model's order | +0.000 | +0.000 to +0.000 | 0.000 | 0.02 | 0 | 160 | 0 | +0.00 | +0.00 |
 | Mean rating of its top four | +0.000 | +0.000 to +0.000 | 0.000 | 0.1 | 0 | 160 | 0 | +0.00 | +0.00 |
 | NDCG@10, places never answered about | +0.000 | +0.000 to +0.000 | 0.000 | 0.02 | 0 | 160 | 0 | +0.00 | +0.00 |
@@ -139,13 +175,14 @@ Mean paired difference with a 95% interval from a cluster bootstrap (scenarios d
 
 ### `place` minus `dev`
 
-| Measure | Mean difference | 95% interval | Detectable | Line | Better | Same | Worse | 5th percentile | Worst |
+| Measure | Mean difference | 95% interval | Detectable | Line | Higher | Same | Lower | 5th percentile | Lowest |
 |---|---|---|---|---|---|---|---|---|---|
 | Mean rating of planned places | +0.005 | -0.018 to +0.029 | 0.023 | 0.1 | 14 | 133 | 13 | -0.25 | -0.50 |
 | Great or better (4-5), places a day | +0.016 | -0.028 to +0.069 | 0.048 | 0.25 | 14 | 134 | 12 | -0.50 | -1.00 |
 | Fine or worse (1-2), places a day | +0.009 | -0.042 to +0.065 | 0.053 | 0.25 | 13 | 136 | 11 | -0.50 | -1.00 |
 | The day's best place | -0.008 | -0.034 to +0.020 | 0.027 | 0.25 | 5 | 148 | 7 | +0.00 | -1.00 |
 | Places a day | +0.030 | -0.003 to +0.069 | 0.036 | 0.25 | 16 | 136 | 8 | -0.33 | -1.00 |
+| Minutes left at the end of the day | -0.339 | -2.698 to +1.840 | 2.269 | 15 | 14 | 134 | 12 | -30.00 | -49.50 |
 | NDCG@10 of the model's order | +0.018 | +0.011 to +0.026 | 0.008 | 0.02 | 47 | 101 | 12 | -0.03 | -0.09 |
 | Mean rating of its top four | +0.082 | +0.040 to +0.126 | 0.043 | 0.1 | 32 | 123 | 5 | +0.00 | -0.50 |
 | NDCG@10, places never answered about | +0.000 | +0.000 to +0.000 | 0.000 | 0.02 | 0 | 160 | 0 | +0.00 | +0.00 |
@@ -154,13 +191,14 @@ Mean paired difference with a 95% interval from a cluster bootstrap (scenarios d
 
 ### `level` minus `dev`
 
-| Measure | Mean difference | 95% interval | Detectable | Line | Better | Same | Worse | 5th percentile | Worst |
+| Measure | Mean difference | 95% interval | Detectable | Line | Higher | Same | Lower | 5th percentile | Lowest |
 |---|---|---|---|---|---|---|---|---|---|
 | Mean rating of planned places | +0.034 | -0.001 to +0.069 | 0.035 | 0.1 | 54 | 65 | 41 | -0.38 | -1.00 |
 | Great or better (4-5), places a day | +0.047 | -0.017 to +0.114 | 0.065 | 0.25 | 37 | 94 | 29 | -0.50 | -2.00 |
 | Fine or worse (1-2), places a day | +0.119 | -0.014 to +0.255 | 0.134 | 0.25 | 55 | 54 | 51 | -1.00 | -2.00 |
 | The day's best place | +0.066 | +0.016 to +0.117 | 0.051 | 0.25 | 27 | 116 | 17 | -0.50 | -2.00 |
 | Places a day | +0.182 | +0.001 to +0.375 | 0.187 | 0.25 | 57 | 53 | 50 | -1.50 | -2.00 |
+| Minutes left at the end of the day | -10.394 | -17.624 to -3.598 | 7.013 | 15 | 29 | 77 | 54 | -98.33 | -225.00 |
 | NDCG@10 of the model's order | +0.012 | +0.002 to +0.023 | 0.011 | 0.02 | 58 | 67 | 35 | -0.12 | -0.18 |
 | Mean rating of its top four | +0.055 | +0.004 to +0.107 | 0.052 | 0.1 | 49 | 83 | 28 | -0.62 | -1.00 |
 | NDCG@10, places never answered about | +0.009 | -0.003 to +0.020 | 0.011 | 0.02 | 55 | 63 | 42 | -0.13 | -0.20 |
@@ -169,13 +207,14 @@ Mean paired difference with a 95% interval from a cluster bootstrap (scenarios d
 
 ### `both` minus `dev`
 
-| Measure | Mean difference | 95% interval | Detectable | Line | Better | Same | Worse | 5th percentile | Worst |
+| Measure | Mean difference | 95% interval | Detectable | Line | Higher | Same | Lower | 5th percentile | Lowest |
 |---|---|---|---|---|---|---|---|---|---|
 | Mean rating of planned places | +0.034 | -0.006 to +0.074 | 0.040 | 0.1 | 55 | 62 | 43 | -0.38 | -1.00 |
 | Great or better (4-5), places a day | +0.046 | -0.025 to +0.118 | 0.071 | 0.25 | 38 | 90 | 32 | -0.50 | -2.00 |
 | Fine or worse (1-2), places a day | +0.122 | -0.011 to +0.257 | 0.134 | 0.25 | 55 | 53 | 52 | -1.00 | -2.00 |
 | The day's best place | +0.066 | +0.009 to +0.123 | 0.057 | 0.25 | 29 | 109 | 22 | -0.50 | -2.00 |
 | Places a day | +0.183 | +0.010 to +0.370 | 0.180 | 0.25 | 59 | 54 | 47 | -1.50 | -2.00 |
+| Minutes left at the end of the day | -10.971 | -18.130 to -4.320 | 6.905 | 15 | 32 | 71 | 57 | -102.50 | -225.00 |
 | NDCG@10 of the model's order | +0.029 | +0.017 to +0.041 | 0.012 | 0.02 | 74 | 60 | 26 | -0.13 | -0.19 |
 | Mean rating of its top four | +0.127 | +0.068 to +0.190 | 0.061 | 0.1 | 66 | 68 | 26 | -0.75 | -1.00 |
 | NDCG@10, places never answered about | +0.009 | -0.003 to +0.020 | 0.011 | 0.02 | 55 | 63 | 42 | -0.13 | -0.20 |
@@ -184,13 +223,14 @@ Mean paired difference with a 95% interval from a cluster bootstrap (scenarios d
 
 ### `both_choice` minus `dev`
 
-| Measure | Mean difference | 95% interval | Detectable | Line | Better | Same | Worse | 5th percentile | Worst |
+| Measure | Mean difference | 95% interval | Detectable | Line | Higher | Same | Lower | 5th percentile | Lowest |
 |---|---|---|---|---|---|---|---|---|---|
 | Mean rating of planned places | -0.029 | -0.079 to +0.022 | 0.050 | 0.1 | 49 | 50 | 61 | -0.52 | -1.00 |
 | Great or better (4-5), places a day | -0.035 | -0.134 to +0.065 | 0.099 | 0.25 | 35 | 74 | 51 | -1.00 | -2.00 |
 | Fine or worse (1-2), places a day | +0.267 | +0.122 to +0.414 | 0.146 | 0.25 | 73 | 42 | 45 | -1.00 | -2.00 |
 | The day's best place | -0.020 | -0.092 to +0.051 | 0.071 | 0.25 | 32 | 91 | 37 | -1.00 | -2.00 |
 | Places a day | +0.298 | +0.133 to +0.474 | 0.170 | 0.25 | 71 | 47 | 42 | -1.00 | -2.00 |
+| Minutes left at the end of the day | -13.222 | -20.046 to -6.572 | 6.737 | 15 | 33 | 64 | 63 | -102.50 | -243.50 |
 | NDCG@10 of the model's order | +0.029 | +0.017 to +0.041 | 0.012 | 0.02 | 74 | 60 | 26 | -0.13 | -0.19 |
 | Mean rating of its top four | +0.127 | +0.068 to +0.190 | 0.061 | 0.1 | 66 | 68 | 26 | -0.75 | -1.00 |
 | NDCG@10, places never answered about | +0.009 | -0.003 to +0.020 | 0.011 | 0.02 | 55 | 63 | 42 | -0.13 | -0.20 |
@@ -199,13 +239,14 @@ Mean paired difference with a 95% interval from a cluster bootstrap (scenarios d
 
 ### `place_choice` minus `dev`
 
-| Measure | Mean difference | 95% interval | Detectable | Line | Better | Same | Worse | 5th percentile | Worst |
+| Measure | Mean difference | 95% interval | Detectable | Line | Higher | Same | Lower | 5th percentile | Lowest |
 |---|---|---|---|---|---|---|---|---|---|
 | Mean rating of planned places | -0.059 | -0.102 to -0.018 | 0.042 | 0.1 | 30 | 79 | 51 | -0.55 | -1.00 |
 | Great or better (4-5), places a day | -0.101 | -0.188 to -0.017 | 0.085 | 0.25 | 22 | 90 | 48 | -1.00 | -1.67 |
 | Fine or worse (1-2), places a day | +0.186 | +0.094 to +0.289 | 0.097 | 0.25 | 53 | 87 | 20 | -0.67 | -1.50 |
 | The day's best place | -0.103 | -0.167 to -0.047 | 0.060 | 0.25 | 16 | 105 | 39 | -1.00 | -2.00 |
 | Places a day | +0.132 | +0.047 to +0.227 | 0.090 | 0.25 | 46 | 92 | 22 | -0.50 | -1.00 |
+| Minutes left at the end of the day | -0.365 | -4.410 to +3.277 | 3.844 | 15 | 26 | 102 | 32 | -43.50 | -62.00 |
 | NDCG@10 of the model's order | +0.018 | +0.011 to +0.026 | 0.008 | 0.02 | 47 | 101 | 12 | -0.03 | -0.09 |
 | Mean rating of its top four | +0.082 | +0.040 to +0.126 | 0.043 | 0.1 | 32 | 123 | 5 | +0.00 | -0.50 |
 | NDCG@10, places never answered about | +0.000 | +0.000 to +0.000 | 0.000 | 0.02 | 0 | 160 | 0 | +0.00 | +0.00 |
@@ -214,18 +255,58 @@ Mean paired difference with a 95% interval from a cluster bootstrap (scenarios d
 
 ### `fill` minus `dev`
 
-| Measure | Mean difference | 95% interval | Detectable | Line | Better | Same | Worse | 5th percentile | Worst |
+| Measure | Mean difference | 95% interval | Detectable | Line | Higher | Same | Lower | 5th percentile | Lowest |
 |---|---|---|---|---|---|---|---|---|---|
 | Mean rating of planned places | -0.004 | -0.011 to +0.000 | 0.006 | 0.1 | 0 | 158 | 2 | +0.00 | -0.50 |
 | Great or better (4-5), places a day | -0.013 | -0.028 to +0.000 | 0.014 | 0.25 | 0 | 157 | 3 | +0.00 | -1.00 |
 | Fine or worse (1-2), places a day | +0.003 | +0.000 to +0.009 | 0.005 | 0.25 | 1 | 159 | 0 | +0.00 | +0.00 |
 | The day's best place | +0.000 | +0.000 to +0.000 | 0.000 | 0.25 | 1 | 158 | 1 | +0.00 | -0.50 |
 | Places a day | +0.003 | +0.000 to +0.009 | 0.005 | 0.25 | 1 | 159 | 0 | +0.00 | +0.00 |
+| Minutes left at the end of the day | +0.234 | +0.000 to +0.647 | 0.323 | 15 | 1 | 159 | 0 | +0.00 | +0.00 |
 | NDCG@10 of the model's order | +0.000 | +0.000 to +0.000 | 0.000 | 0.02 | 0 | 160 | 0 | +0.00 | +0.00 |
 | Mean rating of its top four | +0.000 | +0.000 to +0.000 | 0.000 | 0.1 | 0 | 160 | 0 | +0.00 | +0.00 |
 | NDCG@10, places never answered about | +0.000 | +0.000 to +0.000 | 0.000 | 0.02 | 0 | 160 | 0 | +0.00 | +0.00 |
 | Top four, places never answered about | +0.000 | +0.000 to +0.000 | 0.000 | 0.1 | 0 | 160 | 0 | +0.00 | +0.00 |
 | Minutes travelled a day | -0.419 | -0.941 to +0.000 | 0.470 | 5 | 0 | 157 | 3 | +0.00 | -27.50 |
+
+## What each arm adds and drops, against `dev`
+
+A place is a planned stop that is not a meal or coffee slot, compared as sets of cards over the whole trip, traveller by traveller (travellers planned in both arms). The ratings are each traveller's hidden ratings of those cards; "Great or better" is 4-5 and "Fine or worse" 1-2, as a share of the places added. The day-feel rows describe a few scenarios each; they are not tests.
+
+| Arm | Day feel | Travellers | Added | Mean rating added | Great or better | Fine or worse | Dropped | Mean rating dropped | Kept | Mean rating kept |
+|---|---|---|---|---|---|---|---|---|---|---|
+| none | all | 160 | 1052 | 2.44 | 12% | 55% | 977 | 3.03 | 518 | 2.62 |
+| none | relaxed | 30 | 107 | 2.47 | 12% | 55% | 124 | 3.09 | 38 | 2.87 |
+| none | balanced | 85 | 601 | 2.49 | 12% | 53% | 538 | 3.04 | 259 | 2.67 |
+| none | full | 45 | 344 | 2.35 | 11% | 59% | 315 | 2.99 | 221 | 2.51 |
+| legacy | all | 160 | 153 | 2.73 | 23% | 44% | 156 | 2.83 | 1339 | 2.90 |
+| legacy | relaxed | 30 | 11 | 3.09 | 27% | 18% | 11 | 2.64 | 151 | 3.07 |
+| legacy | balanced | 85 | 96 | 2.79 | 25% | 42% | 96 | 2.86 | 701 | 2.93 |
+| legacy | full | 45 | 46 | 2.50 | 17% | 54% | 49 | 2.80 | 487 | 2.79 |
+| place | all | 160 | 97 | 2.89 | 28% | 39% | 87 | 2.83 | 1408 | 2.89 |
+| place | relaxed | 30 | 8 | 2.50 | 12% | 62% | 8 | 2.62 | 154 | 3.06 |
+| place | balanced | 85 | 72 | 3.01 | 32% | 33% | 67 | 2.87 | 730 | 2.93 |
+| place | full | 45 | 17 | 2.53 | 18% | 53% | 12 | 2.75 | 524 | 2.80 |
+| level | all | 160 | 469 | 2.64 | 19% | 49% | 399 | 2.59 | 1096 | 3.00 |
+| level | relaxed | 30 | 40 | 3.05 | 35% | 32% | 42 | 2.90 | 120 | 3.08 |
+| level | balanced | 85 | 258 | 2.55 | 17% | 54% | 212 | 2.61 | 585 | 3.04 |
+| level | full | 45 | 171 | 2.67 | 19% | 46% | 145 | 2.48 | 391 | 2.91 |
+| both | all | 160 | 490 | 2.66 | 20% | 48% | 419 | 2.63 | 1076 | 2.99 |
+| both | relaxed | 30 | 40 | 3.10 | 35% | 28% | 43 | 2.93 | 119 | 3.08 |
+| both | balanced | 85 | 279 | 2.60 | 18% | 51% | 229 | 2.62 | 568 | 3.05 |
+| both | full | 45 | 171 | 2.66 | 20% | 47% | 147 | 2.56 | 389 | 2.88 |
+| both_choice | all | 160 | 684 | 2.68 | 20% | 46% | 575 | 2.79 | 920 | 2.95 |
+| both_choice | relaxed | 30 | 77 | 2.90 | 26% | 38% | 78 | 3.01 | 84 | 3.06 |
+| both_choice | balanced | 85 | 382 | 2.67 | 19% | 48% | 309 | 2.82 | 488 | 2.99 |
+| both_choice | full | 45 | 225 | 2.63 | 20% | 47% | 188 | 2.67 | 348 | 2.86 |
+| place_choice | all | 160 | 436 | 2.71 | 21% | 44% | 392 | 2.92 | 1103 | 2.88 |
+| place_choice | relaxed | 30 | 52 | 2.77 | 17% | 42% | 48 | 3.00 | 114 | 3.05 |
+| place_choice | balanced | 85 | 236 | 2.77 | 23% | 43% | 210 | 3.00 | 587 | 2.90 |
+| place_choice | full | 45 | 148 | 2.60 | 20% | 47% | 134 | 2.78 | 402 | 2.80 |
+| fill | all | 160 | 12 | 2.33 | 17% | 50% | 3 | 3.33 | 1492 | 2.89 |
+| fill | relaxed | 30 | 0 | – | – | – | 0 | – | 162 | 3.04 |
+| fill | balanced | 85 | 4 | 2.25 | 0% | 50% | 3 | 3.33 | 794 | 2.92 |
+| fill | full | 45 | 8 | 2.38 | 25% | 50% | 0 | – | 536 | 2.79 |
 
 
 ## By scenario: mean rating of planned places, each arm minus `dev`

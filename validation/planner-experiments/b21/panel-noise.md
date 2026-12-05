@@ -42,13 +42,13 @@ An arm that plans more places can lower its mean by adding ordinary ones, and on
 
 The best four cards by each traveller's own hidden ratings average 4.43 (a ceiling no plan can reach: it ignores hours, journeys and money). "Never answered about" leaves out the cards at every place the traveller swiped as visited or rated before, the same cards in every arm: it is inference, not memory. Cards the model scores the same count as their average over any order.
 
-## Journey burden (lower is lighter)
+## Journey burden, and the time left at the end of the day
 
-| Arm | Minutes travelled a day | Days over the pace's target + 20 | Days over the traveller's own limit |
-|---|---|---|---|
-| dev_noise | 85.3 | 64 of 339 | 0 |
-| place_noise | 85.8 | 66 of 339 | 0 |
-| both_noise | 89.8 | 75 of 340 | 0 |
+| Arm | Minutes travelled a day | Days over the pace's target + 20 | Days over the traveller's own limit | Minutes left at the end of the day |
+|---|---|---|---|---|
+| dev_noise | 85.3 | 64 of 339 | 0 | 73.6 |
+| place_noise | 85.8 | 66 of 339 | 0 | 72.9 |
+| both_noise | 89.8 | 75 of 340 | 0 | 59.3 |
 
 ## Constraint compliance and coverage
 
@@ -67,19 +67,36 @@ The best four cards by each traveller's own hidden ratings average 4.43 (a ceili
 The gate's checks were written for its own six travellers. A loved place counts for the gate only when it was swiped; G11x (over the travel target for a place asked for by name) is listed, not counted.
 
 
+## By day feel
+
+Plain means over the travellers of each day feel (the scenarios' own "day_feel"), a description with no interval: the groups hold a few scenarios each, so a difference between them is a pattern to look at, not a test.
+
+| Arm | Day feel | Travellers | Places a day | Mean rating of planned places | Great or better a day | Fine or worse a day | The day's best place | Minutes left at the end of the day | Minutes travelled a day |
+|---|---|---|---|---|---|---|---|---|---|
+| dev_noise | relaxed | 30 | 2.53 | 2.880 | 0.68 | 0.99 | 3.43 | 110 | 54 |
+| dev_noise | balanced | 85 | 4.39 | 2.832 | 1.23 | 1.63 | 3.80 | 67 | 86 |
+| dev_noise | full | 45 | 5.29 | 2.634 | 1.21 | 2.38 | 3.78 | 62 | 105 |
+| place_noise | relaxed | 30 | 2.53 | 2.864 | 0.66 | 1.01 | 3.42 | 113 | 53 |
+| place_noise | balanced | 85 | 4.39 | 2.842 | 1.24 | 1.59 | 3.81 | 66 | 86 |
+| place_noise | full | 45 | 5.30 | 2.644 | 1.25 | 2.38 | 3.78 | 60 | 107 |
+| both_noise | relaxed | 30 | 2.59 | 2.845 | 0.65 | 1.03 | 3.53 | 105 | 57 |
+| both_noise | balanced | 85 | 4.63 | 2.801 | 1.17 | 1.88 | 3.72 | 55 | 89 |
+| both_noise | full | 45 | 5.77 | 2.706 | 1.31 | 2.62 | 3.96 | 38 | 113 |
+
 ## Each arm against `dev_noise`, traveller by traveller
 
-Mean paired difference with a 95% interval from a cluster bootstrap (scenarios drawn with replacement, each keeping its travellers). "Detectable" is half the interval's width: a true difference smaller than that can't be told from none on this panel. Better / same / worse count travellers beyond the line for that measure.
+Mean paired difference with a 95% interval from a cluster bootstrap (scenarios drawn with replacement, each keeping its travellers). "Detectable" is half the interval's width: a true difference smaller than that can't be told from none on this panel. Higher / same / lower count the travellers whose own difference is beyond the line for that measure; higher is not always better (more Fine-or-worse places, more minutes travelled), and whether more free time at the end of a day is good is the founder's to say.
 
 ### `place_noise` minus `dev_noise`
 
-| Measure | Mean difference | 95% interval | Detectable | Line | Better | Same | Worse | 5th percentile | Worst |
+| Measure | Mean difference | 95% interval | Detectable | Line | Higher | Same | Lower | 5th percentile | Lowest |
 |---|---|---|---|---|---|---|---|---|---|
 | Mean rating of planned places | +0.005 | -0.010 to +0.022 | 0.016 | 0.1 | 9 | 146 | 5 | -0.06 | -0.67 |
 | Great or better (4-5), places a day | +0.012 | -0.016 to +0.047 | 0.031 | 0.25 | 7 | 147 | 6 | +0.00 | -0.67 |
 | Fine or worse (1-2), places a day | -0.017 | -0.048 to +0.009 | 0.029 | 0.25 | 4 | 148 | 8 | -0.33 | -1.00 |
 | The day's best place | +0.003 | -0.019 to +0.029 | 0.024 | 0.25 | 4 | 152 | 4 | +0.00 | -0.67 |
 | Places a day | +0.001 | -0.018 to +0.021 | 0.019 | 0.25 | 6 | 148 | 6 | +0.00 | -0.50 |
+| Minutes left at the end of the day | -0.627 | -2.615 to +1.027 | 1.821 | 15 | 6 | 147 | 7 | -15.00 | -56.00 |
 | NDCG@10 of the model's order | +0.017 | +0.009 to +0.025 | 0.008 | 0.02 | 47 | 101 | 12 | -0.04 | -0.11 |
 | Mean rating of its top four | +0.037 | -0.003 to +0.082 | 0.042 | 0.1 | 31 | 110 | 19 | -0.25 | -1.00 |
 | NDCG@10, places never answered about | +0.000 | +0.000 to +0.000 | 0.000 | 0.02 | 0 | 160 | 0 | +0.00 | +0.00 |
@@ -88,18 +105,34 @@ Mean paired difference with a 95% interval from a cluster bootstrap (scenarios d
 
 ### `both_noise` minus `dev_noise`
 
-| Measure | Mean difference | 95% interval | Detectable | Line | Better | Same | Worse | 5th percentile | Worst |
+| Measure | Mean difference | 95% interval | Detectable | Line | Higher | Same | Lower | 5th percentile | Lowest |
 |---|---|---|---|---|---|---|---|---|---|
 | Mean rating of planned places | -0.003 | -0.045 to +0.039 | 0.042 | 0.1 | 48 | 64 | 48 | -0.47 | -1.00 |
 | Great or better (4-5), places a day | -0.010 | -0.072 to +0.058 | 0.065 | 0.25 | 33 | 91 | 36 | -0.67 | -2.00 |
 | Fine or worse (1-2), places a day | +0.211 | +0.049 to +0.373 | 0.162 | 0.25 | 58 | 61 | 41 | -1.00 | -2.50 |
 | The day's best place | +0.028 | -0.053 to +0.118 | 0.085 | 0.25 | 31 | 102 | 27 | -1.00 | -2.00 |
 | Places a day | +0.275 | +0.080 to +0.490 | 0.205 | 0.25 | 55 | 67 | 38 | -1.00 | -2.50 |
+| Minutes left at the end of the day | -14.245 | -22.768 to -6.293 | 8.238 | 15 | 38 | 63 | 59 | -108.50 | -244.50 |
 | NDCG@10 of the model's order | +0.025 | +0.014 to +0.036 | 0.011 | 0.02 | 73 | 58 | 29 | -0.11 | -0.28 |
 | Mean rating of its top four | +0.062 | +0.001 to +0.126 | 0.062 | 0.1 | 56 | 65 | 39 | -0.64 | -1.50 |
 | NDCG@10, places never answered about | +0.007 | -0.001 to +0.016 | 0.009 | 0.02 | 52 | 68 | 40 | -0.10 | -0.18 |
 | Top four, places never answered about | -0.012 | -0.059 to +0.034 | 0.046 | 0.1 | 38 | 84 | 38 | -0.50 | -1.50 |
 | Minutes travelled a day | +4.458 | +2.056 to +7.095 | 2.519 | 5 | 65 | 64 | 31 | -21.00 | -29.00 |
+
+## What each arm adds and drops, against `dev_noise`
+
+A place is a planned stop that is not a meal or coffee slot, compared as sets of cards over the whole trip, traveller by traveller (travellers planned in both arms). The ratings are each traveller's hidden ratings of those cards; "Great or better" is 4-5 and "Fine or worse" 1-2, as a share of the places added. The day-feel rows describe a few scenarios each; they are not tests.
+
+| Arm | Day feel | Travellers | Added | Mean rating added | Great or better | Fine or worse | Dropped | Mean rating dropped | Kept | Mean rating kept |
+|---|---|---|---|---|---|---|---|---|---|---|
+| place_noise | all | 160 | 61 | 2.97 | 31% | 36% | 60 | 2.78 | 1390 | 2.81 |
+| place_noise | relaxed | 30 | 5 | 2.80 | 20% | 60% | 5 | 3.40 | 153 | 2.84 |
+| place_noise | balanced | 85 | 39 | 3.03 | 31% | 28% | 39 | 2.77 | 751 | 2.90 |
+| place_noise | full | 45 | 17 | 2.88 | 35% | 47% | 16 | 2.62 | 486 | 2.66 |
+| both_noise | all | 160 | 475 | 2.60 | 17% | 50% | 381 | 2.69 | 1069 | 2.85 |
+| both_noise | relaxed | 30 | 51 | 2.75 | 18% | 43% | 46 | 2.80 | 112 | 2.88 |
+| both_noise | balanced | 85 | 256 | 2.57 | 15% | 50% | 213 | 2.79 | 577 | 2.93 |
+| both_noise | full | 45 | 168 | 2.60 | 21% | 51% | 122 | 2.48 | 380 | 2.72 |
 
 
 ## By scenario: mean rating of planned places, each arm minus `dev_noise`
