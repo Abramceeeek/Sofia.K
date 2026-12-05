@@ -222,7 +222,7 @@ def run_one(c, t: dict, seg: dict, ins: dict, start, cards_at, captured: list, n
 
 def _worker(args: tuple) -> list[dict]:
     """One process: its own database and app, a share of the travellers."""
-    keys, flags, no_answers, rate, noise = args
+    keys, flags, no_answers, rate, noise, free, extra_top = args
     from fastapi.testclient import TestClient
 
     import london_gate as gate
@@ -246,7 +246,10 @@ def _worker(args: tuple) -> list[dict]:
     tmp = tempfile.mkdtemp(prefix="panel-")
     app = create_app(Settings(today=gate.ex.START, database_url=f"sqlite:///{tmp}/panel.db", data_dir=DATA_DIR,
                               admin_token="x", alert_webhook_url=None, planner_time_limit_s=TIME_LIMIT_S,
-                              planner_experiments=xp.parse(flags), det_solutions_per_s=rate))
+                              planner_experiments=xp.parse(flags), det_solutions_per_s=rate,
+                              # m403: a sweep's free-hour value (every day feel) and extra-place number
+                              free_hour_value=({k: free for k in ("relaxed", "balanced", "full")} if free is not None else None),
+                              extra_top=extra_top))
     out = []
     with TestClient(app) as c:
         app.state.limiter.hit = lambda *a, **k: None   # one process plays many phones: the rate limits don't apply
@@ -273,7 +276,8 @@ def _worker(args: tuple) -> list[dict]:
     return out
 
 
-def manifest(flags: str, arm: str, no_answers: bool, rate: float | None, noise: float = 0.0) -> dict:
+def manifest(flags: str, arm: str, no_answers: bool, rate: float | None, noise: float = 0.0,
+             free: float | None = None, extra_top: int | None = None) -> dict:
     root = HERE.parents[1]                    # the repository: the paths below are from here
     git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, cwd=root).stdout.strip()  # noqa: E731
     import ortools
@@ -281,6 +285,7 @@ def manifest(flags: str, arm: str, no_answers: bool, rate: float | None, noise: 
     import london_gate as gate
     panel = json.loads((PANEL / "panel.json").read_text(encoding="utf-8"))
     return {"arm": arm, "experiments": flags, "no_answers": no_answers, "answer_noise": noise,
+            "free_hour_value": free, "extra_top": extra_top,
             "commit": git("rev-parse", "--short", "HEAD"),
             "dirty": bool(git("status", "--porcelain", "--", "brain/src", "brain/data", "brain/scripts")),
             "panel_inputs": panel["inputs"], "travellers": len(panel["travellers"]),
@@ -290,22 +295,22 @@ def manifest(flags: str, arm: str, no_answers: bool, rate: float | None, noise: 
 
 
 def run(arm: str, flags: str, out: Path, workers: int, only: str | None, no_answers: bool,
-        rate: float | None = None, noise: float = 0.0) -> None:
+        rate: float | None = None, noise: float = 0.0, free: float | None = None, extra_top: int | None = None) -> None:
     people, _ = load_panel()
     keys = [t["key"] for t in people if not only or t["segment"] in only.split(",")]
     shares = [keys[i::workers] for i in range(workers)]
     t0 = time.perf_counter()
     if workers == 1:
-        parts = [_worker((set(keys), flags, no_answers, rate, noise))]
+        parts = [_worker((set(keys), flags, no_answers, rate, noise, free, extra_top))]
     else:
         import multiprocessing as mp
         with mp.get_context("spawn").Pool(workers) as pool:
-            parts = pool.map(_worker, [(set(s), flags, no_answers, rate, noise) for s in shares if s])
+            parts = pool.map(_worker, [(set(s), flags, no_answers, rate, noise, free, extra_top) for s in shares if s])
     by_key = {r["key"]: r for part in parts for r in part}
     recs = [by_key[k] for k in keys]
     out.parent.mkdir(parents=True, exist_ok=True)
     capped = sum(r.get("capped") or 0 for r in recs)
-    out.write_text(json.dumps({"manifest": manifest(flags, arm, no_answers, rate, noise)
+    out.write_text(json.dumps({"manifest": manifest(flags, arm, no_answers, rate, noise, free, extra_top)
                                | {"wall_s": round(time.perf_counter() - t0, 1), "capped_searches": capped},
                                "travellers": recs}) + "\n", encoding="utf-8")
     bad = [r["key"] for r in recs if r["status"] != 201]
@@ -534,6 +539,10 @@ def report(files: list[Path], out: Path) -> None:
     for m, rows in arms:
         how = "none" if m["no_answers"] else f"theirs, {m['answer_noise']:.0%} replaced" if m.get("answer_noise") else "theirs"
         rate = f" at {m['solutions_per_s']:g} solutions/s" if m.get("solutions_per_s") else ""
+        if m.get("free_hour_value") is not None:
+            rate += f"; a free hour worth {m['free_hour_value']:g}"
+        if m.get("extra_top"):
+            rate += f"; extras among the best {m['extra_top']}"
         L.append(f"| {m['arm']} | `{m['experiments']}`{rate} | {how} | {m['commit']}"
                  f"{' (uncommitted changes)' if m['dirty'] else ''} | {sum(r['planned'] for r in rows)}/{len(rows)} | "
                  f"{m.get('capped_searches', 'n/a')} | {m['wall_s']:.0f} |")
@@ -698,11 +707,13 @@ if __name__ == "__main__":
     r.add_argument("--no-answers", action="store_true", help="the traveller answers nothing: the population's plan")
     r.add_argument("--rate", type=float, help="with det_search: solutions for each second of the usual limit")
     r.add_argument("--noise", type=float, default=0.0, help="a robustness arm: the chance each answer is replaced by a neighbour")
+    r.add_argument("--free", type=float, help="with value_choice: what a free hour is worth, for every day feel")
+    r.add_argument("--extra-top", type=int, help="with extra_top: an extra place is among the person's best this many cards")
     q = sub.add_parser("report")
     q.add_argument("files", type=Path, nargs="+")
     q.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     if a.cmd == "run":
-        run(a.arm, a.experiments, a.out, a.workers, a.only, a.no_answers, a.rate, a.noise)
+        run(a.arm, a.experiments, a.out, a.workers, a.only, a.no_answers, a.rate, a.noise, a.free, a.extra_top)
     else:
         report(a.files, a.out)

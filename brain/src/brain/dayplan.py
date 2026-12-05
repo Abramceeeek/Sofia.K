@@ -613,6 +613,12 @@ class Brief:
     must_go: tuple[str, ...] = ()  # m387: the cards the traveller explicitly asked for (not merely loved)
     travel_v2: bool = False        # m387 `travel_budget_v2` experiment: every journey at full cost, must-go exception
     travel_steep: bool = False     # m387 `travel_steep` (with v2): much more per minute past the target's allowance
+    # m403 `value_choice` (experiment): what an hour left free is worth to this traveller, in appeal units (the appeal
+    # of an hour-long stop that is exactly as good as doing nothing). On a try with extra places, a place is worth
+    # adding only if its appeal beats the free time it uses, and that margin is what the solver is paid for it
+    free_hour_value: float | None = None
+    # m403 `extra_top` (experiment): an extra place must also be among the person's own best this many cards
+    extra_top: int | None = None
 
 
 @dataclass(frozen=True)
@@ -1100,6 +1106,19 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     real = [candidate_for(m, u_hat[m.id] - off.get(m.id, 0.0), brief.weekday, brief.date) for m in usable if m.id not in disliked_ids]
     idx = {n: i for i, n in enumerate(pop.names)}
     real = [replace(c, loved=True) if c.moment_id in loved_ids else c for c in real]   # m331: never far for them
+    # m403 `value_choice` (experiment; only on a try with extra places): each place is paid its appeal less the value
+    # of the free time it uses, u − v·hours, instead of u − floor plus a per-place bonus. A place that isn't worth
+    # its time (u ≤ v·hours) drops out of this try. The solver and the day choice (api.trip_days) then want the same
+    # thing, which Batch 18 found they didn't. Everything reported still uses the person's own utilities.
+    by_value = brief.extra and brief.free_hour_value is not None
+    if by_value:
+        real = [replace(c, utility=c.utility - brief.free_hour_value * c.duration_min / 60.0 + floor) for c in real]
+    # m403 `extra_top` (experiment; level_free lets more cards over the 0.65 bar, and the places it added were
+    # ordinary ones): an extra place must also be one of the person's own best `extra_top` cards
+    top_ids = None
+    if brief.extra and brief.extra_top and not by_value:
+        ranked = sorted((m.id for m in usable if m.id in u_hat), key=lambda k: (-u_hat[k], k))
+        top_ids = frozenset(ranked[:brief.extra_top])
     cands = lunch_candidates(real, by_id, brief, liked=u_hat,
                              cost_per_gbp=max(0.0, -float(b[idx["cost_per_10gbp"]]) / 10.0),
                              food_pull=max(0.0, float(b[idx["food"]]))) + \
@@ -1148,12 +1167,17 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                   # (`full_discovery`, Full days only): a good discovery may be an extra place too, so the bar is the
                   # places-asked-for one (the floor), and a place the match engine classes below good discovery (low
                   # confidence, poor match, not suitable) is never an extra
+                  # m403 `value_choice`: the value of the free time a place uses is the bar, so the 0.65 line and
+                  # the match-engine classes don't apply on that try; `extra_top`: outside their best cards is weak
                   weak_below=((floor if brief.extra_ok is not None else
                                floor + math.log(EXTRA_MIN_P / (1 - EXTRA_MIN_P)) / pop.scales["rating"])
-                              if brief.extra and brief.base_stops else None),
-                  weak_ids=(frozenset(c.moment_id for c in cands if _base(c.moment_id) not in brief.extra_ok)
-                            if brief.extra and brief.extra_ok is not None else frozenset()),
-                  weak_max=brief.base_stops if brief.extra else None,
+                              if brief.extra and brief.base_stops and not by_value else None),
+                  weak_ids=((frozenset(c.moment_id for c in cands if _base(c.moment_id) not in brief.extra_ok)
+                             if brief.extra and brief.extra_ok is not None and not by_value else frozenset())
+                            | (frozenset(c.moment_id for c in cands if _base(c.moment_id) not in top_ids
+                                         and not c.lunch and not c.dinner and not c.mine)
+                               if top_ids is not None else frozenset())),
+                  weak_max=brief.base_stops if brief.extra and not by_value else None,
                   budget_gbp=brief.budget_gbp, time_limit_s=brief.time_limit_s, max_theme=brief.max_theme,
                   theme_adjacent=brief.history_adjacent,
                   buffer_walk_min=BUFFER_WALK_MIN, buffer_transit_min=BUFFER_TRANSIT_MIN, lunch_bonus=LUNCH_BONUS,
@@ -1165,7 +1189,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                   # step (stage 1) and improves it (stage 2). Other days, and Test B, plan exactly as before.
                   seeded=SEEDED_WITH_BLOCKS and bool(brief.mine), relax_floor=not brief.extra,
                   retry_min=not brief.extra,   # m331: an extra place fits at once, or the try is dropped
-                  extra_bonus=brief.extra_bonus if brief.extra else None, fast=brief.fast_search,
+                  extra_bonus=(0.0 if by_value else brief.extra_bonus) if brief.extra else None, fast=brief.fast_search,
                   **({"solutions_per_s": brief.solutions_per_s} if brief.solutions_per_s else {}),   # m401 `det_search`
                   **({"fill_fix": True} if brief.fill_fix else {}),                                  # m401 `fill_fix`
                   # m387: the traveller's own maximum, always; the must-go exception and the steeper cost past the

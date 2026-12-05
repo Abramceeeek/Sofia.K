@@ -44,9 +44,19 @@ from collections.abc import Iterable, Mapping
 log = logging.getLogger("brain.experiments")
 
 KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight", "det_search", "discovery_offer",
-                   "fast_search", "fill_fix", "full_discovery", "history", "level_free", "loved_choice", "loved_value",
-                   "history_heavy", "history_kinds", "history_similar", "meal_route", "recovery", "travel_budget_v2",
-                   "travel_said", "travel_steep"})
+                   "extra_top", "fast_search", "fill_fix", "full_discovery", "history", "level_free", "loved_choice",
+                   "loved_value", "history_heavy", "history_kinds", "history_similar", "meal_route", "recovery",
+                   "travel_budget_v2", "travel_said", "travel_steep", "value_choice"})
+# m403 (Batch 22; Batch 18's finding, section 1.3: a trip day was chosen by the fewest "minutes wrong", never by what
+# the day is worth to the person, and that explained 73% of the value travellers lost). Both off by default.
+# - `value_choice`: a stretch's tries (the places asked for, then up to the day feel's extra places) are compared by
+#   the person's own value: each place's appeal, less the value of the free time it uses, less every journey in
+#   full. The same sum is what the solver is paid on a try with extra places, so the two agree. An extra place is
+#   worth adding only if it beats the free time it takes; the 0.65 "strong match" bar and the per-place bonus don't
+#   apply on those tries. The places asked for are never reduced. What a free hour is worth is Abram's to set, by
+#   day feel (FREE_HOUR_VALUE; BRAIN_FREE_HOUR_VALUE for a sweep).
+# - `extra_top`: an extra place must also be among the person's own best EXTRA_TOP cards. Written for `level_free`,
+#   which lets more cards over the 0.65 bar (the places it added were ordinary ones, Batch 21).
 # m401 (Batch 21, the person × place model; all off by default, production unchanged):
 # - `loved_value` (m396's experiment, now built): each place the person answered about gets its own bounded effect,
 #   a bounded share of what their shared weights left unexplained, so a loved place counts as that place and not
@@ -87,6 +97,14 @@ APPROVED = frozenset({"meal_route", "travel_said"})
 # Keep both controlled by explicit feature flags. Do not enable them in production"): `dev_candidate` names the two
 # together, each still its own flag; nothing is on unless named in BRAIN_PLANNER_EXPERIMENTS, which production never
 # sets. `travel_steep` is not part of it (rejected).
+# m403: what an hour left free is worth, in appeal units, by day feel: the appeal of an hour-long stop that is exactly
+# as good as doing nothing. GUESSES, from Batch 18's example ("Relaxed: an hour free is worth a strong match;
+# Balanced: the 0.5 chance-of-Good floor; Full: the floor less a margin"): -0.13 is a 0.65 chance of Good, -0.75 the
+# floor, -1.25 a 0.38 chance. Lower means a fuller day. The decision is Abram's (report-b22.md shows what each buys).
+FREE_HOUR_VALUE = {"relaxed": -0.13, "balanced": -0.75, "full": -1.25}
+# m403: `extra_top`'s number: a person with no answers has 13 of the 74 ready cards over the 0.65 bar
+EXTRA_TOP = 13
+
 # m401: `det_search`'s budget: 400 solutions for each second of the usual limit (so the half-time tries get 200). At
 # 400, 93% of the gate's solves are no worse than the 1 s wall-clock search and the mean gap is nil, in about the same
 # time; 1000 reaches 100% at three times the time (validation/planner-experiments/search-budget-b21.md).

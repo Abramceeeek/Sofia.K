@@ -1975,6 +1975,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             def travel_of(sts: list[dict]) -> int:
                 return sum(int(st.get("travel_min") or 0) for st in sts)
 
+            # m403 `value_choice` (experiment): the tries are compared by what the day is worth to the person, not by
+            # the fewest minutes wrong: each place's appeal less the value of the free time it uses, less every
+            # journey in full. What a free hour is worth follows the day feel (experiments.FREE_HOUR_VALUE)
+            by_value = "value_choice" in xp and tag != "before" and not mine
+            free_v = {**experiments.FREE_HOUR_VALUE, **(settings.free_hour_value or {})}[day_feel] if by_value else None
+            extra_top = (settings.extra_top or experiments.EXTRA_TOP) if "extra_top" in xp else None
+
+            def worth(plan, stops: list[dict]) -> float:
+                hours = sum(tripdays.mins(st["depart"]) - tripdays.mins(st["arrive"]) for st in stops
+                            if st["rateable"]) / 60.0
+                return float(plan.own_value_full) - free_v * hours
+
             def tries(base_s: float) -> tuple[tuple | None, str | None]:
                 """The stretch's stop counts, each searched for base_s (the extra tries for half): the best plan, and
                 the loved place still asked for."""
@@ -1982,7 +1994,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 for n in dict.fromkeys((part.stops, *more, part.stops - 1)):
                     if n < 1 or (best is not None and n < part.stops):
                         continue
-                    if best is not None and n > part.stops and best[3] <= 0:   # m331: no excess left: keep it
+                    # m331: no excess left: keep it. m403 (`value_choice`): every try is looked at, because the
+                    # fullest day isn't the aim
+                    if best is not None and n > part.stops and best[3] <= 0 and not by_value:
                         break
                     # m326: an extra place never takes what the trip's later days need (their places a day, each)
                     if n > part.stops and len(ready) - len(used) - n < (total - i - 1) * body.stops_per_day:
@@ -2021,6 +2035,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       level_free="level_free" in xp,     # m401 (experiment)
                                       solutions_per_s=(settings.det_solutions_per_s or experiments.DET_SOLUTIONS_PER_S) if "det_search" in xp else None,
                                       fill_fix="fill_fix" in xp,         # m401 (experiment)
+                                      free_hour_value=free_v, extra_top=extra_top,   # m403 (experiments)
                                       travel_max_min=cap, must_go=must_go_ids, travel_v2=v2,   # m387
                                       travel_steep="travel_steep" in xp,
                                       # m201: plans they'll eat during take lunch's place, when they fall in this stretch
@@ -2050,6 +2065,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 # m329 (Abram: "near his existing route, without a disproportionate transfer"): a plan with extra
                 # places is kept only if no journey in it is longer than the visit it leads to (30 min always allowed)
                 if n > part.stops and dayplan.disproportionate(stops, loved_cards):
+                    return best, want
+                if by_value:
+                    # m403: kept if it is worth more to the person than the best so far. A try with extra places
+                    # never holds fewer places than the day at the number they asked for (that number is theirs)
+                    places = sum(1 for st in stops if st["rateable"])
+                    plan.choice_value, plan.choice_places = worth(plan, stops), places
+                    if best is None or (plan.choice_value > best[0].choice_value + 1e-9
+                                        and (n <= part.stops or places >= best[0].choice_places)):
+                        best = (plan, stops, head, excess, brief, outlook)
                     return best, want
                 if best is None or excess < best[3]:
                     best = (plan, stops, head, excess, brief, outlook)
