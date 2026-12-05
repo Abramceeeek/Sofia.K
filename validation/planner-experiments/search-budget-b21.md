@@ -48,3 +48,9 @@ they are equal or better, not how much worse they can be.
   limit); a capped plan is not guaranteed to repeat. The tests' small days are never capped.
 - The objective is the solver's own cost, not the person's utility; it ranks searches of one model, not plans of
   different models.
+
+## As used in Batch 21 (the lead's note)
+
+- **The gate ran at 400** (the flag's default): 93% of solves no worse than the 1 s search, at about the same time a solve. 1000 would take three times as long.
+- **The panel ran at 100**, because 160 travellers in 12 arms at 400 would have taken about four hours. At 100, 66% of solves are no worse than the 1 s search and the mean gap is 0.05% of the solver's cost. Every arm had the same budget, so the differences between arms hold; the two leading arms were then run through the gate on the ordinary 1 s search (`report-b21.md`, Confirmation).
+- **A search that finds no plan waits for its time cap** (10 to 20 s) instead of 1 s. One panel traveller hit it six times in each arm without `level_free` or `fill_fix` (after-9-Nov #113).
