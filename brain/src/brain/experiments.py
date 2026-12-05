@@ -49,8 +49,9 @@ KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight",
                    "travel_said", "travel_steep"})
 # m401 (Batch 21, the person × place model; all off by default, production unchanged):
 # - `loved_value` (m396's experiment, now built): each place the person answered about gets its own bounded effect,
-#   fitted together with their shared weights, so a loved place counts as that place and not only as its tags
-#   (preference.py). Its price and its journeys are charged in full as before.
+#   a bounded share of what their shared weights left unexplained, so a loved place counts as that place and not
+#   only as its tags (preference.py). Its price is charged as before and, with this experiment named, every journey
+#   to it in full (the older discount on a loved place's journey would count the same answer twice).
 # - `level_free`: tastes are read against the average card, so answering generously or harshly no longer lifts or
 #   sinks every card; it re-orders them (preference.py).
 # - `loved_choice` (m396: "Don't convert Loved into Must-go"): a loved place is no longer the day's must-do or the

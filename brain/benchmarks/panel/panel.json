@@ -1,6 +1,6 @@
 {
  "about": "m402: the synthetic panel. SYNTHETIC PEOPLE, diagnostic only; never evidence about real travellers (m396). Truth was cast from scenarios and plain card facts, never ODYS's tags or scores.",
- "inputs": "bfd2c570fe8c",
+ "inputs": "3c48eb670a7f",
  "travellers": [
   {
    "key": "food_markets-1",
@@ -17770,7 +17770,7 @@
   {
    "key": "loved_but_far-3",
    "segment": "loved_but_far",
-   "who": "A chef de partie from Leicester out with his boyfriend; adores Brick Lane and Columbia Road mornings from past trips, picky about food and quick to resent a pricey, mediocre meal.",
+   "who": "A chef de partie from Leicester out with his partner; adores Brick Lane and Columbia Road mornings from past trips, picky about food and quick to resent a pricey, mediocre meal.",
    "home_city": "Leicester",
    "chronotype": "neither",
    "fields": [

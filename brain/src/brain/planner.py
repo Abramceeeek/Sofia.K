@@ -838,7 +838,9 @@ def plan_day(cands: list[Candidate], start_point: Point, day_start: int, day_end
             if p is not None and min_stops and _counted(p, usable) < min_stops:
                 continue
             if with_bonus(p) > best_score:
+                capped = bool(best is not None and best.search_capped) or p.search_capped   # m401: carried over
                 best, best_score = p, with_bonus(p)
+                best.search_capped = capped
         if best is not None and best.stops:
             best.value = round(best_score, 3)
             best.end_bonus_applied = True

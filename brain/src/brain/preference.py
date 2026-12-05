@@ -26,12 +26,18 @@ family of places. The family's loved boat scored -0.05 (validation/planner-exper
    The card's price and every journey to it are still charged in full; α is appeal only.
 
 2. Level-free tastes (`level_free`). Every tag is 0 or more, so today a person who answers generously raises every tag
-   weight, and every card ("loved" on six places: +0.77 on the average card, 65 of 74 cards in the strong band; one
-   "didn't enjoy": 69 of 74 under the planner's floor). Answers about a place are instead read against the average
-   card: δ acts on x − x̄ (x̄ the ready catalogue's mean of each tag), both in the answer and in the prediction. A
-   uniform shift then goes to the person's answering level (`swipe_level`, and `rating_level` for ratings, which the
-   plan never reads), and tastes only re-order the cards. The population part of the score is unchanged, so a person
-   with no answers scores exactly as before.
+   weight, and every card ("loved" on the six places 3, 14, 7, 4, 6, 13: +0.75 on the average card, and 65 of the 74
+   cards clear the extra-place bar, a 0.65 chance of Good; one "didn't enjoy" of the British Museum: 69 of 74 under
+   the planner's floor). Answers about a place are instead read against the average card: δ acts on x − x̄ (x̄ the
+   ready catalogue's mean of each tag), both in the answer and in the prediction. A uniform shift then goes to the
+   person's answering level (`swipe_level`, and `rating_level` for ratings), and tastes only re-order the cards. The
+   population part of the score is unchanged, so a person with no answers scores exactly as before. For a swipe this
+   is the same model with a different prior (the level and the tastes independent). Two things to know:
+     - the plan never reads `rating_level`, so appeal is "for this person, against their own usual rating". The chance
+       of Good or better is of the rating itself, so each stop keeps the level beside its prediction
+       (`predicted_level`) and the calibration check adds it back (evaluation.predictions_from_plans);
+     - a visitor's "would you like to try it?" has no level term of its own, so a uniform yes or no to every kind is
+       dropped under `level_free` rather than moved into a level.
 
 Sizes are GUESSES until real ratings exist, and say so. PLACE_SHARE = 0.4 is anchored on the one place-specific size
 Abram has approved: at 0.4 a "didn't enjoy" gives the gate's travellers an α between -1.0 and -1.5 (mean -1.3), the

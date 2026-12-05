@@ -72,7 +72,10 @@ def p_from_utility(u: float, scale: float, cut: float) -> float:
 
 def predictions_from_plans(plans: list[dict], scale: float, cut: float) -> list[Prediction]:
     """From stored plans ({id, kind, stops: [{moment_id, predicted, match}]}); lunch slots (no prediction) are skipped."""
-    return [Prediction(p["id"], s["moment_id"], p_from_utility(s["predicted"], scale, cut), s.get("match"),
+    # m401: a plan made with `level_free` keeps the person's own rating level apart from `predicted` (the plan is chosen
+    # without it); the chance of Good or better is of the rating itself, so the level is added back here
+    return [Prediction(p["id"], s["moment_id"],
+                       p_from_utility(s["predicted"] + (s.get("predicted_level") or 0.0), scale, cut), s.get("match"),
                        p.get("kind", "personal"))
             for p in plans for s in p.get("stops") or [] if s.get("predicted") is not None]
 

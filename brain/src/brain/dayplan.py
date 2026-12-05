@@ -704,6 +704,8 @@ class PlanNotes:
     # m402: every candidate card's predicted appeal on this day, as the solver was given it less the variety nudge
     # (the panel reads the order the model puts the cards in; kept in memory for the request only)
     appeal: dict[str, float] = field(default_factory=dict)
+    # m401 `det_search`: a counted search ran into its time cap, so this plan may not repeat (planner.DayPlan)
+    search_capped: bool = False
 
 
 BUFFER_WALK_MIN, BUFFER_TRANSIT_MIN = 5, 10   # D100 (GUESS): breathing space after a walk / a Tube or bus leg
@@ -1020,7 +1022,7 @@ def personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mome
                   familiar: bool = False, keep: set[str] | frozenset[str] = frozenset(),
                   exclude: set[str] | frozenset[str] = frozenset(), popularity: Mapping[str, float] | None = None,
                   cap: float = NUDGE_CAP, penalty: Mapping[str, float] | None = None,
-                  place: Mapping[str, float] | None = None, level: float = 0.0,
+                  place: Mapping[str, float] | None = None, level: float = 0.0, rating_level: float = 0.0,
                   ) -> tuple[DayPlan, list[dict], list[dict], PlanNotes]:
     """The personalised plan (see `_personal_plan`). D113: with `popularity` (card → reference share of plans), a
     second plan is made with each card's utility lowered by NUDGE_GAMMA × its share, and it is kept only if, by the
@@ -1029,7 +1031,7 @@ def personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mome
     `preference.fit_person`; with neither, the plan is exactly as before."""
     args = (pop, post, moments, brief, travel, must_do, amap, fields, end_window, loved, disliked, familiar,
             keep, exclude)
-    own = dict(penalty=penalty, place=place, level=level)
+    own = dict(penalty=penalty, place=place, level=level, rating_level=rating_level)
     usual = _personal_plan(*args, **own)
     if not popularity:
         return usual
@@ -1055,7 +1057,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                    disliked: list[tuple[str, list[str]]], familiar: bool, keep: set[str] | frozenset[str],
                    exclude: set[str] | frozenset[str], offset: Mapping[str, float] | None = None,
                    penalty: Mapping[str, float] | None = None,
-                   place: Mapping[str, float] | None = None, level: float = 0.0,
+                   place: Mapping[str, float] | None = None, level: float = 0.0, rating_level: float = 0.0,
                    ) -> tuple[DayPlan, list[dict], list[dict], PlanNotes]:
     """The personalised plan. `end_window` (earliest, latest end in minutes) keeps it ending within
     30 min of the generic plan (D97); if that can't be met, it plans without it and says so in `status`.
@@ -1134,7 +1136,10 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     by_cand = {c.moment_id: c for c in cands}
     legs = LegWeights(b[idx["transfer_15_30"]], b[idx["transfer_30_plus"]], b[idx["packed_pace"]],
                       *PACE_TRAVEL.get(brief.pace or "", (1.0, 0.0)),   # m331: journeys cost more at a gentle pace
-                      loved_free=not brief.travel_v2)   # m387: with travel_budget_v2, a loved place's journey in full
+                      # m387: with travel_budget_v2, a loved place's journey in full. m401: and with `loved_value`,
+                      # whose place effect is the loved place's own value: a cheaper journey as well would count the
+                      # same answer twice (m396: "journeys and money stay fully charged")
+                      loved_free=not (brief.travel_v2 or brief.loved_value))
     day_start, day_end = parse_hhmm(brief.start_time), parse_hhmm(brief.end_time)
     common = dict(floor=floor, max_stops=brief.stops, min_stops=brief.stops,
                   # m333: the day's travel against its pace's budget (none for the Test B pair, which has no pace)
@@ -1301,9 +1306,12 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                     "hours": clean(m.best_time.hours),
                     "best_windows": m.best_windows(_sunset(brief)), "queue": m.experience.queue_min or 0,
                     "moment_id": m.id, "predicted": round(u_hat[m.id], 3),
-                    # m401: the part of `predicted` that is this place's own effect (kept with the stored plan for
-                    # the evaluation, never sent: api.PRIVATE_STOP_KEYS)
-                    "predicted_place": round(place_fx[m.id], 3) if m.id in place_fx else None,
+                    # m401: the part of `predicted` that is this place's own effect, and (level_free) the person's
+                    # own rating level, which `predicted` leaves out and a calibration check must add back. Kept
+                    # with the stored plan for the evaluation, never sent (api.PRIVATE_STOP_KEYS); the keys exist
+                    # only when their experiment made them, so a plan with no experiment is stored as before
+                    **({"predicted_place": round(place_fx[m.id], 3)} if m.id in place_fx else {}),
+                    **({"predicted_level": round(float(rating_level), 3)} if brief.level_free and rating_level else {}),
                     "why": contributions(pop, b, moment_features(m, cond, st.travel_min, asp[m.id])),
                     "travel_text": leg_text(st.travel_min, mode, prev_name, prev_exit, m.approach.from_, not stops, route)}
             nxt = (m.end(), m.leave_name(), m.exit_station())
@@ -1362,6 +1370,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     notes.value_full = round(sum(u_hat.get(_base(st.moment_id), 0.0) - full.penalty(st.travel_min)
                                  for st in plan.stops), 4)
     notes.limit_out = sorted({_base(k) for k in plan.limit_out})
+    notes.search_capped = bool(plan.search_capped)   # m401: read by the evaluation's harness, never sent
     notes.leg_cost = (lambda t, c: legacy.penalty(t, c in loved_ids), lambda t, c: full.penalty(t))   # m393
     return plan, stops, left_out, notes
 

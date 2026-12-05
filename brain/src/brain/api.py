@@ -150,7 +150,7 @@ def kept_stops(stops: list[dict], *, drop_start_pin: bool = False, hide: str | N
 # stored plan, so ratings can be checked against what was predicted (evaluation.py). The m260 framework assumed it was
 # kept; it wasn't. It's the person's own derived score, kept beside the score terms (`why`) the plan already holds,
 # and never sent to the app (Abram, m224: no raw model scores).
-PRIVATE_STOP_KEYS = ("predicted", "predicted_place")   # m401: and its place part
+PRIVATE_STOP_KEYS = ("predicted", "predicted_place", "predicted_level")   # m401: and its place part, their rating level
 
 
 def public(stops: list[dict]) -> list[dict]:
@@ -638,8 +638,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return card(Moment.model_validate(row.record))
 
     def today_is() -> date:
-        """m400: "today" for the planning paths: London's date, or the evaluation clock when one is set
-        (`settings.today`, never in production), so a pinned benchmark trip plans the same on any later day."""
+        """m400: "today" for a trip: London's date, or the evaluation clock when one is set (`settings.today`, never
+        in production), so a pinned benchmark trip plans the same on any later day. The two places that read the
+        server's own date (the place facts' "still current" checks) keep reading it when no clock is set."""
         return settings.today or datetime.now(ZoneInfo("Europe/London")).date()
 
     def place_knowledge(day_iso: str | None = None) -> match_engine.Knowledge:
@@ -649,7 +650,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.place_records = load_places(settings.data_dir / "places")
         kinds = {**app.state.card_kinds,
                  **{f"swipe:{i}": t[0] for i, t in app.state.swipe_types.items() if t}}
-        return match_engine.Knowledge.build(app.state.place_records, kinds, day_iso or today_is().isoformat())
+        return match_engine.Knowledge.build(app.state.place_records, kinds,
+                                            day_iso or (settings.today or date.today()).isoformat())
 
     def explicit_kinds(user: db.User) -> list[str]:
         """m369: kinds the person said aren't for them: a visitor's "Not for me" on a kinds-of-places card, or "no"
@@ -694,12 +696,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if geo_penalty:   # m376 (the anchor_soft experiment): distance from the day's loved anchor costs a little
             penalty = {k: penalty.get(k, 0.0) + geo_penalty.get(k, 0.0) for k in set(penalty) | set(geo_penalty)}
         post = post or posterior(user, p)
-        place, level = None, 0.0
+        place, level, rating_level = None, 0.0, 0.0
         if not blind and (brief.loved_value or brief.level_free):
             # m396, m401 (experiments): their weights fitted together with each answered place's own effect, and/or
             # read against the average card. Replaces `post` for this plan only; the stored fit is untouched.
             fit = person_fit(s, user, p, feelings, places=brief.loved_value, level=brief.level_free)
             post, place, level = fit.posterior, fit.cards(app.state.place_keys[1]), fit.level
+            rating_level = fit.rating_level
 
         def run(keep: set[str], exclude: set[str]):
             return dayplan.personal_plan(
@@ -707,7 +710,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 fields=person_fields(user), end_window=end_window, loved=loved, disliked=disliked, familiar=familiar,
                 keep=keep, exclude=exclude,
                 popularity=app.state.popularity.shares if app.state.popularity else None, penalty=penalty,
-                place=place, level=level)
+                place=place, level=level, rating_level=rating_level)
 
         failed = lambda pl: pl.status != "ok" or not pl.stops
 
@@ -766,6 +769,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             dayplan.say_estimates(out)          # m343: estimates said as estimates
         for st, inner in zip(out, stops):   # m276: kept with the stored plan for the evaluation, never sent
             st["predicted"] = inner.get("predicted")
+            for k in ("predicted_place", "predicted_level"):   # m401: only when their experiment made one
+                if inner.get(k) is not None:
+                    st[k] = inner[k]
         # D115: "why we picked this for you", from the person's own answers; never in the blind comparison
         ms = moments_by_id(s)
         if feelings is None:
@@ -935,7 +941,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                              rain_prob=rain_prob, window=window)
         if getattr(app.state, "checked_cards", None) is None:
             app.state.checked_cards = load_checked("london", settings.data_dir).get("cards", {})
-        know = place_knowledge((day or today_is()).isoformat())   # m369: the planner's own
+        know = place_knowledge((day or settings.today or date.today()).isoformat())   # m369: the planner's own
         out = match_engine.rank([match_engine.match(p, t, m, d, amap=app.state.amap, know=know,
                                                     checked=app.state.checked_cards.get(m.id)) for m in ready])
         counts = {c: sum(r.cls == c for r in out) for c in match_engine.CLASSES}

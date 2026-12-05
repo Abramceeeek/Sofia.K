@@ -49,8 +49,55 @@ def test_the_panel_is_complete_and_every_traveller_rates_every_ready_card():
     cases = {s.get("case") for s in segs.values()}                       # Abram's named cases each have a scenario
     assert {"loved but expensive", "loved but distant", "loved with low category preference", "must-go vs loved",
             "conflicting history"} <= cases
-    text = json.dumps(people) + json.dumps(list(segs.values()))
-    assert "nationality" not in text.lower()
+    said = " ".join(t["who"] + " " + t["note"] for t in people).lower()   # never sent to the Brain; kept clean anyway
+    for word in ("nationality", "boyfriend", "girlfriend", "gay", "lesbian", "muslim", "christian", "jewish", "hindu",
+                 "disabled", "wheelchair", "pregnan", "diabet", "immigrant", "refugee"):
+        assert word not in said, word
+
+
+def test_the_named_cases_are_really_in_the_panel():
+    """The review found the cast's loved places were mostly ones the Brain could not see (not asked first, or with no
+    card). Each named-case traveller now has the case card on file as an earlier rating of Great or better."""
+    people, segs = pb.load_panel()
+    facts = pb.card_facts()
+    have = {k: 0 for k in ("loved_but_dear", "loved_but_far", "loved_against_type")}
+    for t in people:
+        seg = segs[t["segment"]]
+        if t["segment"] not in have:
+            assert pb.case_card(t, seg, facts) is None
+            continue
+        c = pb.case_card(t, seg, facts)
+        if c is None:
+            continue
+        have[t["segment"]] += 1
+        assert t["truth"][c] >= 4 and pb.earlier_ratings(t, seg, {}, facts)[0] == (c, t["truth"][c])
+        if t["segment"] == "loved_but_dear":
+            assert facts[c]["gbp"] >= pb.DEAR_GBP
+        if t["segment"] == "loved_but_far":
+            assert facts[c]["km"] >= pb.FAR_KM
+    assert all(n >= 4 for n in have.values()), have
+
+
+def test_the_cards_never_answered_about_are_the_same_in_every_arm():
+    """The no-answers arm sends nothing, but its "never answered about" measures are over the same cards as the
+    arms that answer: the set comes from the traveller, not from what an arm sent."""
+    people, segs = pb.load_panel()
+    ins = json.loads((PANEL / "instrument.json").read_text(encoding="utf-8"))
+    from brain import dayplan
+    cards_at = {int(i): list(v[1]) for i, v in dayplan.load_swipe_cards(DATA_DIR / "swipe_items.yaml").items()}
+    facts = pb.card_facts()
+    t = next(x for x in people if x["key"] == "big_museums-1")
+    a = pb.answered_cards(t, segs["big_museums"], ins, cards_at, facts)
+    assert a & set(t["truth"])                                             # (a swipe place may also hold a draft card)
+    short = next(x for x in people if x["segment"] == "food_markets")
+    asked = set(ins["swipe"]["asked_first"])
+    sw, ch = pb.answers(short, segs["food_markets"], ins)
+    assert set(sw) <= asked and len(ch) == 5                                 # short onboarding: the six places, five days
+    noisy, _ = pb.answers(t, segs["big_museums"], ins, noise=1.0)             # every visited answer replaced
+    plain, _ = pb.answers(t, segs["big_museums"], ins)
+    assert all(noisy[i] != plain[i] for i in plain if plain[i] != "havent_been")
+    assert all(noisy[i] == "havent_been" for i in plain if plain[i] == "havent_been")
+    assert pb.answers(t, segs["big_museums"], ins, noise=0.3) == pb.answers(t, segs["big_museums"], ins, noise=0.3)   # seeded
 
 
 def test_ranking_measures_read_as_named():
@@ -61,9 +108,15 @@ def test_ranking_measures_read_as_named():
     assert pb.ranking(perfect, truth)["top4"] == pb.ranking(perfect, truth)["best4"] == 4.5
     assert pb.ranking(reverse, truth)["ndcg10"] < 0.5 and pb.ranking(reverse, truth)["top4"] == 1.0
     # a card the model never scored (a place they didn't enjoy) goes to the bottom, whatever its hidden rating
-    gone = {c: u for c, u in perfect.items() if c != "c00"}
-    assert pb.ranking(gone, truth)["top4"] == pytest.approx((5 + 4 + 4 + 3) / 4)
+    gone = {c: u for c, u in perfect.items() if c not in ("c00", "c01")}
+    assert pb.ranking(gone, truth)["top4"] == pytest.approx((4 + 4 + 3 + 3) / 4)
     assert pb.ranking(perfect, truth, among={"c00", "c01"}) == {}        # too few cards to rank: no number, not a guess
+    # cards the model scores the same count as their average over any order, so the alphabet never decides
+    flat = {c: 0.0 for c in truth}
+    r = pb.ranking(flat, truth)
+    assert r["top4"] == pytest.approx(sum(truth.values()) / len(truth))
+    relabelled = {f"z{c}": v for c, v in truth.items()}
+    assert pb.ranking({c: 0.0 for c in relabelled}, relabelled)["ndcg10"] == pytest.approx(r["ndcg10"])
 
 
 def test_paired_differences_count_better_same_worse_by_the_fixed_lines_and_cluster_by_scenario():
@@ -74,7 +127,7 @@ def test_paired_differences_count_better_same_worse_by_the_fixed_lines_and_clust
     assert p["by_segment"]["s0"] == pytest.approx(0.5) and p["lo"] <= p["mean"] <= p["hi"]
     assert p["worst"] == pytest.approx(-0.3)
     assert pb.paired(a, [{"key": "zz", "segment": "s9", "exp_mean": 1.0}], "exp_mean") is None   # no pair, no number
-    assert pb.MID["exp_mean"] == 0.10                                    # fixed before any result was read
+    assert pb.MID["exp_mean"] == 0.10 and set(pb.MID) == set(pb.LABEL)
 
 
 def test_scoring_one_trip_keeps_the_three_kinds_of_measure_apart():
@@ -86,7 +139,11 @@ def test_scoring_one_trip_keeps_the_three_kinds_of_measure_apart():
                {"id": READY[0], "arrive": "10:00", "depart": "11:00", "travel_min": 50},
                {"id": f"lunch@{READY[0]}", "arrive": "12:00", "depart": "12:45", "travel_min": 5},
                {"id": f"{READY[1]}#lunch", "arrive": "13:00", "depart": "14:00", "travel_min": 40}]}]}
-    s = pb.score(rec, t, seg, {}, {"gentle": 60})
+    seg["trip"] |= {"day_start": "10:00", "day_end": "16:00"}
+    s = pb.score(rec, t, seg, {}, {"gentle": 60}, answered={READY[0]})
     assert s["n_places"] == 2 and s["exp_mean"] == 3.0 and (s["great"], s["poor"]) == (1, 1)      # the meal slot isn't a place
+    assert (s["great_day"], s["poor_day"], s["places_day"], s["peak"]) == (1.0, 1.0, 2.0, 5.0)    # per day, and the best
+    assert s["asked"] == 1                                                                         # 2 stops, one the meal
     assert s["travel_min"] == 95 and s["days_over_target"] == 1 and s["days_over_own_limit"] == 1
     assert (s["must_go_planned"], s["must_go"]) == (1, 1) and s["gate_fails"] == 1                # G11x is listed, not counted
+    assert s["new_ndcg10"] != s["ndcg10"] or s["ndcg10"] is not None                              # the answered card left out

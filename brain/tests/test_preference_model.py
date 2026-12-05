@@ -261,13 +261,70 @@ def test_the_place_term_changes_which_place_is_chosen_only_with_the_experiment_o
     st = next(s for s in stops if s["moment_id"] == "t_busy")
     raw = score_moment(POP, POP.b_pop, next(m for m in _cards() if m.id == "t_busy"))
     assert st["predicted"] == pytest.approx(raw + 1.2, abs=1e-3) and st["predicted_place"] == 1.2
-    assert next(s for s in stops if s["moment_id"] != "t_busy")["predicted_place"] is None
+    assert "predicted_place" not in next(s for s in stops if s["moment_id"] != "t_busy")
+    assert all("predicted_place" not in s and "predicted_level" not in s for s in _plan()[1])   # no experiment: as before
 
 
 def test_loved_but_distant_the_journey_is_charged_in_full_so_the_place_term_alone_does_not_force_it():
     kw = dict(place={"t_far": pf.PLACE_CAP}, loved=[("Far", ["t_far"])])
     assert "t_far" not in _plan(dict(loved_value=True), **kw)[0]                  # loved, valued, still too far to earn it
     assert "t_far" in _plan(dict(loved_value=True), must_do="t_far", **kw)[0]     # asked for by name: planned
+
+
+def test_with_loved_value_a_loved_places_journey_is_charged_in_full_whatever_else_is_named(monkeypatch):
+    """m396: "journeys and money stay fully charged". The older rule charged a loved place's journey at the base
+    cost only (m331); with the place term carrying the love, that discount would count the same answer twice, so
+    `loved_value` turns it off on its own, as `travel_budget_v2` does."""
+    seen = []
+    real = dayplan.LegWeights
+
+    def spy(*a, **k):
+        seen.append(k.get("loved_free"))
+        return real(*a, **k)
+    monkeypatch.setattr(dayplan, "LegWeights", spy)
+
+    def solver_legs(**brief_kw):
+        seen.clear()
+        brief = dayplan.Brief("Start", START, "10:00", "16:00", 3, time_limit_s=0.2, pace="gentle", lunch=False, **brief_kw)
+        dayplan.personal_plan(POP, prior_only(POP.delta_prior_sd), _cards(), brief, LondonEstimate(),
+                              loved=[("Far", ["t_far"])], place={"t_far": 0.5})
+        return seen[0]
+    assert solver_legs() is True                                     # today's planner: the discount, unchanged
+    assert solver_legs(loved_value=True) is False                    # the place term on: every journey in full
+    assert solver_legs(travel_v2=True) is False and solver_legs(loved_value=True, travel_v2=True) is False
+    gentle = real(POP.b_pop[POP.names.index("transfer_15_30")], POP.b_pop[POP.names.index("transfer_30_plus")], 0.0,
+                  *dayplan.PACE_TRAVEL["gentle"], loved_free=False)
+    assert gentle.penalty(40, True) == gentle.penalty(40, False) > 1.0   # 40 min at a gentle pace: the same either way
+
+
+def test_a_much_rated_place_never_scores_below_todays_model():
+    """The cap bounds the place's own term; it never takes back what the shared weights already gave (they are
+    today's, fitted first), so "loved counts for more" holds however many times a place is rated."""
+    for n in (1, 3, 10):
+        tagged = [rated("m_tate_modern", 5)] * n
+        today = appeal(pf.fit_person(POP, tagged))["m_tate_modern"]
+        with_place = appeal(pf.fit_person(POP, tagged, place_share=pf.PLACE_SHARE))["m_tate_modern"]
+        assert today < with_place <= today + pf.PLACE_CAP
+
+
+def test_level_free_keeps_the_rating_level_beside_each_prediction_and_the_calibration_check_adds_it_back():
+    """The plan is chosen without the person's rating level; the chance of Good or better is of the rating itself.
+    A harsh rater's stored prediction alone would promise far too much (the review's finding: 0.60 against 0.20)."""
+    from brain import evaluation
+    cards = ["m_tate_modern", "m_bm_great_court", "m_park_break_hyde", "m_sky_garden", "m_borough_market_graze",
+             "m_national_gallery"]
+    fit = pf.fit_person(POP, [rated(c, 1) for c in cards], centre=XBAR)
+    assert fit.rating_level < -1.0
+    _, stops = _plan(dict(level_free=True), level=fit.level, rating_level=fit.rating_level)
+    assert all(s["predicted_level"] == round(fit.rating_level, 3) for s in stops)
+    _, plain = _plan(level=fit.level, rating_level=fit.rating_level)             # the flag off: no such key
+    assert all("predicted_level" not in s for s in plain)
+    scale, cut = POP.scales["rating"], POP.cutpoints["rating"][evaluation.GOOD_CUT]
+    st = stops[0]
+    with_level = evaluation.predictions_from_plans([{"id": 1, "stops": [st]}], scale, cut)[0].p_good
+    without = evaluation.predictions_from_plans([{"id": 1, "stops": [{k: v for k, v in st.items() if k != "predicted_level"}]}],
+                                                scale, cut)[0].p_good
+    assert with_level < without - 0.2
 
 
 def test_loved_but_over_budget_is_never_planned_whatever_its_place_term():

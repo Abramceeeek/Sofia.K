@@ -24,7 +24,7 @@ What follows, each pinned by a test (`brain/tests/test_preference_model.py`):
 - **Bounded.** One answer moves a place by less than 1.7; a cap of 1.5 holds for any number of answers.
 - **Surprise, not a constant.** α is about 0.4 × what the answer said beyond the tags. A loved place the weights already predict gets almost nothing. A loved place they predict against (dear, crowded, "not my kind of thing") gets more.
 - **No double count.** General taste is untouched to the last digit: a card at a place the person never answered about scores exactly as before. The place takes a share of what the weights left unexplained, never the same evidence twice. In the linear case this is exactly E[appeal of the place | the answers].
-- **Price and journeys are still charged in full.** α is appeal only.
+- **Price and journeys are charged in full.** α is appeal only. The older rule that charged a loved place's journey at a discount (m331) is off whenever `loved_value` is named: a cheaper journey on top of the place's own value would count the same answer twice.
 - **The model's own chances are unchanged.** The chance of "loved", "fine" and "didn't enjoy" stays within 2 points of the fitted model's, because the split keeps Var(ε).
 
 On the gate's six travellers a "loved" gives +0.2 to +0.6, a "fine" 0 to -0.5 and a "didn't enjoy" -1.0 to -1.5. The family's boat goes from -0.05 to +0.40.
@@ -47,5 +47,7 @@ No real rating exists yet, so none of these can be estimated today.
 
 - **Several answers about one place** are each still read by the shared weights as separate evidence about its tags, as today. With one answer a place, which is nearly every case now, the two steps are the model's own answer. A refit that treats a place's answers together is the fuller version (after-9-Nov).
 - **Only 10 of the 74 ready cards** sit at one of the 16 onboarding places, so a place effect can reach few cards until ratings feed it.
-- **Other parts of the Brain still score with the shared weights alone**: trip length, the discovery suggestions and the shadow match engine. Under the experiments a suggestion can be scored slightly differently from the plan beside it. One appeal function for all five is on the after-9-Nov list.
+- **Other parts of the Brain still score with the stored fit**: trip length, the discovery suggestions, which cards may be an extra place (the match engine's classes), group trips and the shadow match engine. Under the experiments a suggestion can be scored slightly differently from the plan beside it. One appeal function for all of them is on the after-9-Nov list.
+- **Under `level_free` a stop's stored prediction leaves out the person's own rating level** (the plan is chosen without it). It is kept beside the prediction (`predicted_level`) and the calibration check adds it back, so a harsh rater is not promised too much.
+- **A visitor's "would you like to try it?"** has no level term, so a uniform yes or no to every kind is dropped under `level_free` rather than moved into a level.
 - **`own value` is not comparable across these experiments**, because each changes what a card is worth. The panel's hidden ratings and the gate's rules are the yardsticks.
