@@ -1,0 +1,144 @@
+{
+ "swipe": {
+  "prompt": "Have you been? How did it feel?",
+  "reactions": [
+   "loved",
+   "fine",
+   "didnt_enjoy",
+   "havent_been"
+  ],
+  "places": {
+   "1": "Big Ben and Parliament Square",
+   "2": "Uber Boat on the Thames",
+   "3": "Borough Market",
+   "4": "British Museum",
+   "5": "IFS Cloud Cable Car",
+   "6": "Hyde Park",
+   "7": "Camden Market",
+   "8": "Tate Modern Turbine Hall",
+   "9": "Sky Garden",
+   "10": "Columbia Road Flower Market (Sunday)",
+   "11": "The view from the top of Greenwich Park",
+   "12": "Walking from South Kensington tube to the Natural History Museum",
+   "13": "Primrose Hill at sunset",
+   "14": "Brick Lane for food",
+   "15": "Hampstead Heath ponds (swimming)",
+   "16": "Regent's Canal walk from Little Venice"
+  },
+  "asked_first": [
+   4,
+   6,
+   11,
+   12,
+   13,
+   14
+  ]
+ },
+ "this_or_that": {
+  "prompt": "Which day sounds more like you? There are no wrong answers.",
+  "answers": [
+   "A",
+   "B",
+   "N"
+  ],
+  "tasks": {
+   "1": {
+    "A": "longest transfer 15 min; cold but dry at the outdoor stops; 5 stops, packed; mostly quiet; £60 per person; about 3 km walking",
+    "B": "longest transfer 30 min; mild and dry at the outdoor stops; 3 stops, relaxed; busy at 2 stops; £60 per person; about 8 km walking"
+   },
+   "2": {
+    "A": "longest transfer 50 min; mild and dry at the outdoor stops; 5 stops, packed; mostly quiet; £60 per person; about 8 km walking",
+    "B": "longest transfer 30 min; rainy at the outdoor stops; 3 stops, relaxed; busy at 2 stops; £60 per person; about 3 km walking"
+   },
+   "3": {
+    "A": "longest transfer 50 min; cold but dry at the outdoor stops; 5 stops, packed; busy at 2 stops; £60 per person; about 3 km walking",
+    "B": "longest transfer 15 min; rainy at the outdoor stops; 3 stops, relaxed; mostly quiet; £60 per person; about 8 km walking"
+   },
+   "4": {
+    "A": "longest transfer 50 min; cold but dry at the outdoor stops; 3 stops, relaxed; mostly quiet; £40 per person; about 8 km walking",
+    "B": "longest transfer 15 min; mild and dry at the outdoor stops; 5 stops, packed; busy at 2 stops; £40 per person; about 3 km walking"
+   },
+   "5": {
+    "A": "longest transfer 15 min; cold but dry at the outdoor stops; 5 stops, packed; busy at 2 stops; £20 per person; about 8 km walking",
+    "B": "longest transfer 50 min; mild and dry at the outdoor stops; 3 stops, relaxed; mostly quiet; £40 per person; about 3 km walking"
+   },
+   "6": {
+    "A": "longest transfer 30 min; mild and dry at the outdoor stops; 5 stops, packed; busy at 2 stops; £40 per person; about 8 km walking",
+    "B": "longest transfer 15 min; rainy at the outdoor stops; 3 stops, relaxed; mostly quiet; £20 per person; about 3 km walking"
+   },
+   "7": {
+    "A": "longest transfer 15 min; cold but dry at the outdoor stops; 3 stops, relaxed; busy at 2 stops; £60 per person; about 8 km walking",
+    "B": "longest transfer 30 min; rainy at the outdoor stops; 5 stops, packed; mostly quiet; £40 per person; about 3 km walking"
+   },
+   "8": {
+    "A": "longest transfer 50 min; rainy at the outdoor stops; 5 stops, packed; busy at 2 stops; £20 per person; about 8 km walking",
+    "B": "longest transfer 30 min; cold but dry at the outdoor stops; 3 stops, relaxed; mostly quiet; £60 per person; about 3 km walking"
+   },
+   "9": {
+    "A": "longest transfer 30 min; rainy at the outdoor stops; 5 stops, packed; mostly quiet; £40 per person; about 8 km walking",
+    "B": "longest transfer 50 min; mild and dry at the outdoor stops; 3 stops, relaxed; busy at 2 stops; £20 per person; about 3 km walking"
+   },
+   "10": {
+    "A": "longest transfer 15 min; rainy at the outdoor stops; 5 stops, packed; busy at 2 stops; £40 per person; about 8 km walking",
+    "B": "longest transfer 30 min; cold but dry at the outdoor stops; 3 stops, relaxed; mostly quiet; £20 per person; about 3 km walking"
+   }
+  },
+  "asked_first": [
+   2,
+   4,
+   6,
+   8,
+   9
+  ]
+ },
+ "feelings": {
+  "prompt": "How do you most want to feel on a day out? Pick one or two.",
+  "options": [
+   "restored",
+   "excited",
+   "connected",
+   "curious",
+   "peaceful"
+  ]
+ },
+ "interests": {
+  "prompt": "What interests you most? Pick any, or none.",
+  "options": [
+   "finance_tech",
+   "food",
+   "history_culture",
+   "nature"
+  ]
+ },
+ "about_you": {
+  "budget_band": [
+   "under_20",
+   "20_40",
+   "40_70",
+   "70_plus"
+  ],
+  "company": [
+   "solo",
+   "friends",
+   "partner",
+   "family"
+  ],
+  "chronotype": [
+   "morning",
+   "night",
+   "neither"
+  ],
+  "activity": [
+   "gentle",
+   "medium",
+   "full_on"
+  ]
+ },
+ "rating_scale": {
+  "1": "Disappointing",
+  "2": "Fine",
+  "3": "Good",
+  "4": "Great",
+  "5": "Unforgettable"
+ }
+}
