@@ -1,0 +1,100 @@
+id: p_frameless
+name: Frameless Immersive Art Experience
+kind: attraction
+area: Marble Arch
+official_url: http://www.frameless.com/
+location:
+  lat: 51.513656
+  lon: -0.160456
+pipeline:
+  key: ovt:aa51a924-27c9-44d9-b2be-f4b052427694
+  gaps:
+  - A_near_hyde_park
+  source: overture_places
+facts:
+- id: fr_price
+  claim: Tickets from £21.50 (general admission)
+  fact_type: price
+  status: researched
+  source: https://frameless.com/tickets-and-prices/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: General Admission Entry to all galleries, Café Bar and Gift Shop, plus free access to exhibitions in Blank Canvas Gallery when open. Adult, Child & Family tickets available. From£21.50
+  note: A "from" price; the adult price depends on date and ticket type.
+- id: fr_age
+  claim: 'Fridays and Saturdays: open until 10pm for Lates; under-18s must leave by 6pm'
+  fact_type: age
+  status: researched
+  source: https://frameless.com/tickets-and-prices/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: On Fridays and Saturdays, we’re open until 10pm for FRAMELESS Lates. Visitors aged 18+ are welcome to stay into the evening, but under-18s must leave by 6pm.
+- id: fr_access
+  claim: The venue says it is fully wheelchair accessible
+  fact_type: access
+  status: researched
+  source: https://frameless.com/tickets-and-prices/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: We’re fully wheelchair accessible. Find out more on our accessibility page.
+experiences:
+- id: e_frameless_galleries
+  title: The immersive galleries
+  what_you_do: Walk through four immersive art galleries
+  activity: look
+  status: draft
+  primary:
+  - art
+  secondary: []
+  scores:
+    art:
+      value: 2
+      claims:
+      - fr_contents
+  atmosphere:
+    immersive:
+    - value: 1
+      claims:
+      - fr_immersive
+  duration_min:
+  - 90
+  - 120
+  duration_status: researched
+  claims:
+  - id: fr_contents
+    claim: A ticket includes entry to all four immersive galleries, plus the fifth gallery Blank Canvas when open
+    fact_type: contents
+    status: researched
+    source: https://frameless.com/tickets-and-prices/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Every ticket includes entry to all four immersive galleries at our Marble Arch venue, plus exhibitions in our fifth gallery, Blank Canvas, when open.
+    central: true
+  - id: fr_immersive
+    claim: The venue calls its galleries immersive
+    fact_type: interpretation
+    status: researched
+    source: https://frameless.com/tickets-and-prices/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Every ticket includes entry to all four immersive galleries at our Marble Arch venue
+    kind: interpretation
+    note: The venue's own word; it shows how it presents itself, not how visitors feel.
+  - id: fr_duration
+    claim: Most people spend 90-120 minutes in the galleries
+    fact_type: contents
+    status: researched
+    source: http://www.frameless.com/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Most people spend 90-120 minutes in the galleries, but you are welcome to stay as long as you like.
+  needs:
+  - Opening hours (the opening hours page read holds no times)
+  - Step-free details beyond the venue's own statement
+  - Whether the content suits someone who wants a traditional gallery

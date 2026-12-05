@@ -1,0 +1,1855 @@
+{
+ "time_limit": 1.0,
+ "experiments": [
+  "daylight"
+ ],
+ "pairs": 5,
+ "base": [
+  {
+   "sam": {
+    "fails": {
+     "G2b": 1,
+     "G12": 1
+    },
+    "utility": -0.12,
+    "value": 8.02,
+    "days": 2,
+    "own": -1.621,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 205,
+    "cost": 69.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 7.2,
+    "value": 16.28,
+    "days": 3,
+    "own": 4.862,
+    "own_missing": 0,
+    "places": 13,
+    "travel": 285,
+    "cost": 62.8,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 4.47,
+    "value": 5.47,
+    "days": 2,
+    "own": 0.464,
+    "own_missing": 0,
+    "places": 8,
+    "travel": 198,
+    "cost": 55.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.0,
+    "value": 2.55,
+    "days": 1,
+    "own": -0.453,
+    "own_missing": 0,
+    "places": 3,
+    "travel": 87,
+    "cost": 12.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 1.44,
+    "value": 12.83,
+    "days": 2,
+    "own": -0.562,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 272,
+    "cost": 115.2,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "days": 3,
+    "own": 0.476,
+    "own_missing": 0,
+    "places": 6,
+    "travel": 114,
+    "cost": 73.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": -0.78,
+    "value": 1.13,
+    "days": 1,
+    "own": -2.264,
+    "own_missing": 0,
+    "places": 4,
+    "travel": 105,
+    "cost": 12.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "days": 2,
+    "own": 0.008,
+    "own_missing": 0,
+    "places": 10,
+    "travel": 271,
+    "cost": 107.7,
+    "shadow_used": [],
+    "outside_daylight": []
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 0.86,
+    "value": 8.96,
+    "days": 2,
+    "own": -0.794,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 214,
+    "cost": 77.4,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 7.2,
+    "value": 16.28,
+    "days": 3,
+    "own": 4.862,
+    "own_missing": 0,
+    "places": 13,
+    "travel": 285,
+    "cost": 62.8,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 4.47,
+    "value": 5.47,
+    "days": 2,
+    "own": 0.464,
+    "own_missing": 0,
+    "places": 8,
+    "travel": 198,
+    "cost": 55.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.0,
+    "value": 2.55,
+    "days": 1,
+    "own": -0.453,
+    "own_missing": 0,
+    "places": 3,
+    "travel": 87,
+    "cost": 12.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 1.44,
+    "value": 12.83,
+    "days": 2,
+    "own": -0.562,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 272,
+    "cost": 115.2,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "days": 3,
+    "own": 0.476,
+    "own_missing": 0,
+    "places": 6,
+    "travel": 114,
+    "cost": 73.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": -0.78,
+    "value": 1.13,
+    "days": 1,
+    "own": -2.264,
+    "own_missing": 0,
+    "places": 4,
+    "travel": 105,
+    "cost": 12.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "days": 2,
+    "own": 0.008,
+    "own_missing": 0,
+    "places": 10,
+    "travel": 271,
+    "cost": 107.7,
+    "shadow_used": [],
+    "outside_daylight": []
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G2b": 1,
+     "G12": 1
+    },
+    "utility": -0.12,
+    "value": 8.02,
+    "days": 2,
+    "own": -1.621,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 205,
+    "cost": 69.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 7.2,
+    "value": 16.28,
+    "days": 3,
+    "own": 4.862,
+    "own_missing": 0,
+    "places": 13,
+    "travel": 285,
+    "cost": 62.8,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 4.47,
+    "value": 5.47,
+    "days": 2,
+    "own": 0.464,
+    "own_missing": 0,
+    "places": 8,
+    "travel": 198,
+    "cost": 55.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.0,
+    "value": 2.55,
+    "days": 1,
+    "own": -0.453,
+    "own_missing": 0,
+    "places": 3,
+    "travel": 87,
+    "cost": 12.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 1,
+     "G11": 2
+    },
+    "utility": 2.39,
+    "value": 11.97,
+    "days": 2,
+    "own": -0.505,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 303,
+    "cost": 100.7,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "days": 3,
+    "own": 0.476,
+    "own_missing": 0,
+    "places": 6,
+    "travel": 114,
+    "cost": 73.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": -0.78,
+    "value": 1.13,
+    "days": 1,
+    "own": -2.264,
+    "own_missing": 0,
+    "places": 4,
+    "travel": 105,
+    "cost": 12.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "days": 2,
+    "own": 0.008,
+    "own_missing": 0,
+    "places": 10,
+    "travel": 271,
+    "cost": 107.7,
+    "shadow_used": [],
+    "outside_daylight": []
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 0.86,
+    "value": 8.96,
+    "days": 2,
+    "own": -0.794,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 214,
+    "cost": 77.4,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 7.2,
+    "value": 16.28,
+    "days": 3,
+    "own": 4.862,
+    "own_missing": 0,
+    "places": 13,
+    "travel": 285,
+    "cost": 62.8,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 4.47,
+    "value": 5.47,
+    "days": 2,
+    "own": 0.464,
+    "own_missing": 0,
+    "places": 8,
+    "travel": 198,
+    "cost": 55.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.0,
+    "value": 2.55,
+    "days": 1,
+    "own": -0.453,
+    "own_missing": 0,
+    "places": 3,
+    "travel": 87,
+    "cost": 12.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1,
+     "G12": 1
+    },
+    "utility": 1.44,
+    "value": 12.88,
+    "days": 2,
+    "own": -0.508,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 281,
+    "cost": 115.2,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.53,
+    "value": 5.96,
+    "days": 3,
+    "own": 0.17,
+    "own_missing": 0,
+    "places": 6,
+    "travel": 144,
+    "cost": 70.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": -0.78,
+    "value": 1.04,
+    "days": 1,
+    "own": -2.354,
+    "own_missing": 0,
+    "places": 4,
+    "travel": 94,
+    "cost": 12.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "days": 2,
+    "own": 0.008,
+    "own_missing": 0,
+    "places": 10,
+    "travel": 271,
+    "cost": 107.7,
+    "shadow_used": [],
+    "outside_daylight": []
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 0.86,
+    "value": 8.96,
+    "days": 2,
+    "own": -0.794,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 214,
+    "cost": 77.4,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 2
+    },
+    "utility": 7.2,
+    "value": 16.28,
+    "days": 3,
+    "own": 4.862,
+    "own_missing": 0,
+    "places": 13,
+    "travel": 285,
+    "cost": 62.8,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 4.47,
+    "value": 5.47,
+    "days": 2,
+    "own": 0.464,
+    "own_missing": 0,
+    "places": 8,
+    "travel": 198,
+    "cost": 55.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.0,
+    "value": 2.55,
+    "days": 1,
+    "own": -0.453,
+    "own_missing": 0,
+    "places": 3,
+    "travel": 87,
+    "cost": 12.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1,
+     "G12": 1
+    },
+    "utility": 1.18,
+    "value": 13.31,
+    "days": 2,
+    "own": -0.829,
+    "own_missing": 0,
+    "places": 13,
+    "travel": 277,
+    "cost": 115.2,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "days": 3,
+    "own": 0.476,
+    "own_missing": 0,
+    "places": 6,
+    "travel": 114,
+    "cost": 73.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": -0.78,
+    "value": 1.04,
+    "days": 1,
+    "own": -2.354,
+    "own_missing": 0,
+    "places": 4,
+    "travel": 94,
+    "cost": 12.0,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "days": 2,
+    "own": 0.008,
+    "own_missing": 0,
+    "places": 10,
+    "travel": 271,
+    "cost": 107.7,
+    "shadow_used": [],
+    "outside_daylight": []
+   }
+  }
+ ],
+ "shadow": [
+  {
+   "sam": {
+    "fails": {
+     "G2b": 1
+    },
+    "utility": 0.59,
+    "value": 7.84,
+    "days": 2,
+    "own": -0.833,
+    "own_missing": 0,
+    "places": 11,
+    "travel": 184,
+    "cost": 63.5,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": 6.48,
+    "value": 16.16,
+    "days": 3,
+    "own": 3.67,
+    "own_missing": 0,
+    "places": 14,
+    "travel": 317,
+    "cost": 62.8,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ],
+    "outside_daylight": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 3.8,
+    "value": 8.42,
+    "days": 2,
+    "own": 0.72,
+    "own_missing": 0,
+    "places": 9,
+    "travel": 219,
+    "cost": 58.8,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ],
+    "outside_daylight": []
+   },
+   "jonas": {
+    "fails": {},
+    "utility": 2.17,
+    "value": 3.6,
+    "days": 1,
+    "own": 1.472,
+    "own_missing": 0,
+    "places": 3,
+    "travel": 61,
+    "cost": 18.0,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ],
+    "outside_daylight": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1,
+     "G12": 1
+    },
+    "utility": 1.44,
+    "value": 12.88,
+    "days": 2,
+    "own": -0.508,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 281,
+    "cost": 115.2,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "days": 3,
+    "own": 0.476,
+    "own_missing": 0,
+    "places": 6,
+    "travel": 114,
+    "cost": 73.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.5,
+    "value": 3.65,
+    "days": 1,
+    "own": 0.018,
+    "own_missing": 0,
+    "places": 5,
+    "travel": 119,
+    "cost": 14.9,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ],
+    "outside_daylight": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "days": 2,
+    "own": 0.008,
+    "own_missing": 0,
+    "places": 10,
+    "travel": 271,
+    "cost": 107.7,
+    "shadow_used": [],
+    "outside_daylight": []
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 0.86,
+    "value": 8.96,
+    "days": 2,
+    "own": -0.794,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 214,
+    "cost": 77.4,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": 6.48,
+    "value": 16.16,
+    "days": 3,
+    "own": 3.67,
+    "own_missing": 0,
+    "places": 14,
+    "travel": 317,
+    "cost": 62.8,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ],
+    "outside_daylight": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 3.8,
+    "value": 8.42,
+    "days": 2,
+    "own": 0.72,
+    "own_missing": 0,
+    "places": 9,
+    "travel": 219,
+    "cost": 58.8,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ],
+    "outside_daylight": []
+   },
+   "jonas": {
+    "fails": {},
+    "utility": 2.17,
+    "value": 3.6,
+    "days": 1,
+    "own": 1.472,
+    "own_missing": 0,
+    "places": 3,
+    "travel": 61,
+    "cost": 18.0,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ],
+    "outside_daylight": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1,
+     "G12": 1
+    },
+    "utility": 1.44,
+    "value": 12.88,
+    "days": 2,
+    "own": -0.508,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 281,
+    "cost": 115.2,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "days": 3,
+    "own": 0.476,
+    "own_missing": 0,
+    "places": 6,
+    "travel": 114,
+    "cost": 73.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.5,
+    "value": 3.65,
+    "days": 1,
+    "own": 0.018,
+    "own_missing": 0,
+    "places": 5,
+    "travel": 119,
+    "cost": 14.9,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ],
+    "outside_daylight": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "days": 2,
+    "own": 0.008,
+    "own_missing": 0,
+    "places": 10,
+    "travel": 271,
+    "cost": 107.7,
+    "shadow_used": [],
+    "outside_daylight": []
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 0.86,
+    "value": 8.96,
+    "days": 2,
+    "own": -0.794,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 214,
+    "cost": 77.4,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": 6.48,
+    "value": 16.16,
+    "days": 3,
+    "own": 3.67,
+    "own_missing": 0,
+    "places": 14,
+    "travel": 317,
+    "cost": 62.8,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ],
+    "outside_daylight": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 3.8,
+    "value": 8.42,
+    "days": 2,
+    "own": 0.72,
+    "own_missing": 0,
+    "places": 9,
+    "travel": 219,
+    "cost": 58.8,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ],
+    "outside_daylight": []
+   },
+   "jonas": {
+    "fails": {},
+    "utility": 2.17,
+    "value": 3.6,
+    "days": 1,
+    "own": 1.472,
+    "own_missing": 0,
+    "places": 3,
+    "travel": 61,
+    "cost": 18.0,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ],
+    "outside_daylight": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1,
+     "G12": 1
+    },
+    "utility": 1.44,
+    "value": 12.88,
+    "days": 2,
+    "own": -0.508,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 280,
+    "cost": 115.2,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "days": 3,
+    "own": 0.476,
+    "own_missing": 0,
+    "places": 6,
+    "travel": 114,
+    "cost": 73.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.5,
+    "value": 3.65,
+    "days": 1,
+    "own": 0.018,
+    "own_missing": 0,
+    "places": 5,
+    "travel": 119,
+    "cost": 14.9,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ],
+    "outside_daylight": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "days": 2,
+    "own": 0.008,
+    "own_missing": 0,
+    "places": 10,
+    "travel": 271,
+    "cost": 107.7,
+    "shadow_used": [],
+    "outside_daylight": []
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": 0.59,
+    "value": 8.63,
+    "days": 2,
+    "own": -1.002,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 220,
+    "cost": 77.4,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": 6.48,
+    "value": 16.16,
+    "days": 3,
+    "own": 3.67,
+    "own_missing": 0,
+    "places": 14,
+    "travel": 317,
+    "cost": 62.8,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ],
+    "outside_daylight": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 3.8,
+    "value": 8.35,
+    "days": 2,
+    "own": 0.65,
+    "own_missing": 0,
+    "places": 9,
+    "travel": 210,
+    "cost": 58.8,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ],
+    "outside_daylight": []
+   },
+   "jonas": {
+    "fails": {},
+    "utility": 2.17,
+    "value": 3.6,
+    "days": 1,
+    "own": 1.472,
+    "own_missing": 0,
+    "places": 3,
+    "travel": 61,
+    "cost": 18.0,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ],
+    "outside_daylight": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 1.44,
+    "value": 12.83,
+    "days": 2,
+    "own": -0.562,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 272,
+    "cost": 115.2,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "days": 3,
+    "own": 0.476,
+    "own_missing": 0,
+    "places": 6,
+    "travel": 114,
+    "cost": 73.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.5,
+    "value": 3.65,
+    "days": 1,
+    "own": 0.018,
+    "own_missing": 0,
+    "places": 5,
+    "travel": 119,
+    "cost": 14.9,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ],
+    "outside_daylight": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "days": 2,
+    "own": 0.008,
+    "own_missing": 0,
+    "places": 10,
+    "travel": 271,
+    "cost": 107.7,
+    "shadow_used": [],
+    "outside_daylight": []
+   }
+  },
+  {
+   "sam": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 0.86,
+    "value": 8.96,
+    "days": 2,
+    "own": -0.794,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 214,
+    "cost": 77.4,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "priya": {
+    "fails": {
+     "G2b": 1,
+     "G11": 1
+    },
+    "utility": 6.48,
+    "value": 16.16,
+    "days": 3,
+    "own": 3.67,
+    "own_missing": 0,
+    "places": 14,
+    "travel": 317,
+    "cost": 62.8,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ],
+    "outside_daylight": []
+   },
+   "family": {
+    "fails": {
+     "G11": 2
+    },
+    "utility": 3.8,
+    "value": 8.42,
+    "days": 2,
+    "own": 0.72,
+    "own_missing": 0,
+    "places": 9,
+    "travel": 219,
+    "cost": 58.8,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ],
+    "outside_daylight": []
+   },
+   "jonas": {
+    "fails": {},
+    "utility": 2.17,
+    "value": 3.6,
+    "days": 1,
+    "own": 1.472,
+    "own_missing": 0,
+    "places": 3,
+    "travel": 61,
+    "cost": 18.0,
+    "shadow_used": [
+     "pl_green_park",
+     "pl_kensington_gardens"
+    ],
+    "outside_daylight": []
+   },
+   "friends": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1,
+     "G12": 1
+    },
+    "utility": 1.44,
+    "value": 12.88,
+    "days": 2,
+    "own": -0.508,
+    "own_missing": 0,
+    "places": 12,
+    "travel": 280,
+    "cost": 115.2,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "margaret": {
+    "fails": {},
+    "utility": 3.72,
+    "value": 5.82,
+    "days": 3,
+    "own": 0.476,
+    "own_missing": 0,
+    "places": 6,
+    "travel": 114,
+    "cost": 73.9,
+    "shadow_used": [],
+    "outside_daylight": []
+   },
+   "jonas+full": {
+    "fails": {
+     "G11": 1
+    },
+    "utility": 1.5,
+    "value": 3.65,
+    "days": 1,
+    "own": 0.018,
+    "own_missing": 0,
+    "places": 5,
+    "travel": 119,
+    "cost": 14.9,
+    "shadow_used": [
+     "pl_kensington_gardens",
+     "pl_green_park"
+    ],
+    "outside_daylight": []
+   },
+   "friends+relaxed": {
+    "fails": {
+     "G2b": 2,
+     "G11": 1
+    },
+    "utility": 2.67,
+    "value": 11.08,
+    "days": 2,
+    "own": 0.008,
+    "own_missing": 0,
+    "places": 10,
+    "travel": 271,
+    "cost": 107.7,
+    "shadow_used": [],
+    "outside_daylight": []
+   }
+  }
+ ],
+ "verdicts": {
+  "sam": {
+   "pairs": [
+    [
+     0.788,
+     false
+    ],
+    [
+     0.0,
+     false
+    ],
+    [
+     0.827,
+     false
+    ],
+    [
+     -0.20799999999999996,
+     false
+    ],
+    [
+     0.0,
+     false
+    ]
+   ],
+   "verdict": "no record planned",
+   "days": 2,
+   "enjoy": 0.0,
+   "sign_p": 1.0,
+   "own_missing": 0
+  },
+  "priya": {
+   "pairs": [
+    [
+     -1.1920000000000002,
+     true
+    ],
+    [
+     -1.1920000000000002,
+     true
+    ],
+    [
+     -1.1920000000000002,
+     true
+    ],
+    [
+     -1.1920000000000002,
+     true
+    ],
+    [
+     -1.1920000000000002,
+     true
+    ]
+   ],
+   "verdict": "harm, but more G11 failures",
+   "days": 3,
+   "enjoy": -0.7199999999999998,
+   "sign_p": 1.0,
+   "own_missing": 0
+  },
+  "family": {
+   "pairs": [
+    [
+     0.25599999999999995,
+     true
+    ],
+    [
+     0.25599999999999995,
+     true
+    ],
+    [
+     0.25599999999999995,
+     true
+    ],
+    [
+     0.186,
+     true
+    ],
+    [
+     0.25599999999999995,
+     true
+    ]
+   ],
+   "verdict": "trade-off: less travel, less enjoyed places",
+   "days": 2,
+   "enjoy": -0.6699999999999999,
+   "sign_p": 0.03125,
+   "own_missing": 0
+  },
+  "jonas": {
+   "pairs": [
+    [
+     1.925,
+     true
+    ],
+    [
+     1.925,
+     true
+    ],
+    [
+     1.925,
+     true
+    ],
+    [
+     1.925,
+     true
+    ],
+    [
+     1.925,
+     true
+    ]
+   ],
+   "verdict": "stable gain",
+   "days": 1,
+   "enjoy": 1.17,
+   "sign_p": 0.03125,
+   "own_missing": 0
+  },
+  "friends": {
+   "pairs": [
+    [
+     0.05400000000000005,
+     false
+    ],
+    [
+     0.05400000000000005,
+     false
+    ],
+    [
+     -0.0030000000000000027,
+     false
+    ],
+    [
+     -0.05400000000000005,
+     false
+    ],
+    [
+     0.32099999999999995,
+     false
+    ]
+   ],
+   "verdict": "no record planned",
+   "days": 2,
+   "enjoy": 0.0,
+   "sign_p": 1.0,
+   "own_missing": 0
+  },
+  "margaret": {
+   "pairs": [
+    [
+     0.0,
+     false
+    ],
+    [
+     0.0,
+     false
+    ],
+    [
+     0.0,
+     false
+    ],
+    [
+     0.30599999999999994,
+     false
+    ],
+    [
+     0.0,
+     false
+    ]
+   ],
+   "verdict": "no record planned",
+   "days": 3,
+   "enjoy": 0.0,
+   "sign_p": 1.0,
+   "own_missing": 0
+  },
+  "jonas+full": {
+   "pairs": [
+    [
+     2.2819999999999996,
+     true
+    ],
+    [
+     2.2819999999999996,
+     true
+    ],
+    [
+     2.2819999999999996,
+     true
+    ],
+    [
+     2.372,
+     true
+    ],
+    [
+     2.372,
+     true
+    ]
+   ],
+   "verdict": "stable gain",
+   "days": 1,
+   "enjoy": 2.2800000000000002,
+   "sign_p": 0.03125,
+   "own_missing": 0
+  },
+  "friends+relaxed": {
+   "pairs": [
+    [
+     0.0,
+     false
+    ],
+    [
+     0.0,
+     false
+    ],
+    [
+     0.0,
+     false
+    ],
+    [
+     0.0,
+     false
+    ],
+    [
+     0.0,
+     false
+    ]
+   ],
+   "verdict": "no record planned",
+   "days": 2,
+   "enjoy": 0.0,
+   "sign_p": 1.0,
+   "own_missing": 0
+  }
+ },
+ "cards": [
+  {
+   "id": "pl_green_park",
+   "title": "A walk through the park's trees and grassland",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "The Green Park",
+    "lat": 51.503929,
+    "lon": -0.143625
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.503929,
+     "lon": -0.143625
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Walk the paths through mature trees and grassland between Piccadilly and Constitution Hill",
+    "duration_min": 60
+   },
+   "best_time": {
+    "time_of_day": [
+     "05:00-24:00"
+    ],
+    "days": [],
+    "time_of_day_days": {},
+    "time_of_day_dates": {},
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Some gates daily 05:00-24:00 (not every entrance)",
+    "daylight": true,
+    "light": "Daylight"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 2,
+     "history_culture": 0,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 0.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-11-30",
+   "_default_duration": true,
+   "_what_if": false
+  },
+  {
+   "id": "pl_kensington_gardens",
+   "title": "A walk along the flower walks and tree avenues",
+   "status": "ready",
+   "kind": "moment",
+   "place": {
+    "name": "Kensington Gardens",
+    "lat": 51.506659,
+    "lon": -0.180373
+   },
+   "approach": {
+    "start_point": {
+     "lat": 51.506659,
+     "lon": -0.180373
+    },
+    "duration_min": 2
+   },
+   "experience": {
+    "what_happens": "Walk the flower walks and tree avenues, sitting at a place to sit on the flower walks",
+    "duration_min": 60
+   },
+   "best_time": {
+    "time_of_day": [
+     "06:00-16:30"
+    ],
+    "days": [],
+    "time_of_day_days": {},
+    "time_of_day_dates": {},
+    "weather": [
+     "any"
+    ],
+    "opening_hours": "Pedestrian gates daily 06:00-16:30 (as currently shown)",
+    "daylight": true,
+    "light": "Daylight"
+   },
+   "features": {
+    "place": {
+     "movement_views": 0,
+     "food": 0,
+     "green_nature": 2,
+     "history_culture": 0,
+     "iconic": 0,
+     "local_novel": 0,
+     "crowds": 0,
+     "walking_effort": 0,
+     "active": 0,
+     "outdoor_exposure": 0,
+     "photo_potential": 0
+    },
+    "moment": {
+     "contrast_reveal": 0,
+     "absorption": 0,
+     "awe": 0,
+     "social_pull": 0
+    }
+   },
+   "cost_gbp": 0.0,
+   "source": "pipeline-shadow",
+   "last_checked": "2026-12-01",
+   "_default_duration": true,
+   "_what_if": false
+  }
+ ],
+ "skipped": [
+  {
+   "record": "p_bazalgette_embankment",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_benjamin_franklin_house",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted",
+    "the official pages disagree on hours (bfh_friday_tickets, bfh_hours_tickets): a person decides which is right",
+    "a closure without machine-readable dates (bfh_closed)"
+   ]
+  },
+  {
+   "record": "p_berkeley_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_cavendish_square_gardens",
+   "why": [
+    "no location",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_christchurch_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_corams_fields",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted"
+   ]
+  },
+  {
+   "record": "p_covent_garden_inigo_jones",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_drury_lane_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_fan_museum",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: fm_price"
+   ]
+  },
+  {
+   "record": "p_floating_pocket_park",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_frameless",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: fr_price"
+   ]
+  },
+  {
+   "record": "p_frith_street_gallery",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_golden_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_grosvenor_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_hamiltons_gallery",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: hg_free"
+   ]
+  },
+  {
+   "record": "p_hanover_square",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_leicester_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_mall_galleries",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_millbank_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_mount_street_gardens",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_notre_dame_de_france",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_pace_gallery",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_rangers_house",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free",
+    "hard facts the quote doesn't support: rh_closed"
+   ]
+  },
+  {
+   "record": "p_soho_square_gardens",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_st_annes_churchyard",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_st_annes_soho",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_st_james_piccadilly",
+   "why": [
+    "no supported opening hours",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_victoria_tower_gardens",
+   "why": [
+    "hours not machine-readable: a person writes them as days and times, quoted",
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  },
+  {
+   "record": "p_wellington_arch",
+   "why": [
+    "no known price (free, donation, or an adult ticket): unknown is never free"
+   ]
+  }
+ ]
+}

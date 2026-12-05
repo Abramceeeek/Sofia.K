@@ -1,0 +1,54 @@
+id: p_st_annes_soho
+name: St Anne's Church, Soho
+kind: church
+area: Soho
+official_url: http://www.stannes-soho.org.uk
+location:
+  lat: 51.512389
+  lon: -0.132052
+pipeline:
+  key: ovt:7b6214b6-2c79-4fa4-badb-1b5508f07861
+  gaps:
+  - B2_quiet_free_central
+  source: overture_places
+notes: An active church. The stored page (a short home page) gives only the address, contacts and a founding date. It does not say that visitors may come in, gives no visiting hours and no service times, and states no price. Nothing here is a visiting plan; do not suggest a time without a source, and never during a service.
+facts:
+- id: sas_address
+  claim: The church is at 55 Dean Street, London W1D 6AF
+  fact_type: location
+  status: researched
+  source: http://www.stannes-soho.org.uk
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 55 Dean Street London W1D 6AF
+experiences:
+- id: e_st_annes
+  title: St Anne's Church, Soho
+  what_you_do: Look at the Church of England church in Soho (whether visitors can go in is not stated on the page read)
+  activity: look
+  status: draft
+  primary: []
+  secondary:
+  - history
+  scores:
+    history:
+      value: 1
+      claims:
+      - sas_since
+  claims:
+  - id: sas_since
+    claim: The church has served Soho since 1686
+    fact_type: history
+    status: researched
+    source: http://www.stannes-soho.org.uk
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Welcome to St Anne's - serving Soho since 1686
+    central: true
+  needs:
+  - Whether visitors may go in, and when (not on the page read)
+  - Visiting hours and service times
+  - Price (none stated; not assumed free)
+  - Duration

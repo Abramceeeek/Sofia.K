@@ -13,8 +13,9 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -23,7 +24,7 @@ from .aspiration import AspirationMap
 from .features import Conditions, moment_features
 from .moments import Moment, Point
 from .personal import DeltaPosterior
-from .planner import (Candidate, DayPlan, LegWeights, candidate_for, extend_dwell, fits_day, hhmm, parse_hhmm,
+from .planner import (PACE_TRAVEL, PACE_TRAVEL_BUDGET, STEEP_AFTER, STEEP_OVER_COST, TRAVEL_OVER_COST, Candidate, DayPlan, LegWeights, candidate_for, extend_dwell, fits_day, hhmm, parse_hhmm,
                       plan_day, spread_to_end)
 from .population import PopulationModel
 from .scoring import contributions, named_weights, value_gbp
@@ -41,6 +42,505 @@ def load_swipe_items(path: Path) -> dict[int, Moment]:
             "id": it.get("moment_id") or f"swipe_{int(num):02d}", "title": it["name"],
             "place": {"name": it["name"]}, "features": {"place": it["place"], "moment": it["moment"]},
             "cost_gbp": it.get("cost_gbp"), "source": "swipe-item"})
+    return out
+
+
+# m326 (the London gate; Abram's acceptance tests, 24 Nov): a day may end at most this early, and no wait longer than
+# FREE_TIME_MIN is left unexplained
+EARLY_MAX_MIN = 45
+FREE_TIME_MIN = 20
+
+
+def _hm(n: int) -> str:
+    h, m = divmod(int(n), 60)
+    return f"{h} hr {m} min" if h and m else f"{h} hr" if h else f"{m} min"
+
+
+def say(st: dict, text: str, first: bool = False) -> None:
+    """m349: a sentence for the person about this stop (free time, a later start, an estimate, no dinner). It goes on
+    the stop's text lines (the blind pair's format, which shows only those) and on `notes`, which the apps show under
+    the stop on the day; before the journey audit's fix the day view never showed it. In place."""
+    for field in ("lines", "notes"):
+        cur = list(st.get(field) or [])
+        st[field] = [text] + cur if first else cur + [text]
+
+
+def state_free_time(stops: list[dict], day_start: str, by_id: Mapping[str, Moment] | None = None,
+                    day_end: str | None = None, weekday: str | None = None, date: str | None = None) -> None:
+    """m326 (G1, G2): a wait before a stop (the planner waits for its best time or its opening) first becomes a longer
+    stay at the place before it, up to the top of that card's own time range (`dwell_targets`) and within its times to
+    go; so does the end of the day, after the last stop. What's still over FREE_TIME_MIN is said as the next stop's
+    first line, as time to yourself near where you are, never an unexplained gap. In place."""
+    by_id = by_id or {}
+
+    def stretch(st: dict, room: int) -> int:
+        m = by_id.get(_base(st["moment_id"]))
+        if m is None or room <= 0 or st.get("lunch") or str(st["moment_id"]).startswith(("lunch@", "dinner@", "mine")):
+            return 0
+        a, d = parse_hhmm(st["arrive"]), parse_hhmm(st["depart"])
+        top = dwell_targets(by_id, [m.id])[m.id]
+        close = max((hi for lo, hi in m.windows(weekday, date) if lo <= a <= hi), default=d)
+        extra = max(0, min(room, top - (d - a), close - d))
+        if extra:
+            st["depart"] = hhmm(d + extra)
+        return extra
+
+    prev, prev_end, prev_name = None, parse_hhmm(day_start), None
+    for st in stops:
+        arrive, travel = parse_hhmm(st["arrive"]), int(st.get("travel_min") or 0)
+        idle = arrive - travel - prev_end
+        if prev is not None and idle > 0:
+            idle -= stretch(prev, idle)
+        if idle > FREE_TIME_MIN and prev is None:
+            # m331: before the first stop it's a later start, not a wait: the planner begins when the first place
+            # is ready (an opening, or the day's shape)
+            say(st, f"A gentle start: your first stop is at {st['arrive']}, so the time before it is yours.", first=True)
+            st["free_before_min"], st["free_before_kind"] = idle, "start"
+        elif idle > FREE_TIME_MIN:
+            where = f" near {prev_name}" if prev_name else ""
+            line = (f"Free time first: about {_hm(idle)} to yourself{where}. Linger, or find a coffee, then head here "
+                    f"for {st['arrive']}.")
+            say(st, line, first=True)
+            st["free_before_min"], st["free_before_kind"] = idle, "wait"
+        prev, prev_end = st, parse_hhmm(st["depart"])
+        # m345: where they are, by the place's own name ("the Royal Festival Hall"), never a stop's whole title
+        # pasted into the sentence ("near A rest in the Royal Festival Hall's free foyers")
+        card = by_id.get(_base(str(st.get("moment_id") or "")))
+        prev_name = st.get("end_name") or (re.split(r"[,:(]", card.place.name)[0].strip() if card else
+                                           _short_title(st.get("title") or ""))
+    if prev is not None and day_end:   # the end of the day: a longer last stay, within its times
+        stretch(prev, parse_hhmm(day_end) - prev_end)
+
+
+def free_after(stops: list[dict], day_end: str | None, by_id: Mapping[str, Moment] | None = None,
+               weekday: str | None = None, date: str | None = None, day_feel: str | None = None) -> dict | None:
+    """m346 (Abram, 24 Nov, G2c: "Is remaining time clearly disclosed and genuinely useful?"; "Free time is clearly
+    presented without making the traveller feel that something is missing"): the time left after the last stop, when
+    it's more than EARLY_MAX_MIN, said as the person's own, with the one thing the plan knows they can do with it: stay
+    on where they are, while it's open. A relaxed day says it's the day they asked for; a fuller one says why nothing
+    was added. Never a reason the planner didn't have."""
+    if not stops or not day_end:
+        return None
+    last = stops[-1]
+    if str(last.get("moment_id") or "").startswith("mine"):
+        return None                     # the person's own plans end the day
+    start, end = parse_hhmm(last["depart"]), parse_hhmm(day_end)
+    if end - start <= EARLY_MAX_MIN:
+        return None
+    free = end - start
+    card = (by_id or {}).get(_base(str(last.get("moment_id") or "")))
+    name = (re.split(r"[,:(]", card.place.name)[0].strip() if card else None)
+    stay_on = None
+    # m352 (review): never "open until" for a public street, a bridge or a place open all day and night
+    always = card is not None and re.search(r"always open|24 hours", card.best_time.hours or "", re.I)
+    if card is not None and not always:
+        arrive = parse_hhmm(last["arrive"])
+        close = max((hi for lo, hi in card.windows(weekday, date) if lo <= arrive <= hi), default=start)
+        if close - start >= 20:
+            # m355 (a review of d6c6ab6: "Tate Modern is open until 17:00" was the traveller's end, not the gallery's
+            # 18:00): the place's own closing time
+            stay_on = f"{name} is open until {hhmm(close)} if you'd like to stay on."
+    head = (f"A relaxed day, as you asked: the rest of it is yours from {last['depart']}"
+            if day_feel == "relaxed" else
+            f"The rest of the day is yours from {last['depart']}")
+    text = f"{head}, about {_hm(free)} until {day_end}."
+    if day_feel != "relaxed":
+        text += " It's kept free rather than filled with a place that suits you less."
+    if stay_on:
+        text += " " + stay_on
+    return {"from": last["depart"], "until": day_end, "min": free, "text": text, "stay_on": bool(stay_on)}
+
+
+BACK_NEAR_KM, BACK_AWAY_KM = 0.6, 3.0   # m353: back within 600 m of a place left earlier, after going over 3 km away
+
+
+def backtracks(stops: list[dict], loved: set[str] | frozenset[str] = frozenset(), meals: bool = False) -> list[str]:
+    """m353 (Abram, 25 Nov: "repeated crossings"): the stops that come back within BACK_NEAR_KM of a place the day left
+    earlier, after going more than BACK_AWAY_KM away (a crossing of London twice). Never a place they loved, a meal
+    or their own time, which are worth the return.
+
+    m384 (`meal_route` experiment; Abram: "Fix the route validation so that the complete sequence includes …
+    lunch, dinner"): with `meals`, a lunch, dinner or coffee stop is checked like any other, so a dinner that takes
+    the day back to where it was is caught. A meal or café the traveller chose themselves (a loved card) still never
+    counts, nor does their own time. A slot comes back as its own id ("dinner@m_x", "m_x#dinner") so the day can be
+    re-planned without that slot; a place comes back as its card."""
+    def km(a, b):
+        dy, dx = (a["lat"] - b["lat"]) * 111.2, (a["lon"] - b["lon"]) * 111.2 * math.cos(math.radians(a["lat"]))
+        return math.hypot(dx, dy)
+    out = []
+    pins = [st.get("pin") for st in stops]
+    for j, st in enumerate(stops):
+        mid = str(st.get("moment_id") or "")
+        key = str(st.get("key") or mid)
+        slot = mid.startswith(("lunch@", "dinner@", "coffee@")) or key.endswith(("#lunch", "#dinner"))
+        if not pins[j] or _base(mid) in loved or mid.startswith("mine") or (slot and not meals):
+            continue
+        for i in range(j - 1):
+            if pins[i] and km(pins[i], pins[j]) < BACK_NEAR_KM and max(
+                    (km(pins[i], pins[k]) for k in range(i + 1, j) if pins[k]), default=0) > BACK_AWAY_KM:
+                out.append(key if slot else _base(mid))
+                break
+    return out
+
+
+def party_cost(stops: list[dict], by_id: Mapping[str, Moment], adults: int, children: int) -> dict:
+    """m353: what a day costs a party: each place at its adult price for the adults and its children's price for the
+    children (free places are free for all), meals and fares per person. Where a card doesn't give a children's price
+    the adult one is used and the place is named, so the total is never lower than the real one."""
+    total, unknown = 0.0, []
+    for st in stops:
+        c = float(st.get("cost_gbp") or 0)
+        m = by_id.get(_base(str(st.get("moment_id") or "")))
+        child = c if c == 0 else (m.child_cost_gbp if m is not None and m.child_cost_gbp is not None and
+                                  st.get("cost_kind") != "food" else None)
+        if children and child is None and c > 0 and st.get("cost_kind") != "food":
+            unknown.append(st.get("title") or st.get("moment_id"))
+        total += c * adults + (c if child is None else child) * children
+    fares = transport_gbp(stops)
+    return {"total_gbp": round(total + fares * (adults + children), 2), "adults": adults, "children": children,
+            "child_price_unknown": unknown, "fares_each_gbp": fares}
+
+
+def party_breakdown(stops: list[dict], by_id: Mapping[str, Moment], adults: int, children: list[int],
+                    adult_budgets: list[float | None] = (), group_budget: float | None = None) -> dict:
+    """m356 (Abram, 25 Nov: budgets per person, with a group total): each traveller's estimated cost and the party's,
+    with what's verified and what's estimated, how costs are split, and any budget a day goes over. Children pay a
+    card's own children's price where its source gives one; otherwise the adult price, named. TfL's children's fares
+    aren't verified, so children's fares are shown at the adult fare and said to be so (the total may be lower)."""
+    fares = transport_gbp(stops)
+    adult_cost, child_cost = {}, {}
+    unknown, not_for = [], []
+    for st in stops:
+        c = float(st.get("cost_gbp") or 0)
+        m = by_id.get(_base(str(st.get("moment_id") or "")))
+        adult_cost[id(st)] = c
+        food = st.get("cost_kind") == "food" or str(st.get("moment_id") or "").startswith(("lunch@", "dinner@"))
+        known = c == 0 or (m is not None and m.child_cost_gbp is not None and not food)
+        child_cost[id(st)] = c if c == 0 or food else (m.child_cost_gbp if known else c)
+        if children and not known and not food:
+            unknown.append(st.get("title") or st.get("moment_id"))
+        min_age = (m.rules or {}).get("min_age") if m is not None else None
+        if children and min_age and min(children) < min_age:
+            not_for.append(f"{st.get('title')}: from age {min_age}")
+    adult_day = round(sum(adult_cost.values()) + fares, 2)
+    child_day = round(sum(child_cost.values()) + fares, 2)
+    people = [{"label": f"Adult {i + 1}", "kind": "adult", "cost_gbp": adult_day,
+               "budget_gbp": (adult_budgets[i] if i < len(adult_budgets) else None)} for i in range(adults)]
+    people += [{"label": f"Child {i + 1} ({age})", "kind": "child", "cost_gbp": child_day, "budget_gbp": None}
+               for i, age in enumerate(children)]
+    for x in people:
+        x["over_gbp"] = round(x["cost_gbp"] - x["budget_gbp"], 2) if x["budget_gbp"] is not None and \
+            x["cost_gbp"] > x["budget_gbp"] + 0.5 else None
+    total = round(sum(x["cost_gbp"] for x in people), 2)
+    notes = ["Each person pays for their own tickets, food and fares: nothing in this day is shared, so nothing is "
+             "split."]
+    if unknown:
+        notes.append("Children's prices aren't known for " + ", ".join(unknown) + ", so the adult price is used.")
+    if children and fares:
+        notes.append("Children's fares are shown at the adult fare: TfL's children's fares aren't checked yet, so the "
+                     "real total may be lower.")
+    over_group = round(total - group_budget, 2) if group_budget is not None and total > group_budget + 0.5 else None
+    return {"travellers": people, "total_gbp": total, "group_budget_gbp": group_budget, "over_group_gbp": over_group,
+            "verified": "Tickets: from each place's own page, with the date checked", "estimated":
+            "Meals without a named place, and fares", "notes": notes, "not_for_children": not_for}
+
+
+MEALS_APART_MIN = 180   # m360 (Abram, 26 Nov): three hours between the starts of two substantial meals (was 120, m353)
+# m360: what a substantial meal is. A restaurant meal, a card that is a meal (`meal: lunch`), and the day's lunch and
+# dinner slots. Coffee, pastries, a market tasting, a bakery or a street-food snack aren't, and are never held apart:
+# "Do not suppress genuine food discoveries simply because they are close together" (Abram)
+MEAL_KINDS = frozenset({"restaurant"})
+
+
+@lru_cache(maxsize=1)
+def _default_kinds() -> dict[str, str]:
+    from .config import DATA_DIR
+    return load_card_kinds(DATA_DIR / "catalogue" / "london.yaml")
+
+
+def substantial_meal(st: dict, card_kinds: Mapping[str, str] | None = None) -> bool:
+    """m360: a stop that is a full lunch or dinner, as opposed to a tasting, a snack or coffee."""
+    key, mid = str(st.get("key") or ""), str(st.get("moment_id") or "")
+    if mid.startswith(("lunch@", "dinner@")) or key.endswith(("#lunch", "#dinner")) or st.get("lunch"):
+        return True
+    base = _base(mid)
+    kinds = card_kinds if card_kinds is not None else _default_kinds()
+    m_kind = kinds.get(base)
+    return m_kind in MEAL_KINDS or (st.get("meal") == "lunch")
+
+
+def meals_close(stops: list[dict], card_kinds: Mapping[str, str] | None = None) -> list[str]:
+    """m353, m360 (Abram, 26 Nov: "A substantial restaurant lunch followed by another substantial lunch 141 minutes
+    later should be rejected"): the named substantial meals that start less than MEALS_APART_MIN after another one.
+    A tasting, a snack or coffee is never counted. A generic meal slot, or the person's own plan, isn't named here:
+    it's the named place that goes."""
+    out, last = [], None
+    for st in stops:
+        if not substantial_meal(st, card_kinds):
+            continue
+        at = parse_hhmm(st["arrive"])
+        mid = str(st.get("moment_id") or "")
+        if last is not None and at - last < MEALS_APART_MIN and not mid.startswith(("lunch@", "dinner@", "mine")):
+            out.append(_base(mid))
+            continue
+        last = at
+    return out
+
+
+TRANSFER_ALWAYS_OK = 30   # m329: a journey of up to this long is never called disproportionate
+
+
+def disproportionate(stops: list[dict], loved: set[str] | frozenset[str] = frozenset()) -> list[dict]:
+    """m329: stops reached by a journey longer than the visit itself (and longer than TRANSFER_ALWAYS_OK): 57 min on
+    the Tube for a 50-min visit isn't a good end to a gentle day. m331 (Abram): a place they said they loved is never
+    called disproportionate: "a 35-minute journey to a place someone loves for two hours can be worthwhile"."""
+    out = []
+    for st in stops:
+        if _base(st["moment_id"]) in loved:
+            continue
+        t = int(st.get("travel_min") or 0)
+        stay = parse_hhmm(st["depart"]) - parse_hhmm(st["arrive"])
+        if t > TRANSFER_ALWAYS_OK and t > stay:
+            out.append(st)
+    return out
+
+
+def avoidable_wait(stops: list[dict], day_start: str, by_id: Mapping[str, Moment], day_end: str | None,
+                   weekday: str | None, date: str | None) -> int:
+    """m331: the minutes of waiting a plan would still state mid-day (over FREE_TIME_MIN each), after longer stays;
+    a later start doesn't count. Measured on a copy, so the plan isn't changed."""
+    import copy
+    trial = copy.deepcopy(stops)
+    state_free_time(trial, day_start, by_id, day_end, weekday, date)
+    return sum(st.get("free_before_min", 0) for st in trial if st.get("free_before_kind") == "wait")
+
+
+def travel_over(stops: list[dict], pace: str | None, skip: Iterable[str] = (), steep: bool = False) -> int:
+    """m333: minutes of the day's travel past its pace's budget (PACE_TRAVEL_BUDGET); 0 with no pace. m387
+    (`travel_budget_v2`): the journeys to the cards in `skip` (the places the traveller explicitly asked for) are the
+    accepted exception, so they aren't counted here; they still count everywhere else. `travel_steep`: each minute
+    past the budget's allowance (STEEP_AFTER) counts as the solver counts it, STEEP_OVER_COST / TRAVEL_OVER_COST more."""
+    budget = PACE_TRAVEL_BUDGET.get(pace) if pace else None
+    skip = set(skip)
+    over = max(0, sum(int(st.get("travel_min") or 0) for st in stops
+                      if _base(str(st.get("moment_id") or "")) not in skip) - budget) if budget else 0
+    return over + (STEEP_OVER_COST // TRAVEL_OVER_COST) * max(0, over - STEEP_AFTER) if steep else over
+
+
+def _travelled(stops: list[dict], cards: set[str] | frozenset[str] = frozenset()) -> int:
+    """m387: the minutes of the journeys to these cards (every journey, without `cards`)."""
+    return sum(int(st.get("travel_min") or 0) for st in stops
+               if not cards or _base(str(st.get("moment_id") or "")) in cards)
+
+
+def travel_record(stops: list[dict], target: int | None, hard_max: int | None, loved: Iterable[str] = (),
+                  must_go: Iterable[str] = (), earlier_min: int = 0) -> dict:
+    """m387 (Abram, Batch 18): the day's travel against the soft target and the traveller's own maximum, kept on every
+    planned day as structured data (reporting only). `minutes` is the sum of the stops' `travel_min`; the journeys to
+    the places they asked for (`to_must_go_min`) and to the other places they loved (`to_loved_min`) are counted
+    apart. An overrun is the accepted must-go exception only when the day is within its target without the journeys
+    to the places they asked for. `hard_violation` counts `earlier_min` too (an earlier stretch of the same day)."""
+    must, loved_ = set(must_go), set(loved) - set(must_go)
+    minutes = _travelled(stops)
+    to_must = _travelled(stops, must) if must else 0
+    over = max(0, minutes - target) if target else 0
+    return {"minutes": minutes, "target": target, "hard_max": hard_max, "over_target_min": over,
+            "to_loved_min": _travelled(stops, loved_) if loved_ else 0, "to_must_go_min": to_must,
+            "exception": "must_go" if over and to_must and minutes - to_must <= target else None,
+            "hard_violation": hard_max is not None and minutes + earlier_min > hard_max}
+
+
+NEAR_CHOSEN_KM = 1.0    # m387: a stop this close to a place they loved or asked for is "close to" it
+WALK_JOURNEY_MIN = 15   # m387: a journey this short is never named as the reason for a day's travel
+
+
+def _pin_km(a: Mapping, b: Mapping) -> float:
+    dy, dx = (a["lat"] - b["lat"]) * 111.2, (a["lon"] - b["lon"]) * 111.2 * math.cos(math.radians(a["lat"]))
+    return math.hypot(dx, dy)
+
+
+def _names(stops: list[dict], cards: set[str]) -> str:
+    return " and ".join([st["title"] for st in stops if _base(str(st.get("moment_id") or "")) in cards][:2])
+
+
+def counted_stops(stops: list[dict]) -> int:
+    """m387: the stops that count towards the number asked for (planner._counted): all but dinner, a coffee and the
+    person's own time."""
+    return sum(1 for st in stops if not st.get("mine") and not str(st.get("moment_id") or "").startswith(
+        ("dinner@", "coffee@", "mine")) and not str(st.get("key") or "").endswith("#dinner"))
+
+
+def fewer_line(hard_max: int) -> str:
+    """m387: a day with fewer stops than asked because of the traveller's own travel limit (checked before it's said)."""
+    return (f"Fewer stops than you asked for today: more wouldn't fit within the {hard_max}-min travel limit you set. "
+            "Raise the limit for a fuller day.")
+
+
+def nothing_fits_line(hard_max: int) -> str:
+    """m387: a day with nothing planned because of the traveller's own travel limit (checked before it's said)."""
+    return f"Nothing fits this day within the {hard_max}-min travel limit you set. Raise the limit to plan it."
+
+
+def travel_lines(rec: dict, stops: list[dict], loved: Iterable[str] = (), must_go: Iterable[str] = (),
+                 left_out: Sequence[str] = ()) -> list[str]:
+    """m387 (Abram, Batch 18): what the day's travel means, in plain words, from its `travel_record`. Silent when the
+    day is within its target and nothing was left out. Three cases are kept apart:
+    - over the soft target: a warning with the reason (the journeys to places they loved, kept as the trade-off, or
+      the longest journey);
+    - over it because of a place they asked for: the accepted exception, said as such;
+    - their own maximum: a place it kept out (`left_out`, titles), or that it was kept. It never says a limit was kept
+      when it wasn't."""
+    must, loved_ = set(must_go), set(loved) - set(must_go)
+    out = []
+    h = rec.get("hard_max")
+    if rec["over_target_min"]:
+        line = (f"More travel than your usual today: about {rec['minutes']} min of journeys, against about "
+                f"{rec['target']} for your pace.")
+        if rec["to_must_go_min"]:
+            line += (f" {rec['to_must_go_min']} min of it is getting to {_names(stops, must)}, which you asked for"
+                     + (", so we've allowed the extra travel." if rec["exception"] == "must_go" else "."))
+        if rec["to_loved_min"]:
+            names = _names(stops, loved_)
+            line += (f" {rec['to_loved_min']} min of it is getting to {names}, kept because "
+                     + ("they're places" if " and " in names else "it's a place") + " you said you loved.")
+        far = max(stops, key=lambda st: int(st.get("travel_min") or 0)) if stops else None
+        chosen = [st for st in stops if _base(str(st.get("moment_id") or "")) in must | loved_]
+        if far is not None and far not in chosen and int(far.get("travel_min") or 0) > WALK_JOURNEY_MIN:
+            t = int(far.get("travel_min") or 0)
+            # the journey out to a place they loved or asked for can end at its neighbour (the museum beside the
+            # hill): said as what it is, by where it ends, never moved onto the loved place's own journey
+            by = next((st for st in chosen if far.get("pin") and st.get("pin")
+                       and _pin_km(far["pin"], st["pin"]) <= NEAR_CHOSEN_KM), None)
+            if by is not None:
+                why = ("which you asked for" if _base(str(by.get("moment_id") or "")) in must
+                       else "a place you said you loved")
+                line += f" The longest journey, about {t} min, is out to {far['title']}, close to {by['title']}, {why}."
+            else:
+                line += f" The longest journey is about {t} min, to {far['title']}."
+        if h is not None and not rec["hard_violation"]:
+            line += f" It stays within the {h}-min limit you set."
+        out.append(line)
+    if h is not None and rec["hard_violation"]:   # never planned so; said if it ever happens
+        out.append(f"About {rec['minutes']} min of journeys today: more than the {h}-min limit you set.")
+    for title in left_out[:2]:
+        out.append(f"{title} isn't in today's plan: getting there would take the day past the {h}-min travel limit "
+                   "you set. Raise the limit to include it.")
+    return out
+
+
+def _short_title(title: str) -> str:
+    return title.split(":")[0].strip() if title else ""
+
+
+def load_swipe_types(path: Path) -> dict[int, list[str]]:
+    """m326: each swipe place's kind (catalogue.TAXONOMY types), e.g. Sky Garden → [tower, roof_garden]."""
+    with open(path, encoding="utf-8") as f:
+        d = yaml.safe_load(f)
+    return {int(num): list(it.get("types") or []) for num, it in d["items"].items()}
+
+
+def load_card_kinds(path: Path) -> dict[str, str]:
+    """m326: each London card's kind, from the catalogue (data/catalogue/london.yaml); a missing file means none."""
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {k: v.get("type") for k, v in (d.get("experiences") or {}).items() if v.get("type")}
+
+
+HIGH_VIEWS = ("tower", "roof_garden")   # m331: catalogue kinds that show London from above (one a day)
+RIDE_CATEGORY = "transport_experience"  # m333: the river bus, boat trips, the cable car: rides, not stops
+
+
+@lru_cache(maxsize=1)
+def high_views() -> frozenset[str]:
+    """m331: the cards that show London from above (a tower or a roof garden): a day holds at most one."""
+    from .config import DATA_DIR
+    kinds = load_card_kinds(DATA_DIR / "catalogue" / "london.yaml")
+    return frozenset(k for k, v in kinds.items() if v in HIGH_VIEWS)
+
+
+@lru_cache(maxsize=1)
+def rides() -> frozenset[str]:
+    """m333: the cards that are rides (catalogue category transport_experience): a ride starts from a stop near its
+    start, so the journey to Greenwich comes with Greenwich (Abram, 24 Nov)."""
+    from .config import DATA_DIR
+    path = DATA_DIR / "catalogue" / "london.yaml"
+    if not path.exists():
+        return frozenset()
+    with open(path, encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return frozenset(k for k, v in (d.get("experiences") or {}).items() if v.get("category") == RIDE_CATEGORY)
+
+
+def kept_out(ready: list[Moment], swipes: list[tuple[int, str]], swipe_types: Mapping[int, list[str]],
+             card_kinds: Mapping[str, str], company: str | None,
+             activity: str | None = None, children: Sequence[int] | None = None,
+             explicit_kinds: Sequence[str] = ()) -> list[tuple[str, list[str]]]:
+    """m326 (the London gate, G4 and G5; Abram's acceptance tests, 24 Nov): cards never planned for this person, as
+    extra "didn't enjoy" entries (D100 keeps those out of every plan):
+    - **a kind they didn't enjoy:** every card of a kind (a rooftop garden, a tower, a market) where they said they
+      didn't enjoy a place of that kind, unless they loved or were fine with another place of the same kind;
+    - **an age rule:** a card whose own rules set a minimum age (`rules.min_age`), when they travel as a family. The
+      children's ages aren't asked, so a family never gets it (the Santander Cycles bike ride needs riders of 14+);
+    - **only with children** (m340): a card for children with their adults (`rules.with_children`: the Diana Memorial
+      Playground admits only adults supervising children up to 12) is never planned unless they travel as a family;
+    - **a gentle pace** (m329, Abram: "never compromise the traveller's stated pace"): someone who asked for a gentle
+      day never gets a strenuous card (`active` 2: a bike ride, a swim, karting).
+
+    m358: a trip's own children (`children`, their ages, from "Who's going") count too, whatever the profile says: an
+    age rule keeps a card out when any child is under it, and a place only for children with their adults is allowed."""
+    # m369 (Abram, 28 Nov: "One disliked museum must not automatically exclude every museum"): a place they didn't
+    # enjoy keeps out that place's own cards (D100, in the callers), and similar places lose a little
+    # (`similar_penalties`); a whole kind is kept out only when they said so of the kind itself (`explicit_kinds`:
+    # a visitor's "Not for me" on a kinds-of-places card). `swipes` and `swipe_types` stay for the callers.
+    out = []
+    said = set(explicit_kinds)
+    kinds = [m.id for m in ready if card_kinds.get(m.id) in said]
+    if kinds:
+        out.append(("kinds you said aren't for you: " + ", ".join(sorted(said)), kinds))
+    if children:
+        aged = [m.id for m in ready if (m.rules or {}).get("min_age") and min(children) < m.rules["min_age"]]
+        if aged:
+            out.append(("a minimum age, with children", aged))
+        # a place for children up to an age (the playground: up to 12) needs a child that young in the party
+        old = [m.id for m in ready if (m.rules or {}).get("with_children") and (m.rules or {}).get("max_child_age")
+               is not None and min(children) > m.rules["max_child_age"]]
+        if old:
+            out.append(("only with younger children", old))
+    elif company == "family":
+        aged = [m.id for m in ready if (m.rules or {}).get("min_age")]
+        if aged:
+            out.append(("a minimum age, with children", aged))
+    else:   # m340: a place only for children with their adults (the Diana Memorial Playground) is for families only
+        kids = [m.id for m in ready if (m.rules or {}).get("with_children")]
+        if kids:
+            out.append(("only with children", kids))
+    if activity == "gentle":
+        hard = [m.id for m in ready if (m.features.place.get("active") or 0) >= 2]
+        if hard:
+            out.append(("a gentle pace", hard))
+    return out
+
+
+def similar_penalties(ready: list[Moment], swipes: list[tuple[int, str]], swipe_cards: Mapping[int, tuple[str, list[str]]],
+                      know) -> dict[str, float]:
+    """m369: each card's loss for being like a place they didn't enjoy, by the same rule as the engine
+    (`match.similar_cut`). A swipe place with no card counts by its kind ("swipe:N" in `know.kinds`)."""
+    from .match import similar_cut
+
+    def targets(item: int) -> list[str]:
+        return list(swipe_cards[item][1]) or [f"swipe:{item}"]
+    dislikes = [(t, swipe_cards[i][0]) for i, r in swipes if r == "didnt_enjoy" and i in swipe_cards
+                for t in targets(i)]
+    if not dislikes:
+        return {}
+    likes = [t for i, r in swipes if r in ("loved", "fine") and i in swipe_cards for t in targets(i)]
+    out = {}
+    for m in ready:
+        cut, *_ = similar_cut(m.id, dislikes, likes, know)
+        if cut:
+            out[m.id] = cut
     return out
 
 
@@ -81,6 +581,11 @@ class Brief:
     budget_gbp: float | None = None
     day_label: str = "A day out in London"
     weekday: str | None = None     # "mon".."sun": cards closed that day are left out
+    date: str | None = None        # m329: "YYYY-MM-DD": a card's dated closures and early closings apply
+    extra: bool = False            # m329: more places than asked, to fill the day: only genuine matches (no floor relaxing)
+    base_stops: int | None = None  # m333: with `extra`, the places the person asked for; the rest must be strong matches
+    extra_bonus: float | None = None   # m346: with `extra`, what each extra place is worth to the solver (by day feel)
+    pace: str | None = None        # m331: the person's stated pace ("gentle", "medium", "full_on"): journey costs
     temp_c: float | None = None
     rain_prob: float | None = None
     time_limit_s: float = 2.0
@@ -89,7 +594,22 @@ class Brief:
     lunch: bool = True             # D122: False for a trip's one place on the way from the airport (never lunch)
     mine: tuple[Block, ...] = ()   # m200: the person's own time that day, planned around
     relaxed: bool = False          # m200: "a relaxed day": longer at each place, as for a person whose pace is relaxed
+    max_theme: int = 2             # m376: D127's history-and-culture stops a day (the `history` experiment can raise it)
+    history_groups: tuple[tuple[str, str], ...] = ()   # m376 `history_kinds`: (card, its kind) pairs, one of a kind a day
+    history_adjacent: bool = False   # m378 `history_heavy`: an explicit history-heavy day may put history stops in a row
+    daylight: bool = False         # m382 `daylight` experiment: daylight-only outdoor cards between sunrise and sunset
+    coffee: tuple[str, ...] = ()   # m382 `coffee` experiment: venues (data/coffee.yaml) offered as a sit-down coffee
+    avoid_slots: tuple[str, ...] = ()   # m384 `meal_route`: meal or café slots ruled out ("dinner@m_x", "m_x#dinner")
+    extra_ok: frozenset | None = None   # m384 `full_discovery`: cards that may be an extra place (good discovery or better)
+    fast_search: bool = False      # m385 `fast_search` experiment: the same model, encoded for the solver's own checks
+    loved_value: bool = False      # m396 `loved_value` experiment: a loved place's own bounded contribution (preference.py)
     food_in_budget: bool = True    # m217: lunch counts towards the budget unless the person leaves food out of it
+    # m387 (Abram, Batch 18): the traveller's own maximum for the day's journeys, in minutes: a hard limit, never
+    # exceeded (with or without any experiment: a restriction they set is never ignored)
+    travel_max_min: int | None = None
+    must_go: tuple[str, ...] = ()  # m387: the cards the traveller explicitly asked for (not merely loved)
+    travel_v2: bool = False        # m387 `travel_budget_v2` experiment: every journey at full cost, must-go exception
+    travel_steep: bool = False     # m387 `travel_steep` (with v2): much more per minute past the target's allowance
 
 
 @dataclass(frozen=True)
@@ -173,6 +693,11 @@ class PlanNotes:
     value: float = 0.0             # the plan's worth by the person's own estimated weights (stops − transfer penalties)
     value_usual: float | None = None   # D113: the usual plan's worth, when the popularity nudge was tried
     nudged: bool = False               # D113: the nudged plan was kept (it lost ≤ NUDGE_CAP against the usual one)
+    # m387: `value` keeps its definition (a journey to a loved place at the base transfer cost only), so it compares
+    # with earlier batches; `value_full` charges every journey its full cost for the person's pace (Abram, Batch 18)
+    value_full: float = 0.0
+    limit_out: list[str] = field(default_factory=list)   # m387: cards left out by the traveller's own travel limit
+    leg_cost: tuple | None = None   # m393: (legacy, full) penalty callables (travel_min, card id), for each discovery's own journey
 
 
 BUFFER_WALK_MIN, BUFFER_TRANSIT_MIN = 5, 10   # D100 (GUESS): breathing space after a walk / a Tube or bus leg
@@ -189,11 +714,146 @@ LUNCH_START = (11 * 60 + 30, 13 * 60 + 30)
 
 LUNCH_MIN = 45
 
+# m326 (the London gate, G2; reviews of 24 Nov: "evening food for night people"): a day that runs into the evening
+# gets one dinner stop, like lunch: a flexible "dinner near X" slot of an hour, starting 18:00-20:30, scored as neutral.
+# It counts as one of the day's places, so a day that would otherwise end early is filled with a meal, not padding.
+DINNER_START = (18 * 60, 20 * 60 + 30)
+DINNER_MIN = 60
+DINNER_FROM_END = 19 * 60 + 30     # only for a day that ends at 19:30 or later
+DINNER_OF_LUNCH = 1.5              # GUESS: dinner costs about 1.5 times the day's lunch
+EXTRA_MIN_P = 0.65                 # m333: an extra place's chance of Good, at least (the places asked for: 0.5)
+# m386 (Abram, Batch 18: "A discovery may only be included in a proposed itinerary if its complete incremental value is
+# worthwhile after travel time, transport cost, opening hours, suitability, preference fit, and its effect on the
+# remaining day. Compare including it against ending the day earlier"), experiment `discovery_offer`: a Full day's
+# try that adds a good discovery is kept only when the person's own value of the whole day (its places' predicted
+# enjoyment less every journey's cost, PlanNotes.value, or value_full under travel_budget_v2) beats the day that ends
+# earlier by at least DISCOVERY_MIN_GAIN, D113's own tolerance for a near-tie. Otherwise it is only offered, labelled.
+DISCOVERY_MIN_GAIN = 0.1
+
+
+# m393 (Abram, Batch 18 review: "restaurants, cafés, food stops, meal slots, transport, toilets and rest stops are not
+# discoveries; they belong to their own recommendation categories"): what counts as a visitor experience, in one place
+NON_EXPERIENCE_KINDS = frozenset({"restaurant", "cafe", "bakery", "food_street", "toilet", "transport", "station"})
+NON_EXPERIENCE_SLOTS = ("lunch@", "dinner@", "coffee@", "mine")
+
+
+def is_visitor_experience(moment: "Moment | None", kind: str | None = None, key: str | None = None) -> bool:
+    """m393: a genuine visitor experience, from the card's own fields and the catalogue kind. Not: a restaurant,
+    café, bakery or other food stop (the catalogue kind, a meal card, or a card priced as food), a meal or coffee slot
+    ("lunch@", "dinner@", "coffee@", "<card>#lunch", "<card>#dinner"), transport or a toilet, or a rest (a card with
+    the feeling word "Resting", or a park break). A walk, market, view or ride is one."""
+    key = key or (moment.id if moment is not None else "")
+    if key.startswith(NON_EXPERIENCE_SLOTS) or key.endswith(("#lunch", "#dinner")):
+        return False
+    if kind in NON_EXPERIENCE_KINDS:
+        return False
+    if moment is None:
+        return True
+    if moment.meal or moment.cost_kind == "food" or (moment.feel_word or "") == "Resting":
+        return False
+    return "park_break" not in moment.id
+
+
+def discoveries_in(stops: list[dict], classes: Mapping[str, str], cards: Mapping[str, "Moment"] | None = None,
+                   kinds: Mapping[str, str] | None = None) -> list[str]:
+    """The good discoveries (the match engine's class) among a day's places; m393: only visitor experiences, when
+    the cards are given (a food stop, a rest or a slot is judged as an ordinary stop, never as a discovery)."""
+    return [_base(st["moment_id"]) for st in stops
+            if st.get("rateable") and classes.get(_base(st["moment_id"])) == "good_discovery"
+            and (cards is None or is_visitor_experience((cards or {}).get(_base(st["moment_id"])),
+                                                        (kinds or {}).get(_base(st["moment_id"])),
+                                                        st.get("key") or st["moment_id"]))]
+
+
+def beyond_the_ask(disc: list[str], earlier: list[dict], tried: list[dict], asked: int,
+                   cards: Mapping[str, "Moment"] | None = None, kinds: Mapping[str, str] | None = None) -> list[str]:
+    """m394 (Batch 19's evaluation: Sam's Friday kept 2 visitor experiences for the 3 asked when its extra tries were
+    offered rather than included, because the shorter day counted a rest stop as one of them): a discovery that only
+    brings the day up to the number of places the traveller asked for meets their request and isn't optional, so it
+    isn't judged as a discovery. Of `disc` (the try's added discoveries), the best by predicted enjoyment, up to the
+    earlier-ending day's shortfall of visitor experiences against `asked`, are taken out; the rest are returned."""
+    def main(st):
+        b = _base(st["moment_id"])
+        return st.get("rateable") and is_visitor_experience((cards or {}).get(b), (kinds or {}).get(b),
+                                                            st.get("key") or st["moment_id"])
+    short = max(0, asked - sum(1 for st in earlier if main(st)))
+    if not short or not disc:
+        return list(disc)
+    pred = {_base(st["moment_id"]): st.get("predicted") or 0.0 for st in tried}
+    meets = set(sorted(disc, key=lambda m: -pred.get(m, 0.0))[:short])
+    return [m for m in disc if m not in meets]
+
+
+EARLY_END_LINE = ("We've found no additional strong matches that fit the remaining time and your travel "
+                  "preferences.")
+OFFER_LINE = "Here is an optional nearby discovery you could consider."
+
+
+# m393: what each discovery adds, by its own figures (leave-one-out), apart from the whole try's change
+MOVED_MIN = 10   # a place that now starts at least this much earlier or later has moved
+
+
+def discovery_figures(mid: str, stops: list[dict], earlier: list[dict] | None, view, start, legs, *, fit: str | None,
+                      p_good: float | None, own: float, earlier_own: float | None, full: bool) -> dict:
+    """m393: one discovery's own value in the day it was tried in. `stops` is the try, `earlier` the day that ends
+    earlier, `view` the travel estimate the plan used, `legs(travel_min, base_id)` the plan's leg penalty (the full
+    cost under `travel_budget_v2`). The journey it adds is the legs into and out of it less the direct leg that would
+    replace them; `incremental_value` is its enjoyment less that journey's cost; `try_change` the whole try's change
+    against ending earlier (the include/offer test), which is shared by every discovery in that try."""
+    idx = next((i for i, st in enumerate(stops) if _base(st["moment_id"]) == mid and st.get("rateable")), None)
+    st = stops[idx] if idx is not None else {}
+    enjoy = st.get("predicted")
+    leg_in = int(st.get("travel_min") or 0)
+    nxt = stops[idx + 1] if idx is not None and idx + 1 < len(stops) else None
+    leg_out = int(nxt.get("travel_min") or 0) if nxt else 0
+    a = stops[idx - 1].get("pin") if idx else (start.model_dump() if start is not None else None)
+    direct = 0
+    if nxt is not None and a and nxt.get("pin"):
+        direct = int(round(view.minutes(Point(**a), Point(**nxt["pin"]))))
+    elif nxt is not None:
+        direct = max(leg_in, leg_out)   # no pin to measure from: the longer of the two legs, the cautious reading
+    added = max(0, leg_in + leg_out - direct)
+    after = _base(nxt["moment_id"]) if nxt else ""
+    cost = legs(leg_in, mid) + (legs(leg_out, after) if nxt else 0.0) - (legs(direct, after) if nxt else 0.0)
+    pen = round(max(0.0, cost), 4)
+    ids = lambda sts: [_base(x["moment_id"]) for x in sts if x.get("rateable")]   # noqa: E731
+    gone, moved = [], []
+    if earlier is not None:
+        now = {_base(x["moment_id"]): x for x in stops if x.get("rateable")}
+        for x in earlier:
+            b = _base(x["moment_id"])
+            if not x.get("rateable"):
+                continue
+            if b not in now:
+                gone.append(b)
+            elif abs(parse_hhmm(now[b]["arrive"]) - parse_hhmm(x["arrive"])) >= MOVED_MIN:
+                moved.append(b)
+    end_now = max((parse_hhmm(x["depart"]) for x in stops), default=0)
+    end_before = max((parse_hhmm(x["depart"]) for x in earlier or []), default=end_now)
+    return {"fit": fit, "p_good": None if p_good is None else round(p_good, 3),
+            "enjoyment": None if enjoy is None else round(float(enjoy), 3),
+            "added_journey_min": added, "journey_cost": pen, "full_cost": bool(full),
+            "incremental_value": None if enjoy is None else round(float(enjoy) - pen, 3),
+            "effect_on_day": {"dropped": gone, "moved": moved, "ends_later_min": max(0, end_now - end_before)},
+            "try_change": None if earlier_own is None else round(own - earlier_own, 3)}
+
+
+def discovery_worthwhile(own_with: float, own_without: float | None, min_gain: float = DISCOVERY_MIN_GAIN) -> bool:
+    """m386: include a discovery only when the whole day with it is worth clearly more to the person than the day
+    that ends earlier without it; with no day to compare, never."""
+    return own_without is not None and own_with - own_without >= min_gain
+DINNER_BONUS = 1.0                 # m334: what a dinner adds to a day that runs into the evening (utility units)
+
 
 LUNCH_BONUS = 5.0
 
 
-LUNCH_CARD_MIN = 0.5   # a food card is offered as the lunch stop only if the person is predicted to like it this much
+# m321 (Abram, 21-23 Nov: "it is not showing in any London trip"): a food card is offered as the lunch stop when the
+# person is predicted to like it at least as much as an ordinary lunch. Its price counts only above the ordinary
+# lunch's (`Brief.lunch_gbp`), which the person pays either way; the "lunch near X" slot is scored 0 for the same
+# reason. Before, a food card needed +0.5 with its whole price counted, so no food place reached a London trip.
+LUNCH_CARD_MIN = 0.0
+POP_COST_PER_GBP = 0.025   # the population's cost weight, 0.25 per £10 (priors.yaml), when no person's is given
 
 
 # Journey round 2 (8 Oct): a day that starts at least this long before the lunch window (10:15 or earlier) never
@@ -249,32 +909,80 @@ def dwell_targets(by_id: dict[str, Moment], ids: list[str]) -> dict[str, int]:
 
 
 def lunch_candidates(real: list, by_id: dict[str, Moment], brief: Brief,
-                     liked: Mapping[str, float] | None = None) -> list:
-    """The planner's candidates plus the lunch options (D102): each food card the person is predicted to like
-    (utility ≥ LUNCH_CARD_MIN) again as "<id>#lunch", allowed to start only in the lunch window (sharing a variant
-    group with the card, so a plan holds one of the two), and a flexible "lunch near X" slot beside every place,
-    scored as neutral (0). Nothing is added if the day doesn't span lunch. `liked` holds the person's own
-    utilities when the planner's are nudged (D113), so a popular food card still counts as liked."""
+                     liked: Mapping[str, float] | None = None, cost_per_gbp: float = POP_COST_PER_GBP,
+                     food_pull: float = 0.0) -> list:
+    """The planner's candidates plus the lunch options (D102): each food card the person is predicted to like at
+    least as much as an ordinary lunch (m321) again as "<id>#lunch", allowed to start only in the lunch window
+    (sharing a variant group with the card, so a plan holds one of the two), and a flexible "lunch near X" slot beside
+    every place, scored as neutral (0). Nothing is added if the day doesn't span lunch. `liked` holds the person's own
+    utilities when the planner's are nudged (D113), so a popular food card still counts as liked. `cost_per_gbp` is
+    the person's own cost weight per £ (a positive size): the ordinary lunch's money is given back to the food card,
+    since the person spends it either way."""
     day_start, day_end = parse_hhmm(brief.start_time), parse_hhmm(brief.end_time)
     if not brief.lunch or not spans_lunch(day_start, day_end):
-        return [c for c in real if not by_id[c.moment_id].meal]   # meal cards only ever serve as lunch (D104)
+        # meal cards only ever serve as lunch (D104); an evening still gets its dinner slot (m326)
+        return with_dinners([c for c in real if not by_id[c.moment_id].meal], real, by_id, brief, liked,
+                            cost_per_gbp, food_pull)
     lo, hi = LUNCH_START
     out = []
     for c in real:
         m = by_id[c.moment_id]
         own = (liked or {}).get(c.moment_id, c.utility)
-        if (m.features.place.get("food") or 0) >= 2 and (m.cost_gbp or 0) > 0 and own >= LUNCH_CARD_MIN:
+        credit = cost_per_gbp * min(m.cost_gbp or 0.0, float(brief.lunch_gbp))   # m321: the ordinary lunch's money
+        if (m.features.place.get("food") or 0) >= 2 and (m.cost_gbp or 0) > 0 and own + credit >= LUNCH_CARD_MIN:
             wins = tuple((max(a, lo), min(b, hi + c.duration_min)) for a, b in c.windows
                          if max(a, lo) + c.duration_min <= min(b, hi + c.duration_min))
             if wins:
                 c = replace(c, group=c.group or f"meal:{c.moment_id}")
-                out.append(replace(c, moment_id=f"{c.moment_id}#lunch", windows=wins, lunch=True))
+                out.append(replace(c, moment_id=f"{c.moment_id}#lunch", windows=wins, lunch=True,
+                                   utility=c.utility + credit))
         if not m.meal:
             out.append(c)
     slot = lambda mid, p: Candidate(mid, p, p, LUNCH_MIN, ((lo, hi + LUNCH_MIN),), 0.0, float(brief.lunch_gbp),
                                     None, "moment", lunch=True)
     out += [slot(f"lunch@{c.moment_id}", c.end) for c in real]
     out.append(slot("lunch@start", brief.start))   # D104: lunch near the start point, too
+    return with_dinners(out, real, by_id, brief, liked, cost_per_gbp, food_pull)
+
+
+def with_dinners(out: list, real: list, by_id: Mapping[str, Moment], brief: Brief,
+                 liked: Mapping[str, float] | None, cost_per_gbp: float, food_pull: float) -> list:
+    """`out` plus the evening's dinner options (m334), with each food card that serves as a dinner sharing a group with
+    its visit, so a plan holds one of the two."""
+    dinners = dinner_candidates(real, brief, by_id, liked, cost_per_gbp, food_pull)
+    named = {c.moment_id.split("#")[0]: c.group for c in dinners if "#dinner" in c.moment_id}
+    out = [replace(c, group=named[c.moment_id]) if c.moment_id in named and not c.lunch else c for c in out]
+    return out + dinners
+
+
+def dinner_candidates(real: list, brief: Brief, by_id: Mapping[str, Moment] | None = None,
+                      liked: Mapping[str, float] | None = None, cost_per_gbp: float = POP_COST_PER_GBP,
+                      food_pull: float = 0.0) -> list:
+    """m326: a "dinner near X" slot beside every place, for a day ending at DINNER_FROM_END or later; one dinner a
+    plan. m334 (Abram, 24 Nov: "Dinner should be scored against the person's food interest, budget and preferences,
+    not inserted as an unpersonalised placeholder"; "use named, verified venues when possible"):
+    - every dinner carries DINNER_BONUS (a day that runs into the evening includes dinner unless it doesn't fit the
+      day or its budget) plus the person's own liking for food (`food_pull`, their weight on food, never below 0);
+    - each food card open in the dinner window (Beigel Bake, the Soho and Chinatown evening, a steakhouse) is also a
+      named dinner, "<id>#dinner", scored by the person's own liking for it plus the ordinary dinner's money, as
+      lunch's food cards are (m321). Cards that only serve lunch (`meal: lunch`) never are."""
+    if not brief.lunch or parse_hhmm(brief.end_time) < DINNER_FROM_END:
+        return []
+    lo, hi = DINNER_START
+    gbp = round(float(brief.lunch_gbp) * DINNER_OF_LUNCH)
+    out = [Candidate(f"dinner@{c.moment_id}", c.end, c.end, DINNER_MIN, ((lo, hi + DINNER_MIN),),
+                     DINNER_BONUS + food_pull, float(gbp), None, "moment", dinner=True) for c in real]
+    for c in real:
+        m = (by_id or {}).get(c.moment_id)
+        if m is None or m.meal or (m.features.place.get("food") or 0) < 2 or not (m.cost_gbp or 0) > 0:
+            continue
+        wins = tuple((max(a, lo), min(b, hi + c.duration_min)) for a, b in c.windows
+                     if max(a, lo) + c.duration_min <= min(b, hi + c.duration_min))
+        own = (liked or {}).get(c.moment_id, c.utility)
+        credit = cost_per_gbp * min(m.cost_gbp or 0.0, float(gbp))   # the ordinary dinner's money, given back
+        if wins and own + credit >= LUNCH_CARD_MIN:   # liked at least as much as an ordinary dinner
+            out.append(replace(c, moment_id=f"{c.moment_id}#dinner", windows=wins, dinner=True,
+                               group=c.group or f"meal:{c.moment_id}", utility=c.utility + credit + DINNER_BONUS))
     return out
 
 
@@ -305,22 +1013,26 @@ def personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mome
                   loved: list[tuple[str, list[str]]] = (), disliked: list[tuple[str, list[str]]] = (),
                   familiar: bool = False, keep: set[str] | frozenset[str] = frozenset(),
                   exclude: set[str] | frozenset[str] = frozenset(), popularity: Mapping[str, float] | None = None,
-                  cap: float = NUDGE_CAP) -> tuple[DayPlan, list[dict], list[dict], PlanNotes]:
+                  cap: float = NUDGE_CAP, penalty: Mapping[str, float] | None = None,
+                  ) -> tuple[DayPlan, list[dict], list[dict], PlanNotes]:
     """The personalised plan (see `_personal_plan`). D113: with `popularity` (card → reference share of plans), a
     second plan is made with each card's utility lowered by NUDGE_GAMMA × its share, and it is kept only if, by the
     person's own estimated weights, it loses at most `cap` against the usual plan and is no less feasible."""
     args = (pop, post, moments, brief, travel, must_do, amap, fields, end_window, loved, disliked, familiar,
             keep, exclude)
-    usual = _personal_plan(*args)
+    usual = _personal_plan(*args, penalty=penalty)
     if not popularity:
         return usual
     # the second solve only looks for near-ties, so it gets half the time (at least 0.3 s): a plan request stays quick
     quick = replace(brief, time_limit_s=max(0.3, brief.time_limit_s / 2))
-    nudged = _personal_plan(*args[:3], quick, *args[4:], offset={k: NUDGE_GAMMA * v for k, v in popularity.items()})
+    nudged = _personal_plan(*args[:3], quick, *args[4:], offset={k: NUDGE_GAMMA * v for k, v in popularity.items()},
+                            penalty=penalty)
     plan0, notes0 = usual[0], usual[3]
     plan1, notes1 = nudged[0], nudged[3]
     feasible = bool(plan1.stops) and (plan1.status == "ok" or plan0.status != "ok")
-    if feasible and notes1.value >= notes0.value - cap:
+    # m387: with `travel_budget_v2`, judged as the solver judged it: every journey at its full cost
+    worth = (lambda n: n.value_full) if brief.travel_v2 else (lambda n: n.value)  # noqa: E731
+    if feasible and worth(notes1) >= worth(notes0) - cap:
         notes1.nudged, notes1.value_usual = True, notes0.value
         return nudged
     notes0.value_usual = notes0.value
@@ -332,6 +1044,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                    end_window: tuple[int, int] | None, loved: list[tuple[str, list[str]]],
                    disliked: list[tuple[str, list[str]]], familiar: bool, keep: set[str] | frozenset[str],
                    exclude: set[str] | frozenset[str], offset: Mapping[str, float] | None = None,
+                   penalty: Mapping[str, float] | None = None,
                    ) -> tuple[DayPlan, list[dict], list[dict], PlanNotes]:
     """The personalised plan. `end_window` (earliest, latest end in minutes) keeps it ending within
     30 min of the generic plan (D97); if that can't be met, it plans without it and says so in `status`.
@@ -349,7 +1062,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     cond = Conditions(brief.temp_c, brief.rain_prob)
     rain = brief.rain_prob is not None and brief.rain_prob >= 0.5
     gone = {m.variant_of for m in moments if m.id in exclude and m.variant_of}
-    usable = [m for m in moments if m.plannable() and m.open_on(brief.weekday)
+    usable = [m for m in moments if m.plannable() and m.open_on(brief.weekday, brief.date)
               and m.id not in exclude and not (m.variant_of and m.variant_of in gone)]
     if rain:
         usable = [m for m in usable if m.best_time.weather != ["dry"]]
@@ -358,18 +1071,70 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     disliked_ids = {cid for _, ids in disliked for cid in ids} - {must_do}
     loved_ids = {cid for _, ids in loved for cid in ids} - disliked_ids
     floor = pop.cutpoints["rating"][1]
-    u_hat = {m.id: float(pop.vector(moment_features(m, cond, aspiration_match=asp[m.id])) @ b)
+    pen = penalty or {}   # m369: a place like one they didn't enjoy loses a little (`similar_penalties`), never banned
+    u_hat = {m.id: float(pop.vector(moment_features(m, cond, aspiration_match=asp[m.id])) @ b) - pen.get(m.id, 0.0)
              for m in usable if m.id not in disliked_ids}
+    if brief.loved_value:   # m396 (experiment): a place the person said they loved gets its own bounded contribution
+        from . import preference
+        u_hat = preference.loved_adjust(u_hat, loved_ids, by_id=by_id, pop=pop, b=b)
     off = offset or {}
     # a card the nudge pushes below the floor drops out; if the day can't then be filled, the usual plan is kept
-    real = [candidate_for(m, u_hat[m.id] - off.get(m.id, 0.0)) for m in usable if m.id not in disliked_ids]
-    cands = lunch_candidates(real, by_id, brief, liked=u_hat) + mine_candidates(real, brief)
-    by_cand = {c.moment_id: c for c in cands}
+    real = [candidate_for(m, u_hat[m.id] - off.get(m.id, 0.0), brief.weekday, brief.date) for m in usable if m.id not in disliked_ids]
     idx = {n: i for i, n in enumerate(pop.names)}
-    legs = LegWeights(b[idx["transfer_15_30"]], b[idx["transfer_30_plus"]], b[idx["packed_pace"]])
+    real = [replace(c, loved=True) if c.moment_id in loved_ids else c for c in real]   # m331: never far for them
+    cands = lunch_candidates(real, by_id, brief, liked=u_hat,
+                             cost_per_gbp=max(0.0, -float(b[idx["cost_per_10gbp"]]) / 10.0),
+                             food_pull=max(0.0, float(b[idx["food"]]))) + \
+        mine_candidates(real, brief) + coffee_candidates(brief)
+    if brief.avoid_slots:   # m384: a slot that took the day back to where it was; the card itself stays plannable
+        cands = [c for c in cands if c.moment_id not in brief.avoid_slots]
+    # m331: London from above once a day: two towers minutes apart felt repetitive (ChatGPT's review, 24 Nov)
+    # m345: a place called "at sunset" is planned at sunset when the date's sunset is known: arriving within its
+    # sunset window (`best_around_sunset`), staying as long as it lasts. Its fixed times were an autumn guess, so
+    # "Waterloo Bridge at sunset" was planned at 17:06 in December, after dark
+    if brief.sunset:
+        sun_at = parse_hhmm(brief.sunset)
+        sun = {m.id: m for m in usable if m.best_time.best_around_sunset and "sunset" in m.title.lower()}
+        # m352 (a London local's review, 25 Nov: "Waterloo Bridge 'at sunset' leaves at 15:44-15:48, before sunset"):
+        # the visit spans the sunset itself: it starts no earlier than its own length, less 10 min, before sunset
+        cands = [replace(c, windows=((sun_at + max(sun[c.moment_id].best_time.best_around_sunset[0],
+                                                   10 - c.duration_min),
+                                      sun_at + sun[c.moment_id].best_time.best_around_sunset[1] + c.duration_min),))
+                 if c.moment_id in sun else c for c in cands]
+    # m382 `daylight` (experiment, off by default): an ordinary outdoor experience (`best_time.daylight`) is visited
+    # between the date's sunrise and sunset, inside its access hours; a window too short for the visit drops
+    if brief.daylight and brief.date:
+        light = daylight_window(brief)
+        if light:
+            dl = {m.id for m in usable if m.best_time.daylight}
+            cands = [clip_to_light(c, *light) if c.moment_id in dl and not c.lunch else c for c in cands]
+    highs, ride_ids = high_views(), rides()
+    cands = [replace(c, group="views:from-above") if c.moment_id in highs and not c.group and not c.lunch else c
+             for c in cands]
+    cands = [replace(c, ride=True) if c.moment_id in ride_ids and not c.lunch else c for c in cands]
+    if brief.history_groups:   # m376 experiment: one history stop of a kind a day; m378: a variant card too
+        hg = dict(brief.history_groups)
+        cands = [replace(c, kind_group=hg[c.moment_id]) if c.moment_id in hg and not c.lunch else c for c in cands]
+    by_cand = {c.moment_id: c for c in cands}
+    legs = LegWeights(b[idx["transfer_15_30"]], b[idx["transfer_30_plus"]], b[idx["packed_pace"]],
+                      *PACE_TRAVEL.get(brief.pace or "", (1.0, 0.0)),   # m331: journeys cost more at a gentle pace
+                      loved_free=not brief.travel_v2)   # m387: with travel_budget_v2, a loved place's journey in full
     day_start, day_end = parse_hhmm(brief.start_time), parse_hhmm(brief.end_time)
     common = dict(floor=floor, max_stops=brief.stops, min_stops=brief.stops,
-                  budget_gbp=brief.budget_gbp, time_limit_s=brief.time_limit_s,
+                  # m333: the day's travel against its pace's budget (none for the Test B pair, which has no pace)
+                  travel_budget_min=PACE_TRAVEL_BUDGET.get(brief.pace) if brief.pace else None,
+                  # m333: an extra place is a strong match: a chance of Good of at least EXTRA_MIN_P. m384
+                  # (`full_discovery`, Full days only): a good discovery may be an extra place too, so the bar is the
+                  # places-asked-for one (the floor), and a place the match engine classes below good discovery (low
+                  # confidence, poor match, not suitable) is never an extra
+                  weak_below=((floor if brief.extra_ok is not None else
+                               floor + math.log(EXTRA_MIN_P / (1 - EXTRA_MIN_P)) / pop.scales["rating"])
+                              if brief.extra and brief.base_stops else None),
+                  weak_ids=(frozenset(c.moment_id for c in cands if _base(c.moment_id) not in brief.extra_ok)
+                            if brief.extra and brief.extra_ok is not None else frozenset()),
+                  weak_max=brief.base_stops if brief.extra else None,
+                  budget_gbp=brief.budget_gbp, time_limit_s=brief.time_limit_s, max_theme=brief.max_theme,
+                  theme_adjacent=brief.history_adjacent,
                   buffer_walk_min=BUFFER_WALK_MIN, buffer_transit_min=BUFFER_TRANSIT_MIN, lunch_bonus=LUNCH_BONUS,
                   lunch_not_first=day_start <= LUNCH_START[0] - LUNCH_NOT_FIRST_GAP_MIN,
                   # m202: on a day with the person's own time, lunch that can't fit doesn't become an extra place
@@ -377,7 +1142,14 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                   if brief.mine else None,
                   # m216: on days with the person's own time, the solver starts from a valid plan built step by
                   # step (stage 1) and improves it (stage 2). Other days, and Test B, plan exactly as before.
-                  seeded=SEEDED_WITH_BLOCKS and bool(brief.mine))
+                  seeded=SEEDED_WITH_BLOCKS and bool(brief.mine), relax_floor=not brief.extra,
+                  retry_min=not brief.extra,   # m331: an extra place fits at once, or the try is dropped
+                  extra_bonus=brief.extra_bonus if brief.extra else None, fast=brief.fast_search,
+                  # m387: the traveller's own maximum, always; the must-go exception and the steeper cost past the
+                  # target's allowance only with `travel_budget_v2`
+                  travel_max_min=brief.travel_max_min,
+                  soft_skip=frozenset(brief.must_go) if brief.travel_v2 else frozenset(),
+                  steep_cost=STEEP_OVER_COST if brief.travel_v2 and brief.travel_steep and brief.pace else 0)
     base_must = ({must_do} if must_do else set()) | {k for k in keep if k in by_cand}
     kept_loved = {k for k in base_must if _base(k) in loved_ids}
     notes = PlanNotes(pace=pace_of(pop, post))
@@ -407,7 +1179,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                           and (not kept_loved or c.moment_id in {_base(k) for k in kept_loved})
                           and (brief.budget_gbp is None or c.cost_gbp <= brief.budget_gbp)),
                          key=lambda c: c.utility, reverse=True)[:3]
-        best = None
+        best, beyond = None, []
         for fav in options:
             forced_ids = [fav.moment_id] + [x for x in (f"{fav.moment_id}#lunch",) if x in by_cand]
             for forced in forced_ids:
@@ -416,7 +1188,11 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                 if trial.status == "ok" and forced in {st.moment_id for st in trial.stops} \
                         and (best is None or trial.value > best.value):
                     best, notes.favourite = trial, fav.moment_id
+                if forced in trial.limit_out and fav.moment_id not in beyond:   # m387: their travel limit
+                    beyond.append(fav.moment_id)
         plan = best if best is not None else solve([c for c in cands if c.moment_id not in loved_all], base_must)
+        if best is None:   # no loved place fitted: the ones their own travel limit kept out are said
+            plan.limit_out = sorted(set(plan.limit_out) | set(beyond))
     else:
         plan = solve(cands, base_must)
 
@@ -450,10 +1226,28 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
         elif st.moment_id == "lunch@start":
             place = brief.start_name
             stop = {"title": f"Lunch near {place}", "approach": "",
-                    "what": "Pick a café, pub or food stall nearby.", "best": "", "best_windows": [],
+                    "what": meal_what(brief), "best": "", "best_windows": [],
                     "queue": 0, "moment_id": st.moment_id, "predicted": None, "why": [],
                     "travel_text": leg_text(st.travel_min, mode, prev_name, prev_exit, place, not stops, route)}
             nxt = (c.end, place, brief.start_name)
+        elif st.moment_id.startswith("dinner@"):
+            host = by_id[st.moment_id[len("dinner@"):]]
+            place = host.leave_name()
+            stop = {"title": f"Dinner near {place}", "approach": "",
+                    "what": meal_what(brief, dinner=True), "best": "", "best_windows": [],
+                    "queue": 0, "moment_id": st.moment_id, "predicted": None, "why": [], "feel_word": "Dinner",
+                    "travel_text": leg_text(st.travel_min, mode, prev_name, prev_exit, host.approach.from_, not stops, route)}
+            nxt = (c.end, place, host.exit_station())
+        elif st.moment_id.startswith("coffee@"):   # m382: a real venue, its seating and price as its pages state
+            from . import coffee
+            v = next(x for x in coffee.venues() if x.id == st.moment_id[len("coffee@"):])
+            stop = {"title": f"A sit-down coffee at {v.name}", "approach": "",
+                    "what": f"Time to sit down for a while. {coffee.seating_line(v)} {coffee.price_line(v)} "
+                            f"{coffee.entry_line(v)}",
+                    "best": "", "best_windows": [], "queue": 0, "moment_id": st.moment_id, "predicted": None, "why": [],
+                    "feel_word": "Resting", "coffee_source": v.source, "coffee_estimate": v.price_gbp is None,
+                    "travel_text": leg_text(st.travel_min, mode, prev_name, prev_exit, v.name, not stops, route)}
+            nxt = (c.end, v.name, None)
         elif st.moment_id.startswith("lunch@"):
             host = by_id[st.moment_id[len("lunch@"):]]
             # the slot sits where the host card ends: after the host, that's where you are; otherwise (no end point
@@ -462,7 +1256,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
             place = host.leave_name() if after_host or host.experience.end_point else \
                 (clean(host.approach.from_) or host.leave_name())
             stop = {"title": f"Lunch near {place}", "approach": "",
-                    "what": "Pick a café, pub or food stall nearby.", "best": "", "best_windows": [],
+                    "what": meal_what(brief), "best": "", "best_windows": [],
                     "queue": 0, "moment_id": st.moment_id, "predicted": None, "why": [],
                     "travel_text": leg_text(st.travel_min, mode, prev_name, prev_exit, host.approach.from_, not stops, route)}
             nxt = (c.end, place, host.exit_station())
@@ -490,13 +1284,17 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                     "why": contributions(pop, b, moment_features(m, cond, st.travel_min, asp[m.id])),
                     "travel_text": leg_text(st.travel_min, mode, prev_name, prev_exit, m.approach.from_, not stops, route)}
             nxt = (m.end(), m.leave_name(), m.exit_station())
+            if st.moment_id.endswith("#dinner"):   # m334: a food card as the evening's dinner
+                stop["feel_word"] = "Dinner"
         away = stop.pop("mine_away", None)
         stop.update({"key": st.moment_id,   # the planner's id ("<card>#lunch" when a food card is the lunch), for `keep`
                      # m201: plans away from the places show at their own times; the time either side is for travel
                      "arrive": hhmm(st.arrive_min + (away[0] if away else 0)),
                      "depart": hhmm(st.depart_min - (away[1] if away else 0)), "travel_min": st.travel_min,
                      "travel_mode": mode, "from": prev_name, "cost_gbp": c.cost_gbp,
-                     "cost_kind": "food" if c.lunch else "free" if c.mine else by_id[_base(st.moment_id)].price_kind(),
+                     "cost_kind": "food" if c.lunch or st.moment_id.startswith("dinner@") else "free" if c.mine
+                     else "coffee" if st.moment_id.startswith("coffee@")   # m382: never a meal
+                     else by_id[_base(st.moment_id)].price_kind(),
                      "rain_swap": "", "lunch": c.lunch, "familiar": _base(st.moment_id) == notes.favourite})
         if after_away is not None and not stop.get("mine"):   # m201: from plans we can't place, the allowance
             stop["travel_text"] = (f"Getting there: from your plans. We've allowed about {after_away} min."
@@ -514,7 +1312,7 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                 s["what"] += " There's no room for a lunch stop around them, so eat before or during them."
                 break
     notes.lunch = (f"{lunch_stop['title']} at {lunch_stop['arrive']}" if lunch_stop else
-                   "none fitted: add one by hand" if len(cands) > len(real) else "the day doesn't span lunch")
+                   "none fitted: add one by hand" if any(c.lunch for c in cands) else "the day doesn't span lunch")
     # Rain swaps are backups, not part of the planned day: a loved place can be one; a disliked place never is,
     # nor a place the person is predicted not to enjoy, nor one with a feature they clearly dislike (D102).
     dislikes = {w.name for w in named_weights(pop, post) if w.confident and w.direction == "dislikes"}
@@ -535,8 +1333,49 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
                       for name, ids in disliked]
     # the plan's worth by the person's own weights: stop utilities (a "lunch near X" slot scores 0) minus transfer
     # penalties. The stop count is fixed by the brief, so the floor and pace terms are the same for every plan
-    notes.value = round(sum(u_hat.get(_base(st.moment_id), 0.0) - legs.penalty(st.travel_min) for st in plan.stops), 4)
+    legacy, full = replace(legs, loved_free=True), replace(legs, loved_free=False)   # m387: one definition each
+    notes.value = round(sum(u_hat.get(_base(st.moment_id), 0.0) - legacy.penalty(st.travel_min, _base(st.moment_id) in loved_ids)
+                            for st in plan.stops), 4)
+    notes.value_full = round(sum(u_hat.get(_base(st.moment_id), 0.0) - full.penalty(st.travel_min)
+                                 for st in plan.stops), 4)
+    notes.limit_out = sorted({_base(k) for k in plan.limit_out})
+    notes.leg_cost = (lambda t, c: legacy.penalty(t, c in loved_ids), lambda t, c: full.penalty(t))   # m393
     return plan, stops, left_out, notes
+
+
+def coffee_candidates(brief: Brief) -> list:
+    """m382 `coffee`: a "sit-down coffee at <venue>" slot for each venue the brief offers, at the venue's own position
+    and opening times that date; one a plan (`group`), never the day's first stop, scored as neutral (0) like the
+    lunch slot: a pause, not an experience."""
+    if not brief.coffee:
+        return []
+    from . import coffee
+    by = {v.id: v for v in coffee.venues()}
+    out = []
+    for vid in brief.coffee:
+        v = by.get(vid)
+        wins = coffee.windows(v, brief.weekday, brief.date) if v else ()
+        if wins:
+            p = Point(lat=v.lat, lon=v.lon)
+            out.append(Candidate(f"coffee@{vid}", p, p, coffee.COFFEE_MIN, wins, 0.0, coffee.cost(v), "coffee",
+                                 "moment", rest=True))
+    return out
+
+
+def daylight_window(brief: Brief) -> tuple[int, int] | None:
+    """m382: (sunrise, sunset) in minutes on the brief's date, where the day starts."""
+    from datetime import date as _date
+    from .sun import sunrise, sunset
+    d = _date.fromisoformat(brief.date)
+    up, down = sunrise(d, brief.start.lat, brief.start.lon), sunset(d, brief.start.lat, brief.start.lon)
+    return (parse_hhmm(up), parse_hhmm(down)) if up and down else None
+
+
+def clip_to_light(c: Candidate, up: int, down: int) -> Candidate:
+    """m382: a daylight-only visit inside its access windows and between sunrise and sunset; windows too short for the
+    visit are dropped (none left: the card can't be planned that day)."""
+    w = tuple((max(a, up), min(b, down)) for a, b in c.windows if min(b, down) - max(a, up) >= c.duration_min)
+    return replace(c, windows=w)
 
 
 def love_note(ids: list[str], ready: dict[str, Moment], cands: dict, plan: DayPlan, favourite: str | None,
@@ -554,7 +1393,7 @@ def love_note(ids: list[str], ready: dict[str, Moment], cands: dict, plan: DayPl
     day_start, day_end = parse_hhmm(brief.start_time), parse_hhmm(brief.end_time)
 
     def could_fit(m: Moment) -> bool:
-        return (m.plannable() and m.open_on(brief.weekday) and not (rain and m.best_time.weather == ["dry"])
+        return (m.plannable() and m.open_on(brief.weekday, brief.date) and not (rain and m.best_time.weather == ["dry"])
                 and fits_day(candidate_for(m, 0.0), day_start, day_end)
                 and (brief.budget_gbp is None or (m.cost_gbp is not None and m.cost_gbp <= brief.budget_gbp)))
     # m255: an unknown price can't be checked against a budget, so it never passes as free
@@ -563,7 +1402,7 @@ def love_note(ids: list[str], ready: dict[str, Moment], cands: dict, plan: DayPl
     m = max((ready[i] for i in have), key=lambda m: (could_fit(m), cands[m.id].utility if m.id in cands else -99))
     if not m.plannable():
         why = "its card isn't complete yet"
-    elif not m.open_on(brief.weekday):
+    elif not m.open_on(brief.weekday, brief.date):
         why = f"closed on {DAY_NAMES.get((brief.weekday or '')[:3], brief.weekday)}"
     elif rain and m.best_time.weather == ["dry"]:
         why = "it's outdoors and rain is forecast"
@@ -605,17 +1444,21 @@ def add_rain_swaps(stops: list[dict], plan: DayPlan, by_id: dict[str, Moment], c
     day_start, day_end = parse_hhmm(brief.start_time), parse_hhmm(brief.end_time)
     planned = {_base(st.moment_id) for st in plan.stops}
     groups = {by_id[i].variant_of for i in planned if i in by_id and by_id[i].variant_of}
-    spend = sum(s["cost_gbp"] for s in stops)
+    # m355 (a review of d6c6ab6: Poppie's "£22… still fits your day's budget" against £70 was false: the day's fares were
+    # left out): the day's spending as its summary counts it, fares included
+    spend = sum(s["cost_gbp"] for s in stops) + transport_gbp(stops)
+    # m355 (review: fish and chips offered as the rain option for a free view): a meal is never a rain option
     pool = [m for m in by_id.values() if m.id not in planned and m.id in allowed and m.id in cands
-            and m.kind == "moment" and not m.meal and not _outdoors(m)
+            and m.kind == "moment" and not m.meal and not _outdoors(m) and m.cost_kind != "food"
+            and (m.features.place.get("food") or 0) < 2
             and (m.variant_of is None or m.variant_of not in groups)]
     used: set[str] = set()
 
-    def pick(st, stop: dict, limit: float, any_time: bool):
+    def pick(st, stop: dict, limit: float, any_time: bool, free_only: bool = False):
         here = by_id[_base(st.moment_id)].start()
         best = None
         for m in pool:
-            if m.id in used:
+            if m.id in used or (free_only and (m.cost_gbp or 0) > 0):
                 continue
             c = cands[m.id]
             lo, hi = (day_start, day_end) if any_time else (max(day_start, st.arrive_min - 30),
@@ -633,22 +1476,44 @@ def add_rain_swaps(stops: list[dict], plan: DayPlan, by_id: dict[str, Moment], c
                 best = (score, m, t, travel.mode(here, m.start()))
         return best
 
-    def line(m: Moment, t: float, mode: str) -> str:
+    def line(m: Moment, t: float, mode: str, st=None, stop: dict | None = None, limit: float = 20.0,
+             any_time: bool = False) -> str:
+        """m353 (Abram, 25 Nov: "A rainy-day alternative can require a ticket… provided ODYS tells the traveller the
+        admission price, whether booking is required, whether the alternative is already included in the day's
+        budget, how far away it is, and whether there is a free alternative"): every paid option says all five."""
         how = "on foot" if mode == "walk" else "by Tube or bus"
-        return f"{m.display_title()}, about {max(5, math.ceil(t / 5) * 5)} min away {how}."
+        out = f"{m.display_title()}, about {max(5, math.ceil(t / 5) * 5)} min away {how}."
+        cost = float(m.cost_gbp or 0)
+        if cost <= 0:
+            return out + " Free."
+        here_cost = float((stop or {}).get("cost_gbp") or 0)
+        more = cost - here_cost
+        # m355 (review: "It costs £12, £12 more than this stop" read clumsily): the difference only when this stop costs too
+        out += f" It costs {_money(cost)} a person" + (f", {_money(more)} more than this stop" if here_cost > 0 and more > 0
+                                                       else "") + ", and "
+        out += ("it still fits your day's budget." if brief.budget_gbp is not None else
+                "that isn't in the day's cost above.")
+        if m.best_time.book_ahead:
+            out += f" Book ahead: {m.best_time.book_ahead.rstrip('.')}."
+        if st is not None and (free := pick(st, stop, limit, any_time, free_only=True)):
+            out += f" Free instead: {free[1].display_title()}, about {max(5, math.ceil(free[2] / 5) * 5)} min away."
+        return out
 
     real = [(st, s) for st, s in zip(plan.stops, stops) if _base(st.moment_id) in by_id]
     outdoor = [(st, s) for st, s in real if _outdoors(by_id[_base(st.moment_id)])]
     for st, s in outdoor:
         if (hit := pick(st, s, max_min, any_time=False)):
             used.add(hit[1].id)
-            s["rain_swap"] = line(hit[1], hit[2], hit[3])
+            s["rain_swap"] = line(hit[1], hit[2], hit[3], st, s, max_min)
+            s["rain_swap_id"] = hit[1].id   # m341: so the app can swap to it in one tap
     indoor = [st for st, _ in real if (by_id[_base(st.moment_id)].features.place.get("outdoor_exposure") or 0) == 0]
     if outdoor and not used and not indoor:
         hits = [(h, s) for st, s in outdoor if (h := pick(st, s, 30.0, any_time=True))]
         if hits:
             hit, s = max(hits, key=lambda x: x[0][0])
-            s["rain_swap"] = line(hit[1], hit[2], hit[3])
+            st0 = next(st for st, s0 in outdoor if s0 is s)
+            s["rain_swap"] = line(hit[1], hit[2], hit[3], st0, s, 30.0, any_time=True)
+            s["rain_swap_id"] = hit[1].id
 
 
 GENERIC_STOP_MIN = 45   # GUESS: used when a generic stop has no `depart` time
@@ -729,6 +1594,12 @@ def _cost_line(s: dict) -> str:
         return "Price not known"
     if not c:
         return "Cost: free"
+    if str(s.get("key") or s.get("moment_id") or "").startswith("coffee@"):   # m382: a stated price, or our estimate
+        return f"Drink: about {_money(c)}, ODYS's estimate" if s.get("coffee_estimate") else f"Drink: {_money(c)}"
+    if str(s.get("key") or s.get("moment_id") or "").startswith(("lunch@", "dinner@")):
+        # m349 (Abram: "Never display an apparently precise £6 meal estimate against a generic 'café, pub or food
+        # stall' recommendation without an underlying source"): a meal with no named place says it's an estimate
+        return f"Food: about {_money(c)}, ODYS's estimate"
     return {"food": f"Food: about {_money(c)}", "ticket": f"Ticket: {_money(c)}",
             "hire": f"Hire: {_money(c)}"}.get(s.get("cost_kind") or "entry", f"Entry: {_money(c)}")
 
@@ -750,6 +1621,96 @@ def _best_line(s: dict) -> str:
     return f"Best: {s['best']}" if any(lo < b and a < hi for lo, hi in s.get("best_windows") or []) else ""
 
 
+ESTIMATE_MEAL = "The price is ODYS's planning estimate for a meal nearby, not a menu price."
+ESTIMATE_FARES = (f"Fares are estimated: £{TUBE_FARE_GBP:.2f} a Tube or bus journey, at most £{DAILY_CAP_GBP:.2f} a day "
+                  "(TfL's fares, read Sep 2026). TfL charges the real fare.")
+
+
+def meal_what(brief: Brief, dinner: bool = False) -> str:
+    """m345: a meal slot's words follow the meal the budget planned (daybudget.LUNCHES): a cheaper lunch reads as
+    one, so "about £6" never sits beside "a café, pub or food stall"."""
+    gbp = float(brief.lunch_gbp)
+    if gbp >= 15:
+        return "Pick a restaurant, pub or food hall nearby." if dinner else "Pick a café, pub or food stall nearby."
+    if gbp > 0:
+        return ("A cheaper dinner: a takeaway, café or market stall nearby." if dinner else
+                "A cheaper lunch: a bakery, market stall or supermarket nearby.")
+    return "Bring something to eat, or buy it nearby." if not dinner else "Eat wherever suits you nearby."
+
+
+def say_estimates(stops: list[dict]) -> None:
+    """m343 (Abram, 24 Nov: "clearly distinguish estimated costs, verified venue information, booking requirements
+    and journey trade-offs"): a meal with no named place says its price is our estimate, and the day's first Tube or
+    bus journey says how fares are estimated. A named place's own facts carry their "checked on" date already
+    (`checked`). In place, on the app's stops; never for the blind Test B pair."""
+    said = False
+    for st in stops:   # m349: once a day, on the first meal it's true of (never the same sentence twice in a day)
+        key = str(st.get("key") or st["moment_id"])
+        if key.startswith(("lunch@", "dinner@")) and st.get("cost_gbp") and not said:
+            say(st, ESTIMATE_MEAL)
+            said = True
+    first = next((st for st in stops if st.get("travel_mode") not in (None, "walk") and st.get("travel_min")), None)
+    if first is not None:
+        say(first, ESTIMATE_FARES)
+
+
+def say_no_dinner(stops: list[dict], brief: Brief) -> None:
+    """m334: a day that runs into the evening (to DINNER_FROM_END or later) with no dinner in it says so on its last
+    stop, and why when it's the budget, never leaving it out silently. In place, on the app's stops."""
+    if not stops or not brief.lunch or parse_hhmm(brief.end_time) < DINNER_FROM_END:
+        return
+    if any(str(s.get("key") or s["moment_id"]).startswith("dinner@") or "#dinner" in str(s.get("key") or "")
+           or (s.get("cost_kind") == "food" and parse_hhmm(s.get("arrive") or "00:00") >= DINNER_START[0] - 30)
+           for s in stops):   # a food stop in the evening (Beigel Bake at 17:56) is the dinner
+        return
+    dinner = round(float(brief.lunch_gbp) * DINNER_OF_LUNCH)
+    spent = sum(float(s.get("cost_gbp") or 0) for s in stops) + transport_gbp(stops)
+    if brief.budget_gbp is not None and spent + dinner > brief.budget_gbp:
+        line = (f"Dinner isn't in the plan: with about {_money(dinner)} for it, today would go over your "
+                f"{_money(brief.budget_gbp)} budget.")
+    else:
+        line = "Dinner isn't in the plan: no dinner stop fitted around the evening's places."
+    say(stops[-1], line)
+
+
+def plan_change(old: list[dict], new: list[dict], since: str | None = None) -> dict:
+    """m336: what a replacement plan changes, from the stops as the app has them: the stops that left and came in, the
+    finish, what it costs (entry, food and fares) and the time spent travelling, with one plain line saying it.
+    m341: `since` (a time): "re-plan the rest of today" is compared with the part of the old day still ahead, so the
+    stops already done aren't counted as left out."""
+    if since:
+        old = [st for st in old if parse_hhmm(st.get("depart") or "23:59") > parse_hhmm(since)]
+    key = lambda st: str(st.get("key") or st["moment_id"])
+    places = lambda sts: [st for st in sts if st.get("rateable")]
+    gone = [st for st in places(old) if key(st) not in {key(x) for x in new}]
+    came = [st for st in places(new) if key(st) not in {key(x) for x in old}]
+    cost = lambda sts: round(sum(float(st.get("cost_gbp") or 0) for st in sts) + transport_gbp(sts), 2)
+    travel = lambda sts: sum(int(st.get("travel_min") or 0) for st in sts)
+    finish = lambda sts: sts[-1]["depart"] if sts else None
+    out = {"out": [st["title"] for st in gone], "in": [st["title"] for st in came],
+           "finish_before": finish(old), "finish_after": finish(new),
+           "cost_before_gbp": cost(old), "cost_after_gbp": cost(new),
+           "travel_before_min": travel(old), "travel_after_min": travel(new)}
+    parts = []
+    if gone and came:
+        parts.append(f"Instead of {_short_title(gone[0]['title'])}: {_short_title(came[0]['title'])}"
+                     + (f" and {len(came) - 1} more" if len(came) > 1 else "") + ".")
+    elif came:
+        parts.append(f"New: {', '.join(_short_title(st['title']) for st in came)}.")
+    elif gone:
+        parts.append(f"Left out: {', '.join(_short_title(st['title']) for st in gone)}.")
+    if out["finish_after"] and out["finish_after"] != out["finish_before"]:
+        parts.append(f"The day ends at {out['finish_after']} (was {out['finish_before']}).")
+    d = round(out["cost_after_gbp"] - out["cost_before_gbp"], 2)
+    if abs(d) >= 0.5:
+        parts.append(f"It costs about {_money(abs(d))} {'more' if d > 0 else 'less'}.")
+    t = out["travel_after_min"] - out["travel_before_min"]
+    if abs(t) >= 5:
+        parts.append(f"{abs(t)} min {'more' if t > 0 else 'less'} getting around.")
+    out["text"] = " ".join(parts) or "Nothing else changes."
+    return out
+
+
 def summary_lines(brief: Brief, stops: list[dict]) -> list[str]:
     """The plan's two header lines: where and when it starts, with the lunch, and what it costs (D100)."""
     spend, fare = sum(s["cost_gbp"] for s in stops), transport_gbp(stops)
@@ -766,8 +1727,16 @@ def plan_totals(stops: list[dict], travel: LondonEstimate) -> dict:
     stop and to and from stations is not included, so the app says "between stops"."""
     spend, fare = sum(s["cost_gbp"] for s in stops), transport_gbp(stops)
     walk_min = sum(s["travel_min"] or 0 for s in stops if s.get("travel_mode") == "walk")
+    # m355 (Abram, 25 Nov: "Walking and public transport must have separate measurements… Keep the overall journey
+    # measurement, but don't combine everything into one number"): the Tube or bus legs (door to door: the walk to the
+    # station and the wait are inside the estimate) and the waits the day states, apart from walking
+    transit_min = sum(s["travel_min"] or 0 for s in stops if s.get("travel_mode") not in (None, "walk"))
+    wait_min = sum(int(s.get("free_before_min") or 0) for s in stops if s.get("free_before_kind") == "wait")
     return {"cost_gbp": round(spend + fare, 2), "spend_gbp": round(spend, 2), "transport_gbp": fare,
             "walk_min": round(walk_min), "walk_km": round(walk_min * travel.walking.speed_m_per_min / 1000, 1),
+            "transit_min": round(transit_min), "transit_legs": sum(1 for s in stops if s.get("travel_mode") not in
+                                                                  (None, "walk") and s.get("travel_min")),
+            "wait_min": wait_min, "journey_min": round(walk_min + transit_min),
             "finish": stops[-1]["depart"] if stops else None}
 
 
@@ -839,7 +1808,11 @@ def stop_point(stop_id: str, by_id: dict[str, Moment], brief: Brief) -> Point | 
         return None   # m201: we don't know where they are, so no pin
     if stop_id == "lunch@start" or (stop_id.startswith("mine") and stop_id.endswith("@start")):
         return brief.start
-    if stop_id.startswith("lunch@") or stop_id.startswith("mine"):
+    if stop_id.startswith("coffee@"):   # m382: the venue's own position
+        from . import coffee
+        v = next((x for x in coffee.venues() if x.id == stop_id[len("coffee@"):]), None)
+        return Point(lat=v.lat, lon=v.lon) if v else None
+    if stop_id.startswith(("lunch@", "dinner@")) or stop_id.startswith("mine"):
         host = by_id.get(stop_id[stop_id.index("@") + 1:])
         return host.end() if host else None
     m = by_id.get(_base(stop_id))
@@ -853,9 +1826,10 @@ def app_stop(s: dict, point: Point | None) -> dict:
             "travel_min": s["travel_min"], "travel_mode": s["travel_mode"], "travel_text": s.get("travel_text", ""),
             "approach": s["approach"], "what": s["what"], "queue_min": s.get("queue") or 0,
             "best_text": _best_line(s), "cost_gbp": s["cost_gbp"], "cost_kind": s["cost_kind"],
-            "cost_text": _cost_line(s), "rain_swap": s["rain_swap"], "lunch": s["lunch"],
+            "cost_text": _cost_line(s), "rain_swap": s["rain_swap"], "rain_swap_id": s.get("rain_swap_id"),
+            "lunch": s["lunch"],
             "familiar": s.get("familiar", False),
-            "rateable": not s["moment_id"].startswith(("lunch@", "mine")),
+            "rateable": not s["moment_id"].startswith(("lunch@", "dinner@", "mine", "coffee@")),
             "mine": s.get("mine"),   # m200: "plans" or "free" for the person's own time, else None
             "worth_gbp": s.get("worth_gbp"),
             "match": s.get("match"),
@@ -910,3 +1884,18 @@ def blind_stop(s: dict, label: str, i: int) -> dict:
                chosen_for=[], why=[], reasons=[], card=None, worth_gbp=None, match=None, feel_word=None, reveal=False,
                approach_steps=[], best_light="", best_window="")
     return out
+
+
+def on_ride_course(stops: list[dict], by_id: Mapping[str, Moment], loved: set[str] | frozenset[str]) -> bool:
+    """m372: a stop whose pin lies along a ride's own course the same day (planner.along_ride), a place they didn't
+    love: the London gate's G12 check. The solver applies the same rule to a stop's end point; this reads the pin, so
+    a search that finds a day the two disagree on can be told apart (searchtime.escalate's `worse`)."""
+    from .planner import along_ride
+    rides = [by_id[b] for st in stops if (b := st["moment_id"].split("#")[0]) in by_id and by_id[b].route]
+    for m in rides:
+        c = candidate_for(m, 0.0)
+        for st in stops:
+            b = st["moment_id"].split("#")[0]
+            if b != m.id and b not in loved and st.get("pin") and along_ride(Point(**st["pin"]), c):
+                return True
+    return False

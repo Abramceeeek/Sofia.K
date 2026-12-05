@@ -1,0 +1,72 @@
+id: p_mall_galleries
+name: Mall Galleries
+kind: gallery
+area: The Mall
+official_url: http://www.mallgalleries.org.uk/
+location:
+  lat: 51.506602
+  lon: -0.130013
+pipeline:
+  key: ovt:40ae3c47-3671-4c98-9f3a-be3869e6c09c
+  gaps:
+  - B_quiet_near_centre
+  source: overture_places
+facts:
+- id: mg_price
+  claim: Most exhibitions are free to enter; some charge general admission of £7 per person
+  fact_type: price
+  price_kind: unknown
+  status: researched
+  source: https://www.mallgalleries.org.uk/visit-us/admission
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Most of our exhibitions are free to enter, some carry a small admission fee of £7 per person.
+  note: Which exhibitions charge is on each exhibition page, which was not read.
+- id: mg_access
+  claim: The galleries are accessible from street level via a lift and ramps inside the gallery
+  fact_type: access
+  status: researched
+  source: https://www.mallgalleries.org.uk/visit-us/access
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: The galleries are fully accessible from street level via the Accessible Lift and ramps inside the gallery.
+experiences:
+- id: e_mall_exhibitions
+  title: Changing exhibitions of contemporary figurative art
+  what_you_do: Walk through the gallery’s current exhibition of contemporary figurative art
+  activity: look
+  status: draft
+  primary:
+  - art
+  secondary: []
+  scores:
+    art:
+      value: 2
+      claims:
+      - mg_prog
+  claims:
+  - id: mg_prog
+    claim: The programme focuses on contemporary figurative art
+    fact_type: contents
+    status: researched
+    source: http://www.mallgalleries.org.uk/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Explore our programme focusing on contemporary figurative art.
+    central: true
+  - id: mg_now
+    claim: Royal Institute of Oil Painters Annual Exhibition 2026, 26 Nov to 12 Dec 2026, in the North, East & West Galleries
+    fact_type: contents
+    status: researched
+    source: http://www.mallgalleries.org.uk/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Current Exhibition Royal Institute of Oil Painters | Annual Exhibition 2026 26 Nov 2026 - 12 Dec 2026 | North, East & West Galleries
+  needs:
+  - Opening hours (not stated on the pages read)
+  - Whether the current exhibition is free or charged
+  - Duration

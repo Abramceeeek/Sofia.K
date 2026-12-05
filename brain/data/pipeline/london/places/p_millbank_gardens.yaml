@@ -1,0 +1,99 @@
+id: p_millbank_gardens
+name: Millbank Gardens
+kind: park
+area: Pimlico
+official_url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+location:
+  lat: 51.491532
+  lon: -0.128988
+pipeline:
+  key: wcc:millbank-gardens
+  gaps:
+  - B4_central_gardens_official
+  source: westminster_council
+notes: 'Only this garden''s part of the council''s listing pages is used; the pages describe many gardens. Location:
+  Overture ovt:cedacf18-e485-47d9-88dc-d47d66b282ae (''Millbank Gardens''). Price not stated: unknown, never free
+  (none of the council pages read says entry is free or gives a charge). The garden has no page of its own among
+  the pages read. Seats are quoted (the paths are aligned with seats), so a seated rest is supported. Marketing
+  wording ("great") is not used. A better fit for Jonas than most: seats, lawns and plants quoted; price and hours
+  still need a source.'
+facts:
+- id: mbg_hours_winter
+  claim: Daily 08:00-16:30 (end of British Summer Time to 15 February)
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: All other parks, gardens and open spaces - 8amClosing timesThe closing times for all our parks, gardens
+    and open spaces vary by the time of year:end of British Summer Time to 15 February - 4:30pm
+  valid: end of British Summer Time to 15 February
+  note: The council's general page gives opening times by park; this garden is not one of the named exceptions (Paddington
+    Recreation Ground 7am, Victoria Embankment Gardens 7:30am, Lower Grosvenor Gardens 10am), so "All other parks,
+    gardens and open spaces - 8am" applies. Closing times change by date range; only the winter period is written
+    as days and times.
+- id: mbg_access
+  claim: The council says this park has disabled access
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: 'This park has disabled access. Address: Millbank Gardens, John Islip Street, SW1P 4RG'
+- id: mbg_where
+  claim: The square is behind Tate Britain in a residential pocket of Pimlico
+  fact_type: location
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: located behind Tate Britain in a quiet and predominantly residential pocket of Pimlico
+experiences:
+- id: e_mbg_sit
+  title: Sitting on a seat by the lawns
+  what_you_do: Sit on one of the seats along the paths beside the small lawns
+  activity: rest
+  status: draft
+  primary: []
+  secondary:
+  - nature
+  scores:
+    nature:
+      value: 1
+      claims:
+      - mbg_lawns
+  claims:
+  - id: mbg_lawns
+    claim: The Square consists of small lawns and an area of paving surrounding each lawn
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: The Square consists of small lawns and an area of paving surrounding each lawn.
+    central: true
+  - id: mbg_plants
+    claim: A good range of plants can be seen
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: Good range of plants can be seen here.
+  - id: mbg_seats
+    claim: The paths are aligned with seats
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/parks
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: The paths are aligned with seats
+  needs:
+  - Entry price (not stated)
+  - Number and type of seats (not stated)

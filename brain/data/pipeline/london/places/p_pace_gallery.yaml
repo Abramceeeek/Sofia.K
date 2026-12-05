@@ -1,0 +1,43 @@
+id: p_pace_gallery
+name: Pace Gallery
+kind: gallery
+official_url: http://www.pacegallery.com/
+location:
+  lat: 51.513897
+  lon: -0.143166
+pipeline:
+  key: ovt:7f383cd3-dea4-452a-8ae1-c0d4fd41f409
+  gaps:
+  - B_quiet_near_centre
+  source: overture_places
+facts: []
+experiences:
+- id: e_pace_exhibition
+  title: Current exhibition at Pace London
+  what_you_do: Look at the gallery's current London exhibition
+  activity: look
+  status: draft
+  primary: []
+  secondary: []
+  scores:
+    art:
+      value: 1
+      claims:
+      - pace_now
+  claims:
+  - id: pace_now
+    claim: 'The homepage lists a London exhibition, Constantin Brancusi: Matrix Muse, 25 Nov 2026 to 30 Jan 2027'
+    fact_type: contents
+    status: researched
+    source: http://www.pacegallery.com/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: London Constantin Brancusi Matrix MuseNov 25, 2026 – Jan 30, 2027 Learn More
+    central: true
+    note: The homepage is global and lists galleries by city; the London address and visiting details are not on the pages read.
+  needs:
+  - London address and opening hours
+  - Whether visitors can walk in, and whether entry is free
+  - Duration
+  - Access

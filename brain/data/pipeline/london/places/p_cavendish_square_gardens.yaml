@@ -1,0 +1,99 @@
+id: p_cavendish_square_gardens
+name: Cavendish Square Gardens
+kind: park
+area: Marylebone
+official_url: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+pipeline:
+  key: wcc:cavendish-square-gardens
+  gaps:
+  - B4_central_gardens_official
+  source: westminster_council
+notes: 'Only this garden''s part of the council''s listing pages is used; the pages describe many gardens. No location:
+  run4.yaml gives none for this garden, so the record has no location and is not placeable until one is added. The
+  garden''s own page gives postcode W1G 0DB; the listing page gives "Cavendish Square, W1G 0PR". Price not stated:
+  unknown, never free (none of the council pages read says entry is free or gives a charge). No seating (benches
+  or seats) is mentioned on the pages read, so no seating claim. The shade described is for summer days; nothing
+  is said about winter.'
+facts:
+- id: cvs_hours_line
+  claim: Open every day from 8am; closing times vary by the time of year
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Open everyday, from 8am. Park closing times vary by the time of year.
+  note: The garden's own page. The closing times by date range are on the council's general page (see the machine-readable
+    winter claim).
+- id: cvs_hours_winter
+  claim: Daily 08:00-16:30 (end of British Summer Time to 15 February)
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: All other parks, gardens and open spaces - 8amClosing timesThe closing times for all our parks, gardens
+    and open spaces vary by the time of year:end of British Summer Time to 15 February - 4:30pm
+  valid: end of British Summer Time to 15 February
+  note: The council's general page gives opening times by park; this garden is not one of the named exceptions (Paddington
+    Recreation Ground 7am, Victoria Embankment Gardens 7:30am, Lower Grosvenor Gardens 10am), so "All other parks,
+    gardens and open spaces - 8am" applies. Closing times change by date range; only the winter period is written
+    as days and times.
+- id: cvs_access
+  claim: The council says Cavendish Square Gardens is wheelchair accessible
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Cavendish Square Gardens is wheelchair accessible.
+- id: cvs_dogs
+  claim: The council says dogs are welcome at this park
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Dogs are welcome at this park.
+experiences:
+- id: e_cvs_walk
+  title: A walk round a hedged circular square with plane trees
+  what_you_do: Walk round the circular formal square among the large Plane Trees and grassy areas
+  activity: walk
+  status: draft
+  primary: []
+  secondary:
+  - nature
+  scores:
+    nature:
+      value: 1
+      claims:
+      - cvs_trees
+  claims:
+  - id: cvs_layout
+    claim: The gardens are a formal square on a circular pattern enclosed with a perimeter hedge
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: a formal London Square, laid out on a circular pattern enclosed with a perimeter hedge
+  - id: cvs_trees
+    claim: The gardens have large Plane Trees and grassy areas providing shade
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/parks-and-open-spaces/cavendish-square-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: large Plane Trees and grassy areas providing shade for lunch-goers and visitors on summer days
+    central: true
+  needs:
+  - A location
+  - Where a visitor can sit (not stated)
+  - Entry price (not stated)

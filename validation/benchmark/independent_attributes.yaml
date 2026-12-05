@@ -1,0 +1,1480 @@
+a_covent_garden_soho:
+  art: 0.1
+  history: 0.3
+  science: 0.0
+  food: 0.4
+  nature: 0.0
+  views: 0.1
+  shopping: 0.6
+  nightlife: 0.4
+  kids: 0.3
+  active: 0.2
+  culture: 0.6
+  architecture: 0.3
+  walk: 0.9
+  ride: 0.0
+  quiet: 0.0
+  busy: 0.9
+  famous: 0.8
+  local: 0.3
+  note: Aimless wander through Covent Garden's piazza and Soho's streets
+a_greenwich_market:
+  art: 0.3
+  history: 0.2
+  science: 0.0
+  food: 0.7
+  nature: 0.1
+  views: 0.0
+  shopping: 0.8
+  nightlife: 0.0
+  kids: 0.3
+  active: 0.1
+  culture: 0.4
+  architecture: 0.2
+  walk: 0.4
+  ride: 0.0
+  quiet: 0.2
+  busy: 0.7
+  famous: 0.5
+  local: 0.4
+  note: Browsing a covered craft and street-food market in Greenwich
+a_kings_cross_canal:
+  art: 0.1
+  history: 0.3
+  science: 0.0
+  food: 0.3
+  nature: 0.3
+  views: 0.2
+  shopping: 0.4
+  nightlife: 0.3
+  kids: 0.4
+  active: 0.1
+  culture: 0.4
+  architecture: 0.7
+  walk: 0.6
+  ride: 0.0
+  quiet: 0.4
+  busy: 0.5
+  famous: 0.3
+  local: 0.7
+  note: Canal steps, Granary Square fountains and Coal Drops Yard's remade industry
+a_old_spitalfields_market:
+  art: 0.2
+  history: 0.2
+  science: 0.0
+  food: 0.6
+  nature: 0.0
+  views: 0.0
+  shopping: 0.9
+  nightlife: 0.1
+  kids: 0.2
+  active: 0.1
+  culture: 0.4
+  architecture: 0.3
+  walk: 0.4
+  ride: 0.0
+  quiet: 0.2
+  busy: 0.6
+  famous: 0.4
+  local: 0.5
+  note: Browsing stalls, shops and food traders in a Victorian market hall
+a_portobello_saturday:
+  art: 0.2
+  history: 0.3
+  science: 0.0
+  food: 0.4
+  nature: 0.0
+  views: 0.1
+  shopping: 0.9
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.3
+  culture: 0.6
+  architecture: 0.4
+  walk: 0.8
+  ride: 0.0
+  quiet: 0.0
+  busy: 1.0
+  famous: 0.8
+  local: 0.3
+  note: Walking the length of Portobello Road's packed Saturday antiques and street market
+a_soho_chinatown_evening:
+  art: 0.0
+  history: 0.1
+  science: 0.0
+  food: 0.8
+  nature: 0.0
+  views: 0.1
+  shopping: 0.2
+  nightlife: 0.9
+  kids: 0.1
+  active: 0.1
+  culture: 0.7
+  architecture: 0.2
+  walk: 0.7
+  ride: 0.0
+  quiet: 0.0
+  busy: 0.9
+  famous: 0.6
+  local: 0.3
+  note: Evening wander with friends under Chinatown's lanterns into Soho, eating as you go
+a_west_end_outdoor_dining:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 0.9
+  nature: 0.0
+  views: 0.2
+  shopping: 0.2
+  nightlife: 0.4
+  kids: 0.2
+  active: 0.0
+  culture: 0.3
+  architecture: 0.2
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.1
+  busy: 0.8
+  famous: 0.3
+  local: 0.1
+  note: A meal at a pavement table near Oxford Circus, people-watching
+m_alderman_stairs_sunset:
+  art: 0.0
+  history: 0.2
+  science: 0.0
+  food: 0.0
+  nature: 0.3
+  views: 0.9
+  shopping: 0.0
+  nightlife: 0.2
+  kids: 0.1
+  active: 0.0
+  culture: 0.0
+  architecture: 0.5
+  walk: 0.2
+  ride: 0.0
+  quiet: 0.9
+  busy: 0.1
+  famous: 0.5
+  local: 0.8
+  note: Standing still on a hidden riverside terrace as the sun sets over Tower Bridge
+m_bank_of_england_gold:
+  art: 0.1
+  history: 0.6
+  science: 0.2
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.4
+  active: 0.1
+  culture: 0.2
+  architecture: 0.3
+  walk: 0.1
+  ride: 0.0
+  quiet: 0.6
+  busy: 0.2
+  famous: 0.3
+  local: 0.5
+  note: Small museum of money and banking where you lift a real gold bar
+m_beigel_bake_late:
+  art: 0.0
+  history: 0.2
+  science: 0.0
+  food: 1.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.7
+  kids: 0.1
+  active: 0.0
+  culture: 0.6
+  architecture: 0.0
+  walk: 0.1
+  ride: 0.0
+  quiet: 0.1
+  busy: 0.6
+  famous: 0.4
+  local: 0.8
+  note: Queueing at the 24-hour Brick Lane counter for a salt beef bagel
+m_bm_great_court:
+  art: 0.6
+  history: 1.0
+  science: 0.1
+  food: 0.0
+  nature: 0.0
+  views: 0.1
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.4
+  active: 0.1
+  culture: 0.5
+  architecture: 0.8
+  walk: 0.3
+  ride: 0.0
+  quiet: 0.2
+  busy: 0.8
+  famous: 1.0
+  local: 0.1
+  note: Egyptian sculpture, the glass-roofed Great Court and the King's Library at the British Museum
+m_borough_market_graze:
+  art: 0.0
+  history: 0.2
+  science: 0.0
+  food: 1.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.5
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.1
+  culture: 0.5
+  architecture: 0.3
+  walk: 0.3
+  ride: 0.0
+  quiet: 0.0
+  busy: 1.0
+  famous: 0.8
+  local: 0.3
+  note: Tasting and eating your way round London's best-known food market
+m_british_library_treasures:
+  art: 0.4
+  history: 0.9
+  science: 0.2
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.1
+  active: 0.0
+  culture: 0.5
+  architecture: 0.3
+  walk: 0.1
+  ride: 0.0
+  quiet: 0.9
+  busy: 0.1
+  famous: 0.4
+  local: 0.6
+  note: A calm gallery of manuscripts and rare books at the British Library
+m_burlington_arcade:
+  art: 0.1
+  history: 0.5
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.8
+  nightlife: 0.0
+  kids: 0.0
+  active: 0.0
+  culture: 0.2
+  architecture: 0.7
+  walk: 0.4
+  ride: 0.0
+  quiet: 0.6
+  busy: 0.2
+  famous: 0.4
+  local: 0.3
+  note: Strolling a Regency covered arcade of small luxury shops
+m_canary_wharf_towers:
+  art: 0.1
+  history: 0.0
+  science: 0.0
+  food: 0.1
+  nature: 0.3
+  views: 0.3
+  shopping: 0.2
+  nightlife: 0.1
+  kids: 0.1
+  active: 0.1
+  culture: 0.4
+  architecture: 0.8
+  walk: 0.6
+  ride: 0.0
+  quiet: 0.2
+  busy: 0.6
+  famous: 0.4
+  local: 0.5
+  note: Walking among the glass towers and commuters of Canary Wharf to a roof garden
+m_chinatown_dim_sum:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 1.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.1
+  kids: 0.4
+  active: 0.0
+  culture: 0.6
+  architecture: 0.1
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.0
+  busy: 0.8
+  famous: 0.4
+  local: 0.4
+  note: A shared dim sum lunch in a busy Cantonese dining room
+m_city_towers_walk:
+  art: 0.1
+  history: 0.4
+  science: 0.0
+  food: 0.1
+  nature: 0.0
+  views: 0.3
+  shopping: 0.1
+  nightlife: 0.0
+  kids: 0.1
+  active: 0.2
+  culture: 0.3
+  architecture: 0.9
+  walk: 0.9
+  ride: 0.0
+  quiet: 0.2
+  busy: 0.6
+  famous: 0.5
+  local: 0.4
+  note: Walk through Leadenhall Market and past the City's skyscrapers at commuter time
+m_courtauld_gallery:
+  art: 1.0
+  history: 0.3
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.1
+  active: 0.0
+  culture: 0.3
+  architecture: 0.4
+  walk: 0.1
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.2
+  famous: 0.5
+  local: 0.5
+  note: Small, calm gallery of Impressionist masterpieces at Somerset House
+m_cutty_sark:
+  art: 0.1
+  history: 0.8
+  science: 0.3
+  food: 0.0
+  nature: 0.1
+  views: 0.3
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.7
+  active: 0.2
+  culture: 0.2
+  architecture: 0.6
+  walk: 0.2
+  ride: 0.0
+  quiet: 0.4
+  busy: 0.5
+  famous: 0.7
+  local: 0.2
+  note: Walking the decks and under the hull of a Victorian tea clipper
+m_diana_playground:
+  art: 0.0
+  history: 0.1
+  science: 0.0
+  food: 0.0
+  nature: 0.5
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 1.0
+  active: 0.6
+  culture: 0.0
+  architecture: 0.1
+  walk: 0.1
+  ride: 0.0
+  quiet: 0.1
+  busy: 0.7
+  famous: 0.4
+  local: 0.6
+  note: Children's playground with a big wooden pirate ship in Kensington Gardens
+m_dickens_museum:
+  art: 0.2
+  history: 0.9
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.0
+  culture: 0.5
+  architecture: 0.4
+  walk: 0.1
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.1
+  famous: 0.4
+  local: 0.5
+  note: Room-by-room visit to Charles Dickens's preserved Georgian home
+m_dishoom_covent_garden:
+  art: 0.1
+  history: 0.1
+  science: 0.0
+  food: 1.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.6
+  kids: 0.2
+  active: 0.0
+  culture: 0.5
+  architecture: 0.2
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.0
+  busy: 0.9
+  famous: 0.6
+  local: 0.3
+  note: Busy Bombay-cafe-style supper with black daal
+m_dr_johnsons_house:
+  art: 0.2
+  history: 0.9
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.1
+  active: 0.1
+  culture: 0.4
+  architecture: 0.5
+  walk: 0.4
+  ride: 0.0
+  quiet: 0.9
+  busy: 0.0
+  famous: 0.2
+  local: 0.7
+  note: Through hidden Fleet Street courts to Samuel Johnson's townhouse
+m_evensong_st_pauls:
+  art: 0.4
+  history: 0.6
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.2
+  kids: 0.0
+  active: 0.0
+  culture: 0.9
+  architecture: 0.9
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.2
+  famous: 0.9
+  local: 0.5
+  note: Sitting under St Paul's dome for sung choral evensong
+m_flat_iron_covent_garden:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 0.9
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.4
+  kids: 0.2
+  active: 0.0
+  culture: 0.1
+  architecture: 0.1
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.2
+  busy: 0.6
+  famous: 0.2
+  local: 0.3
+  note: Good-value steak and dripping chips in Covent Garden
+m_foundling_museum:
+  art: 0.6
+  history: 0.9
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.0
+  culture: 0.4
+  architecture: 0.3
+  walk: 0.1
+  ride: 0.0
+  quiet: 0.9
+  busy: 0.0
+  famous: 0.1
+  local: 0.6
+  note: Quiet, moving museum of the Foundling Hospital, its children and its art
+m_garden_at_120:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 0.0
+  nature: 0.5
+  views: 0.8
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.0
+  culture: 0.1
+  architecture: 0.6
+  walk: 0.2
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.1
+  famous: 0.1
+  local: 0.7
+  note: Free planted roof terrace 15 floors up among the City towers
+m_garden_museum:
+  art: 0.3
+  history: 0.6
+  science: 0.2
+  food: 0.3
+  nature: 0.5
+  views: 0.1
+  shopping: 0.1
+  nightlife: 0.0
+  kids: 0.1
+  active: 0.0
+  culture: 0.4
+  architecture: 0.5
+  walk: 0.1
+  ride: 0.0
+  quiet: 0.9
+  busy: 0.1
+  famous: 0.1
+  local: 0.7
+  note: Museum of British gardening in a deconsecrated church, with courtyard cafe
+m_go_karting_canary_wharf:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.3
+  kids: 0.2
+  active: 1.0
+  culture: 0.1
+  architecture: 0.0
+  walk: 0.0
+  ride: 0.5
+  quiet: 0.0
+  busy: 0.4
+  famous: 0.1
+  local: 0.5
+  note: Racing electric karts round an indoor track
+m_greenwich_peninsula_walk:
+  art: 0.2
+  history: 0.0
+  science: 0.0
+  food: 0.0
+  nature: 0.5
+  views: 0.6
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.3
+  culture: 0.1
+  architecture: 0.6
+  walk: 0.9
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.1
+  famous: 0.1
+  local: 0.7
+  note: Slow riverside walk round the new-build Greenwich Peninsula and The Tide
+m_greenwich_wolfe_view:
+  art: 0.0
+  history: 0.5
+  science: 0.1
+  food: 0.0
+  nature: 0.7
+  views: 1.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.4
+  active: 0.5
+  culture: 0.1
+  architecture: 0.3
+  walk: 0.6
+  ride: 0.0
+  quiet: 0.3
+  busy: 0.5
+  famous: 0.7
+  local: 0.4
+  note: Climbing Greenwich Park's hill for the panorama of the London skyline
+m_horizon_22:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 1.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.3
+  active: 0.0
+  culture: 0.0
+  architecture: 0.6
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.5
+  busy: 0.3
+  famous: 0.3
+  local: 0.5
+  note: Free viewing deck on level 58 of a City skyscraper
+m_hunterian_museum:
+  art: 0.3
+  history: 0.7
+  science: 1.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.1
+  active: 0.0
+  culture: 0.2
+  architecture: 0.2
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.1
+  famous: 0.1
+  local: 0.6
+  note: Museum of surgery around John Hunter's anatomical specimens
+m_leadenhall_market:
+  art: 0.2
+  history: 0.6
+  science: 0.0
+  food: 0.4
+  nature: 0.0
+  views: 0.0
+  shopping: 0.3
+  nightlife: 0.4
+  kids: 0.2
+  active: 0.0
+  culture: 0.3
+  architecture: 0.9
+  walk: 0.4
+  ride: 0.0
+  quiet: 0.3
+  busy: 0.5
+  famous: 0.5
+  local: 0.5
+  note: Ornate Victorian covered market street of shops and pubs in the City
+m_liberty_timber_galleries:
+  art: 0.4
+  history: 0.4
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 1.0
+  nightlife: 0.0
+  kids: 0.1
+  active: 0.0
+  culture: 0.2
+  architecture: 0.8
+  walk: 0.2
+  ride: 0.0
+  quiet: 0.4
+  busy: 0.5
+  famous: 0.6
+  local: 0.3
+  note: Exploring the Tudor-revival timber galleries of Liberty department store
+m_london_fields_lido:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 0.0
+  nature: 0.4
+  views: 0.1
+  shopping: 0.0
+  nightlife: 0.2
+  kids: 0.3
+  active: 0.9
+  culture: 0.3
+  architecture: 0.0
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.4
+  busy: 0.4
+  famous: 0.1
+  local: 0.9
+  note: Swimming lengths in a heated 50 m outdoor pool in Hackney
+m_millennium_bridge_dome:
+  art: 0.1
+  history: 0.4
+  science: 0.0
+  food: 0.0
+  nature: 0.2
+  views: 0.8
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.3
+  active: 0.1
+  culture: 0.1
+  architecture: 0.9
+  walk: 0.7
+  ride: 0.0
+  quiet: 0.1
+  busy: 0.7
+  famous: 0.8
+  local: 0.1
+  note: Walking the Millennium Bridge with St Paul's dome ahead
+m_museum_docklands:
+  art: 0.1
+  history: 0.9
+  science: 0.1
+  food: 0.0
+  nature: 0.1
+  views: 0.1
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.6
+  active: 0.0
+  culture: 0.4
+  architecture: 0.4
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.7
+  busy: 0.2
+  famous: 0.2
+  local: 0.6
+  note: Free museum of the Thames, the docks and dockworkers in an old warehouse
+m_national_gallery:
+  art: 1.0
+  history: 0.5
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.0
+  culture: 0.4
+  architecture: 0.6
+  walk: 0.2
+  ride: 0.0
+  quiet: 0.5
+  busy: 0.6
+  famous: 0.9
+  local: 0.2
+  note: Dropping into the free National Gallery's rooms of old master paintings
+m_national_maritime_museum:
+  art: 0.3
+  history: 0.9
+  science: 0.4
+  food: 0.0
+  nature: 0.1
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.6
+  active: 0.0
+  culture: 0.3
+  architecture: 0.3
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.5
+  busy: 0.4
+  famous: 0.4
+  local: 0.4
+  note: Free galleries of ships, maps, navigation and naval history
+m_national_portrait_gallery:
+  art: 0.9
+  history: 0.8
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.1
+  active: 0.0
+  culture: 0.5
+  architecture: 0.3
+  walk: 0.1
+  ride: 0.0
+  quiet: 0.6
+  busy: 0.4
+  famous: 0.6
+  local: 0.3
+  note: Portraits of famous Britons from the Tudors to today
+m_nhm_whale_hall:
+  art: 0.1
+  history: 0.2
+  science: 1.0
+  food: 0.0
+  nature: 0.6
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.8
+  active: 0.0
+  culture: 0.1
+  architecture: 0.5
+  walk: 0.2
+  ride: 0.0
+  quiet: 0.1
+  busy: 0.8
+  famous: 0.8
+  local: 0.1
+  note: The Natural History Museum's mammals hall with its life-size blue whale model
+m_open_kitchen_steakhouse:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 0.9
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.6
+  kids: 0.1
+  active: 0.0
+  culture: 0.2
+  architecture: 0.2
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.0
+  busy: 0.8
+  famous: 0.0
+  local: 0.5
+  note: Steak dinner in a packed, buzzing stone-walled restaurant near Paddington
+m_padella_borough:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 1.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.3
+  kids: 0.2
+  active: 0.0
+  culture: 0.2
+  architecture: 0.0
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.1
+  busy: 0.8
+  famous: 0.6
+  local: 0.3
+  note: Hyped, good-value fresh pasta after a virtual queue by Borough Market
+m_painted_hall:
+  art: 1.0
+  history: 0.8
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.0
+  culture: 0.3
+  architecture: 0.9
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.6
+  busy: 0.3
+  famous: 0.5
+  local: 0.3
+  note: Looking up at the vast baroque painted ceiling at Greenwich
+m_park_bike_loop_hyde:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 0.0
+  nature: 0.8
+  views: 0.3
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.6
+  culture: 0.1
+  architecture: 0.0
+  walk: 0.0
+  ride: 1.0
+  quiet: 0.5
+  busy: 0.3
+  famous: 0.4
+  local: 0.4
+  note: An easy hire-bike loop round Hyde Park's lake and paths
+m_park_break_battersea:
+  art: 0.0
+  history: 0.1
+  science: 0.0
+  food: 0.0
+  nature: 0.9
+  views: 0.4
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.5
+  active: 0.3
+  culture: 0.2
+  architecture: 0.3
+  walk: 0.7
+  ride: 0.2
+  quiet: 0.8
+  busy: 0.1
+  famous: 0.2
+  local: 0.8
+  note: Slow walk to Battersea Park's boating lake and riverside Peace Pagoda
+m_park_break_embankment:
+  art: 0.2
+  history: 0.4
+  science: 0.0
+  food: 0.0
+  nature: 0.6
+  views: 0.2
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.0
+  culture: 0.0
+  architecture: 0.3
+  walk: 0.6
+  ride: 0.0
+  quiet: 0.6
+  busy: 0.3
+  famous: 0.1
+  local: 0.6
+  note: Short stroll through a narrow riverside flower garden by Embankment
+m_park_break_holland_kyoto:
+  art: 0.3
+  history: 0.1
+  science: 0.0
+  food: 0.0
+  nature: 1.0
+  views: 0.1
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.4
+  active: 0.0
+  culture: 0.4
+  architecture: 0.1
+  walk: 0.5
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.2
+  famous: 0.3
+  local: 0.7
+  note: Japanese garden with waterfall, koi and peacocks in Holland Park
+m_park_break_hyde:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 0.0
+  nature: 0.9
+  views: 0.4
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.4
+  active: 0.2
+  culture: 0.2
+  architecture: 0.0
+  walk: 0.6
+  ride: 0.0
+  quiet: 0.6
+  busy: 0.4
+  famous: 0.7
+  local: 0.5
+  note: Pausing by the Serpentine lake in Hyde Park
+m_park_break_olympic:
+  art: 0.2
+  history: 0.2
+  science: 0.0
+  food: 0.0
+  nature: 0.6
+  views: 0.4
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.5
+  active: 0.3
+  culture: 0.2
+  architecture: 0.7
+  walk: 0.6
+  ride: 0.0
+  quiet: 0.5
+  busy: 0.3
+  famous: 0.4
+  local: 0.7
+  note: Hanging out in the open spaces and waterways of the Olympic Park
+m_park_break_regents:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 0.0
+  nature: 0.9
+  views: 0.2
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.4
+  active: 0.2
+  culture: 0.1
+  architecture: 0.2
+  walk: 0.7
+  ride: 0.0
+  quiet: 0.7
+  busy: 0.2
+  famous: 0.5
+  local: 0.6
+  note: Wandering Regent's Park gardens and lake paths
+m_park_break_st_james:
+  art: 0.0
+  history: 0.2
+  science: 0.0
+  food: 0.0
+  nature: 1.0
+  views: 0.4
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.6
+  active: 0.0
+  culture: 0.1
+  architecture: 0.2
+  walk: 0.6
+  ride: 0.0
+  quiet: 0.5
+  busy: 0.5
+  famous: 0.7
+  local: 0.3
+  note: Lake loop in St James's Park watching the pelicans and water birds
+m_poppies_spitalfields:
+  art: 0.0
+  history: 0.2
+  science: 0.0
+  food: 1.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.2
+  kids: 0.4
+  active: 0.0
+  culture: 0.5
+  architecture: 0.0
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.3
+  busy: 0.4
+  famous: 0.3
+  local: 0.4
+  note: Sit-down fish and chips in a retro-styled East End chippy
+m_queens_house:
+  art: 0.8
+  history: 0.8
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.2
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.1
+  active: 0.0
+  culture: 0.2
+  architecture: 1.0
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.1
+  famous: 0.3
+  local: 0.5
+  note: Climbing the Tulip Stairs and seeing the Armada Portrait in Inigo Jones's Queen's House
+m_rfh_foyers_rest:
+  art: 0.2
+  history: 0.1
+  science: 0.0
+  food: 0.2
+  nature: 0.0
+  views: 0.3
+  shopping: 0.0
+  nightlife: 0.1
+  kids: 0.2
+  active: 0.0
+  culture: 0.5
+  architecture: 0.6
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.6
+  busy: 0.3
+  famous: 0.2
+  local: 0.8
+  note: Resting with a coffee in the Royal Festival Hall's free open foyers
+m_richmond_park_view:
+  art: 0.0
+  history: 0.2
+  science: 0.0
+  food: 0.0
+  nature: 1.0
+  views: 0.9
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.4
+  active: 0.5
+  culture: 0.1
+  architecture: 0.1
+  walk: 0.8
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.1
+  famous: 0.4
+  local: 0.6
+  note: Walk among deer and woods to a long view across the Thames Valley
+m_science_museum:
+  art: 0.1
+  history: 0.5
+  science: 1.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.9
+  active: 0.2
+  culture: 0.1
+  architecture: 0.2
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.1
+  busy: 0.8
+  famous: 0.8
+  local: 0.2
+  note: Hands-on galleries of engines, rockets and inventions
+m_sky_garden:
+  art: 0.0
+  history: 0.0
+  science: 0.0
+  food: 0.2
+  nature: 0.4
+  views: 1.0
+  shopping: 0.0
+  nightlife: 0.5
+  kids: 0.2
+  active: 0.0
+  culture: 0.0
+  architecture: 0.7
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.2
+  busy: 0.6
+  famous: 0.7
+  local: 0.3
+  note: Free glass-domed garden and bar at the top of the Walkie-Talkie with city views
+m_soane_museum:
+  art: 0.8
+  history: 0.8
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.1
+  active: 0.0
+  culture: 0.2
+  architecture: 1.0
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.6
+  busy: 0.3
+  famous: 0.3
+  local: 0.6
+  note: An architect's house crammed with antiquities, top-lit and mirrored
+m_st_dunstan_garden:
+  art: 0.1
+  history: 0.7
+  science: 0.0
+  food: 0.0
+  nature: 0.7
+  views: 0.1
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.0
+  active: 0.0
+  culture: 0.0
+  architecture: 0.7
+  walk: 0.2
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.2
+  famous: 0.3
+  local: 0.7
+  note: Garden growing in the ruins of a bombed medieval church in the City
+m_st_martin_crypt_lunch:
+  art: 0.1
+  history: 0.6
+  science: 0.0
+  food: 0.8
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.0
+  culture: 0.3
+  architecture: 0.6
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.6
+  busy: 0.3
+  famous: 0.3
+  local: 0.6
+  note: Simple lunch in the brick-vaulted crypt of St Martin-in-the-Fields
+m_tate_modern:
+  art: 1.0
+  history: 0.1
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.4
+  shopping: 0.0
+  nightlife: 0.3
+  kids: 0.4
+  active: 0.0
+  culture: 0.4
+  architecture: 0.8
+  walk: 0.2
+  ride: 0.0
+  quiet: 0.2
+  busy: 0.7
+  famous: 0.9
+  local: 0.3
+  note: The Turbine Hall and free modern art galleries above the Thames
+m_to_river_somerset:
+  art: 0.1
+  history: 0.4
+  science: 0.0
+  food: 0.0
+  nature: 0.2
+  views: 0.7
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.1
+  culture: 0.3
+  architecture: 0.8
+  walk: 0.6
+  ride: 0.0
+  quiet: 0.6
+  busy: 0.3
+  famous: 0.4
+  local: 0.5
+  note: Through Somerset House's courtyard out onto its Thames terrace
+m_to_river_villiers:
+  art: 0.0
+  history: 0.1
+  science: 0.0
+  food: 0.1
+  nature: 0.2
+  views: 0.9
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.0
+  active: 0.2
+  culture: 0.1
+  architecture: 0.3
+  walk: 0.8
+  ride: 0.0
+  quiet: 0.2
+  busy: 0.6
+  famous: 0.4
+  local: 0.4
+  note: Down Villiers Street and up onto the footbridge as the river opens out
+m_transport_museum:
+  art: 0.2
+  history: 0.8
+  science: 0.5
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.1
+  nightlife: 0.0
+  kids: 0.9
+  active: 0.1
+  culture: 0.3
+  architecture: 0.3
+  walk: 0.0
+  ride: 0.1
+  quiet: 0.3
+  busy: 0.5
+  famous: 0.4
+  local: 0.3
+  note: Climbing aboard historic buses, trams and Tube carriages
+m_uber_boat_west_day:
+  art: 0.0
+  history: 0.3
+  science: 0.0
+  food: 0.0
+  nature: 0.4
+  views: 1.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.5
+  active: 0.0
+  culture: 0.2
+  architecture: 0.7
+  walk: 0.0
+  ride: 1.0
+  quiet: 0.4
+  busy: 0.4
+  famous: 0.7
+  local: 0.5
+  note: Hour-long daytime river bus past the landmarks from Greenwich to Battersea
+m_uber_boat_west_night:
+  art: 0.0
+  history: 0.2
+  science: 0.0
+  food: 0.0
+  nature: 0.3
+  views: 0.9
+  shopping: 0.0
+  nightlife: 0.7
+  kids: 0.3
+  active: 0.0
+  culture: 0.1
+  architecture: 0.7
+  walk: 0.0
+  ride: 1.0
+  quiet: 0.5
+  busy: 0.3
+  famous: 0.5
+  local: 0.5
+  note: River bus after dark past the lit-up Thames buildings
+m_va_south_kensington:
+  art: 1.0
+  history: 0.7
+  science: 0.0
+  food: 0.1
+  nature: 0.2
+  views: 0.0
+  shopping: 0.1
+  nightlife: 0.2
+  kids: 0.4
+  active: 0.0
+  culture: 0.5
+  architecture: 0.7
+  walk: 0.2
+  ride: 0.0
+  quiet: 0.5
+  busy: 0.5
+  famous: 0.7
+  local: 0.4
+  note: Wandering the V&A's art and design galleries and its central garden
+m_wahaca_southbank:
+  art: 0.1
+  history: 0.0
+  science: 0.0
+  food: 0.9
+  nature: 0.0
+  views: 0.4
+  shopping: 0.0
+  nightlife: 0.5
+  kids: 0.4
+  active: 0.0
+  culture: 0.3
+  architecture: 0.3
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.0
+  busy: 0.7
+  famous: 0.2
+  local: 0.3
+  note: Mexican street food in a colourful shipping-container restaurant on the Southbank
+m_wallace_collection:
+  art: 1.0
+  history: 0.8
+  science: 0.0
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.3
+  active: 0.0
+  culture: 0.3
+  architecture: 0.6
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.2
+  famous: 0.3
+  local: 0.6
+  note: Quiet rooms of paintings, furniture and armour in a grand townhouse
+m_waterloo_bridge_sunset:
+  art: 0.0
+  history: 0.2
+  science: 0.0
+  food: 0.0
+  nature: 0.3
+  views: 1.0
+  shopping: 0.0
+  nightlife: 0.3
+  kids: 0.1
+  active: 0.0
+  culture: 0.2
+  architecture: 0.5
+  walk: 0.4
+  ride: 0.0
+  quiet: 0.3
+  busy: 0.4
+  famous: 0.6
+  local: 0.5
+  note: 'Looking both ways from Waterloo Bridge at sunset: Parliament and the City'
+m_wellcome_reading_room:
+  art: 0.5
+  history: 0.5
+  science: 0.7
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 0.2
+  active: 0.0
+  culture: 0.4
+  architecture: 0.3
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.8
+  busy: 0.2
+  famous: 0.2
+  local: 0.7
+  note: Settling into the Wellcome Collection's part-library, part-museum Reading Room
+m_young_va:
+  art: 0.6
+  history: 0.2
+  science: 0.1
+  food: 0.0
+  nature: 0.0
+  views: 0.0
+  shopping: 0.0
+  nightlife: 0.0
+  kids: 1.0
+  active: 0.3
+  culture: 0.4
+  architecture: 0.3
+  walk: 0.0
+  ride: 0.0
+  quiet: 0.4
+  busy: 0.5
+  famous: 0.2
+  local: 0.7
+  note: Free children's museum of toys, design and play in Bethnal Green

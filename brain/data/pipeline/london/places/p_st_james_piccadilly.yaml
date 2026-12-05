@@ -1,0 +1,51 @@
+id: p_st_james_piccadilly
+name: St James's Piccadilly
+kind: church
+area: Piccadilly
+official_url: http://www.st-james-piccadilly.org/
+location:
+  lat: 51.509
+  lon: -0.136791
+pipeline:
+  key: ovt:273bdc46-b5e6-43d3-b361-d7fad5d3093a
+  gaps:
+  - B2_quiet_free_central
+  source: overture_places
+notes: The stored page is not reliable. The official address redirects to a third-party hotel-listing site that serves an old copy of the church's pages, marked "(c) St James's Church PCC 2008". It gives no opening hours, no service times and no price, and nothing on it is current. An active church; do not plan a visit without a current source, and never during a service.
+facts:
+- id: sjp_address
+  claim: The church is at 197 Piccadilly, London W1J 9LL (from a 2008 copy of the page)
+  fact_type: location
+  status: researched
+  source: http://www.st-james-piccadilly.org/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: low
+  quote: St James's Church 197 Piccadilly London W1J 9LL
+  note: The page is a stale copy, dated 2008; it is not a current source.
+experiences:
+- id: e_sjp_church
+  title: St James's Church, Piccadilly
+  what_you_do: Look at the church on Piccadilly (visiting hours and price are not on the page read)
+  activity: look
+  status: draft
+  primary: []
+  secondary: []
+  scores: {}
+  claims:
+  - id: sjp_come
+    claim: The 2008 copy of the page invites people thinking of trying or returning to church to come along
+    fact_type: contents
+    status: researched
+    source: http://www.st-james-piccadilly.org/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: low
+    quote: Thinking of trying, or even returning, to church? Come along!
+    central: true
+    note: An invitation to the church's community and worship, not a statement of visiting hours; the page is a 2008 copy.
+  needs:
+  - A current official page (this one is a 2008 copy)
+  - Visiting hours and service times
+  - Price (none stated; not assumed free)
+  - Duration

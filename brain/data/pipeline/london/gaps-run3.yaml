@@ -1,0 +1,13 @@
+# The pipeline's third run (batch 14, m378; Abram: "Jonas needs central gardens, not more museums or quiet churches").
+# Jonas: a gentle pace, a Relaxed day, an interest in nature, little spend (validation/gate-diagnosis/summary.md,
+# cause 4; validation/pipeline/shadow.md, run 2). This Overture release files gardens under `park` (no `garden`
+# category near the centre); the run 2 filters drop stations, clinics, businesses, directory sites and copies.
+# Overture's central `park` rows are noisy (check-ins such as "Hydre Park" and "Park Regis Hotel, Birmingham" with
+# central coordinates), so what goes to research is triaged and recorded in triage-run3.yaml.
+gaps:
+  - id: B3_central_gardens
+    why: "Jonas: central gardens and restorative outdoor places for a gentle, Relaxed, nature-loving day"
+    categories: [park, botanical_garden]
+    near: [{lat: 51.5074, lon: -0.1278, km: 2.0}]
+    min_confidence: 0.75   # real central gardens with official pages sit at 0.77-0.79 (Victoria Embankment Gardens)
+    limit: 50

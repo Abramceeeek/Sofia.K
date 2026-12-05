@@ -1,0 +1,121 @@
+id: p_fan_museum
+name: The Fan Museum
+kind: museum
+area: Greenwich
+official_url: http://www.thefanmuseum.org.uk/
+location:
+  lat: 51.479073
+  lon: -0.007869
+pipeline:
+  key: ovt:5260798b-8852-4fb2-870d-444311f4a939
+  gaps:
+  - A_near_greenwich
+  source: overture_places
+facts:
+- id: fm_hours
+  claim: Tue-Sat 11:00-17:00, last admission 16:30, closed Sunday and Monday
+  fact_type: hours
+  status: researched
+  source: https://www.thefanmuseum.org.uk/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Opening Times:Tuesday to Saturday, 11am - 5pm. Final admissions at 4:30pm each day.
+  note: The page also says changes to opening days are posted on its social media channels. Christmas hours not stated.
+- id: fm_price
+  claim: Adult £5.00 (children aged 7-16 £3.00)
+  fact_type: price
+  status: researched
+  source: https://www.thefanmuseum.org.uk/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'Museum Admission PricingAdults: £5.00Children (age 7-16): £3.00'
+- id: fm_booking
+  claim: Tickets can be booked in advance online or bought in person on the day
+  fact_type: booking
+  status: researched
+  source: https://www.thefanmuseum.org.uk/visiting
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Book your tickets in advance online or buy in person on the day.
+experiences:
+- id: e_fan_collection
+  title: A small museum devoted to fans
+  what_you_do: Look at fans and fan-making history in two restored Georgian townhouses
+  activity: look
+  status: draft
+  primary:
+  - culture
+  secondary:
+  - history
+  - architecture
+  scores:
+    culture:
+      value: 2
+      claims:
+      - fm_contents
+    history:
+      value: 1
+      claims:
+      - fm_contents
+    architecture:
+      value: 1
+      claims:
+      - fm_houses
+  claims:
+  - id: fm_contents
+    claim: The museum is devoted entirely to the history, culture and craft of the fan
+    fact_type: contents
+    status: researched
+    source: http://www.thefanmuseum.org.uk/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: devoted entirely to the history, culture and craft of the fan. Our award-winning Museum is small-scale, Independent
+    central: true
+  - id: fm_houses
+    claim: It is housed in a pair of restored Grade II* listed early Georgian townhouses
+    fact_type: history
+    status: researched
+    source: http://www.thefanmuseum.org.uk/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: a pair of beautifully restored Grade II* Listed early Georgian period townhouses are the perfect setting for our extraordinary collections
+  needs:
+  - How long a visit takes
+  - Step-free access (the Access & Facilities page was not read)
+- id: e_fan_workshop
+  title: Fan-making workshop
+  what_you_do: Try making your own fan with a tutor
+  activity: learn
+  status: draft
+  primary: []
+  secondary: []
+  scores:
+    learning:
+      value: 1
+      claims:
+      - fm_workshop
+    play:
+      value: 1
+      claims:
+      - fm_workshop
+  claims:
+  - id: fm_workshop
+    claim: The museum holds regular fan making workshops with an expert tutor
+    fact_type: contents
+    status: researched
+    source: http://www.thefanmuseum.org.uk/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: We also hold regular fan making workshops throughout the year where you can try your hand making your own fan with the guidance of our expert tutor.
+    central: true
+  needs:
+  - Workshop dates
+  - Workshop price
+  - Booking rules
+  - Duration

@@ -1,0 +1,422 @@
+source: 'research/launch/pilot-data-review.md (Worker A, batch 12, 29 Nov 2026): labels
+  by hand-review of name, category and official pages'
+candidates:
+- name: HackelBury Fine Art
+  category: art_gallery
+  website: https://hackelbury.co.uk/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Natural History Museum, London
+  category: history_museum
+  website: https://www.nhm.ac.uk/
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  - history_museum
+  basic: museum
+  label: fits
+- name: Apsley House
+  category: museum
+  website: https://linktr.ee/apsleyhouse
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  basic: museum
+  label: fits
+- name: Wellington Arch
+  category: monument
+  website: http://www.english-heritage.org.uk/visit/places/wellington-arch
+  hierarchy:
+  - cultural_and_historic
+  - memorial_site
+  - monument
+  basic: monument
+  label: fits
+- name: Kensington Palace
+  category: palace
+  website: http://www.hrp.org.uk/kensingtonpalace
+  hierarchy:
+  - cultural_and_historic
+  - historic_site
+  - palace
+  basic: historic_site
+  label: doubtful
+- name: Cheval Residences - Thorney Court
+  category: historic_site
+  website: http://www.chevalresidences.com/
+  hierarchy:
+  - cultural_and_historic
+  - historic_site
+  basic: historic_site
+  label: not_visitor
+- name: Science Museum Library
+  category: library
+  website: http://www.sciencemuseum.org.uk/
+  hierarchy:
+  - education
+  - library
+  basic: library
+  label: not_visitor
+- name: Gladwell & Patterson
+  category: art_gallery
+  website: http://www.gladwellpatterson.com/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Dorothy Circus Gallery
+  category: art_gallery
+  website: http://www.dorothycircusgallery.uk/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: doubtful
+- name: Hamiltons Gallery
+  category: art_gallery
+  website: http://www.hamiltonsgallery.com/contact/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Thackeray Gallery
+  category: art_gallery
+  website: http://www.thackeraygallery.com
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Darwin Centre
+  category: museum
+  website: http://www.nhm.ac.uk
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  basic: museum
+  label: doubtful
+- name: The Osborne Studio Gallery
+  category: art_gallery
+  website: http://www.osg.uk.com
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Frameless Immersive Art Experience
+  category: art_gallery
+  website: http://www.frameless.com/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: doubtful
+- name: Thompsons Gallery
+  category: art_gallery
+  website: http://www.thompsonsgallery.co.uk
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Floating Pocket Park
+  category: park
+  website: http://merchantsquare.co.uk
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  label: fits
+- name: Gallery 19
+  category: art_gallery
+  website: http://www.gallery19.com
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: 54 The Gallery
+  category: art_gallery
+  website: https://www.54thegallery.co.uk/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: The Fan Museum
+  category: museum
+  website: http://www.thefanmuseum.org.uk/
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  basic: museum
+  label: fits
+- name: The Greenwich Vintage Market
+  category: flea_market
+  website: http://greenwichvintagemarket.co.uk/
+  hierarchy:
+  - shopping
+  - second_hand_store
+  - flea_market
+  basic: second_hand_store
+  label: doubtful
+- name: Ranger's House
+  category: art_museum
+  website: http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  - art_museum
+  basic: museum
+  label: fits
+- name: The Flood Gallery
+  category: art_gallery
+  website: http://www.thefloodgallery.com
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: doubtful
+- name: Royal Museums Greenwich
+  category: museum
+  website: http://www.rmg.co.uk/
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  basic: museum
+  label: doubtful
+- name: artfix Greenwich
+  category: art_gallery
+  website: https://www.artfix.org.uk/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Painted Hall
+  category: art_museum
+  website: http://www.ornc.org/visit/attractions/painted-hall
+  hierarchy:
+  - arts_and_entertainment
+  - museum
+  - art_museum
+  basic: museum
+  label: fits
+- name: MMX Gallery
+  category: art_gallery
+  website: http://www.mmxgallery.com/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Meridian Adventure Play Centre
+  category: playground
+  website: https://www.better.org.uk
+  hierarchy:
+  - sports_and_recreation
+  - park
+  - playground
+  basic: playground
+  label: doubtful
+- name: Ben Oakley Gallery
+  category: art_gallery
+  website: http://www.benoakleygallery.com/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Greenwich Market
+  category: flea_market
+  website: http://www.greenwichmarket.london/
+  hierarchy:
+  - shopping
+  - second_hand_store
+  - flea_market
+  basic: second_hand_store
+  label: fits
+- name: The Westcombe Woodlands
+  category: park
+  website: www.westcombewoodlands.org
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  label: fits
+- name: The London Library
+  category: library
+  website: http://www.londonlibrary.co.uk/
+  hierarchy:
+  - education
+  - library
+  basic: library
+  label: not_visitor
+- name: St James's Park
+  category: park
+  website: https://www.royalparks.org.uk/visit/parks/st-jamess-park
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  label: fits
+- name: Pace Gallery
+  category: art_gallery
+  website: http://www.pacegallery.com/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: doubtful
+- name: Eden Gallery
+  category: art_gallery
+  website: http://www.eden-gallery.com/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: The Photographers' Gallery
+  category: art_gallery
+  website: https://linktr.ee/thephotographersgallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: fits
+- name: Mall Galleries
+  category: art_gallery
+  website: http://www.mallgalleries.org.uk/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: fits
+- name: National Portrait Gallery
+  category: art_gallery
+  website: http://www.npg.org.uk/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: fits
+- name: Westminster Reference Library
+  category: library
+  website: http://www.westminster.gov.uk/westminster-music-library
+  hierarchy:
+  - education
+  - library
+  basic: library
+  label: fits
+- name: Gallery Different
+  category: art_gallery
+  website: http://www.gallerydifferent.co.uk/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Willow Gallery
+  category: art_gallery
+  website: http://www.willowgallery.com
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Gallery 8
+  category: art_gallery
+  website: http://www.galleryeight.com/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Shapero Modern
+  category: art_gallery
+  website: https://shaperomodern.com/?utm_source=local&utm_medium=organic&utm_campaign=gmb
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Royal Academy of Arts
+  category: art_gallery
+  website: http://royalacademy.org.uk/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: doubtful
+- name: Frith Street Gallery
+  category: art_gallery
+  website: http://www.frithstreetgallery.com/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Huxley Parlour
+  category: art_gallery
+  website: https://huxleyparlour.com/
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: not_visitor
+- name: Jubilee Gardens
+  category: park
+  website: https://linktr.ee/jubileegardens
+  hierarchy:
+  - sports_and_recreation
+  - park
+  basic: park
+  label: fits
+- name: National Poetry Library
+  category: library
+  website: http://www.poetrylibrary.org.uk/
+  hierarchy:
+  - education
+  - library
+  basic: library
+  label: fits
+- name: Hayward Gallery
+  category: art_gallery
+  website: https://www.southbankcentre.co.uk/venues/hayward-gallery
+  hierarchy:
+  - arts_and_entertainment
+  - arts_and_crafts_space
+  - art_gallery
+  basic: art_gallery
+  label: doubtful

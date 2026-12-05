@@ -212,3 +212,10 @@ This matters most where ODYS's data is new: it is in code as `brain/src/brain/qu
 8. **Standing rule (D69):** make minor decisions yourself (wording, file layout, scheduling moves under 1 h, tooling within the agreed stack) and log them in `decisions/decision-log.md`. Stop only for decisions that change scope, cost money, affect privacy or safety, or move a checkpoint. Batch everything else into one list at each checkpoint.
 9. **After-9-Nov rule (D75):** any new idea that doesn't help Test B goes on `decisions/after-9-nov.md`, not into the current plan. The list is reviewed at Checkpoint 3.
 10. **Actual hours (D82):** when Abram reports hours spent, log them in the Actual column of `LOG.md` (hours log and weekly totals) the same day. Never fill actuals from estimates.
+11. **AI efficiency policy (m373):** follow `decisions/ai-efficiency-policy.md`:
+    - workers on Sonnet or Haiku unless the work needs Opus;
+    - targeted reads and tests, with full checks at checkpoints;
+    - one owner per file;
+    - report at milestones, never narrating.
+
+    Quality and the gates are never the saving.

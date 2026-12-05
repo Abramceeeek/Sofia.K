@@ -1,0 +1,45 @@
+# Run 3's triage (batch 14, m378): which discovered candidates go to research, and why each other one doesn't.
+# Claude's decisions from each candidate's name, Overture category, website and position; nothing here is a venue fact
+# (the research quotes the official pages).
+# Overture's central `park` rows mix real gardens with check-ins and geocoding errors, so the filter alone isn't enough.
+run: gaps-run3.yaml
+research:
+  - {key: "ovt:a6fac479-4658-4b1a-83f3-6e1ba355ef17", name: Green Park, why: "a central Royal Park; the official page"}
+  - {key: "ovt:31585cc5-834b-4fb1-8a28-92880b90f21a", name: Victoria Tower Gardens South, why: "a central garden; the Royal Parks page"}
+  - {key: "ovt:cc324b0d-f230-49b8-a818-15ae27771a49", name: Emma Cons Gardens, why: "a central garden; its own site"}
+  - {key: "ovt:1769e601-ef63-49ba-9c77-fdf0ec4facdf", name: Mount Street Gardens, why: "a central garden; a Westminster Council page"}
+  - {key: "ovt:18e03e7b-09ef-4d11-9b2f-fc9e9e7a63c7", name: "Archbishop's Park", why: "a central park; the council's leisure site (identity to check)"}
+  - {key: "ovt:341f5135-37a2-40f8-bd4d-91b58dcfbeea", name: Tibetan Peace Garden, why: "a central garden; the foundation's page"}
+  - {key: "ovt:da0dfbeb-004e-4106-80e9-473a6b1a9195", name: Bazalgette Embankment, why: "a riverside public space; Tideway's page"}
+  - {key: "ovt:a159565a-43b7-4fbe-a5f1-f3e2e3dd0942", name: "Coram's Fields", why: "a central park; check on its page who may enter"}
+not_researched:
+  existing_card:
+    - {name: "Embankment Gardens (Victoria Embankment Gardens)", card: m_park_break_embankment}
+    - {name: "St James's Park (three copies: 'London, St. James Park', 'St. James Park, London.' twice)", card: m_park_break_st_james,
+       why: "dedup missed them: Overture places them far from the card's lake point"}
+    - {name: "Hyde Park, Hyde Park Boating Lake, Duck Island", card: "m_park_bike_loop_hyde, m_park_break_st_james",
+       why: "parts of parks ODYS already has"}
+  not_a_garden_or_not_for_this_gap:
+    - {name: "Strand Lane 'Roman' Bath", why: "a heritage site, not a garden (a history card, not Jonas's gap)"}
+    - {name: Buckingham Palace, why: "the State Rooms page; its garden is not an everyday public garden"}
+    - {name: Westminster Palace Gardens, why: "parliament.uk's home page; Victoria Tower Gardens is the public garden there"}
+  no_page_for_the_place:
+    - {name: "Millbank Gardens, Vincent Square", why: "westminster.gov.uk's home page names neither"}
+  not_central_or_wrong_place:
+    - {name: "Seven Sisters Country Park, Brighton", why: "Sussex; a geocoding error"}
+    - {name: "Queens Park", why: "the website is Woburn Safari Park's"}
+    - {name: "Regency Park, London", why: "a Kingston council event page"}
+    - {name: "Great Lines Heritage Park", why: "Chatham, Kent"}
+    - {name: "London Victoria Park", why: "Tower Hamlets, not central"}
+    - {name: "Olympic Park (two)", why: "Stratford, and a 2012 Games page"}
+    - {name: "Chessington Adventure Park", why: "a theme park in Surrey"}
+  business_not_a_visitor_place:
+    - {name: Studio Octopi, why: "an architecture practice"}
+    - {name: Monnickendam Diamonds, why: "a jeweller"}
+    - {name: "Ascot Hyde Park Hotel", why: "a hotel"}
+    - {name: "Archbishops Park Playground", why: "the website is a zip-line company's"}
+    - {name: "Canadian Memorial Green Park", why: "the website is a blog post"}
+  directory_or_copy:
+    - {name: "Whitehall Gardens, Bressenden Place, Malet Street, Grosvenor Gardens, Fitzrovia Square",
+       why: "directory or encyclopaedia pages (the filter's doubtful list)"}
+    - {name: "Two names in other languages", why: "copies of St James's Park and Regent's Park"}

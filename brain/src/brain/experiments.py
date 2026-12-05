@@ -1,0 +1,251 @@
+"""Batch 13 planner experiments (m376; Abram: "Do not immediately change permanent planner behaviour").
+
+Three rules, each off unless named in `settings.planner_experiments` (BRAIN_PLANNER_EXPERIMENTS, comma-separated):
+- `anchor`: a loved place far from the day's start becomes the day's geographical anchor. The rest of that stretch
+  is chosen from places near it, so the day doesn't cross London to reach it. The loved place stays as it is today:
+  a must-do the planner may still leave out if it can't fit (m331), never an unconditional requirement. An explicit
+  request and an ordinary liking are unchanged.
+- `history`: the cap on history-and-culture stops (D127: two a day) becomes personal. It stays at two, rises to
+  three for a person whose stated interest is history and culture, and to four only for an explicitly requested
+  history-heavy day (`TripDaysIn.history_day`). The global cap is unchanged.
+- `history_kinds` (with `history`): when the cap rises above two, no two history stops of the same kind of
+  experience in a day (`data/history_kinds.yaml`: two painting galleries are one kind), so a third stop is a
+  different experience, not a near-copy.
+- `history_heavy` (with `history`, m378): on a day the person explicitly asks to be history-heavy
+  (`TripDaysIn.history_day`), up to four history stops, with no other kind of stop required between them (D127's
+  "never two in a row" is lifted for that day only), and never two of the same kind (`history_kinds`' rule, on for
+  that day). Every other rule (hours, journeys, budget, the places asked for) is unchanged.
+- `history_similar` (with `history`, m380): like `history_kinds`, but only near-copies are held to one a day
+  (`data/history_similar.yaml`: painting galleries, writers' houses, design museums). Experiences that merely share a
+  broad kind may share a day, so coherent pairs stay possible (the Painted Hall and the Queen's House).
+- `recovery`: a day whose continuous activity runs past the person's own threshold gets a real break. The break is
+  a place to rest (Resting or Calm: a park, a garden, a seated foyer) planned into the run; never waiting, and never
+  a visit. A quiet museum is visiting, not resting (Abram: travel, walking, visiting, resting and waiting are
+  separate). The break is kept only if the day loses at most RECOVERY_LOSS_MAX of predicted enjoyment (the D113
+  tolerance, about £4). The first version (commit 3205091) also took Quiet visits as breaks; its result is kept in
+  `validation/planner-experiments/report.md`.
+  The threshold follows the person's needs:
+  - a Relaxed day (breathing room, Day Feel);
+  - a gentle pace (physical, Pace);
+  - children in the party.
+
+  Day Feel and Pace stay separate inputs.
+
+Every rule is measured alone and combined (`scripts/solver_budget_bench.py run --experiments …`) before any is
+proposed for permanent adoption.
+"""
+
+from __future__ import annotations
+
+import logging
+import math
+from collections.abc import Iterable, Mapping
+
+log = logging.getLogger("brain.experiments")
+
+KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight", "discovery_offer", "fast_search",
+                   "full_discovery", "history", "loved_value",
+                   "history_heavy", "history_kinds", "history_similar", "meal_route", "recovery", "travel_budget_v2",
+                   "travel_said", "travel_steep"})
+# m387 (Abram, Batch 18: approved): `meal_route` (the whole sequence checked for a return, meals included) and
+# `travel_said` (a day over its travel target says so, and why) are now the planner's normal behaviour, always on.
+# Their names stay accepted here as harmless no-ops, so older scripts and settings that name them still run.
+APPROVED = frozenset({"meal_route", "travel_said"})
+# m387 `travel_budget_v2` (Batch 18, off by default): every journey counts in full for the person's pace, a loved
+# place's too (its value is in its predicted enjoyment), and a journey to a place the traveller explicitly asked for (a
+# must-go) is the soft target's accepted exception, explained. `travel_steep` (with it): past the target plus 20 min,
+# each other minute of travel costs much more (planner.STEEP_OVER_COST), in the solver and in the choice between a
+# stretch's tries, so the day depends less on how deep the search went. The traveller's own hard maximum
+# (`travel_max_min`) is enforced whether or not either is on.
+# m385 `fast_search` (Batch 17, the solver): the day's model unchanged, handed to OR-Tools in the form its own filters
+# check (journey and cost values as matrices, "at most k of these" rules as capacity dimensions, "never straight after"
+# rules as removed arcs) instead of Python callbacks and solver constraints. Same rules, same costs; the search reaches
+# a first solution in ~0.01 s instead of ~0.45 s, so the 1 s limit is spent improving the day
+# (validation/planner-experiments/solver-b17.md).
+# m382 (Abram, Batch 16: "Approve the new history version behind a flag, retaining the previous implementation as a
+# rollback option"): the two-level history model as one flag, and the earlier version kept whole as its rollback.
+# - history_v2: a cap of three for a stated history interest, four different experiences on a requested history-heavy
+#   day, near-copies one a day (data/history_similar.yaml); the 14 broad kinds are descriptive only.
+# - history_v1: the same, but at most one of each broad kind a day (data/history_kinds.yaml, the 11 kinds).
+# m392 (Abram, Batch 19: "Use fast_search and travel_budget_v2 together as the preferred development configuration.
+# Keep both controlled by explicit feature flags. Do not enable them in production"): `dev_candidate` names the two
+# together, each still its own flag; nothing is on unless named in BRAIN_PLANNER_EXPERIMENTS, which production never
+# sets. `travel_steep` is not part of it (rejected).
+BUNDLES = {"history_v2": frozenset({"history", "history_heavy", "history_similar"}),
+           "history_v1": frozenset({"history", "history_heavy", "history_kinds"}),
+           "dev_candidate": frozenset({"fast_search", "travel_budget_v2"})}
+
+# ---- anchor ---------------------------------------------------------------------------------------------------------
+ANCHOR_MIN = 20          # minutes from the day's start to the loved place above which the day is built around it
+ANCHOR_KM = 2.0          # the places considered, within this of the anchor
+ANCHOR_WIDEN_KM = 3.0    # widened once if the anchored pool is too small
+ANCHOR_MIN_POOL = 12     # the fewest places a stretch's pool may hold before widening
+
+
+def _km(a, b) -> float:
+    x = math.radians(b.lon - a.lon) * math.cos(math.radians((a.lat + b.lat) / 2))
+    y = math.radians(b.lat - a.lat)
+    return 6371.0 * math.hypot(x, y)
+
+
+def anchor_pool(pool: list, anchor, start, travel) -> tuple[list, dict]:
+    """(the stretch's pool, what was done). Unchanged if the loved place is near the start, or has no location."""
+    p = anchor.start()
+    if p is None or start is None:
+        return pool, {"anchored": False, "why": "no location"}
+    mins = travel.minutes(start, p)
+    if mins <= ANCHOR_MIN:
+        return pool, {"anchored": False, "why": f"{mins:.0f} min from the start"}
+    for km in (ANCHOR_KM, ANCHOR_WIDEN_KM):
+        near = [m for m in pool if m.id == anchor.id or ((q := m.start()) is not None and _km(p, q) <= km)]
+        if len(near) >= ANCHOR_MIN_POOL:
+            return near, {"anchored": True, "km": km, "pool": len(near), "from_start_min": round(mins)}
+    return pool, {"anchored": False, "why": f"only {len(near)} places within {ANCHOR_WIDEN_KM} km"}
+
+
+ANCHOR_FREE_KM = 1.5     # anchor_soft: no cost within this of the anchor
+ANCHOR_PER_KM = 0.25     # then this much utility per km (a strong match 3 km away still competes)
+ANCHOR_MAX = 1.0         # and never more than this
+
+
+def anchor_penalty(pool: list, anchor, start, travel) -> tuple[dict[str, float] | None, dict]:
+    """The soft anchor (m376, after the hard anchor's first measurement emptied days): every place stays, but each km
+    beyond ANCHOR_FREE_KM from the loved place costs ANCHOR_PER_KM of utility, at most ANCHOR_MAX."""
+    p = anchor.start()
+    if p is None or start is None:
+        return None, {"anchored": False, "why": "no location"}
+    mins = travel.minutes(start, p)
+    if mins <= ANCHOR_MIN:
+        return None, {"anchored": False, "why": f"{mins:.0f} min from the start"}
+    pen = {}
+    for m in pool:
+        q = m.start()
+        if q is not None and m.id != anchor.id:
+            pen[m.id] = min(ANCHOR_MAX, ANCHOR_PER_KM * max(0.0, _km(p, q) - ANCHOR_FREE_KM))
+    return pen, {"anchored": True, "from_start_min": round(mins), "penalised": sum(1 for v in pen.values() if v > 0)}
+
+
+# ---- history --------------------------------------------------------------------------------------------------------
+HISTORY_DEFAULT, HISTORY_STRONG, HISTORY_DAY = 2, 3, 4
+
+
+def history_groups(path=None) -> dict[str, str]:
+    """`history_kinds`: card → "history:<kind>" from data/history_kinds.yaml (at most one of a kind a day)."""
+    import yaml
+    from .config import DATA_DIR
+    with open(path or DATA_DIR / "history_kinds.yaml", encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {card: f"history:{kind}" for kind, cards in (d.get("kinds") or {}).items() for card in cards}
+
+
+def history_broad_kinds(path=None) -> dict[str, str]:
+    """m382: card → its broad kind of history experience (14 kinds, data/history_similar.yaml `broad`). Descriptive:
+    reported for variety, never a rule."""
+    import yaml
+    from .config import DATA_DIR
+    with open(path or DATA_DIR / "history_similar.yaml", encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {card: kind for kind, cards in (d.get("broad") or {}).items() for card in cards}
+
+
+def history_similar_groups(path=None) -> dict[str, str]:
+    """m380 `history_similar`: card → "similar:<group>" from data/history_similar.yaml (near-copies only)."""
+    import yaml
+    from .config import DATA_DIR
+    with open(path or DATA_DIR / "history_similar.yaml", encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {card: f"similar:{g}" for g, cards in (d.get("similar") or {}).items() for card in cards}
+
+
+def history_cap(profile: Mapping | None, history_day: bool = False) -> int:
+    """Two by default (D127); three for a stated history-and-culture interest; four only on request."""
+    if history_day:
+        return HISTORY_DAY
+    fields = set((profile or {}).get("fields") or [])
+    return HISTORY_STRONG if "history_culture" in fields else HISTORY_DEFAULT
+
+
+# ---- recovery -------------------------------------------------------------------------------------------------------
+BREAK_MIN = 20                       # a break is at least this long (the London gate's own measure)
+REST_WORDS = ("Resting", "Calm")   # batch 13 only; m378 reads breaks.py (a seated rest, never a walk or a visit)
+RECOVERY_LOSS_MAX = 0.1              # D113's tolerance (dayplan.NUDGE_CAP): 0.1 utility ≈ £4
+RECOVERY_TRIES = 3
+RECOVERY_EXTRA_SLOT = False          # m380 (probe): try the break as an extra stop, not in place of a place asked
+RELAXED_RUN, GENTLE_RUN, CHILD_RUN = 120, 150, 120   # minutes of continuous activity before a break is due
+
+
+def recovery_need(profile: Mapping | None, day_feel: str | None, children: Iterable[int] | None) -> int | None:
+    """The longest continuous activity this traveller should have, or None (no recovery rule for them)."""
+    needs = []
+    if day_feel == "relaxed":
+        needs.append(RELAXED_RUN)              # Day Feel: breathing room
+    if (profile or {}).get("activity") == "gentle":
+        needs.append(GENTLE_RUN)               # Pace: physical recovery
+    if children and any(a < 12 for a in children):
+        needs.append(CHILD_RUN)
+    return min(needs) if needs else None
+
+
+def _m(hhmm: str) -> int:
+    h, m = hhmm.split(":")
+    return int(h) * 60 + int(m)
+
+
+def activity_runs(stops: list[dict], by_id: Mapping, feel_word) -> list[int]:
+    """The day's runs of continuous activity, in minutes: visits plus the walking between them. A run ends only at a
+    scheduled break (brain/breaks.py, m378: a seated meal, café or rest, or the person's own time). A seated journey
+    and waiting neither add to a run nor end it. `by_id` and `feel_word` are kept for the callers' signature."""
+    from . import breaks
+    runs, run = [], 0
+    for st in stops:
+        stay = _m(st["depart"]) - _m(st["arrive"])
+        if breaks.is_break(k := breaks.classify(st)) or k == "own time":   # m380: own time interrupts, not recovery
+            runs.append(run)
+            run = 0
+            continue
+        if run and st.get("travel_mode") in (None, "walk"):
+            run += int(st.get("travel_min") or 0)
+        run += stay
+    runs.append(run)
+    return [r for r in runs if r > 0]
+
+
+def break_candidates(pool: list, used: set[str], feel_word) -> list:
+    """Places that schedule a seated rest or a café break (data/breaks.yaml, m378): never a visit or a walk."""
+    from . import breaks
+    seated = breaks.seated_cards()
+    return [m for m in pool if m.id not in used and seated.get(m.id) in ("seated rest", "café")]
+
+
+# m396 (Abram, Batch 20: "Approve dev_candidate as the default development configuration, while retaining the previous
+# planner as a rollback option… This does not authorise production deployment"): the evaluation scripts (the London
+# gate, the bench) plan with DEV_DEFAULT when no experiment is named; `legacy` names the previous planner (no planner
+# experiment) for rollback comparisons. The server reads only BRAIN_PLANNER_EXPERIMENTS, which production never sets,
+# so production is unchanged.
+DEV_DEFAULT = "dev_candidate"
+LEGACY = "legacy"
+
+
+def development(raw: str | None) -> frozenset[str]:
+    """The evaluation scripts' planner: DEV_DEFAULT when nothing is named, none for `legacy`, else as named."""
+    return parse(DEV_DEFAULT if raw is None or not raw.strip() else raw)
+
+
+def parse(raw: str | None) -> frozenset[str]:
+    names = {x.strip().lower() for x in (raw or "").split(",") if x.strip()}
+    if LEGACY in names:   # m396: the previous planner, for rollback; never mixed with experiments
+        if names != {LEGACY}:
+            raise ValueError("legacy is the previous planner on its own: name no experiment with it")
+        return frozenset()
+    unknown = names - KNOWN - set(BUNDLES)
+    if unknown:
+        raise ValueError(f"unknown planner experiments: {sorted(unknown)} (known: {sorted(KNOWN | set(BUNDLES))})")
+    out = set(names - set(BUNDLES))
+    for b in names & set(BUNDLES):
+        out |= BUNDLES[b]
+    if "travel_steep" in out and "travel_budget_v2" not in out:   # m387: a part of v2, never on its own
+        raise ValueError("travel_steep is part of travel_budget_v2: name both")
+    if {"history_kinds", "history_similar"} <= out:   # m382: one history version at a time, never a silent mix
+        raise ValueError("history_kinds (history_v1) and history_similar (history_v2) are two versions of one rule: "
+                         "name one")
+    return frozenset(out)

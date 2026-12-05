@@ -26,6 +26,8 @@ experience:
   end_point: null
 best_time:
   time_of_day: ["10:00-18:00"]
+  time_of_day_days: {fri: ["10:00-21:00"]}   # m326: the Friday late, from opening_hours below (official, 2026-09-28)
+  time_of_day_dates: {"2026-12-24": [], "2026-12-25": [], "2026-12-26": [], "2027-01-01": []}   # m373: "closed 24-26 December and 1 January" (nationalgallery.org.uk/visiting/plan-your-visit, read 2026-11-11, catalogue/london_checked.yaml)
   light: null
   weather: ["any"]
   company: null

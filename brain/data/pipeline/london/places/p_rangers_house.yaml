@@ -1,0 +1,76 @@
+id: p_rangers_house
+name: Ranger's House
+kind: historic house
+area: Greenwich Park
+official_url: http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection
+location:
+  lat: 51.473447
+  lon: -0.001707
+pipeline:
+  key: ovt:70dde2e8-67b3-454b-8cb3-9163575b1bf4
+  gaps:
+  - A_near_greenwich
+  source: overture_places
+facts:
+- id: rh_closed
+  claim: 'Not open now: opens on select dates in 2027, dates not yet released'
+  fact_type: closure
+  status: researched
+  source: http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Open on select dates in 2027. Dates released soon. See full prices and opening times
+- id: rh_access
+  claim: Currently only the ground floor is open to visitors with limited mobility, as the interior chairlift is out of service
+  fact_type: access
+  status: researched
+  source: http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: Currently visitors with limited mobility will only have access to the ground floor of the house, as our interior chairlift is out of service.
+experiences:
+- id: e_wernher
+  title: The Wernher Collection
+  what_you_do: See nearly 700 works of art in a Georgian villa in Greenwich Park (when it reopens)
+  activity: look
+  status: draft
+  primary:
+  - art
+  secondary:
+  - architecture
+  scores:
+    art:
+      value: 2
+      claims:
+      - rh_collection
+    architecture:
+      value: 1
+      claims:
+      - rh_villa
+  claims:
+  - id: rh_collection
+    claim: 'The house displays the Wernher Collection: nearly 700 varied works including Old Master paintings, Renaissance bronzes, silver, jewellery and tapestries'
+    fact_type: contents
+    status: researched
+    source: http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: You’ll see nearly 700 varied works of art, including Dutch Old Masters, fine Renaissance bronzes and silver treasures, medieval and Renaissance jewellery and tapestries
+    central: true
+  - id: rh_villa
+    claim: Ranger's House is a Georgian villa
+    fact_type: history
+    status: researched
+    source: http://www.english-heritage.org.uk/visit/places/rangers-house-the-wernher-collection
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Ranger’s House is an elegant Georgian villa, now best known as the exterior of the Bridgerton home
+  needs:
+  - Opening dates in 2027 (not plannable until released)
+  - Price
+  - Duration
+  - Step-free access to the upper floors

@@ -1,0 +1,12 @@
+# Worker C's independent review (research/launch/pilot-qc-review.md, 29 Nov 2026): a verdict per record. The review
+# queue carries it; a person still decides (D91). keep = keep for review; fix = fix first; reject.
+p_frith_street_gallery: keep
+p_mall_galleries: keep
+p_national_maritime_museum: keep
+p_wellington_arch: keep
+p_fan_museum: fix
+p_frameless: fix
+p_hamiltons_gallery: fix
+p_rangers_house: fix
+p_floating_pocket_park: reject
+p_pace_gallery: reject

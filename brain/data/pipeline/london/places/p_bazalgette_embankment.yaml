@@ -1,0 +1,103 @@
+id: p_bazalgette_embankment
+name: Bazalgette Embankment
+kind: park
+area: Blackfriars, north bank
+official_url: https://www.tideway.london/locations/bazalgette-embankment
+location:
+  lat: 51.510603
+  lon: -0.107315
+pipeline:
+  key: ovt:da0dfbeb-004e-4106-80e9-473a6b1a9195
+  gaps:
+  - B3_central_gardens
+  source: overture_places
+notes: 'The page is the Tideway project page about its Blackfriars site and the new public space Bazalgette Embankment, below and west of Blackfriars Bridge. Opening hours not stated: hours unknown, no hours claim. Price not stated: unknown, never free. Public toilets are mentioned in the undercroft but with no hours or charge. The page is partly marketing copy (for example "world-class"); only plain statements are used. It describes the site as built, with one aerial image dated April 2021.'
+facts:
+- id: baz_access
+  claim: There is level access to and across the space, with varied seating, including space at the end of benches for wheelchair users
+  fact_type: access
+  status: researched
+  source: https://www.tideway.london/locations/bazalgette-embankment
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: There is level access to and across the space and varied seating caters for different needs, including space provision at the end of benches to allow wheelchair users to sit alongside.
+  note: The page also says the granite paving is a consistent smooth surface and that ramped areas make the majority of viewing platforms accessible.
+- id: baz_toilets
+  claim: An undercroft area near the bridge includes public toilets and commercial spaces
+  fact_type: access
+  status: researched
+  source: https://www.tideway.london/locations/bazalgette-embankment
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: An undercroft area near the bridge includes public toilets and commercial spaces.
+  note: No opening hours or charge are given.
+- id: baz_lift
+  claim: A new lift east of Blackfriars Bridge and the new Blackfriars Pier make the site and wider area accessible by boat
+  fact_type: access
+  status: researched
+  source: https://www.tideway.london/locations/bazalgette-embankment
+  source_type: official
+  checked: '2026-11-30'
+  confidence: medium
+  quote: The new Blackfriars Pier and the installation of a new lift to the east of Blackfriars Bridge also means that the site and the wider area are also now fully accessible by boat.
+experiences:
+- id: e_baz_walk
+  title: A riverside walk and sit by the Thames
+  what_you_do: Walk the widened Thames Path past planting and sculptures and sit on a bench by the river
+  activity: walk
+  status: draft
+  primary: []
+  secondary:
+  - views
+  - nature
+  scores:
+    views:
+      value: 1
+      claims:
+      - baz_views
+    nature:
+      value: 1
+      claims:
+      - baz_planting
+  claims:
+  - id: baz_views
+    claim: The path is 4m wide, with places to pause and look at the river
+    fact_type: contents
+    status: researched
+    source: https://www.tideway.london/locations/bazalgette-embankment
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: It has a generous width of 4m and places to pause and enjoy the new visual connection with the river
+    central: true
+  - id: baz_planting
+    claim: Planting includes 71 trees plus shrubs, grasses, herbaceous plants and ferns
+    fact_type: contents
+    status: researched
+    source: https://www.tideway.london/locations/bazalgette-embankment
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: planting included 71 trees as well as shrubs, grasses and herbaceous plants and ferns
+  - id: baz_seating
+    claim: There is varied seating
+    fact_type: contents
+    status: researched
+    source: https://www.tideway.london/locations/bazalgette-embankment
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: varied seating caters for different needs
+  - id: baz_art
+    claim: The public art is 'Stages' by Nathan Coley, five sculptures
+    fact_type: contents
+    status: researched
+    source: https://www.tideway.london/locations/bazalgette-embankment
+    source_type: official
+    checked: '2026-11-30'
+    confidence: medium
+    quote: The new public art on Bazalgette Embankment is ‘Stages’ by Nathan Coley - five sculptures
+  needs:
+  - Opening hours

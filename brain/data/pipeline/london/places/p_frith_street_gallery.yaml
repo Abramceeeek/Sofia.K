@@ -1,0 +1,62 @@
+id: p_frith_street_gallery
+name: Frith Street Gallery
+kind: gallery
+area: Soho
+official_url: http://www.frithstreetgallery.com/
+location:
+  lat: 51.511322
+  lon: -0.137052
+pipeline:
+  key: ovt:50d16ab5-791c-45dd-a29f-e1d3eb9b633f
+  gaps:
+  - B_quiet_near_centre
+  source: overture_places
+facts:
+- id: fsg_hours
+  claim: Tue-Fri 11:00-18:00, Sat 11:00-17:00 (during exhibitions), closed Sunday and Monday
+  fact_type: hours
+  status: researched
+  source: http://www.frithstreetgallery.com/
+  source_type: official
+  checked: '2026-11-29'
+  confidence: medium
+  quote: 'Gallery Hours Tuesday–Friday: 11–6 Saturday: 11–5 (during exhibitions) Sunday–Monday: Closed'
+  note: The page lists two addresses, Golden Square and Soho Square (60 Frith Street); which the hours apply to is not stated.
+experiences:
+- id: e_frith_exhibition
+  title: Current exhibition at Frith Street Gallery
+  what_you_do: Look at the gallery's current exhibition
+  activity: look
+  status: draft
+  primary: []
+  secondary: []
+  scores:
+    art:
+      value: 1
+      claims:
+      - fsg_now
+  claims:
+  - id: fsg_now
+    claim: 'Jaki Irvine: Five lines of song-smoke, 20 Nov 2026 to 23 Jan 2027, at Golden Square'
+    fact_type: contents
+    status: researched
+    source: http://www.frithstreetgallery.com/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: 'Home Jaki Irvine: Five lines of song-smoke 20 Nov 2026 - 23 Jan 2027 Golden Square'
+    central: true
+  - id: fsg_late
+    claim: Extended hours on Wednesday 2 December 2026, 6-8pm (First Wednesdays Soho)
+    fact_type: contents
+    status: researched
+    source: https://www.frithstreetgallery.com/news/365-jaki-irvine-first-wednesdays-soho-extended-hours/
+    source_type: official
+    checked: '2026-11-29'
+    confidence: medium
+    quote: Join us Wednesday 2 December, 6–8pm for extended hours and a special partnership with Ghost Labs Remixed Cocktails.
+  needs:
+  - Price (not stated; may be free)
+  - Which of the two addresses shows the current exhibition
+  - Duration
+  - Access

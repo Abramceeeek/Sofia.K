@@ -1,0 +1,504 @@
+- id: a_covent_garden_soho
+  title: A wander through Covent Garden and Soho
+  what_you_do: An unplanned wander through Covent Garden's streets into Soho.
+  why_it_works: 'Not one moment: the feeling of being in London.'
+  approach: 'No set route: wander from the Piazza towards Soho'
+  price_gbp: 0
+- id: a_greenwich_market
+  title: Browsing Greenwich Market
+  what_you_do: You browse the covered market's stalls and its food traders, a minute from the river.
+  why_it_works: Easy browsing with something to eat, in the heart of Greenwich before or after the boat.
+  approach: 'No set route: wander between the stalls under the market''s roof'
+  price_gbp: 0
+- id: a_kings_cross_canal
+  title: Canal steps and Coal Drops Yard at King's Cross
+  what_you_do: You sit on the wide steps down to Regent's Canal, walk through the fountains in Granary Square, and wander
+    under the curved roofs of Coal Drops Yard, among the new tech offices.
+  why_it_works: Old industry remade into a place people want to be, with the tech companies of King's Cross all around.
+  approach: Walk north from the station up King's Boulevard to Granary Square
+  price_gbp: 0
+- id: a_old_spitalfields_market
+  title: Browsing Old Spitalfields Market
+  what_you_do: You browse the market's stalls, shops and food traders under one roof; on Thursdays there's an antiques market.
+  why_it_works: Easy, unhurried browsing, with something to eat when you've had enough.
+  approach: 'No set route: wander between the stalls and the shops around them'
+  price_gbp: 0
+- id: a_portobello_saturday
+  title: 'Portobello Road on a Saturday: antiques, stalls and colour'
+  what_you_do: 'You follow Portobello Road north through the Saturday market: antique arcades first, then stalls and shops
+    towards Golborne Road.'
+  why_it_works: 'One of London''s best-known markets at its busiest: something new every few steps.'
+  approach: Walk up Pembridge Road into Portobello Road, then follow the market north through the antique arcades
+  price_gbp: 0
+- id: a_soho_chinatown_evening
+  title: Soho and Chinatown after dark
+  what_you_do: An unplanned evening wander with friends under Chinatown's red lanterns and on into Soho, stopping for food
+    wherever looks good.
+  why_it_works: Decorations and lights, food, and busy streets in the evening, with no plan.
+  approach: 'No set route: start under the lanterns on Gerrard Street and wander on into Soho'
+  price_gbp: 15
+- id: a_west_end_outdoor_dining
+  title: Eating outside in the West End, watching the street
+  what_you_do: A meal at an outside table in the West End, watching the street go by.
+  why_it_works: Sitting outside, watching the street, and good food.
+  approach: 'No set route: pick an outside table between Oxford Circus and Regent Street (for example Angus Steakhouse''s
+    terrace by the station, or OshPaz on lower Regent Street)'
+  price_gbp: 45
+- id: m_alderman_stairs_sunset
+  title: Tower Bridge at sunset from Alderman Stairs
+  what_you_do: You stand still on a quiet riverside terrace while the light goes over Tower Bridge and the city keeps rushing
+    past on the water and the roads.
+  why_it_works: The city rushing while you're still.
+  approach: Walk east along St Katharine's Way past St Katharine Docks to Millers Wharf; beside Alderman Stairs, follow the
+    Thames Path sign between the buildings to the raised terrace
+  price_gbp: 0
+- id: m_bank_of_england_gold
+  title: Lift a real gold bar at the Bank of England Museum
+  what_you_do: You walk through three centuries of money and banking, then put your arm through a secure hatch and lift a
+    real gold bar of about 13 kg.
+  why_it_works: 'Finance made physical: the weight of the bar in your hand is the surprise people talk about afterwards.'
+  approach: Walk round the Bank of England to the museum entrance on Bartholomew Lane
+  price_gbp: 0
+- id: m_beigel_bake_late
+  title: A salt beef bagel on Brick Lane
+  what_you_do: You queue at a counter that never closes and eat a hot salt beef bagel with mustard on the pavement.
+  why_it_works: A cheap, local food ritual that suits the end of a day or a late night.
+  approach: Walk up Brick Lane to number 159
+  price_gbp: 7.5
+- id: m_bm_great_court
+  title: Egypt galleries, the Great Court, then the King's Library
+  what_you_do: 'From the stone statues of the Egypt gallery you step out into the huge white Great Court under its glass roof,
+    cross it, and walk into the long King''s Library: shelves of books, warm wood and gold, and cases of collected objects.'
+  why_it_works: 'Scale and space in the court (feeling small), then the darker, more colourful library room: history and colour
+    contrast.'
+  approach: Go in by the main entrance and start in Room 4, the Egyptian sculpture gallery, on the west side of the Great
+    Court
+  price_gbp: 0
+- id: m_borough_market_graze
+  title: Graze your way round Borough Market
+  what_you_do: You taste your way round the stalls, pick a few things, and eat standing up among the traders.
+  why_it_works: Food as the experience itself, not a stop between sights.
+  approach: Walk into the market; it sits right beside the station
+  price_gbp: 15
+- id: m_british_library_treasures
+  title: Quiet treasures in the British Library
+  what_you_do: You walk slowly round the free Treasures Gallery, among some of the most inspiring items in the Library's collection,
+    in a calm room away from the traffic of Euston Road.
+  why_it_works: Somewhere warm, quiet and free to end a gentle day, a short walk from the canal.
+  approach: Walk along Euston Road to the British Library's piazza and go in at the main entrance
+  price_gbp: 0
+- id: m_burlington_arcade
+  title: 'Burlington Arcade: a covered shopping street from 1819'
+  what_you_do: You walk the length of a covered arcade from 1819, between Piccadilly and Bond Street, past small shops for
+    watches, jewellery, shoes and perfume.
+  why_it_works: A quiet, old-fashioned street under one roof, a step away from the traffic of Piccadilly.
+  approach: Walk along Piccadilly and turn in at the arcade's entrance, beside the Royal Academy
+  price_gbp: 0
+- id: m_canary_wharf_towers
+  title: Among the Canary Wharf towers
+  what_you_do: You come up into Canada Square and walk between the glass towers with the weekday crowd heading in and out
+    of work, and finish in the Crossrail Place Roof Garden under its timber roof.
+  why_it_works: 'A New York feeling. Inspiring if you''re into finance or tech: something important is happening here.'
+  approach: Take the long escalators up out of the Jubilee line station
+  price_gbp: 0
+- id: m_chinatown_dim_sum
+  title: Dim sum lunch on Gerrard Street, Chinatown
+  what_you_do: You share small plates of dumplings, steamed buns and rice rolls in a busy Cantonese dining room, with the
+    lanterns strung across the street outside.
+  why_it_works: A lively, sociable lunch with lots of small tastes, right in the middle of town.
+  approach: Walk to Gerrard Street and pick one of the dim sum restaurants under the lanterns
+  price_gbp: 20
+- id: m_city_towers_walk
+  title: Through the City towers, Bank to Liverpool Street
+  what_you_do: You turn off Gracechurch Street into Leadenhall Market under its high glass roof, come out by Lloyd's and the
+    Leadenhall Building, then go up St Mary Axe past the Gherkin and along Bishopsgate to Liverpool Street, among people heading
+    to work.
+  why_it_works: The same aspiration feeling as Canary Wharf, in the City.
+  approach: Walk east along Cornhill and turn right into Gracechurch Street
+  price_gbp: 0
+- id: m_courtauld_gallery
+  title: Van Gogh's bandaged ear and Manet's barmaid at the Courtauld
+  what_you_do: In a small, calm gallery you stand in front of Van Gogh's Self-Portrait with Bandaged Ear and Manet's A Bar
+    at the Folies-Bergère.
+  why_it_works: World-famous paintings without the crowds of the big museums; an hour is enough.
+  approach: Go in through the Somerset House arch on the Strand and follow the signs to the gallery
+  price_gbp: 12
+- id: m_cutty_sark
+  title: On deck and under the hull of the Cutty Sark
+  what_you_do: You walk the decks of a tea clipper from 1869, then go down beneath her copper hull, raised up inside a glass
+    canopy.
+  why_it_works: 'A real ship to walk through, a minute from the pier: the natural start or finish of a trip on the river.'
+  approach: Walk a minute to the ship's glass canopy beside Greenwich Pier
+  price_gbp: 22
+- id: m_diana_playground
+  title: A pirate-ship afternoon at the Diana Memorial Playground
+  what_you_do: Children climb a great wooden pirate ship and explore the playground around it while you watch from the benches.
+  why_it_works: 'Free, outdoors and made for children up to twelve: an hour where they run the show.'
+  approach: Walk into Kensington Gardens to the playground by Kensington Palace
+  price_gbp: 0
+- id: m_dickens_museum
+  title: Charles Dickens's house on Doughty Street
+  what_you_do: You walk through the Georgian home where Charles Dickens lived, room by room, from the kitchen to his study.
+  why_it_works: A real house, kept as it was, a short walk from the Foundling Museum and the British Museum.
+  approach: Walk along Guilford Street to Doughty Street
+  price_gbp: 14
+- id: m_dishoom_covent_garden
+  title: A Bombay café supper at Dishoom, Covent Garden
+  what_you_do: You eat Bombay café dishes, a black daal and a curry, in a busy, old-style dining room.
+  why_it_works: A lively, much-loved supper in the West End, with mains from about £12 to £22.
+  approach: Walk up St Martin's Lane to the café
+  price_gbp: 19
+- id: m_dr_johnsons_house
+  title: Through the courts off Fleet Street to Dr Johnson's House
+  what_you_do: You leave the traffic of Fleet Street through narrow courts into a quiet square, then climb the townhouse where
+    Samuel Johnson made his Dictionary, up to the garret.
+  why_it_works: One of the City's quiet surprises, ten minutes from St Paul's.
+  approach: Turn off Fleet Street into the narrow courts that open into Gough Square
+  price_gbp: 10
+- id: m_evensong_st_pauls
+  title: Choral evensong under St Paul's dome
+  what_you_do: You sit under the dome for about 45 minutes while the choir sings evensong, as the light fades outside.
+  why_it_works: Awe and stillness in one of London's great rooms, with live choral music, for free.
+  approach: Walk round to the cathedral's west front and go in about 15 minutes before the service
+  price_gbp: 0
+- id: m_flat_iron_covent_garden
+  title: A steak and dripping chips at Flat Iron, Covent Garden
+  what_you_do: You sit down to a flat iron steak, sliced at the table, with a side of beef dripping chips.
+  why_it_works: 'A proper steak dinner at a fair price in the middle of Covent Garden: about £19.50 with chips.'
+  approach: Walk to Henrietta Street, off the Covent Garden piazza
+  price_gbp: 19.5
+- id: m_foundling_museum
+  title: The Foundling Museum on Brunswick Square
+  what_you_do: You follow 275 years of London history through the story of the Foundling Hospital, London's home for abandoned
+    babies, its art and the objects left with the children.
+  why_it_works: A quiet, moving museum in Bloomsbury, free for anyone 21 or under.
+  approach: Walk across Brunswick Square to the museum
+  price_gbp: 14.5
+- id: m_garden_at_120
+  title: A rooftop garden among the City towers
+  what_you_do: You step out 15 floors up into a planted roof garden around a water feature, with the City's towers all around
+    and views to the Thames and Tower Bridge.
+  why_it_works: 'A quiet garden where you expect glass and steel: calm, and a close view of the finance district.'
+  approach: Go into Hogarth Court from Fenchurch Street or Fenchurch Avenue, pass an airport-style security check, and take
+    the lift to floor 15
+  price_gbp: 0
+- id: m_garden_museum
+  title: The Garden Museum, in an old church beside Lambeth Palace
+  what_you_do: You explore Britain's museum of gardens and gardening inside an old church, then sit in its courtyard or café.
+  why_it_works: A quiet hour across the river from Westminster, away from the crowds.
+  approach: Walk down to the old church beside Lambeth Palace, at the end of Lambeth Bridge
+  price_gbp: 16
+- id: m_go_karting_canary_wharf
+  title: Race electric karts at Canary Wharf
+  what_you_do: You pull on a balaclava, gloves and helmet, get a short briefing, then race electric karts for 15 minutes round
+    an indoor track.
+  why_it_works: 'Total absorption: at speed there''s no room to think about anything else, and racing friends is a laugh.'
+  approach: Walk to Cabot Square
+  price_gbp: 35
+- id: m_greenwich_peninsula_walk
+  title: A calm walk round the Greenwich Peninsula
+  what_you_do: A slow walk round the peninsula among the new buildings, with the river on three sides and The Tide's raised
+    path of trees and grasses above the ground.
+  why_it_works: 'Modern architecture, sun and the river: a calm, relaxed walk.'
+  approach: Walk down to the river and follow the Thames Path round the peninsula, going up onto The Tide's raised walkway
+    where you can
+  price_gbp: 0
+- id: m_greenwich_wolfe_view
+  title: The whole of London from General Wolfe's hill, Greenwich Park
+  what_you_do: 'At the top, all of London opens up across the river: Canary Wharf, the Shard and St Paul''s.'
+  why_it_works: Green space, history and the whole skyline together, and a natural start before the river trip.
+  approach: 'Walk into the park and up the steep hill to the statue beside the Royal Observatory: about 15-20 min, the last
+    part uphill'
+  price_gbp: 0
+- id: m_horizon_22
+  title: 'Level 58: the City from Horizon 22'
+  what_you_do: A fast lift takes you 254 m up to level 58 and a 300-degree view over the City's towers and far beyond.
+  why_it_works: Height and awe from inside the finance district itself.
+  approach: Go to the Horizon 22 entrance at 22 Bishopsgate and pass security
+  price_gbp: 0
+- id: m_hunterian_museum
+  title: 'The Hunterian: the art and science of surgery'
+  what_you_do: You see the art and science of surgery from ancient times to today, around John Hunter's collection of specimens.
+  why_it_works: Free, quiet and unlike anywhere else, across the square from Sir John Soane's Museum. It shows human remains,
+    which some people find upsetting.
+  approach: Walk across Lincoln's Inn Fields to the Royal College of Surgeons
+  price_gbp: 0
+- id: m_leadenhall_market
+  title: 'Leadenhall Market: Victorian arches on the site of Roman London'
+  what_you_do: You walk in under painted Victorian arches to a covered market street of shops, pubs and restaurants, on the
+    spot that was the centre of Roman London.
+  why_it_works: Two thousand years of London in one short walk, tucked between the City's towers.
+  approach: Walk along Gracechurch Street and turn in under the market's arches
+  price_gbp: 0
+- id: m_liberty_timber_galleries
+  title: Liberty's wooden galleries, built from two old warships
+  what_you_do: You climb through wooden galleries around three open atriums, in a 1924 Tudor-style shop built from the timbers
+    of two old warships; their decks are now the floors.
+  why_it_works: 'Shopping that feels like exploring an old house: small rooms, fireplaces and a view down each atrium.'
+  approach: Walk down Regent Street, turn left into Great Marlborough Street and go in through the timbered front
+  price_gbp: 0
+- id: m_london_fields_lido
+  title: A heated outdoor swim at London Fields Lido
+  what_you_do: 'You swim lengths in a 50 m pool heated to 25 C under an open sky: warm water, cold air, and floodlights after
+    dark.'
+  why_it_works: The rhythm of lengths takes over your head, and warm water in cold air feels like a small adventure.
+  approach: Walk into London Fields park to the lido on its west side
+  price_gbp: 6.4
+- id: m_millennium_bridge_dome
+  title: Across the Millennium Bridge towards St Paul's dome
+  what_you_do: You walk north across the steel footbridge, and St Paul's dome sits dead ahead, growing with every step.
+  why_it_works: 'A framed reveal: from new London to old London in a few minutes.'
+  approach: From Tate Modern's river side, step onto the south end of the bridge and walk north
+  price_gbp: 0
+- id: m_museum_docklands
+  title: The river's story at London Museum Docklands
+  what_you_do: You walk through nine free galleries in an old dockside warehouse, telling the story of the river, the docks
+    and the people who worked them.
+  why_it_works: Free, warm and a short walk from Canary Wharf; children up to eight have their own Mudlarks play gallery (from
+    £3.95, booked ahead).
+  approach: Walk three minutes along the quay to No.1 Warehouse
+  price_gbp: 0
+- id: m_national_gallery
+  title: From Trafalgar Square into the quiet of the National Gallery
+  what_you_do: You leave the noise of Trafalgar Square for high, quiet rooms and wander the free collection of paintings at
+    your own pace.
+  why_it_works: Famous paintings for free, a few steps from the busiest square in London; easy to drop in for an hour, and
+    dry when it rains.
+  approach: Walk up to Trafalgar Square and go in through the Sainsbury Wing entrance
+  price_gbp: 0
+- id: m_national_maritime_museum
+  title: Ships, maps and great voyages at the National Maritime Museum
+  what_you_do: You wander free galleries of ships, maps and voyages, from great naval battles to the people who sailed.
+  why_it_works: Free, warm and indoors in Greenwich, at your own pace, before or after the river.
+  approach: Walk through Greenwich past the Old Royal Naval College to the museum's entrance on Romney Road
+  price_gbp: 0
+- id: m_national_portrait_gallery
+  title: Centuries of British faces at the National Portrait Gallery
+  what_you_do: You walk past the portraits of kings and queens, writers, scientists and people in today's news, and put faces
+    to names you know.
+  why_it_works: History told through people rather than dates; free, calm and easy to leave when you've had enough.
+  approach: Walk to St Martin's Place, beside the National Gallery, and go in
+  price_gbp: 0
+- id: m_nhm_whale_hall
+  title: Into the whale hall
+  what_you_do: After the smaller galleries you walk into the huge Mammals hall on the North Wing ground floor, where a life-size
+    blue whale model hangs with whale skeletons and other sea mammals.
+  why_it_works: You feel tiny. Loved it many times.
+  approach: Go into the museum and walk through Human Evolution (East Wing), then Images of Nature (central building)
+  price_gbp: 0
+- id: m_open_kitchen_steakhouse
+  title: Steak dinner in a buzzing room at Meet Bros
+  what_you_do: A steak dinner in a busy, stone-walled room, with the buzz of a full restaurant around you.
+  why_it_works: The atmosphere and the buzz of people.
+  approach: Walk a short way to Craven Road
+  price_gbp: 60
+- id: m_padella_borough
+  title: Fresh pasta at Padella, by Borough Market
+  what_you_do: You join the virtual queue, then sit down to a plate of fresh pasta made in the open kitchen.
+  why_it_works: 'A famous, good-value plate of pasta beside Borough Market: about £15.'
+  approach: Walk to the corner of Borough Market on Southwark Street
+  price_gbp: 15
+- id: m_painted_hall
+  title: Under the ceiling of the Painted Hall, Greenwich
+  what_you_do: You step into a vast baroque hall and look up at its painted ceiling, among the grandest in Europe.
+  why_it_works: One big moment of awe beside the river, a few minutes from the Cutty Sark and the pier.
+  approach: Walk into the Old Royal Naval College grounds by the river and go in at the Painted Hall
+  price_gbp: 19
+- id: m_park_bike_loop_hyde
+  title: A bike loop round Hyde Park
+  what_you_do: You hire a Santander Cycle and ride an easy loop on the park's cycle routes, along Serpentine Road beside the
+    lake and up the Broad Walk, then dock it again.
+  why_it_works: 'Easy movement with green and water all round: enough action to switch your head off, with no booking and
+    no kit.'
+  approach: Take a Santander Cycle from a docking station at Hyde Park Corner and ride into the park on the permitted routes
+  price_gbp: 3
+- id: m_park_break_battersea
+  title: A park break in Battersea Park
+  what_you_do: Walk to the boating lake or along the river path to the Peace Pagoda, and slow down.
+  why_it_works: 'A lake and a long river path: room to slow down south of the river.'
+  approach: Walk into the park
+  price_gbp: 0
+- id: m_park_break_embankment
+  title: A park break in Victoria Embankment Gardens
+  what_you_do: A slow walk through the long riverside gardens between the Embankment and the Strand, with benches, flower
+    beds and the old York Water Gate.
+  why_it_works: 'Green, calm and right in the middle of town: a break in the day.'
+  approach: Walk into the gardens beside the station
+  price_gbp: 0
+- id: m_park_break_holland_kyoto
+  title: A park break in the Kyoto Garden, Holland Park
+  what_you_do: 'Walk into Holland Park to the Kyoto Garden: a tiered waterfall, koi, stone lanterns, and peacocks wandering.'
+  why_it_works: 'A small Japanese garden with a waterfall and koi: the calmest corner of west London.'
+  approach: Walk into the park
+  price_gbp: 0
+- id: m_park_break_hyde
+  title: 'A park break: the Serpentine in Hyde Park'
+  what_you_do: Walk into the park to the Serpentine and slow down by the water.
+  why_it_works: 'Open water in the middle of the city: an easy pause by the Serpentine.'
+  approach: Walk into the park
+  price_gbp: 0
+- id: m_park_break_olympic
+  title: A park break in Queen Elizabeth Olympic Park
+  what_you_do: 'Walk from Stratford into the park: open space, water and the Olympic buildings. Slow down and hang out.'
+  why_it_works: 'Space, water and the Olympic buildings: room to spread out after Stratford''s crowds.'
+  approach: Walk into the park
+  price_gbp: 0
+- id: m_park_break_regents
+  title: A park break in Regent's Park
+  what_you_do: Wander the gardens and the lake paths, and slow down.
+  why_it_works: 'Gardens and lake paths: a gentle wander between the day''s busier places.'
+  approach: Walk into the park
+  price_gbp: 0
+- id: m_park_break_st_james
+  title: 'A park break: St James''s Park and its pelicans'
+  what_you_do: 'A slow loop round the lake: water birds, and the pelicans on their rocks or at their afternoon feed.'
+  why_it_works: 'A lake loop with pelicans, five minutes from Westminster: a calm break with something to watch.'
+  approach: Walk into the park
+  price_gbp: 0
+- id: m_poppies_spitalfields
+  title: Fish and chips at Poppie's, Spitalfields
+  what_you_do: You sit down to fish and chips with homemade tartare sauce, a few steps from Spitalfields Market.
+  why_it_works: 'A proper sit-down fish and chips by Spitalfields: about £22 for cod and chips, £12.50 for a steak pie.'
+  approach: Walk past Old Spitalfields Market to Hanbury Street
+  price_gbp: 22
+- id: m_queens_house
+  title: The Tulip Stairs at the Queen's House, Greenwich
+  what_you_do: You climb the sweeping Tulip Stairs and find the Armada Portrait of Elizabeth I, in the white house that shaped
+    centuries of British architecture.
+  why_it_works: 'Free and calm between the river and Greenwich Park: an unhurried hour on a day out by boat.'
+  approach: Walk through Greenwich to the white house between the Maritime Museum and the park
+  price_gbp: 0
+- id: m_rfh_foyers_rest
+  title: A rest in the Royal Festival Hall's free foyers by the river
+  what_you_do: You find a seat in the big, open foyers, free to anyone, and rest with a coffee or a book while the river path
+    bustles outside.
+  why_it_works: A warm, calm, free place to sit down in the middle of the day, whatever the weather.
+  approach: Walk to the Southbank Centre by the river and go into the Royal Festival Hall
+  price_gbp: 0
+- id: m_richmond_park_view
+  title: Deer, forest and the long view in Richmond Park
+  what_you_do: A walk past deer, water and forest to a high point with a long view over the Thames Valley, and to St Paul's
+    far off to the east.
+  why_it_works: 'Nature meeting people: deer, water, forest and small buildings inside the park. A safari feeling, and time
+    slows down.'
+  approach: Go in through Richmond Gate, then walk south along the edge of the park to Pembroke Lodge Gardens and the Mound
+  price_gbp: 0
+- id: m_science_museum
+  title: Hands-on and wide-eyed at the Science Museum
+  what_you_do: You wander galleries of engines, rockets and inventions, and try things for yourself.
+  why_it_works: 'Free, indoors and full of things to touch and try: a day-saver with children, whatever the weather.'
+  approach: Walk up Exhibition Road from South Kensington station
+  price_gbp: 0
+- id: m_sky_garden
+  title: London from the Sky Garden, at the top of a City tower
+  what_you_do: You go up to a free garden under glass at the top of a City tower and look out over London, the river and Tower
+    Bridge.
+  why_it_works: One of the best free views of London; on Saturdays and Sundays it stays open until 21:00, so it can end a
+    day after dark.
+  approach: Walk up Philpot Lane to the entrance on Sky Garden Walk
+  price_gbp: 0
+- id: m_soane_museum
+  title: Sir John Soane's house of curiosities, top-lit and full of mirrors
+  what_you_do: You squeeze through an architect's house kept exactly as he left it in 1837, packed with ancient marbles, paintings
+    and models, lit from skylights and scattered with mirrors.
+  why_it_works: Strange, beautiful and free; nothing else in London feels like it.
+  approach: Walk south to Lincoln's Inn Fields and number 13
+  price_gbp: 0
+- id: m_st_dunstan_garden
+  title: A ruined church garden hidden in the City
+  what_you_do: Among office blocks, you walk into the ruins of a medieval church that is now a public garden.
+  why_it_works: 'Green, quiet and old, in the middle of the City: a sharp contrast with the streets outside.'
+  approach: Walk down St Dunstan's Hill towards the river
+  price_gbp: 0
+- id: m_st_martin_crypt_lunch
+  title: Lunch in the brick-vaulted crypt of St Martin-in-the-Fields
+  what_you_do: Under brick-vaulted ceilings, with old tombstones set into the floor, you eat a simple lunch from a menu that
+    changes every day.
+  why_it_works: A calm, historic room for lunch just off Trafalgar Square, and a good place to be when it rains.
+  approach: Walk to the church at the corner of Trafalgar Square and go down from the glass pavilion beside it, by the steps
+    or the lift
+  price_gbp: 12
+- id: m_tate_modern
+  title: Into the Turbine Hall and the free galleries of Tate Modern
+  what_you_do: You walk down into the vast Turbine Hall, then up through free galleries of modern art, with the river below
+    the windows.
+  why_it_works: 'Free, big and open late on Fridays and Saturdays: an evening with something to look at, by the river.'
+  approach: Walk to the river at Bankside and go in through the Turbine Hall
+  price_gbp: 0
+- id: m_to_river_somerset
+  title: Through Somerset House to the river terrace
+  what_you_do: From the busy Strand you pass through the arch into the big courtyard (an ice rink from November to early January),
+    then out onto the terrace, where the Thames opens up in front of you.
+  why_it_works: A quiet courtyard between the Strand and the Thames, and the river all at once.
+  approach: From the Strand, go through the arch into the courtyard, cross it, and go through to the River Terrace
+  price_gbp: 0
+- id: m_to_river_villiers
+  title: Down Villiers Street until the river opens up
+  what_you_do: You leave the busy Strand, walk down the narrow slope of Villiers Street, then climb the steps onto the footbridge
+    as the Thames opens up wide on both sides.
+  why_it_works: A narrow street, then a bridge, and the whole width of the river opens up.
+  approach: From the Strand, walk down Villiers Street to Embankment station
+  price_gbp: 0
+- id: m_transport_museum
+  title: Climb aboard old buses and Tube trains at the London Transport Museum
+  what_you_do: You climb aboard old buses, trams and Underground carriages and see how London learned to move.
+  why_it_works: Hands-on and playful, with the city's own story; good in any weather.
+  approach: Walk to the museum in Covent Garden Piazza; book a timed ticket online beforehand
+  price_gbp: 18.5
+- id: m_uber_boat_west_day
+  title: Up the river from Greenwich to Battersea, by day
+  what_you_do: You pull away from Greenwich with the Old Royal Naval College behind you, then pass Canary Wharf, Tower Bridge,
+    the City, Parliament and the London Eye in about an hour, and get off at Battersea Power Station.
+  why_it_works: 'Green, colour and buildings, and the major landmarks in a short time. At Battersea: relaxed, well-dressed
+    people enjoying life, a contrast with Canary Wharf''s work energy.'
+  approach: Walk to Greenwich Pier and tap in with contactless at the reader by the boarding ramp
+  price_gbp: 22.9
+- id: m_uber_boat_west_night
+  title: The river at night, from Greenwich to Westminster
+  what_you_do: 'The same river trip after dark: the buildings along the Thames are lit up, from Canary Wharf and Tower Bridge
+    to Parliament.'
+  why_it_works: 'A different moment from the day trip: the building lighting.'
+  approach: Walk to Greenwich Pier and tap in with contactless at the reader by the boarding ramp
+  price_gbp: 13.7
+- id: m_va_south_kensington
+  title: The V&A's galleries and the garden at its heart
+  what_you_do: You wander free galleries of art and design from every age, then sit in the John Madejski Garden, open to the
+    sky in the middle of the building.
+  why_it_works: Free, warm and endlessly varied, five minutes from the Natural History Museum; on Fridays it stays open until
+    22:00.
+  approach: Walk five minutes up Exhibition Road to the museum's step-free entrance
+  price_gbp: 0
+- id: m_wahaca_southbank
+  title: Mexican street food at Wahaca, in shipping containers on the Southbank
+  what_you_do: You eat Mexican street food in a colourful, many-levelled restaurant built from recycled shipping containers
+    above the river walk.
+  why_it_works: 'A lively, good-value meal on the Southbank: tacos from £7.95, a burrito about £17.'
+  approach: Walk to the Queen Elizabeth Hall terrace on the Southbank
+  price_gbp: 17
+- id: m_wallace_collection
+  title: A quiet hour among the Wallace Collection's armour and paintings
+  what_you_do: You wander the rooms of a grand house, among paintings, furniture and armour, ending in the Armouries, usually
+    the museum's quietest part.
+  why_it_works: 'Free, calm and close to Oxford Street, yet a world away from it: a gentle stop at any point in the day.'
+  approach: Walk up to Manchester Square and in at Hertford House
+  price_gbp: 0
+- id: m_waterloo_bridge_sunset
+  title: Waterloo Bridge at sunset, both ways
+  what_you_do: From the middle of the bridge you look west to Parliament and the London Eye, then cross the road and look
+    east to St Paul's and the City's towers catching the last light.
+  why_it_works: Two of London's great views a road's width apart, free, in the best season for sunsets.
+  approach: Walk to the south end of the bridge by the Southbank Centre and up to the middle
+  price_gbp: 0
+- id: m_wellcome_reading_room
+  title: An unhurried hour in the Wellcome Collection's Reading Room
+  what_you_do: You climb to the Reading Room on level 2, part library and part museum, and settle into a comfortable seat
+    among books, artworks and objects, for as long as you like.
+  why_it_works: A warm, quiet, free room to end a gentle day in, a short walk from King's Cross.
+  approach: Walk along Euston Road to number 183, go in and take the stairs or the lift to level 2
+  price_gbp: 0
+- id: m_young_va
+  title: Play, design and stories at Young V&A, Bethnal Green
+  what_you_do: Children play, make and explore through galleries of toys, design and stories, made for them.
+  why_it_works: A free museum built for children, calmer than the big South Kensington museums.
+  approach: Walk a few minutes along Cambridge Heath Road to the museum
+  price_gbp: 0

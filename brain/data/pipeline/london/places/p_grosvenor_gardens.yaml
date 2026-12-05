@@ -1,0 +1,112 @@
+id: p_grosvenor_gardens
+name: Grosvenor Gardens (Lower)
+kind: park
+area: Victoria
+official_url: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+location:
+  lat: 51.49749
+  lon: -0.14666
+pipeline:
+  key: wcc:grosvenor-gardens
+  gaps:
+  - B4_central_gardens_official
+  source: westminster_council
+notes: 'Only this garden''s part of the council''s listing pages is used; the pages describe many gardens. Location:
+  Overture ovt:bdc37cad-3f39-42bd-b6fa-362d30b60978 (''Grosvenor Gardens''). The Overture point is for "Grosvenor
+  Gardens" and may not be Lower rather than Upper. Price not stated: unknown, never free (none of the council pages
+  read says entry is free or gives a charge). The listing describes two gardens with one address; the experience
+  and the 10am hours are for Lower Grosvenor Gardens. Benches are quoted. Lower opens at 10am (named exception),
+  later than most of the council''s gardens. Marketing wording ("popular place") is not used.'
+facts:
+- id: grg_hours_winter
+  claim: Daily 10:00-16:30 (end of British Summer Time to 15 February)
+  fact_type: hours
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Lower Grosvenor Gardens - 10amAll other parks, gardens and open spaces - 8amClosing timesThe closing times
+    for all our parks, gardens and open spaces vary by the time of year:end of British Summer Time to 15 February
+    - 4:30pm
+  valid: end of British Summer Time to 15 February
+  note: The council's general page lists times by park ("Lower Grosvenor Gardens - 10am"); closing times are the
+    same for all its parks and change by date range, so only the winter period is written as days and times. The
+    listing has two gardens, Lower and Upper, with the same address; this record uses Lower Grosvenor Gardens, the
+    named 10am exception. Upper Grosvenor Gardens is not a named exception (8am) and would need its own record.
+  scope: Lower Grosvenor Gardens
+- id: grg_access
+  claim: Lower Grosvenor Gardens is in the parks with disabled access list
+  fact_type: access
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/additional-information
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Parks with disabled accessBerkeley SquareBessborough GardensCauston StreetCavendish Square GardensChannel
+    Four Community GardensChristchurch GardensCrown ReachDrury Lane Gardens (toilets with limited public access)Ebury
+    SquareEdbrooke Road GardensGarden of Rest MaryleboneGolden SquareHanover SquareInigo Jones Garden (toilets accessed
+    from Covent Garden piazza)Kildare GardensLeicester Square GardensLisson Street Community GardensLower Grosvenor
+    Gardens
+  note: The quoted run of names is the council's "Parks with disabled access" list. Upper Grosvenor Gardens is not
+    in that list as stored.
+- id: grg_upper
+  claim: Upper Grosvenor Gardens has ornamental lawns, seasonal floral schemes, shrubs and a sculpture of a Lioness
+    chasing a Lesser Kudu
+  fact_type: contents
+  status: researched
+  source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+  source_type: official
+  checked: '2026-12-01'
+  confidence: medium
+  quote: Grosvenor Gardens Upper The gardens consist of ornamental lawns, seasonal floral schemes and shrubs, with
+    a life-sized sculpture of a Lioness chasing a Lesser Kudu in the centre
+  note: About Upper Grosvenor Gardens, not the Lower garden used for the experience.
+experiences:
+- id: e_grg_sit
+  title: Sitting on a bench in a formal square near Victoria Station
+  what_you_do: Sit on a bench along the paths among the lawns, bedding displays and mature trees
+  activity: rest
+  status: draft
+  primary: []
+  secondary:
+  - nature
+  scores:
+    nature:
+      value: 1
+      claims:
+      - grg_lower
+  claims:
+  - id: grg_lower
+    claim: Lower Grosvenor Gardens is a formal London Square with paths, lawns, benches, and formal bedding displays
+      close to Victoria Station
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: Grosvenor Gardens Lower A formal London Square with paths, lawns, benches, and formal bedding displays
+      close to Victoria Station.
+    central: true
+  - id: grg_benches
+    claim: The garden has benches
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: paths, lawns, benches
+  - id: grg_trees
+    claim: Mature trees align the space and a central path runs through it
+    fact_type: contents
+    status: researched
+    source: https://www.westminster.gov.uk/westminster-parks-and-open-spaces/square-gardens
+    source_type: official
+    checked: '2026-12-01'
+    confidence: medium
+    quote: Mature trees align the space, and a central path runs through the heart of the space.
+  needs:
+  - Entry price (not stated)
+  - Position of Lower versus Upper in the map point (unconfirmed)

@@ -34,6 +34,13 @@ class Settings:
     # Audit SEC-07: the interactive API pages (/docs, /redoc, /openapi.json) list every route, the admin ones too.
     # Off unless BRAIN_API_DOCS=1, which is for a developer's own machine and never set in Render.
     api_docs: bool = False
+    # m372 (batch 11): more search time for a trip stretch whose plan still has something measurably wrong and whose
+    # problem is complex (searchtime.py). m374 (Abram, batch 12: "Keep the experimental behaviour isolated until the
+    # measurements justify enabling it"): off by default; BRAIN_PLANNER_ADAPTIVE=1 turns it on.
+    planner_adaptive: bool = False
+    # m376 (batch 13): planner experiments, each off unless named (experiments.py): anchor, history, recovery.
+    # BRAIN_PLANNER_EXPERIMENTS=anchor,history turns two on. Never set in Render until Abram adopts one.
+    planner_experiments: frozenset = frozenset()
 
 
 def driver_url(raw: str) -> str:
@@ -71,6 +78,11 @@ def _file(path: Path) -> str | None:
         return None
 
 
+def _experiments(raw: str | None) -> frozenset:
+    from .experiments import parse
+    return parse(raw)
+
+
 def get_settings() -> Settings:
     return Settings(
         database_url=driver_url(os.environ.get("BRAIN_DATABASE_URL", "sqlite:///./brain.db")),
@@ -88,4 +100,6 @@ def get_settings() -> Settings:
         backup_token=_first("BRAIN_BACKUP_TOKEN"),
         ops_webhook_url=_first("BRAIN_OPS_WEBHOOK_URL"),
         api_docs=os.environ.get("BRAIN_API_DOCS", "") == "1",
+        planner_adaptive=os.environ.get("BRAIN_PLANNER_ADAPTIVE", "0") == "1",
+        planner_experiments=_experiments(os.environ.get("BRAIN_PLANNER_EXPERIMENTS")),
     )
