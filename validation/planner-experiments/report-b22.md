@@ -9,7 +9,7 @@ You asked for both of Batch 21's next steps: choose each trip day by the person'
 | # | Question | My recommendation | The evidence, and what it costs |
 |---|---|---|---|
 | 1 | Add **`value_choice`** (the day chosen by its worth) to the development default? | **Yes.** | It applies rules you have already set, through one stated setting: the places asked for are never reduced, an extra place must be a strong match (m335), every journey is charged in full. At your 0.65 line, against the development planner on the panel: Fine-or-worse places -0.13 a day, Great places -0.03 (within noise), 18 more minutes left in the day, 4 minutes less travel, days short of the places asked 39 of 340 → 6. **It costs:** more days that end early (see 2), planning about a third longer, and a different day from the development planner's in half of all cases. |
-| 2 | Where to set **the bar for an extra place**? It is yours to set, by day feel. | **Keep 0.65 for every day feel: it is your standing line (m335).** If you want Full days fuller, 0.57 for Full is the alternative. | 0.65 is the highest bar tested with no detectable loss of Great places; at 0.75 they fall (-0.09 a day, interval -0.14 to -0.04). Below 0.65 the panel cannot tell the settings apart on quality; they differ in how full the day is. At 0.65 a Full day ends more than 45 minutes early on ⟦F_065⟧ days (⟦F_BASE⟧ today); at 0.57 on ⟦F_057⟧. |
+| 2 | Where to set **the bar for an extra place**? It is yours to set, by day feel. | **Keep 0.65 for every day feel: it is your standing line (m335).** If you want Full days fuller, 0.57 for Full is the alternative. | 0.65 is the highest bar tested with no detectable loss of Great places; at 0.75 they fall (-0.09 a day, interval -0.14 to -0.04). From 0.5 to 0.65 the panel shows no loss of Great places at any setting; they differ mainly in how full the day is. At 0.65 a Full day ends more than 45 minutes early on 65 of 95 days (36 in the development planner); at 0.57 on 50. |
 | 3 | Add **`level_free`** now that the bar is re-set? | **Still not yet.** Leave `extra_top` unused. | Beside `value_choice` the panel cannot tell it from `value_choice` alone on any rating measure, yet it changes the plan of 149 of 160 travellers. In its favour: no day short (0 against 6) and fewer meal-spacing failures (9 against 30). Against the development planner it no longer adds ordinary places (-0.13 a day), which was the question. |
 | 4 | Use `value_choice` together with Batch 21's **`loved_value`**? | **Yes, with one caution**, if you took Batch 21's recommendation 1. | Great-or-better places +0.06 a day over `value_choice` alone, at the edge of what the panel can detect (interval +0.003 to +0.13); 222 of 247 loved places planned against 216. The caution: this is the kind of rule the panel flatters most, and I ran no scrambled-answers arm for the pair. |
 
@@ -87,19 +87,19 @@ A Relaxed day has no extra places, so the bar does not touch it. What changes on
 
 | Day feel | Setting | Places a day | Great or better | Fine or worse | Minutes left | Days that end early, by the gate's line |
 |---|---|---|---|---|---|---|
-| Balanced (85 travellers; the line is 90 min) | `base` | 4.45 | 1.31 | 1.59 | 66 | ⟦B_BASE⟧ |
-| | 0.57 | 4.45 | 1.30 | 1.65 | 74 | ⟦B_057⟧ |
-| | **0.65** | **4.15** | **1.28** | **1.52** | **89** | **⟦B_065⟧** |
-| | 0.75 | 3.70 | 1.19 | 1.33 | 109 | ⟦B_075⟧ |
-| Full (45 travellers; the line is 45 min) | `base` | 5.71 | 1.61 | 2.33 | 47 | ⟦F_BASE⟧ |
-| | 0.50 | 5.66 | 1.61 | 2.16 | 57 | ⟦F_050⟧ |
-| | 0.57 | 5.57 | 1.60 | 2.11 | 60 | ⟦F_057⟧ |
-| | **0.65** | **5.26** | **1.54** | **2.01** | **73** | **⟦F_065⟧** |
-| | 0.75 | 4.70 | 1.50 | 1.73 | 98 | ⟦F_075⟧ |
+| Balanced (85 travellers; the line is 90 min) | `base` | 4.45 | 1.31 | 1.59 | 66 | 48 of 180 |
+| | 0.57 | 4.45 | 1.30 | 1.65 | 74 | 59 of 180 |
+| | **0.65** | **4.15** | **1.28** | **1.52** | **89** | **77 of 180** |
+| | 0.75 | 3.70 | 1.19 | 1.33 | 109 | 101 of 180 |
+| Full (45 travellers; the line is 45 min) | `base` | 5.71 | 1.61 | 2.33 | 47 | 36 of 95 |
+| | 0.50 | 5.66 | 1.61 | 2.16 | 57 | 48 of 95 |
+| | 0.57 | 5.57 | 1.60 | 2.11 | 60 | 50 of 95 |
+| | **0.65** | **5.26** | **1.54** | **2.01** | **73** | **65 of 95** |
+| | 0.75 | 4.70 | 1.50 | 1.73 | 98 | 79 of 95 |
 
 - **Balanced at 0.65** against `base`: places -0.30 (interval -0.41 to -0.18), minutes left +23 (+16 to +29), travel -4.7 (-7.4 to -2.1). No rating measure moves detectably: Great -0.03 (-0.10 to +0.04), Fine-or-worse -0.07 (-0.19 to +0.05). On a Balanced day the bar changes fullness and free time, not measurable quality. At 0.75 the Great places fall by 0.12 (-0.19 to -0.04).
 - **Full at 0.65** against `base`: Fine-or-worse **-0.33 (-0.50 to -0.11)**, Great -0.07 (-0.20 to +0.03), places -0.44 (-0.67 to -0.27), minutes left +26. This is where the clearest quality result is: fewer ordinary places on Full days.
-- **Full at 0.57:** Fine-or-worse **-0.22 (-0.40 to -0.02)**, Great -0.01, places -0.13 (-0.26 to +0.02), minutes left +13. Nearly as full as today's, with fewer ordinary places. It is the fair alternative for Full if a day that ends early bothers you more than an extra place under your strong-match line.
+- **Full at 0.57:** Fine-or-worse **-0.22 (-0.40 to -0.02)**, Great -0.01, places -0.13 (-0.26 to +0.02), minutes left +13. Nearly as full as the development planner's, with fewer ordinary places. It is the fair alternative for Full if a day that ends early bothers you more than an extra place under your strong-match line.
 - **The gate's own lines (m347) say a Full day ends no more than 45 minutes early and a Balanced day no more than 90.** The development planner's days already break them often, and every setting of `value_choice` breaks them more. That is the trade, stated in your own terms: m335 asks that extras be strong matches, m347 that days be filled, and the bar is the dial between them.
 
 I first leaned to 0.65 for Balanced and 0.5 for Full. The report's reviewer showed that choice rested on the gate's line, which is not how you decide, and that it gave up the clearest quality result. `b22/panel-recommended.md` and two gate reports still hold that mixed setting, should you want it.
@@ -121,11 +121,11 @@ A place the model calls 0.70 is Good or better half the time; over all cards it 
 
 | Main places in the plans that are not in the plans at 0.85, with the bar at | How many | Great or better | Fine or worse | Mean rating |
 |---|---|---|---|---|
-| 0.75 | ⟦X_075⟧ |
-| 0.65 | ⟦X_065⟧ |
-| 0.50 | ⟦X_050⟧ |
-| (`base`, the minutes rule) | ⟦X_BASE⟧ |
-| *For comparison: every main place in the plans at 0.85, which adds almost none* | ⟦X_ALL⟧ |
+| 0.75 | 103 | 18% | 48% | 2.70 |
+| 0.65 | 250 | 18% | 46% | 2.67 |
+| 0.50 | 369 | 17% | 43% | 2.69 |
+| (`base`, the minutes rule) | 378 | 17% | 46% | 2.63 |
+| *For comparison: every main place in the plans at 0.85, which adds almost none* | *1,065* | *33%* | *34%* | *2.95* |
 
 These are the places that differ from the plans at 0.85: the extras, and places swapped for others. A description, with no interval. Two things are behind it. The best cards are already in the day as the places asked for. And after the short onboarding the model knows too little to tell a fifth-best place from a ninth-best, the limit Batch 21 named. A bar is still worth having, because it is one stated setting where there was a side effect of counting minutes. Real ratings are what will sharpen it; the calibration check is ready for them.
 
@@ -136,12 +136,12 @@ Of 340 planned stretches (a stretch is one planned part of a day):
 - 148 were kept as asked;
 - 113 were fuller, and worth more (54 with one place more, 59 with two or more);
 - 48 were planned again with the rest left out, because no attempt held the places asked for (15 Relaxed, 23 Balanced, 10 Full);
-- 25 kept a later attempt that held exactly the places asked for: ⟦LATER⟧;
+- 25 kept a later attempt that held exactly the places asked for: in 18 the first attempt had fallen short of them (a stop spent on the rest), in 7 the later attempt was worth more;
 - 6 are short: no attempt held the places asked for.
 
 In 171 of the 340 the minutes rule would have kept a different one of the same attempts. So this is a different chooser, not a small repair.
 
-### The rest fault (in today's planner too)
+### The rest fault (the seated rest is in today's planner too)
 
 There is one seated-rest card: the Royal Festival Hall's free foyers. It is free, calm and indoors, so nothing counts against it, and the model gives it a 0.68 chance of Good on average (0.65 or more for three travellers in four). Travellers rate it 2.58 of 5: Great for one in nine, Fine or worse for nearly half.
 
@@ -178,7 +178,7 @@ The repair holds: days short fall from 43 to 5 at both bars. The rating gains do
 
 ### What it costs to run
 
-With `value_choice` every attempt of a stretch is searched, where the minutes rule stops once no minutes are wrong, and a short stretch may be planned once more. On the panel planning took about a third longer (⟦TIME⟧). On the ordinary 1-second search a trip request would take longer by the same sort of share.
+With `value_choice` every attempt of a stretch is searched, where the minutes rule stops once no minutes are wrong, and a short stretch may be planned once more. On the panel planning took about a third longer (214 seconds for the 160 travellers against 281 to 303; rough, the machine was shared). On the ordinary 1-second search a trip request would take longer by the same sort of share.
 
 ## The London gate (eight synthetic travellers, 16 trip-days)
 
@@ -226,10 +226,10 @@ The comparisons above use the counted search so that they repeat. Production's s
 | Batch 21: `dev_candidate` | 12, 12, 12 | 0 | 7 | 5 | 10 of 16 | 84 |
 | Batch 21: + `loved_value` + `fill_fix` | 11, 11, 11 | 0 | 5 | 6 | 9 of 16 | 87 |
 | + `value_choice` at 0.65 | 15, 16, 15 | 0 | 10 | 5, 6, 5 | 7 or 8 of 16 | 77 |
-| **+ `loved_value` + `value_choice` at 0.65 (recommended)** | ⟦WALL_REC⟧ |
+| **+ `loved_value` + `value_choice` at 0.65 (recommended)** | **16, 15, 15** | **0** | **10** | **6, 5, 5** | **8, 6, 6 of 16** | **77** |
 | + `loved_value` + `value_choice`, Balanced 0.65 and Full 0.5 | 15, 15, 15 | 0 | 10 | 5 | 8 of 16 | 78 |
 
-⟦WALL_TEXT⟧
+On the ordinary search the direction holds: no day short, three to five more days that end early, and seven to ten fewer places over the sixteen days. The saving in travel failures does not show there (within one either way, where the counted search saves two or three). The extra failures are all days that end early because the model found nothing over the bar worth its journey; whether those places would have been worth it cannot be told from the gate.
 
 ## Checks
 
@@ -246,7 +246,7 @@ The comparisons above use the counted search so that they repeat. Production's s
 | 4 | A probe was logged as an attempt (plans unaffected). The new report table had no test | Fixed, with tests |
 | 5 | No plan wrong in 101 stretches. The rest-free attempt ran where it could not help, and did not protect a rest asked for by name | It runs only where a rest was planned; a rest asked for by name is never left out |
 
-- **One independent review of this report** (three reviewers: two checked every number against its source and recomputed five tables from the stored runs; one read it as your decision document). No number was wrong. Nine statements said more than the numbers supported, among them my first recommendation for the bar, the claim that an extra place is never under the bar, and a summary of `level_free` that read an inconclusive result as a clear one. All are corrected above.
+- **One independent review of this report** (three reviewers: two checked every number against its source and recomputed five tables from the stored runs; one read it as your decision document). No number was wrong. One statement about the code was: that an extra place is never under the bar. About a dozen others said more than the numbers supported, among them my first recommendation for the bar and a summary of `level_free` that read an inconclusive result as a clear one. All are corrected above.
 
 ## What failed, and what is still weak
 

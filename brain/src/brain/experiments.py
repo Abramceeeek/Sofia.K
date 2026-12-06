@@ -66,7 +66,9 @@ KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight",
 #   solver add places the choice would then refuse. The bar is a chance of Good, by day feel (EXTRA_BAR_P; BRAIN_EXTRA_BAR_P
 #   for a sweep): 0.65 is today's "strong match", 0.5 the floor, and never below the floor. It is Abram's to set.
 #   For someone who dislikes packed days the bar in force is higher than the one named (their own weight comes off
-#   each place in the choice); it is never lower, because the solver holds every extra place to the named bar.
+#   each place in the choice). The solver's own rule is m335's count, unchanged: a day with extra places holds at
+#   most as many places under the named bar as the number asked for. So the place a fuller day adds is not
+#   necessarily over the bar; the day holds at least as many places over it as it has places beyond those asked.
 #   A first version priced free time by the hour; the review found that paid a place for being long, so the bar is
 #   per place. Steps after the choice still judge by minutes: the re-plan that removes a crossing back (m353; under
 #   this experiment it never leaves fewer than the places asked for, though it may drop an extra place and lower

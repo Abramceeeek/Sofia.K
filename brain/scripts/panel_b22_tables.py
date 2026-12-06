@@ -146,9 +146,11 @@ def main() -> None:
     every = [by_key[k]["truth"][c] for k, r in raw["vc_085"].items() for c in mains(r) if c in by_key[k]["truth"]]
     L.append(f"| *every main place in the plans at 0.85* | *{len(every)}* | *{sum(x >= 4 for x in every) / len(every):.0%}* | "
              f"*{sum(x <= 2 for x in every) / len(every):.0%}* | *{sum(every) / len(every):.2f}* | | | |")
-    L += ["", "A place under the bar can be in a fuller day: the solver's rule (m333) is a count, at most as many "
-          "places under the bar as the number asked for, so a day with one place more holds at least one place over "
-          "it, not necessarily the one that was added. `base` is measured against the 0.65 line it uses."]
+    L += ["", "The places under the bar are of three kinds: a place asked for that was swapped in, a place that took "
+          "the seated rest's stop (both are places asked for, which may be under the bar), and an extra the count "
+          "allowed. The solver's rule (m335) is a count: at most as many places under the bar as the number asked "
+          "for, so a day with one place more holds at least one place over it, not necessarily the one that was "
+          "added. `base` is measured against the 0.65 line it uses."]
     # 4. the seated rest
     hidden = [t["truth"][REST] for t in people]
     chance = [p_good(r["appeal"][REST]) for r in raw["base"].values() if REST in r["appeal"]]

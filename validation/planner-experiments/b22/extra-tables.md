@@ -54,18 +54,20 @@ Every card each traveller's model scored (`base`; the model is the same in every
 | 0.85 and over | 276 | 0.88 | 88% | 55% | 3.54 |
 | all | 11482 | 0.58 | 43% | 15% | 2.44 |
 
-## 3. The places in the plans that are not in the plans at 0.85
+## 3. The main places in the plans that are not in the plans at 0.85
 
-Sets of cards over the whole trip, traveller by traveller (`panel_bench.added_dropped`). At 0.85 a fuller day is kept on 7 of 340 stretches, so its plans are close to the days as asked.
+Sets of main places over the whole trip, traveller by traveller (not a meal, a coffee, their own time or the seated rest). At 0.85 a fuller day is kept on 7 of 340 stretches, so its plans are close to the days as asked. The places counted here are the ones that differ from those plans: the extra places, and places swapped for others. No interval: a description.
 
-| Arm | Places not in the plans at 0.85 | Great or better | Fine or worse | Mean rating | Places in both | Their mean rating |
-|---|---|---|---|---|---|---|
-| vc_075 | 120 | 18% | 49% | 2.67 | 1150 | 2.97 |
-| vc_065 | 306 | 17% | 47% | 2.64 | 1098 | 2.99 |
-| vc_057 | 412 | 16% | 44% | 2.66 | 1077 | 2.99 |
-| vc_050 | 444 | 16% | 44% | 2.67 | 1069 | 2.99 |
-| base | 485 | 16% | 45% | 2.63 | 1019 | 3.01 |
-| *every place in the plans at 0.85* | *1194* | *33%* | *34%* | *2.95* | | |
+| Arm | Main places not in the plans at 0.85 | Great or better | Fine or worse | Mean rating | Of them, under the arm's own bar by the model | Main places in both | Their mean rating |
+|---|---|---|---|---|---|---|---|
+| vc_075 | 103 | 18% | 48% | 2.70 | 36% | 1027 | 2.97 |
+| vc_065 | 250 | 18% | 46% | 2.67 | 11% | 987 | 2.99 |
+| vc_057 | 341 | 18% | 43% | 2.70 | 3% | 967 | 2.99 |
+| vc_050 | 369 | 17% | 43% | 2.69 | 0% | 959 | 2.99 |
+| base | 378 | 17% | 46% | 2.63 | 30% | 908 | 3.00 |
+| *every main place in the plans at 0.85* | *1065* | *33%* | *34%* | *2.95* | | | |
+
+The places under the bar are of three kinds: a place asked for that was swapped in, a place that took the seated rest's stop (both are places asked for, which may be under the bar), and an extra the count allowed. The solver's rule (m335) is a count: at most as many places under the bar as the number asked for, so a day with one place more holds at least one place over it, not necessarily the one that was added. `base` is measured against the 0.65 line it uses.
 
 ## 4. The seated rest (`m_rfh_foyers_rest`, the one card with the feeling word "Resting")
 
@@ -95,3 +97,26 @@ Hidden rating over all 160 travellers: mean 2.58; Great or better 17, Good 69, F
 `rec_vc`: on the mean rating of their places 14 travellers are higher, 137 the same and 9 lower (line 0.10).
 
 `lvl_vc`: on the mean rating of their places 57 travellers are higher, 56 the same and 47 lower (line 0.10).
+
+## 6. Days that end early, by the gate's own lines
+
+m347's G2b: a Full day ends no more than 45 minutes early and a Balanced day no more than 90, from the last stop's end to the day's end. Counted day by day (the report's "minutes left" is a mean).
+
+| Arm | Full days ending more than 45 min early | Balanced days ending more than 90 min early |
+|---|---|---|
+| base | 36 of 95 | 48 of 180 |
+| vc_050 | 48 of 95 | 55 of 180 |
+| vc_057 | 50 of 95 | 59 of 180 |
+| vc_065 | 65 of 95 | 77 of 180 |
+| vc_075 | 79 of 95 | 101 of 180 |
+| vc_085 | 85 of 95 | 118 of 180 |
+| vc_mixed | 48 of 95 | 77 of 180 |
+| rec_vc | 65 of 95 | 71 of 180 |
+| rec_vc_mixed | 47 of 95 | 71 of 180 |
+
+## 7. Three counts the report quotes
+
+- At 0.65, 25 stretches kept a later try, with more stops, that held exactly the places asked for: in 18 the first try had fallen short of them (a stop spent on the rest), in 7 the later try was worth more.
+- `lvl_vc` and `vc_065` give 149 of 160 travellers a different plan (any stop or time).
+- Planning time for the 160 travellers (three workers, 100 solutions a second; the sweep shared the machine with gate runs, so these are rough): `base` 214 s, `vc_050` 290 s, `vc_065` 281 s, `vc_075` 283 s, `vc_085` 303 s.
+  With `value_choice` every try of a stretch is searched (without it the tries stop once no minutes are wrong), and a short stretch may be planned once more without the rest.
