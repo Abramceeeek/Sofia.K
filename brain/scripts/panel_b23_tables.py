@@ -11,7 +11,10 @@ validation/planner-experiments/b23/extra-tables.md:
   2. the same, apart for the travellers who held the rest and those who never did;
   3. what took the rest's stop, day by day, by the hidden ratings;
   4. the days that end early by the gate's own lines (m347);
-  5. the time planning took.
+  5. the time planning took;
+  6. the gate's own checks on the panel, by day feel (the review: a Relaxed day can lose its only scheduled break);
+  7. the cards that come in most where the rest was, and who is given the Hunterian;
+  8. the rule beside the `recovery` experiment, which plans a break on purpose (when those two runs are stored).
 
     python scripts/panel_b23_tables.py            # from brain/
 
@@ -176,6 +179,95 @@ def main() -> None:
           "| Planner | Without the rule | With it |", "|---|---|---|"]
     for x, label in PAIRS:
         L.append(f"| {label} | {runs[x]['manifest']['wall_s']:.0f} s | {runs[x + '_rest']['manifest']['wall_s']:.0f} s |")
+    # 6. the gate's own checks on the panel, by day feel (each record's own counts, as the panel report totals them)
+    def gate_by_feel(recs: dict, check: str) -> dict[str, int]:
+        out = {f: 0 for f in ("relaxed", "balanced", "full")}
+        for k, r in recs.items():
+            out[feel[k]] += int((r.get("gate") or {}).get(check, 0))
+        return out
+    days_of = {f: sum(len({d["date"] for d in r["days"] if d["part"] == "plan"}) for k, r in raw["base"].items()
+                      if feel[k] == f) for f in ("relaxed", "balanced", "full")}
+    L += ["", "## 6. The gate's own checks on the panel, by day feel", "",
+          "Failures counted by the London gate's checks, run on every panel trip (the checks were written for the "
+          "gate's own travellers, so read the change, not the level). G2a: the places asked for. G2b: the day feel "
+          "(Relaxed: no place added and no more than 3 hours of visits without a scheduled break, where a seated "
+          "rest, a seated meal or a café is one; Balanced and Full: the day does not end too early). G11: travel "
+          "over the pace's target. G15: two substantial meals under three hours apart. Each cell is without the rule "
+          f"→ with it. The panel's base run has {days_of['relaxed']} Relaxed, {days_of['balanced']} Balanced and "
+          f"{days_of['full']} Full days.", "",
+          "| Planner | Check | Relaxed | Balanced | Full | All |", "|---|---|---|---|---|---|"]
+    for x, label in PAIRS:
+        for check in ("G2a", "G2b", "G11", "G15"):
+            a, b = gate_by_feel(raw[x], check), gate_by_feel(raw[x + "_rest"], check)
+            L.append(f"| {label} | {check} | " + " | ".join(f"{a[f]} → {b[f]}" for f in a)
+                     + f" | {sum(a.values())} → {sum(b.values())} |")
+    a, b = raw["base"], raw["base_rest"]
+    lost = sorted(k for k in a if feel[k] == "relaxed"
+                  and int((b[k].get("gate") or {}).get("G2b", 0)) > int((a[k].get("gate") or {}).get("G2b", 0)))
+    L += ["", f"On the development planner the Relaxed travellers with more G2b failures under the rule: "
+          f"{', '.join(lost) or 'none'}; {sum(k in set(held['base']) for k in lost)} of {len(lost)} had the rest "
+          "without it. Their day keeps the places asked for and loses the one scheduled break it had.",
+          "", "## 7. The cards that come in where the rest was, and who is given the Hunterian", "",
+          "The development planner. A card \"comes in\" for a traveller when it is a main place in their trip with "
+          "the rule and was not without it; only travellers whose plan held the rest.", "",
+          "| Card | Travellers it comes in for | Their mean hidden rating of it |", "|---|---|---|"]
+    came: dict[str, list[int]] = {}
+    for k in held["base"]:
+        m1 = {st["id"] for d in a[k]["days"] for st in d["stops"] if pb.main_place(st)}
+        m2 = {st["id"] for d in b[k]["days"] for st in d["stops"] if pb.main_place(st)}
+        for c in m2 - m1:
+            if c in by_key[k]["truth"]:
+                came.setdefault(c, []).append(by_key[k]["truth"][c])
+    for c, v in sorted(came.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:8]:
+        L.append(f"| {c} | {len(v)} | {mean(v)} |")
+
+    def given(recs: dict, card: str) -> tuple[int, int, int]:
+        who = [k for k, r in recs.items() if any(st["id"] == card for d in r["days"] for st in d["stops"])]
+        kids = [(recs[k].get("trip") or {}).get("party", {}).get("children") or [] for k in who]
+        return len(who), sum(bool(c) for c in kids), sum(bool(c) and min(c) < 8 for c in kids)
+    L += ["", "| Card | Planner | Travellers given it | of them families | with a child under 8 |", "|---|---|---|---|---|"]
+    for card in ("m_hunterian_museum", "m_burlington_arcade"):
+        for x, label in PAIRS[1:]:
+            for arm, said in ((x, "without the rule"), (x + "_rest", "with it")):
+                n, fam, young = given(raw[arm], card)
+                L.append(f"| {card} | {label}, {said} | {n} | {fam} | {young} |")
+    # 8. beside `recovery`, which plans a break on purpose (m376): only when those two runs are stored
+    if all((DATA / f"b23-panel-{arm}.json.gz").exists() for arm in ("base_recov", "base_rest_recov")):
+        rec = {arm: {r["key"]: r for r in load(arm)["travellers"]} for arm in ("base_recov", "base_rest_recov")}
+        sc = {arm: {k: pb.score(r, by_key[k], segs[r["segment"]], key_cards, targets, answered[k])
+                    for k, r in rec[arm].items()} for arm in rec}
+        every = {"base": raw["base"], "base_recov": rec["base_recov"], "base_rest": raw["base_rest"],
+                 "base_rest_recov": rec["base_rest_recov"]}
+        names = {"base": "The development planner", "base_recov": "with `recovery`", "base_rest": "with the rest rule",
+                 "base_rest_recov": "with the rest rule and `recovery`"}
+        L += ["", "## 8. The rule beside `recovery`, the experiment that plans a break on purpose", "",
+              "`recovery` (m376): where a day's activity runs past the traveller's own limit (120 minutes on a Relaxed "
+              "day or with a child under 12, 150 at a gentle pace), a seated rest or café is planned into the run, "
+              "and kept only if the day loses no more than 0.1 of predicted enjoyment (D113's tolerance, about £4). "
+              "The development planner, all four combinations.", "",
+              "| Planner | Travellers given the rest | Days short of the places asked | Relaxed G2b | Balanced G2b | "
+              "Full G2b | G15 | Great-or-better a day | Fine-or-worse a day | Minutes travelled a day |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+        all_rows = {"base": rows["base"], "base_recov": sc["base_recov"], "base_rest": rows["base_rest"],
+                    "base_rest_recov": sc["base_rest_recov"]}
+        for arm, recs in every.items():
+            g = gate_by_feel(recs, "G2b")
+            v = list(all_rows[arm].values())
+            avg = lambda key: sum(r[key] for r in v if r.get(key) is not None) / len(v)  # noqa: E731
+            L.append(f"| {names[arm]} | {sum(holds_rest(r) for r in recs.values())} | "
+                     f"{sum(len(short_days(r)) for r in recs.values())} | {g['relaxed']} | {g['balanced']} | {g['full']} | "
+                     f"{sum(gate_by_feel(recs, 'G15').values())} | {avg('great_day'):.2f} | {avg('poor_day'):.2f} | "
+                     f"{avg('travel_min'):.1f} |")
+        L += ["", "| `recovery` against the same planner without it | Mean rating of planned places | Great or better a day | "
+              "Fine or worse a day | Places a day | Minutes left at the end of the day | Minutes travelled a day | "
+              "Plans identical |", "|---|---|---|---|---|---|---|---|"]
+        for off, on in (("base", "base_recov"), ("base_rest", "base_rest_recov")):
+            keys = list(every[off])
+            pa = [all_rows[off][k] for k in keys]
+            pbb = [all_rows[on][k] for k in keys]
+            L.append(f"| {names[on]} | " + " | ".join(cell(pb.paired(pa, pbb, m)) for m in (
+                "exp_mean", "great_day", "poor_day", "places_day", "free_end_min", "travel_min"))
+                + f" | {sum(plan(every[off][k]) == plan(every[on][k]) for k in keys)} of {len(keys)} |")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {OUT}")

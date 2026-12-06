@@ -14,15 +14,18 @@ validation/raw/ (git-ignored); only this read-out's text is shared. Plans made b
 their ratings are counted apart (evaluate_export.py checks them by the words they showed).
 
 m404 (after-9-Nov #106, #117): the read-out also gives the gain over all rated stops with a 95% interval from
-resampling people, and the same for each configuration apart (the Brain commit and the planner experiments each plan
-records), so days planned by different rules are never read as one.
+resampling people, and the same for each configuration apart (the Brain commit, the planner experiments and the
+population version each plan records). Where plans come from several configurations the line for all of them
+together says so. A plan made with another population version than the one loaded here is left out and counted: its
+stored predictions are utilities on that version's scale, and this read-out would turn them into chances with the
+wrong one.
 
 A dry run on the synthetic panel, to see the read-out end to end before any real rating exists:
 
     .venv/bin/python scripts/learning_milestones.py --panel-run ../validation/planner-experiments/data/<run>.json.gz
 
-Each invented traveller's hidden rating of each planned place stands in for a rating. It is labelled SYNTHETIC in
-every line it prints and is never evidence about real travellers (m396).
+Each invented traveller's hidden rating of each planned place stands in for a rating. Every heading and every gain
+line it prints is labelled SYNTHETIC, and it is never evidence about real travellers (m396).
 """
 
 from __future__ import annotations
@@ -46,7 +49,7 @@ from brain.aspiration import NONE, load_aspiration  # noqa: E402
 from brain.config import DATA_DIR  # noqa: E402
 from brain.evaluation import (MIN_PEOPLE_FOR_INTERVAL, MIN_PER_MILESTONE, Outcome, PlanMade,  # noqa: E402
                               gain_by_configuration, gain_overall, learning_by_milestone, p_from_utility,
-                              predictions_from_plans)
+                              population_of, predictions_from_plans)
 from brain.features import Conditions, moment_features  # noqa: E402
 from brain.moments import load_moments  # noqa: E402
 from brain.population import load_population  # noqa: E402
@@ -84,7 +87,8 @@ def gain_line(name: str, g: dict) -> str:
             else f"; no interval under {MIN_PEOPLE_FOR_INTERVAL} people")
     auc = (f"; AUC {g['auc']} against {g['auc_baseline']}" if g["auc"] is not None and g["auc_baseline"] is not None
            else "")
-    return (f"  {name}{few}: {g['n']} rated stops from {g['people']} people; Brier {g['brier']} against "
+    who = "1 person" if g["people"] == 1 else f"{g['people']} people"
+    return (f"  {name}{few}: {g['n']} rated stops from {who}; Brier {g['brier']} against "
             f"{g['brier_baseline']} for the population's weights; gain {g['gain']:+.4f}{span}{auc}.")
 
 
@@ -92,8 +96,11 @@ def export_from_panel_run(run: dict, truth: dict[str, dict[str, int]]) -> dict:
     """m404: a stored synthetic-panel run (scripts/panel_bench.py) as an admin export, for a dry run of this read-out.
     One plan a planned day, each card stop with the appeal the model gave it; each traveller's hidden rating of a
     planned card stands in for a rating made that evening. `truth`: traveller key → card → hidden rating 1-5."""
+    from brain import experiments
     man = run["manifest"]
-    flags = sorted(f for f in str(man.get("experiments") or "").split(",") if f and f != "none")
+    # as a real plan's stamp holds them (versions.planner): the names expanded, bundles included
+    flags = sorted(experiments.parse(str(man.get("experiments") or "").replace("none", "")))
+    version = load_population(DATA_DIR / "priors.yaml").version
     users, plans, ratings, n = [], [], [], 0
     for r in run["travellers"]:
         users.append({"id": r["key"], "profile": {"fields": list((r.get("profile") or {}).get("fields") or [])}})
@@ -105,7 +112,8 @@ def export_from_panel_run(run: dict, truth: dict[str, dict[str, int]]) -> dict:
                      if st["id"] in (r.get("appeal") or {})]
             plans.append({"id": n, "user_id": r["key"], "kind": "personal", "date": d["date"],
                           "created_at": f"{man.get('evaluation_date') or d['date']}T00:00:00+00:00", "stops": stops,
-                          "intent": {"versions": {"brain": man.get("commit"), "experiments": flags}}})
+                          "intent": {"versions": {"brain": man.get("commit"), "experiments": flags,
+                                                  "population": version}}})
             ratings += [{"user_id": r["key"], "plan_id": n, "moment_id": st["moment_id"],
                          "rating": truth[r["key"]][st["moment_id"]], "created_at": f"{d['date']}T20:00:00+00:00"}
                         for st in stops if st["moment_id"] in truth.get(r["key"], {})]
@@ -116,9 +124,14 @@ def read_out(export: dict, synthetic: bool = False) -> list[str]:
     pop = load_population(DATA_DIR / "priors.yaml")
     visitors = {u for u, c in (export.get("cohorts") or {}).items() if c == "visitor"}
     plans = [p for p in export.get("plans", []) if p.get("user_id") not in visitors and p.get("kind") == "personal"]
+    # m404: a stored prediction is a utility on its own population version's scale; another version's can't be read
+    other = [p for p in plans if population_of(p) not in (None, pop.version)]
+    plans = [p for p in plans if population_of(p) in (None, pop.version)]
+    unrecorded = sum(population_of(p) is None for p in plans)
     users = {u["id"]: u for u in export.get("users", [])}
     preds = predictions_from_plans(plans, pop.scales["rating"], pop.cutpoints["rating"][evaluation.GOOD_CUT])
-    ratings = [r for r in export.get("ratings", []) if r.get("user_id") not in visitors]
+    gone = {p["id"] for p in other}   # their ratings are left out with them, never counted as "kept no prediction"
+    ratings = [r for r in export.get("ratings", []) if r.get("user_id") not in visitors and r.get("plan_id") not in gone]
     outs = [Outcome(r["plan_id"], r["moment_id"], r["rating"]) for r in ratings if r.get("plan_id") is not None]
     made = {p["id"]: PlanMade(p["user_id"], p["created_at"]) for p in plans if p.get("created_at")}
     rated_at: dict[str, list[str]] = {}
@@ -143,18 +156,29 @@ def read_out(export: dict, synthetic: bool = False) -> list[str]:
     if r["rated_without_prediction"]:
         lines.append(f"Rated stops whose plan kept no prediction (made before m276): {r['rated_without_prediction']}. "
                      "They can't be placed here; evaluate_export.py checks them by the words they showed.")
+    if other:
+        said = ", ".join(sorted({str(population_of(p)) for p in other}))
+        lines.append(f"Left out: {len(other)} plan(s) made with another population version ({said}). Their stored "
+                     f"predictions can't be read with version {pop.version}'s scale and cutpoints; read them with "
+                     "that version's priors.yaml.")
+    if unrecorded:
+        lines.append(f"{unrecorded} plan(s) record no population version (made before m404): read as version "
+                     f"{pop.version}, which this read-out cannot check.")
     # m404: every rated stop together, with an interval, then each configuration apart
     overall = gain_overall(preds, outs, made, pop_only)
     if overall is not None:
-        lines.append(f"Over every rated stop ({r['label']}):")
-        lines.append(gain_line("all plans", overall))
+        mark = "SYNTHETIC · " if synthetic else ""
         by_config = gain_by_configuration(plans, preds, outs, made, pop_only)
-        if len(by_config) > 1 or (by_config and next(iter(by_config)).endswith("not recorded")):
-            lines.append("By the planner that made the plan (its commit and the experiments it names); never add these "
-                         "together when they differ:")
-            lines += [gain_line(label, g) for label, g in by_config.items()]
+        mixed = len(by_config) > 1
+        lines.append(f"Over every rated stop ({r['label']}):")
+        lines.append(gain_line(mark + ("all plans together (several configurations: read the lines below, not this "
+                                       "one)" if mixed else "all plans"), overall))
+        if mixed or (by_config and "not recorded" in next(iter(by_config))):
+            lines.append("By the planner that made the plan (its commit, the experiments it names and the population "
+                         "version); never add these together when they differ:")
+            lines += [gain_line(mark + label, g) for label, g in by_config.items()]
         elif by_config:
-            lines.append(f"  One configuration made every plan: {next(iter(by_config))}.")
+            lines.append(f"  {mark}One configuration made every plan: {next(iter(by_config))}.")
     return lines
 
 

@@ -270,13 +270,20 @@ def gain_overall(preds: list[Prediction], outs: list[Outcome], made: dict[int, P
     return out
 
 
+def population_of(plan: dict) -> str | None:
+    """m404: the population version a stored plan was made with (versions.stamp), or None when it kept none."""
+    return ((plan.get("intent") or {}).get("versions") or {}).get("population") or None
+
+
 def configuration(plan: dict) -> str:
-    """m404: the planner that made a stored plan, from the stamp it carries (versions.stamp): the Brain commit and
-    the planner experiments named. A plan made before the experiments were recorded says so, never "none"."""
+    """m404: the planner that made a stored plan, from the stamp it carries (versions.stamp): the Brain commit, the
+    planner experiments named and the population version (a prediction is a utility on that version's scale). A plan
+    made before the experiments were recorded says so, never "none"."""
     v = (plan.get("intent") or {}).get("versions") or {}
     if "experiments" not in v:
         return f"{v.get('brain') or 'unknown commit'} · experiments not recorded"
-    return f"{v.get('brain') or 'unknown commit'} · {'+'.join(v['experiments']) or 'no experiments'}"
+    pop = f" · population {v['population']}" if v.get("population") else ""
+    return f"{v.get('brain') or 'unknown commit'} · {'+'.join(v['experiments']) or 'no experiments'}{pop}"
 
 
 def gain_by_configuration(plans: list[dict], preds: list[Prediction], outs: list[Outcome], made: dict[int, PlanMade],
@@ -304,4 +311,4 @@ def _auc(p: list[float], y: list[int]) -> float | None:
 
 __all__ = ["Prediction", "Outcome", "DayOutcome", "evaluate", "predictions_from_plans", "p_from_utility",
            "shown_from_plans", "MILESTONES", "milestone", "PlanMade", "learning_by_milestone", "gain_overall",
-           "configuration", "gain_by_configuration", "MIN_PEOPLE_FOR_INTERVAL"]
+           "configuration", "population_of", "gain_by_configuration", "MIN_PEOPLE_FOR_INTERVAL"]

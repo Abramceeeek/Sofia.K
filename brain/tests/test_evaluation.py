@@ -206,12 +206,48 @@ def test_the_gain_over_the_populations_weights_comes_with_an_interval_over_peopl
     assert gain_overall(preds, outs, made, {}) is None and gain_overall([], [], {}, base) is None
 
 
+def test_the_interval_is_the_middle_95_percent_of_people_drawn_with_replacement():
+    """m404 (the review): six people who differ, so the interval has a width and its ends can be wrong. Checked
+    against the same draws worked out person by person: with equal stops each, a draw's gain is the mean of the
+    drawn people's own gains, a person drawn twice counted twice. SYNTHETIC numbers."""
+    import random
+    from brain.evaluation import MIN_PEOPLE_FOR_INTERVAL, PlanMade, gain_overall
+    lift = [0.31, 0.23, 0.17, 0.11, 0.05, -0.02, -0.07, -0.13, -0.19]   # each person's prediction against 0.6
+    preds, outs, made, base = [], [], {}, {}
+    for u, x in enumerate(lift):
+        made[u] = PlanMade(f"u{u}", "2026-12-01T10:00:00+00:00")
+        for j in range(4):
+            good = j % 2 == 0
+            preds.append(Prediction(u, f"m{j}", 0.6 + x if good else 0.6 - x))
+            outs.append(Outcome(u, f"m{j}", 4 if good else 2))
+            base[(u, f"m{j}")] = 0.6
+    own = [((0.4 ** 2 + 0.6 ** 2) / 2) - (((0.4 - x) ** 2 + (0.6 - x) ** 2) / 2) for x in lift]   # each person's gain
+    g = gain_overall(preds, outs, made, base, draws=2000, seed=11)
+    n = len(lift)
+    assert g["gain"] == round(sum(own) / n, 4)
+    rng, people = random.Random(11), sorted(f"u{u}" for u in range(n))
+    draws = sorted(sum(own[int(u[1:])] for u in rng.choices(people, k=n)) / n for _ in range(2000))
+    assert round(draws[49], 4) < round(draws[50], 4) and round(draws[1949], 4) < round(draws[1950], 4)   # no tie here
+    assert g["interval"] == (round(draws[50], 4), round(draws[1949], 4))          # 50 draws below, 50 above
+    assert draws[0] < g["interval"][0] < g["gain"] < g["interval"][1] < draws[-1]  # not the least and the most
+    lo, hi = np.percentile(draws, [2.5, 97.5])
+    assert abs(g["interval"][0] - lo) < 0.002 and abs(g["interval"][1] - hi) < 0.002
+    assert gain_overall(preds, outs, made, base, draws=2000, seed=12)["interval"] != g["interval"]   # the seed is used
+    # exactly the least number of people still gets an interval; one fewer does not
+    def first(n):
+        return gain_overall(preds, outs, {k: v for k, v in made.items() if k < n}, base)
+    assert first(MIN_PEOPLE_FOR_INTERVAL)["interval"] is not None
+    assert first(MIN_PEOPLE_FOR_INTERVAL - 1)["interval"] is None
+
+
 def test_ratings_of_days_planned_by_different_rules_are_read_apart():
     """m404 (after-9-Nov #117): the stamp each plan carries names its configuration."""
     from brain.evaluation import configuration, gain_by_configuration
     stamp = lambda commit, flags: {"intent": {"versions": {"brain": commit, "app": None, "experiments": flags}}}  # noqa: E731
     assert configuration(stamp("abc1234", [])) == "abc1234 · no experiments"
     assert configuration(stamp("abc1234", ["fill_fix", "value_choice"])) == "abc1234 · fill_fix+value_choice"
+    with_pop = {"intent": {"versions": {"brain": "abc1234", "experiments": [], "population": "0.2"}}}
+    assert configuration(with_pop) == "abc1234 · no experiments · population 0.2"   # the review: the version too
     assert configuration({"intent": {"versions": {"brain": "abc1234", "app": "ios-1"}}}) == \
         "abc1234 · experiments not recorded"                                     # a plan from before the stamp: said so
     assert configuration({}) == "unknown commit · experiments not recorded"
@@ -236,7 +272,7 @@ def test_the_read_out_dry_runs_on_a_stored_panel_run_and_says_it_is_synthetic():
     spec.loader.exec_module(lm)
     a, b = sorted(m.id for m in load_moments(DATA_DIR / "moments") if m.status == "ready")[:2]
     stop = lambda i: {"id": i, "key": i, "rest": False, "arrive": "10:00", "depart": "11:00", "travel_min": 5}  # noqa: E731
-    run = {"manifest": {"arm": "t", "experiments": "det_search,value_choice", "commit": "abc1234",
+    run = {"manifest": {"arm": "t", "experiments": "dev_candidate,det_search,value_choice", "commit": "abc1234",
                         "evaluation_date": "2026-12-04"},
            "travellers": [{"key": f"x-{n}", "profile": {"fields": ["food"]}, "appeal": {a: 0.5, b: -0.5},
                            "days": [{"date": "2026-12-04", "part": "before", "stops": [stop(a)]},
@@ -246,11 +282,40 @@ def test_the_read_out_dry_runs_on_a_stored_panel_run_and_says_it_is_synthetic():
     export = lm.export_from_panel_run(run, truth)
     assert len(export["plans"]) == 6 and len(export["ratings"]) == 12
     assert [s["moment_id"] for s in export["plans"][0]["stops"]] == [a, b]
-    assert export["plans"][0]["intent"]["versions"] == {"brain": "abc1234", "experiments": ["det_search", "value_choice"]}
-    text = "\n".join(lm.read_out(export, synthetic=True))
-    assert "SYNTHETIC" in text and "real ratings" not in text
-    assert "all plans (exploratory): 12 rated stops from 6 people" in text and "95% interval" in text
-    assert "One configuration made every plan: abc1234 · det_search+value_choice." in text
+    from brain.population import load_population
+    version = load_population(DATA_DIR / "priors.yaml").version
+    # as a real plan's stamp holds them: the bundle expanded (the review), and the population version
+    assert export["plans"][0]["intent"]["versions"] == {
+        "brain": "abc1234", "experiments": ["det_search", "fast_search", "travel_budget_v2", "value_choice"],
+        "population": version}
+    one = f"abc1234 · det_search+fast_search+travel_budget_v2+value_choice · population {version}"
+    out = lm.read_out(export, synthetic=True)
+    text = "\n".join(out)
+    assert "real ratings" not in text
+    assert all("SYNTHETIC" in ln for ln in out if "for the population's weights" in ln or "configuration" in ln.lower())
+    assert "SYNTHETIC · all plans (exploratory): 12 rated stops from 6 people" in text and "95% interval" in text
+    assert f"SYNTHETIC · One configuration made every plan: {one}." in text
+
+    # the review: plans from two configurations are read apart, and the line for all of them says so
+    def versions(i, **v):
+        return {**export, "plans": [{**p, "intent": {"versions": {**p["intent"]["versions"], **(v if n < i else {})}}}
+                                    for n, p in enumerate(export["plans"])]}
+    two = "\n".join(lm.read_out(versions(2, experiments=["det_search"])))
+    assert "all plans together (several configurations: read the lines below, not this one)" in two
+    assert f"  abc1234 · det_search · population {version} (exploratory): 4 rated stops from 2 people" in two
+    assert f"  {one} (exploratory): 8 rated stops from 4 people" in two and "One configuration" not in two
+    # a plan from before the stamp says so, even when it is the only kind there is
+    bare = {**export, "plans": [{**p, "intent": {"versions": {"brain": "abc1234"}}} for p in export["plans"]]}
+    old = "\n".join(lm.read_out(bare))
+    assert "  abc1234 · experiments not recorded (exploratory): 12 rated stops from 6 people" in old
+    assert "6 plan(s) record no population version" in old and "One configuration" not in old
+    # a plan made with another population version is left out and counted, never read with this one's scale
+    moved = "\n".join(lm.read_out(versions(1, population="0.1-old")))
+    assert "Left out: 1 plan(s) made with another population version (0.1-old)" in moved
+    assert "all plans (exploratory): 10 rated stops from 5 people" in moved
+    assert "kept no prediction" not in moved                                       # their ratings go with them
+    one_person = "\n".join(lm.read_out({**export, "plans": export["plans"][:1], "ratings": export["ratings"][:2]}))
+    assert "2 rated stops from 1 person;" in one_person
 
 
 def test_the_scored_event_is_the_one_the_model_predicts():

@@ -33,6 +33,20 @@ The table shows the six largest and the three smallest of 14 columns. With shrin
 
 The best single column (`category: shopping`) at strength 20: 34 travellers gain more than 0.02 and 7 lose more than 0.02. By scenario (a mean of five travellers), the largest: shops_and_streets +0.064, on_the_water +0.045, young_children +0.035; the smallest: special_and_bookable -0.009, recharge -0.010.
 
+## 2b. Two columns made by hand from facts already on file
+
+**Chosen after reading the errors in section 3, on the same data, so these gains are optimistic.** A column is 1 for the cards named and 0 for the rest; shrinkage at strength 20; the interval is for the change in the median, scenarios drawn with replacement.
+
+| Column added | Cards | Left-out R² | Change (95% interval) | Travellers who gain over 0.02 | who lose over 0.02 |
+|---|---|---|---|---|---|
+| made for children, by the card's own text | m_diana_playground, m_young_va | 0.403 | +0.027 (+0.007 to +0.046) | 88 | 4 |
+| listed under "Finance & tech" | a_kings_cross_canal, m_bank_of_england_gold, m_canary_wharf_towers, m_city_towers_walk, m_garden_at_120, m_horizon_22 | 0.392 | +0.016 (-0.001 to +0.039) | 48 | 7 |
+| both | the two above | 0.416 | +0.041 (+0.022 to +0.067) | 105 | 5 |
+
+How much of the cards' own mean rating (their general appeal, section 3) these columns describe, each card left out: today's columns 0.40; with the two columns 0.59.
+
+Neither is a taste. "Made for children" is a fact about who a card is for: a rule (plan it for families only), not a weight. For "Finance & tech", the 30 travellers who picked that interest rate its cards 3.1 to 3.6; the 130 who did not rate `m_canary_wharf_towers` 1.7 and `m_city_towers_walk` 2.1 (the average card: 2.4). Today's model adds for those who picked the interest and takes nothing from those who did not.
+
 ## 3. A card's own general appeal, and travellers like this one
 
 Neither is a tag. The first is the mean rating every other traveller gives the card; the second, the mean of the four other travellers in the same scenario (the panel's own grouping: an upper bound on what "people like you" could find, since real groups are not given). Each is one more column beside today's, with shrinkage at strength 20.
@@ -41,9 +55,14 @@ Neither is a tag. The first is the mean rating every other traveller gives the c
 |---|---|
 | Today's 16 | 0.376 |
 | + what everyone else rates the card | 0.453 |
-| + also what the four others like them rate it | 0.532 |
+| + what the travellers of the other scenarios rate it (none of their own) | 0.451 |
+| + what everyone else rates it, and also what the four others like them rate it | 0.532 |
+| Today's 16 and the two hand-made columns of 2b | 0.416 |
+| + what everyone else rates the card | 0.465 |
 
 The left-out card's own rating by the other travellers is used: that is the point (a card's appeal is learned from other people's ratings of that card), and it is why no tag can stand in for it.
+
+**This is an upper bound.** The column is a noise-free mean from 159 raters who rated every card, all written by one language model, so they share its view of each place. Real ratings of a card will be few and uneven, and real people may agree less; an effect learned from them recovers less than this. The third row shows the gain is not the four near-copies in the traveller's own scenario.
 
 ### The cards everyone rates above or below what their tags say
 

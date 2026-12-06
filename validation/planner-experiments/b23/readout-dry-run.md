@@ -12,8 +12,8 @@ Rows with fewer than 30 rated stops are exploratory: read each one, not the aver
   after 5 days out: no rated stops yet.
   after 20 ratings: no rated stops yet.
 Over every rated stop (SYNTHETIC: not real-user validation):
-  all plans: 1504 rated stops from 160 people; Brier 0.2272 against 0.2366 for the population's weights; gain +0.0094, 95% interval +0.0024 to +0.0165 (people resampled); AUC 0.627 against 0.506.
-  One configuration made every plan: 6d90144 · det_search+dev_candidate+fill_fix.
+  SYNTHETIC · all plans: 1504 rated stops from 160 people; Brier 0.2272 against 0.2366 for the population's weights; gain +0.0094, 95% interval +0.0024 to +0.0165 (people resampled); AUC 0.627 against 0.506.
+  SYNTHETIC · One configuration made every plan: 6d90144 · det_search+fast_search+fill_fix+travel_budget_v2 · population 0.2.
 ```
 
 ```
@@ -26,8 +26,8 @@ Rows with fewer than 30 rated stops are exploratory: read each one, not the aver
   after 5 days out: no rated stops yet.
   after 20 ratings: no rated stops yet.
 Over every rated stop (SYNTHETIC: not real-user validation):
-  all plans: 1481 rated stops from 160 people; Brier 0.2277 against 0.2377 for the population's weights; gain +0.0101, 95% interval +0.0029 to +0.0171 (people resampled); AUC 0.629 against 0.503.
-  One configuration made every plan: 6d90144 · det_search+dev_candidate+fill_fix+rest_not_place.
+  SYNTHETIC · all plans: 1481 rated stops from 160 people; Brier 0.2277 against 0.2377 for the population's weights; gain +0.0101, 95% interval +0.0029 to +0.0171 (people resampled); AUC 0.629 against 0.503.
+  SYNTHETIC · One configuration made every plan: 6d90144 · det_search+fast_search+fill_fix+rest_not_place+travel_budget_v2 · population 0.2.
 ```
 
 ```
@@ -40,8 +40,8 @@ Rows with fewer than 30 rated stops are exploratory: read each one, not the aver
   after 5 days out: no rated stops yet.
   after 20 ratings: no rated stops yet.
 Over every rated stop (SYNTHETIC: not real-user validation):
-  all plans: 1415 rated stops from 160 people; Brier 0.2216 against 0.2343 for the population's weights; gain +0.0127, 95% interval +0.0045 to +0.0209 (people resampled); AUC 0.652 against 0.491.
-  One configuration made every plan: 6d90144 · det_search+dev_candidate+fill_fix+loved_value+value_choice.
+  SYNTHETIC · all plans: 1415 rated stops from 160 people; Brier 0.2216 against 0.2343 for the population's weights; gain +0.0127, 95% interval +0.0045 to +0.0209 (people resampled); AUC 0.652 against 0.491.
+  SYNTHETIC · One configuration made every plan: 6d90144 · det_search+fast_search+fill_fix+loved_value+travel_budget_v2+value_choice · population 0.2.
 ```
 
 ```
@@ -54,6 +54,6 @@ Rows with fewer than 30 rated stops are exploratory: read each one, not the aver
   after 5 days out: no rated stops yet.
   after 20 ratings: no rated stops yet.
 Over every rated stop (SYNTHETIC: not real-user validation):
-  all plans: 1379 rated stops from 160 people; Brier 0.2198 against 0.234 for the population's weights; gain +0.0142, 95% interval +0.0059 to +0.0225 (people resampled); AUC 0.656 against 0.489.
-  One configuration made every plan: 6d90144 · det_search+dev_candidate+fill_fix+loved_value+rest_not_place+value_choice.
+  SYNTHETIC · all plans: 1379 rated stops from 160 people; Brier 0.2198 against 0.234 for the population's weights; gain +0.0142, 95% interval +0.0059 to +0.0225 (people resampled); AUC 0.656 against 0.489.
+  SYNTHETIC · One configuration made every plan: 6d90144 · det_search+fast_search+fill_fix+loved_value+rest_not_place+travel_budget_v2+value_choice · population 0.2.
 ```

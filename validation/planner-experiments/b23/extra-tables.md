@@ -109,3 +109,74 @@ The 160 travellers, three workers; the runs shared the machine with gate runs, s
 | The development planner | 238 s | 253 s |
 | with `loved_value` | 204 s | 249 s |
 | with `loved_value` and `value_choice` | 300 s | 286 s |
+
+## 6. The gate's own checks on the panel, by day feel
+
+Failures counted by the London gate's checks, run on every panel trip (the checks were written for the gate's own travellers, so read the change, not the level). G2a: the places asked for. G2b: the day feel (Relaxed: no place added and no more than 3 hours of visits without a scheduled break, where a seated rest, a seated meal or a café is one; Balanced and Full: the day does not end too early). G11: travel over the pace's target. G15: two substantial meals under three hours apart. Each cell is without the rule → with it. The panel's base run has 65 Relaxed, 180 Balanced and 95 Full days.
+
+| Planner | Check | Relaxed | Balanced | Full | All |
+|---|---|---|---|---|---|
+| Today's planner (`det_search` alone) | G2a | 16 → 1 | 16 → 8 | 9 → 5 | 41 → 14 |
+| Today's planner (`det_search` alone) | G2b | 11 → 14 | 43 → 44 | 36 → 39 | 90 → 97 |
+| Today's planner (`det_search` alone) | G11 | 4 → 4 | 41 → 38 | 30 → 34 | 75 → 76 |
+| Today's planner (`det_search` alone) | G15 | 4 → 6 | 7 → 7 | 12 → 12 | 23 → 25 |
+| The development planner | G2a | 14 → 1 | 16 → 4 | 9 → 1 | 39 → 6 |
+| The development planner | G2b | 8 → 12 | 48 → 46 | 36 → 43 | 92 → 101 |
+| The development planner | G11 | 6 → 6 | 38 → 38 | 32 → 35 | 76 → 79 |
+| The development planner | G15 | 3 → 5 | 11 → 11 | 14 → 14 | 28 → 30 |
+| with `loved_value` | G2a | 14 → 1 | 16 → 5 | 8 → 1 | 38 → 7 |
+| with `loved_value` | G2b | 8 → 11 | 47 → 44 | 34 → 41 | 89 → 96 |
+| with `loved_value` | G11 | 6 → 6 | 40 → 41 | 31 → 35 | 77 → 82 |
+| with `loved_value` | G15 | 4 → 6 | 11 → 12 | 17 → 14 | 32 → 32 |
+| with `loved_value` and `value_choice` | G2a | 1 → 1 | 5 → 5 | 1 → 1 | 7 → 7 |
+| with `loved_value` and `value_choice` | G2b | 11 → 11 | 71 → 77 | 65 → 67 | 147 → 155 |
+| with `loved_value` and `value_choice` | G11 | 6 → 6 | 37 → 35 | 20 → 22 | 63 → 63 |
+| with `loved_value` and `value_choice` | G15 | 6 → 6 | 12 → 9 | 15 → 11 | 33 → 26 |
+
+On the development planner the Relaxed travellers with more G2b failures under the rule: hard_to_please-1, hard_to_please-2, hard_to_please-4, little_walking-3; 4 of 4 had the rest without it. Their day keeps the places asked for and loses the one scheduled break it had.
+
+## 7. The cards that come in where the rest was, and who is given the Hunterian
+
+The development planner. A card "comes in" for a traveller when it is a main place in their trip with the rule and was not without it; only travellers whose plan held the rest.
+
+| Card | Travellers it comes in for | Their mean hidden rating of it |
+|---|---|---|
+| m_british_library_treasures | 12 | 3.00 |
+| m_burlington_arcade | 11 | 1.73 |
+| m_liberty_timber_galleries | 9 | 2.11 |
+| m_wellcome_reading_room | 9 | 2.67 |
+| m_hunterian_museum | 8 | 2.12 |
+| a_kings_cross_canal | 7 | 3.14 |
+| m_city_towers_walk | 7 | 2.57 |
+| m_dr_johnsons_house | 7 | 3.00 |
+
+| Card | Planner | Travellers given it | of them families | with a child under 8 |
+|---|---|---|---|---|
+| m_hunterian_museum | The development planner, without the rule | 84 | 7 | 3 |
+| m_hunterian_museum | The development planner, with it | 88 | 9 | 4 |
+| m_hunterian_museum | with `loved_value`, without the rule | 82 | 7 | 3 |
+| m_hunterian_museum | with `loved_value`, with it | 85 | 9 | 4 |
+| m_hunterian_museum | with `loved_value` and `value_choice`, without the rule | 84 | 8 | 3 |
+| m_hunterian_museum | with `loved_value` and `value_choice`, with it | 87 | 10 | 4 |
+| m_burlington_arcade | The development planner, without the rule | 35 | 8 | 4 |
+| m_burlington_arcade | The development planner, with it | 46 | 9 | 3 |
+| m_burlington_arcade | with `loved_value`, without the rule | 37 | 8 | 4 |
+| m_burlington_arcade | with `loved_value`, with it | 45 | 9 | 3 |
+| m_burlington_arcade | with `loved_value` and `value_choice`, without the rule | 36 | 6 | 3 |
+| m_burlington_arcade | with `loved_value` and `value_choice`, with it | 40 | 6 | 3 |
+
+## 8. The rule beside `recovery`, the experiment that plans a break on purpose
+
+`recovery` (m376): where a day's activity runs past the traveller's own limit (120 minutes on a Relaxed day or with a child under 12, 150 at a gentle pace), a seated rest or café is planned into the run, and kept only if the day loses no more than 0.1 of predicted enjoyment (D113's tolerance, about £4). The development planner, all four combinations.
+
+| Planner | Travellers given the rest | Days short of the places asked | Relaxed G2b | Balanced G2b | Full G2b | G15 | Great-or-better a day | Fine-or-worse a day | Minutes travelled a day |
+|---|---|---|---|---|---|---|---|---|---|
+| The development planner | 87 | 39 | 8 | 48 | 36 | 28 | 1.30 | 1.63 | 88.4 |
+| with `recovery` | 88 | 40 | 8 | 48 | 36 | 28 | 1.30 | 1.63 | 88.5 |
+| with the rest rule | 0 | 6 | 12 | 46 | 43 | 30 | 1.30 | 1.62 | 89.4 |
+| with the rest rule and `recovery` | 9 | 13 | 10 | 47 | 43 | 29 | 1.29 | 1.61 | 89.5 |
+
+| `recovery` against the same planner without it | Mean rating of planned places | Great or better a day | Fine or worse a day | Places a day | Minutes left at the end of the day | Minutes travelled a day | Plans identical |
+|---|---|---|---|---|---|---|---|
+| with `recovery` | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.113 (-0.050 to +0.375) | +0.083 (-0.050 to +0.319) | 157 of 160 |
+| with the rest rule and `recovery` | +0.000 (-0.006 to +0.008) | -0.003 (-0.012 to +0.004) | -0.002 (-0.006 to +0.000) | -0.002 (-0.006 to +0.000) | +0.411 (+0.029 to +0.901) | +0.119 (-0.140 to +0.531) | 151 of 160 |
