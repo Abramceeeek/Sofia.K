@@ -165,18 +165,24 @@ The development planner. A card "comes in" for a traveller when it is a main pla
 | m_burlington_arcade | with `loved_value` and `value_choice`, without the rule | 36 | 6 | 3 |
 | m_burlington_arcade | with `loved_value` and `value_choice`, with it | 40 | 6 | 3 |
 
-## 8. The rule beside `recovery`, the experiment that plans a break on purpose
+## 8. The rule beside the two experiments that plan a break on purpose
 
-`recovery` (m376): where a day's activity runs past the traveller's own limit (120 minutes on a Relaxed day or with a child under 12, 150 at a gentle pace), a seated rest or café is planned into the run, and kept only if the day loses no more than 0.1 of predicted enjoyment (D113's tolerance, about £4). The development planner, all four combinations.
+Both exist already and are off. `recovery` (m376): where a day's activity runs past the traveller's own limit (120 minutes on a Relaxed day or with a child under 12, 150 at a gentle pace), a seated rest or café card is planned into the run, in the place of a stop, and kept only if the day loses no more than 0.1 of predicted enjoyment (D113's tolerance, about £4). `coffee_auto` (m382; switched off by Abram, m392): on a Relaxed day that runs past three hours without a break, a sit-down coffee at a verified café near the route, as an extra stop, kept only if it adds no artificial travel or waiting and brings the run within three hours. The development planner, every combination.
 
-| Planner | Travellers given the rest | Days short of the places asked | Relaxed G2b | Balanced G2b | Full G2b | G15 | Great-or-better a day | Fine-or-worse a day | Minutes travelled a day |
-|---|---|---|---|---|---|---|---|---|---|
-| The development planner | 87 | 39 | 8 | 48 | 36 | 28 | 1.30 | 1.63 | 88.4 |
-| with `recovery` | 88 | 40 | 8 | 48 | 36 | 28 | 1.30 | 1.63 | 88.5 |
-| with the rest rule | 0 | 6 | 12 | 46 | 43 | 30 | 1.30 | 1.62 | 89.4 |
-| with the rest rule and `recovery` | 9 | 13 | 10 | 47 | 43 | 29 | 1.29 | 1.61 | 89.5 |
+| Planner | Travellers given the rest | Sit-down coffees planned | Days short of the places asked | Relaxed G2b | Balanced G2b | Full G2b | G15 | Great-or-better a day | Fine-or-worse a day | Minutes travelled a day |
+|---|---|---|---|---|---|---|---|---|---|---|
+| The development planner | 87 | 0 | 39 | 8 | 48 | 36 | 28 | 1.30 | 1.63 | 88.4 |
+| with `recovery` | 88 | 0 | 40 | 8 | 48 | 36 | 28 | 1.30 | 1.63 | 88.5 |
+| with `coffee_auto` | 87 | 2 | 39 | 6 | 48 | 36 | 28 | 1.30 | 1.63 | 88.5 |
+| with the rest rule | 0 | 0 | 6 | 12 | 46 | 43 | 30 | 1.30 | 1.62 | 89.4 |
+| with the rest rule and `recovery` | 9 | 0 | 13 | 10 | 47 | 43 | 29 | 1.29 | 1.61 | 89.5 |
+| with the rest rule and `coffee_auto` | 0 | 2 | 6 | 10 | 46 | 43 | 30 | 1.30 | 1.62 | 89.5 |
 
-| `recovery` against the same planner without it | Mean rating of planned places | Great or better a day | Fine or worse a day | Places a day | Minutes left at the end of the day | Minutes travelled a day | Plans identical |
+| Each break experiment against the same planner without it | Mean rating of planned places | Great or better a day | Fine or worse a day | Places a day | Minutes left at the end of the day | Minutes travelled a day | Plans identical |
 |---|---|---|---|---|---|---|---|
 | with `recovery` | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.113 (-0.050 to +0.375) | +0.083 (-0.050 to +0.319) | 157 of 160 |
+| with `coffee_auto` | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | -0.206 (-0.619 to +0.000) | +0.059 (+0.000 to +0.178) | 158 of 160 |
 | with the rest rule and `recovery` | +0.000 (-0.006 to +0.008) | -0.003 (-0.012 to +0.004) | -0.002 (-0.006 to +0.000) | -0.002 (-0.006 to +0.000) | +0.411 (+0.029 to +0.901) | +0.119 (-0.140 to +0.531) | 151 of 160 |
+| with the rest rule and `coffee_auto` | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | -0.206 (-0.619 to +0.000) | +0.059 (+0.000 to +0.178) | 158 of 160 |
+
+Relaxed travellers with fewer G2b failures than under the rest rule alone: with `recovery` hard_to_please-4, little_walking-3; with `coffee_auto` hard_to_please-1, hard_to_please-2.
