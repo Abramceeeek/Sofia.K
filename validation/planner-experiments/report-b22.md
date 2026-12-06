@@ -233,7 +233,7 @@ On the ordinary search the direction holds: no day short, three to five more day
 
 ## Checks
 
-- **Whole suite: ⟦SUITE⟧.**
+- **Whole suite: 979 passed** on commit `20b3782`. Batch 21 ended at 953. New here: 21 tests in `test_value_choice` and 5 more in `test_panel`.
 - **Production unchanged with no flag named:** three reviewers compared the full trip JSON before and after, for seven gate travellers across four flag sets without `value_choice` (one of them no flag at all); identical apart from timestamps. On the panel, `base` gave identical plans for 160 of 160 travellers on two commits, and the last review's fixes changed no plan for any of the 160 at 0.65.
 - **Five independent reviews of the code,** each by one reviewer with the code and without my conclusions; every finding was reproduced before it was fixed, and each fix has a test that a planted fault fails (17 planted faults of mine, and the reviewers' own):
 
