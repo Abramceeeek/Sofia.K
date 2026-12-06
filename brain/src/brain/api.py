@@ -1013,6 +1013,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             travel_max_min=body.travel_max_min,
             travel_v2="travel_budget_v2" in settings.planner_experiments and not body.blind,
             travel_steep="travel_steep" in settings.planner_experiments and not body.blind)
+        if body.blind:   # m404: a blind plan is planned with no experiment, and its row says so
+            versions.planner((), p.version)
         ready = [m for m in moments_by_id(s).values() if m.status == "ready"]   # checked cards only (D72)
         must_do = body.intent.get("must_do") if body.intent.get("must_do") in {m.id for m in ready} else None
         if must_do:   # m387: the place they asked for (D27) is the plan's must-go
