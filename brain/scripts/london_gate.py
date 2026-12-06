@@ -648,6 +648,13 @@ def _bar_said() -> str:
     return f"{vals[0]:g}" if len(vals) == 1 else ", ".join(f"{k} {v:g}" for k, v in sorted((EXTRA_BAR_P or {}).items()))
 
 
+def _bar_name() -> str:
+    """The bar of this run for a file name: "075", or "-balanced065-full05" when the day feels differ."""
+    vals = sorted(set((EXTRA_BAR_P or {}).values()))
+    code = lambda v: f"{v:g}".replace(".", "")  # noqa: E731
+    return code(vals[0]) if len(vals) == 1 else "".join(f"-{k}{code(v)}" for k, v in sorted((EXTRA_BAR_P or {}).items()))
+
+
 def chances(app, uid: str) -> dict:
     """The chance of Good or better the planner gave each stop (kept with the stored plan, m276, never sent)."""
     from brain import db
@@ -783,7 +790,7 @@ def main(runs: int = RUNS) -> int:
     path = HERE.parents[1] / "validation" / "london-examples" / "gate.md"
     if EXPERIMENTS:
         path = HERE.parents[1] / "validation" / "planner-experiments" / (
-            f"gate-{'+'.join(sorted(EXPERIMENTS))}" + (f"-bar{_bar_said().replace('.', '')}" if EXTRA_BAR_P else "") + ".md")
+            f"gate-{'+'.join(sorted(EXPERIMENTS))}" + (f"-bar{_bar_name()}" if EXTRA_BAR_P else "") + ".md")
         path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out[:12] + rep))
