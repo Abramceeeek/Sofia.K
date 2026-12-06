@@ -35,7 +35,7 @@ If you agree with 1, 2 and 4, the development default becomes `dev_candidate + l
 
 **What it still leaves to minutes.** The re-plan that removes a crossing back across London runs after the choice and still judges by minutes. Under the experiment it can no longer leave fewer than the places asked for, but it can drop an extra place or lower the day's worth. On the panel at 0.65 it was kept on 11 of 340 days, dropped an extra place on 2 and lowered the day's worth on 6. Over the 11 its mean effect on the worth was a loss of about £8 at the population's cost weight.
 
-## The panel (160 synthetic travellers; `b22/panel.md` has every table)
+## The panel (160 synthetic travellers; `b22/panel.md` has every arm, `b22/extra-tables.md` the tables by day feel and the ones below it does not draw)
 
 **The three warnings from Batch 21 still stand.** Each traveller's answers and hidden ratings were written in one pass, so the panel flatters any rule that trusts an answer. The assessors share an idea of each place with whoever wrote the tags. A scenario's row is a mean of five people. And one more for this batch: **the panel has no value for free time.** It can count the places a bar removes and how they were rated. It cannot say whether an hour less in the day is a loss or a relief. That part is yours.
 
@@ -94,7 +94,7 @@ The bar is the model's chance that the person will rate a place Good or better. 
 
 | The model's chance of Good | Traveller-cards | Good or better by the hidden rating | Great or better |
 |---|---|---|---|
-| under 0.50 | 3,480 | 28% | 7% |
+| under 0.50 | 3,480 | 27% | 7% |
 | 0.50 to 0.57 | 1,372 | 39% | 10% |
 | 0.57 to 0.65 | 2,047 | 43% | 12% |
 | 0.65 to 0.75 | 2,775 | 50% | 17% |
@@ -109,7 +109,7 @@ A place the model calls 0.70 is Good or better half the time. The steep part sta
 | 0.65 | 306 | 17% | 47% | 2.64 |
 | 0.50 | 444 | 16% | 44% | 2.67 |
 | (`base`, the minutes rule) | 485 | 16% | 45% | 2.63 |
-| *For comparison: every place in the plans at 0.85, which adds almost none* | *1,194* | *33%* | *34%* | *2.94* |
+| *For comparison: every place in the plans at 0.85, which adds almost none* | *1,194* | *33%* | *34%* | *2.95* |
 
 This is the same limit Batch 21 named: after the short onboarding the model knows too little to tell a fifth-best place from a ninth-best. A bar is still worth having, because it is one honest setting in place of a side effect of counting minutes. Real ratings are what will sharpen it (the calibration check is ready for them).
 
@@ -123,7 +123,7 @@ There is one seated-rest card: the Royal Festival Hall's free foyers. It is free
 
 - **Today's planner and the development planner both plan it for 87 of the 160 travellers** (one day each; today's planner from Batch 21's run).
 - In the development planner 39 of 340 days hold fewer places than asked (Relaxed 14 of 65, Balanced 16 of 180, Full 9 of 95), and the rest is in 34 of the 39. How often it takes a place in today's planner was not measured: that run did not record what tells a meal from a place.
-- With `value_choice` the short days fall to 6 (1, 4, 1). In none of the six would leaving the rest out have helped: no try held the places asked for. The rest is still planned on 61 days at 0.5 and 40 at 0.65, nearly always beyond the places asked for.
+- With `value_choice` the short days fall to 6 (1, 4, 1). In none of the six would leaving the rest out have helped: no try held the places asked for. The rest is still planned on 61 days at 0.5, 40 at 0.65 and 13 at 0.75, nearly always beyond the places asked for.
 
 The Brain's own choice log could not see this. Three reviews and my own tests missed it too, because they all counted places as the rule did. The gate caught it, because it counts places your way.
 
@@ -140,7 +140,7 @@ The Brain's own choice log could not see this. Three reviews and my own tests mi
 
 - **`extra_top` alone does half the job.** The top-13 rule cuts `level_free`'s extra places from +0.18 to +0.05 a day, but two thirds of the added ordinary places stay and the gain in Great places thins. Beside `value_choice` it changes nothing measurable. I would not use it.
 - **`level_free` beside `value_choice`** compared directly with `value_choice` alone: Great -0.02 (-0.09 to +0.06), Fine-or-worse 0.00 (-0.15 to +0.15), places -0.12 (-0.33 to +0.09). It re-arranges the plans of two travellers in three (57 better, 47 worse, 56 the same on mean rating) for no net gain. The cards are still ordered better (NDCG@10 +0.012), no day is short, and meal-spacing failures fall from 30 to 9. That is not enough to adopt it on a panel this tidy; real ratings can settle it.
-- **`loved_value` beside `value_choice`** compared directly with `value_choice` alone: Great **+0.06 (+0.00 to +0.13)**, 137 of 160 travellers unchanged, loved places planned 222 of 247 against 216.
+- **`loved_value` beside `value_choice`** compared directly with `value_choice` alone: Great **+0.06 (+0.00 to +0.13)**, the mean rating of their places the same for 137 of 160 travellers, loved places planned 222 of 247 against 216.
 
 ### With a quarter of the answers scrambled (`b22/panel-noise.md`)
 
@@ -161,7 +161,7 @@ Deterministic search at 400 solutions for each second of the usual limit; two ru
 | + `value_choice` at 0.65 | 15 | 0 | 11 | 4 | 0 | 7 of 16 | 143 | 2,244 | 76 |
 | + `value_choice` at 0.75 | 16 | 0 | 12 | 3 | 1 | 5 of 16 | 91 | 2,563 | 70 |
 | + `loved_value` + `value_choice` at 0.65 | 14 | 0 | 10 | 4 | 0 | 6 of 16 | 140 | 2,210 | 76 |
-| + `loved_value` + `value_choice`, Balanced 0.65 and Full 0.5 | ⟦GATE_MIXED⟧ |
+| **+ `loved_value` + `value_choice`, Balanced 0.65 and Full 0.5 (recommended)** | **12** | **0** | **9** | **3** | **0** | **8 of 16** | **134** | **2,164** | **78** |
 | + `level_free` + `value_choice` at 0.65 | 16 | 0 | 8 | 7 | 1 | 10 of 16 | 292 | 1,849 | 83 |
 | + `level_free` + `extra_top` | 11 | 0 | 6 | 4 | 1 | 12 of 16 | 266 | 1,555 | 88 |
 
@@ -189,7 +189,9 @@ The stored reports are `validation/planner-experiments/gate-…value_choice….m
 
 ## Confirmation on the ordinary search
 
-`value_choice` at 0.65 on production's own 1-second wall-clock search, three runs on a quiet machine: 15, 16 and 15 failures (G2a 0 in all three; G2b 10; G11 5, 6, 5), 77 places, 7 or 8 days of 16 over the travel budget. The counted search gave 15 (G2b 11, G11 4), 76 places and 7 days. The direction holds, and the wall-clock runs differ from one another as they always have. ⟦WALL_MIXED⟧
+`value_choice` at 0.65 on production's own 1-second wall-clock search, three runs on a quiet machine: 15, 16 and 15 failures (G2a 0 in all three; G2b 10; G11 5, 6, 5), 77 places, 7 or 8 days of 16 over the travel budget. The counted search gave 15 (G2b 11, G11 4), 76 places and 7 days. The direction holds, and the wall-clock runs differ from one another as they always have.
+
+**The recommended configuration on the same wall-clock search** (`loved_value`, Balanced 0.65, Full 0.5): 15 failures in each of three runs (G2a 0, G2b 10, G11 5), 78 places, 8 days of 16 over the travel budget. The counted search gave 12 (G2b 9, G11 3). Batch 21's recommended arm, the same without `value_choice`, had 11 on the wall clock (G2b 5, G11 6) and 87 places. So on the ordinary search the new rule ends five more days early by the gate's reckoning and saves one travel failure, where the counted search saves four. All of the extra failures are days that end early with nothing worth its journey to add, which is the rule doing what it is for. By your rule the count decides nothing, but see it before you decide. Even at the floor an extra place must be worth its journey by the person's own weights, so two of the gate's five Full days (Sam's second, Jonas as Full) lose a place the minutes rule had added and end over two hours early. On the panel a Full day at 0.5 is on average as full as today's and no worse on any rating measure. If a Full day that ends that early is a failure to you whatever the place left out was like, say so: the bar cannot express that, and I would keep the minutes rule for Full days and use `value_choice` for the others.
 
 ## Checks
 
