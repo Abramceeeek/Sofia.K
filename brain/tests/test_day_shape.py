@@ -79,7 +79,7 @@ def test_jonas_gentle_friday_in_london():
     spec.loader.exec_module(ex)
     p = next(x for x in ex.PEOPLE if x["key"] == "jonas")
     cards = {m.id: m for m in load_moments(DATA_DIR / "moments")}
-    settings = Settings(database_url=f"sqlite:///{tempfile.mkdtemp()}/t.db", data_dir=DATA_DIR, admin_token="x",
+    settings = Settings(today=ex.START, database_url=f"sqlite:///{tempfile.mkdtemp()}/t.db", data_dir=DATA_DIR, admin_token="x",
                         alert_webhook_url=None, planner_time_limit_s=1.0)
     with TestClient(create_app(settings)) as c:
         r = c.post("/v1/installs", json={"channel": "stranger", "src": "test", "consent": {

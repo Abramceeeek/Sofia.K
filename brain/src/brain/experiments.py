@@ -43,10 +43,70 @@ from collections.abc import Iterable, Mapping
 
 log = logging.getLogger("brain.experiments")
 
-KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight", "discovery_offer", "fast_search",
-                   "full_discovery", "history", "loved_value",
-                   "history_heavy", "history_kinds", "history_similar", "meal_route", "recovery", "travel_budget_v2",
-                   "travel_said", "travel_steep"})
+KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight", "det_search", "discovery_offer",
+                   "extra_top", "fast_search", "fill_fix", "full_discovery", "history", "level_free", "loved_choice",
+                   "loved_value", "history_heavy", "history_kinds", "history_similar", "meal_route", "recovery",
+                   "rest_not_place", "travel_budget_v2", "travel_said", "travel_steep", "value_choice"})
+# m404 (after Batch 22). Off by default.
+# - `rest_not_place`: a seated rest (a card with the feeling word "Resting"; today the Royal Festival Hall's foyers)
+#   is not one of the cards a day is planned from. Abram's m384: "A rest stop is optional, never an attraction, never
+#   compared with one as a weak attraction." Today's planner scores it like any card, and with nothing against it
+#   (free, calm, indoors) it was planned for 87 of 160 panel travellers, who rated it 2.6 of 5. With the experiment
+#   it is not a place, not an extra, not a rain backup, and no meal is planned "near" it. It stays when asked for by
+#   name (the must-do, a must-go), when it is a place they loved, and when a plan being changed holds it or a meal
+#   near it (`keep`, which is also how `recovery` plans its break). It does not decide when a break is due: that is
+#   `recovery`'s and the coffee stop's question, which no measurement has yet answered well (m377, m381). On every
+#   path that plans a day (a trip day, a single day, a swap), never for the blind Test B pair. Beside `value_choice`
+#   that rule's own rest-free try finds nothing to do.
+# m403 (Batch 22; Batch 18's finding, section 1.3: a trip day was chosen by the fewest "minutes wrong", never by what
+# the day is worth to the person, and that explained 73% of the value travellers lost). Both off by default.
+# - `value_choice`: a stretch's tries (the places asked for, then up to the day feel's extra places) are compared by
+#   the person's own value: each place's appeal over the bar an extra place must clear, plus their own weight on a
+#   fuller day, plus what the day's meals add (a "near X" lunch nothing, a dinner its bonus, a named food card the
+#   person's own liking for it: the values the solver ranks one meal against another by; a meal's value doesn't move
+#   with the bar, so at a higher bar a dinner counts for more against an extra place), less every journey in full.
+#   The try kept is the one that holds the most of the places they asked for and, among those, is worth the most
+#   (`better_day`). A place is a main place: a meal, their own time, a coffee and a seated rest are not (the gate's
+#   G2a), so where the day as asked spends a stop on a rest, a try with one stop more that holds every place asked
+#   for is kept instead, when there is one: a Relaxed day has no tries with more stops, and a try can be refused
+#   for a journey out of proportion or for what later days need. Where a try spent a stop on a rest and no try
+#   holds the places asked for, the day as asked is planned once more with the seated rests left out (never a rest
+#   they asked for by name), and kept if it holds more of them: so a Relaxed day changes too, where a rest had
+#   taken one of its places. On a try with extra places the solver is paid no
+#   per-place bonus, so the tries themselves change too, not only the choice between them: the bonus only made the
+#   solver add places the choice would then refuse. The bar is a chance of Good, by day feel (EXTRA_BAR_P; BRAIN_EXTRA_BAR_P
+#   for a sweep): 0.65 is today's "strong match", 0.5 the floor, and never below the floor. It is Abram's to set.
+#   For someone who dislikes packed days the bar in force is higher than the one named (their own weight comes off
+#   each place in the choice). The solver's own rule is m335's count, unchanged: a day with extra places holds at
+#   most as many places under the named bar as the number asked for. So the place a fuller day adds is not
+#   necessarily over the bar; the day holds at least as many places over it as it has places beyond those asked.
+#   A first version priced free time by the hour; the review found that paid a place for being long, so the bar is
+#   per place. Steps after the choice still judge by minutes: the re-plan that removes a crossing back (m353; under
+#   this experiment it never leaves fewer than the places asked for, though it may drop an extra place and lower
+#   the day's worth, and it logs the places and worth before and after), the recovery break and the coffee stop
+#   (other experiments), and the adaptive search when it is on. So the day delivered can differ from the try chosen.
+#   Those three do not check the places asked for: `recovery` puts its break in the place of a stop by its own
+#   rule (RECOVERY_EXTRA_SLOT), so named together with this experiment a day can still come out a place short.
+#   Not measured together here.
+# - `extra_top`: an extra place must also be among the person's own best EXTRA_TOP cards. Written for `level_free`,
+#   which lets more cards over the bar (the places it added were ordinary ones, Batch 21). The two may be named
+#   together: the bar and the best-cards rule both apply.
+# m401 (Batch 21, the person × place model; all off by default, production unchanged):
+# - `loved_value` (m396's experiment, now built): each place the person answered about gets its own bounded effect,
+#   a bounded share of what their shared weights left unexplained, so a loved place counts as that place and not
+#   only as its tags (preference.py). Its price is charged as before and, with this experiment named, every journey
+#   to it in full (the older discount on a loved place's journey would count the same answer twice).
+# - `level_free`: tastes are read against the average card, so answering generously or harshly no longer lifts or
+#   sinks every card; it re-orders them (preference.py).
+# - `loved_choice` (m396: "Don't convert Loved into Must-go"): a loved place is no longer the day's must-do or the
+#   single-day plan's forced favourite; it is planned when its own value earns its place. A place the traveller
+#   explicitly asked for (must-go) is unchanged.
+# m401 (the evaluation's search, m396 "controlled search limits"): `det_search` ends each search on a count of
+# solutions (DET_SOLUTIONS_PER_S per second of the usual limit) instead of the clock, so the same request gives
+# the same plan on any machine and under any load. For evaluation; production's wall-clock limit is unchanged.
+# m401 `fill_fix`: two defects in filling a day (planner.plan_day): meal and coffee slots were counted as places when
+# deciding whether too few cards clear the floor, and when no retry reached the asked number the last retry's plan was
+# returned rather than the best one.
 # m387 (Abram, Batch 18: approved): `meal_route` (the whole sequence checked for a return, meals included) and
 # `travel_said` (a day over its travel target says so, and why) are now the planner's normal behaviour, always on.
 # Their names stay accepted here as harmless no-ops, so older scripts and settings that name them still run.
@@ -71,6 +131,48 @@ APPROVED = frozenset({"meal_route", "travel_said"})
 # Keep both controlled by explicit feature flags. Do not enable them in production"): `dev_candidate` names the two
 # together, each still its own flag; nothing is on unless named in BRAIN_PLANNER_EXPERIMENTS, which production never
 # sets. `travel_steep` is not part of it (rejected).
+# m403: `value_choice`'s bar: the chance of Good an extra place needs, by day feel, to be worth adding rather than
+# leaving the time free. Both start at 0.65, today's "strong match" line (m333), so at the default the bar itself
+# doesn't move: what changes is the choice between the tries and the bonus they are no longer paid. The sweep in
+# report-b22.md shows what a lower or higher bar does. A Relaxed day has no extra places, so it has no bar. Never
+# below 0.5: an extra place under the floor is a weaker recommendation (m374).
+EXTRA_BAR_P = {"relaxed": 0.65, "balanced": 0.65, "full": 0.65}
+EXTRA_BAR_MIN, EXTRA_BAR_MAX = 0.5, 0.95
+# m403: `extra_top`'s number: a person with no answers has 13 of the 74 ready cards over the 0.65 bar
+EXTRA_TOP = 13
+
+
+def worth_more(new: float | None, best: float | None) -> bool:
+    """m403 (`value_choice`): is a day worth more to the person than the best so far? A tie keeps the earlier try,
+    which holds fewer places."""
+    return new is not None and (best is None or new > best + 1e-9)
+
+
+def better_day(new_places: int, new_value: float | None, best_places: int, best_value: float | None,
+               need: int) -> bool:
+    """m403 (`value_choice`): does a try replace the best day so far? `need` is the number of places they asked
+    for, and a day's places are its main places: a meal, their own time, a coffee and a seated rest are not. A day
+    short of `need` never replaces one that holds more of it, whatever it is worth: the places a traveller asked
+    for are never reduced, and a day that holds more of them replaces one that holds fewer. Between days that hold
+    as much of it, the one worth more to the person wins. Places beyond `need` count only through what they are
+    worth, so the result doesn't depend on the order of the tries."""
+    new_held, best_held = min(new_places, need), min(best_places, need)
+    if new_held != best_held:
+        return new_held > best_held
+    return worth_more(new_value, best_value)
+
+
+def holds_the_places(new_places: int, best_places: int, need: int) -> bool:
+    """m403 (`value_choice`): a day re-planned after the choice (the crossing-back fix, which judges by minutes)
+    must hold as many of the places asked for as the day chosen. A try with extra places has no minimum, so its
+    re-plan could come back shorter."""
+    return min(new_places, need) >= min(best_places, need)
+
+# m401: `det_search`'s budget: 400 solutions for each second of the usual limit (so the half-time tries get 200). At
+# 400, 93% of the gate's solves are no worse than the 1 s wall-clock search and the mean gap is nil, in about the same
+# time; 1000 reaches 100% at three times the time (validation/planner-experiments/search-budget-b21.md).
+DET_SOLUTIONS_PER_S = 400.0
+
 BUNDLES = {"history_v2": frozenset({"history", "history_heavy", "history_similar"}),
            "history_v1": frozenset({"history", "history_heavy", "history_kinds"}),
            "dev_candidate": frozenset({"fast_search", "travel_budget_v2"})}

@@ -160,7 +160,7 @@ def plan_all(data_dir: Path, experiments: frozenset[str] = frozenset(), daylight
     ops.LIMITS["install"] = (100000, 3600)
     _capture_own_value()
     tmp = tempfile.mkdtemp()
-    s = Settings(database_url=f"sqlite:///{tmp}/s.db", data_dir=data_dir, admin_token="x", alert_webhook_url=None,
+    s = Settings(today=ex.START, database_url=f"sqlite:///{tmp}/s.db", data_dir=data_dir, admin_token="x", alert_webhook_url=None,
                  planner_time_limit_s=gate.TIME_LIMIT_S, planner_experiments=experiments)
     out = {}
     with TestClient(create_app(s)) as c:

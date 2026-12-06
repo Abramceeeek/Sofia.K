@@ -52,7 +52,7 @@ def plan_family(data_dir: Path, budget_s: float, experiments: frozenset[str], ru
     ops.LIMITS["install"] = (100000, 3600)
     ps._capture_own_value()
     p = next(t for t in gate.travellers() if t["key"] == "family")
-    s = Settings(database_url=f"sqlite:///{tempfile.mkdtemp()}/g.db", data_dir=data_dir, admin_token="x",
+    s = Settings(today=ex.START, database_url=f"sqlite:///{tempfile.mkdtemp()}/g.db", data_dir=data_dir, admin_token="x",
                  alert_webhook_url=None, planner_time_limit_s=budget_s, planner_experiments=experiments)
     with TestClient(create_app(s)) as c:
         r = c.post("/v1/installs", json={"channel": "stranger", "src": "boat", "consent": {

@@ -6,7 +6,7 @@ refused before anything is written."""
 
 import json
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 from sqlalchemy import select
@@ -239,7 +239,9 @@ def test_the_day_s_limit_is_said_plainly(client, monkeypatch):
     def no_more(*a, **k):
         raise ProviderError("too_many_today")
     monkeypatch.setattr(client.app.state.trips, "flights", no_more)
-    r = client.post("/v1/trips/flights", headers=h, json={"origin": "EDI", "depart_date": "2026-12-05"})
+    # a date that is always ahead: a fixed one (5 Dec 2026) became yesterday, and the request was refused as past
+    soon = (date.today() + timedelta(days=30)).isoformat()
+    r = client.post("/v1/trips/flights", headers=h, json={"origin": "EDI", "depart_date": soon})
     assert r.status_code == 429 and "for one day" in r.json()["detail"]
 
 

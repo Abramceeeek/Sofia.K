@@ -18,7 +18,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "httpx>=0.27"]
+# lxml: the data pipeline reads a venue page's text with it (pipeline/fetch.py, m374). A tool for evidence
+# gathering, never imported by the app, so it is a development dependency only; without it here the suite's
+# one pipeline page test failed on every CI run since m374
+dev = ["pytest>=8", "httpx>=0.27", "lxml>=5"]
 
 [build-system]
 requires = ["setuptools>=69"]

@@ -308,6 +308,9 @@ def install(app: FastAPI) -> None:
     async def ops(request: Request, call_next):
         limiter, alerts = app.state.limiter, app.state.alerts
         versions.APP_BUILD.set(versions.app_build(request.headers.get(versions.HEADER)))   # m327: per-version feedback
+        # m404: and which planner experiments and population model made a plan (none named in production)
+        versions.planner(getattr(getattr(app.state, "settings", None), "planner_experiments", ()),
+                         getattr(getattr(app.state, "pop", None), "version", None))
         t0 = time.perf_counter()
         method, path = request.method, request.url.path
         route = _match(app, request)

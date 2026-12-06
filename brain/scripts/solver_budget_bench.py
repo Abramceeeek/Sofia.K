@@ -134,7 +134,7 @@ def run(budget: float | None, repeat: int, out: Path, probe: bool = False, exper
         # a fixed budget searches every stretch for that long, with no escalation; adaptive is the app's own setting
         kw = {"planner_adaptive": True} if budget is None else {"planner_time_limit_s": budget, "planner_adaptive": False}
         kw["planner_experiments"] = xp
-        settings = Settings(database_url=f"sqlite:///{tmp}/s.db", data_dir=ROOT / "data", admin_token="x",
+        settings = Settings(today=ex.START, database_url=f"sqlite:///{tmp}/s.db", data_dir=ROOT / "data", admin_token="x",
                             alert_webhook_url=None, **({"planner_time_limit_s": gate.TIME_LIMIT_S} | kw))
         with TestClient(create_app(settings)) as c:
             # m376: and an explicitly requested history-heavy day (only the `history` experiment reads it)

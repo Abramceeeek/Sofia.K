@@ -61,7 +61,7 @@ def run(runs: int, time_limit: float, mode: str, experiments: str | None) -> dic
            "runs": []}
     for _ in range(runs):
         tmp = tempfile.mkdtemp()
-        s = Settings(database_url=f"sqlite:///{tmp}/d.db", data_dir=gate.DATA_DIR, admin_token="x",
+        s = Settings(today=ex.START, database_url=f"sqlite:///{tmp}/d.db", data_dir=gate.DATA_DIR, admin_token="x",
                      alert_webhook_url=None, planner_time_limit_s=time_limit,
                      planner_experiments=parse(experiments) if experiments else frozenset())
         rows = {}

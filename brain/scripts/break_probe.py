@@ -59,7 +59,7 @@ def main() -> None:
     for k in range(a.repeat):
         for exps in (frozenset(), frozenset({"recovery"})):
             tmp = tempfile.mkdtemp()
-            s = Settings(database_url=f"sqlite:///{tmp}/p.db", data_dir=gate.DATA_DIR, admin_token="x",
+            s = Settings(today=ex.START, database_url=f"sqlite:///{tmp}/p.db", data_dir=gate.DATA_DIR, admin_token="x",
                          alert_webhook_url=None, planner_time_limit_s=gate.TIME_LIMIT_S, planner_experiments=exps)
             n0 = len(rec.rows)
             with TestClient(create_app(s)) as c:

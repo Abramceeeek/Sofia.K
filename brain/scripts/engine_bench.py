@@ -155,7 +155,7 @@ def main() -> int:
     import brain.ops as ops
     ops.LIMITS["install"] = (1000, 3600)
     tmp = tempfile.mkdtemp()
-    settings = Settings(database_url=f"sqlite:///{tmp}/bench.db", data_dir=DATA_DIR, admin_token="x",
+    settings = Settings(today=DAYS[0], database_url=f"sqlite:///{tmp}/bench.db", data_dir=DATA_DIR, admin_token="x",
                         alert_webhook_url=None, planner_time_limit_s=SOLVER_S)
     cards = {m.id: m for m in load_moments(DATA_DIR / "moments")}
     built = ex.built_from()

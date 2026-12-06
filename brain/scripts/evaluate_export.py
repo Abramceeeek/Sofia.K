@@ -28,6 +28,7 @@ spec.loader.exec_module(tb)
 from datetime import date  # noqa: E402
 
 from brain.catalogue import load_catalogue  # noqa: E402
+from brain import evaluation  # noqa: E402
 from brain.config import DATA_DIR  # noqa: E402
 from brain.evaluation import DayOutcome, Outcome, evaluate, predictions_from_plans, shown_from_plans  # noqa: E402
 from brain.population import load_population  # noqa: E402
@@ -60,7 +61,7 @@ def read_out(export: dict) -> list[str]:
     pop = load_population(DATA_DIR / "priors.yaml")
     visitors = {u for u, c in (export.get("cohorts") or {}).items() if c == "visitor"}
     plans = [p for p in export.get("plans", []) if p.get("user_id") not in visitors]
-    preds = predictions_from_plans(plans, pop.scales["rating"], pop.cutpoints["rating"][1])
+    preds = predictions_from_plans(plans, pop.scales["rating"], pop.cutpoints["rating"][evaluation.GOOD_CUT])
     outs = [Outcome(r["plan_id"], r["moment_id"], r["rating"], r.get("would_bring"))
             for r in export.get("ratings", []) if r.get("plan_id") is not None and r.get("user_id") not in visitors]
     days = [DayOutcome(d["plan_id"], d.get("worth"), d.get("again"))

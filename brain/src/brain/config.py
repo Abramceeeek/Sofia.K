@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
@@ -41,6 +42,19 @@ class Settings:
     # m376 (batch 13): planner experiments, each off unless named (experiments.py): anchor, history, recovery.
     # BRAIN_PLANNER_EXPERIMENTS=anchor,history turns two on. Never set in Render until Abram adopts one.
     planner_experiments: frozenset = frozenset()
+    # m400 (Batch 21, the evaluation clock): the date the planning paths take as "today", for evaluation and tests
+    # only (BRAIN_EVAL_TODAY=2026-12-04). The gate's travellers are pinned to Fri 4 Dec 2026, and the API refuses a
+    # trip that has ended, so from 5 Dec the gate, the benches and five tests could no longer run. Unset (as in
+    # Render, always) means the real date. It never touches stored timestamps, flights, stays or the Test B pair.
+    today: date | None = None
+    # m401 (Batch 21): `det_search`'s budget, for an evaluation run that wants a lighter or deeper search than
+    # experiments.DET_SOLUTIONS_PER_S (BRAIN_DET_SOLUTIONS_PER_S). Read only when `det_search` is named.
+    det_solutions_per_s: float | None = None
+    # m403 (Batch 22): `value_choice`'s bar for an extra place and `extra_top`'s number, for an evaluation sweep
+    # (BRAIN_EXTRA_BAR_P="0.5" for every day feel, or "balanced:0.65,full:0.5"; BRAIN_EXTRA_TOP=13). Read only when
+    # their experiment is named; unset, experiments.EXTRA_BAR_P and EXTRA_TOP.
+    extra_bar_p: dict | None = None
+    extra_top: int | None = None
 
 
 def driver_url(raw: str) -> str:
@@ -78,6 +92,36 @@ def _file(path: Path) -> str | None:
         return None
 
 
+def _eval_today(raw: str | None) -> date | None:
+    return date.fromisoformat(raw.strip()) if raw and raw.strip() else None
+
+
+def _extra_bar_p(raw: str | None) -> dict | None:
+    """ "0.5" (every day feel) or "balanced:0.65,full:0.5" (the others keep their default). A chance of Good from the
+    floor (0.5) to 0.95: an extra place under the floor is never worth adding. """
+    import math
+    if not raw or not raw.strip():
+        return None
+
+    def chance(text: str) -> float:
+        try:
+            v = float(text)
+        except ValueError:
+            raise ValueError(f"BRAIN_EXTRA_BAR_P: {text.strip()!r} is not a number") from None
+        if not math.isfinite(v) or not 0.5 <= v <= 0.95:
+            raise ValueError(f"BRAIN_EXTRA_BAR_P: {text.strip()!r} is not a chance of Good from 0.5 to 0.95")
+        return v
+    if ":" not in raw:
+        return {k: chance(raw) for k in ("relaxed", "balanced", "full")}
+    out = {}
+    for part in (x for x in raw.split(",") if x.strip()):
+        k, sep, v = part.partition(":")
+        if not sep or k.strip() not in ("relaxed", "balanced", "full"):
+            raise ValueError(f"BRAIN_EXTRA_BAR_P: {part.strip()!r} is not 'relaxed', 'balanced' or 'full' and a chance")
+        out[k.strip()] = chance(v)
+    return out
+
+
 def _experiments(raw: str | None) -> frozenset:
     from .experiments import parse
     return parse(raw)
@@ -102,4 +146,9 @@ def get_settings() -> Settings:
         api_docs=os.environ.get("BRAIN_API_DOCS", "") == "1",
         planner_adaptive=os.environ.get("BRAIN_PLANNER_ADAPTIVE", "0") == "1",
         planner_experiments=_experiments(os.environ.get("BRAIN_PLANNER_EXPERIMENTS")),
+        today=_eval_today(os.environ.get("BRAIN_EVAL_TODAY")),
+        det_solutions_per_s=float(os.environ["BRAIN_DET_SOLUTIONS_PER_S"])
+        if os.environ.get("BRAIN_DET_SOLUTIONS_PER_S") else None,
+        extra_bar_p=_extra_bar_p(os.environ.get("BRAIN_EXTRA_BAR_P")),
+        extra_top=int(os.environ["BRAIN_EXTRA_TOP"]) if os.environ.get("BRAIN_EXTRA_TOP") else None,
     )
