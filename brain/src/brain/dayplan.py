@@ -1120,12 +1120,15 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     # and with nothing against it (free, calm, indoors, a short journey) it filled a stop for 87 of 160 panel
     # travellers, who rated it 2.6 of 5; on 34 days it took one of the places they had asked for (Batch 22). With the
     # experiment it is not one of the cards a day is planned from: not a place, not an extra, not a rain backup or a
-    # "left out" suggestion, and no meal is planned "near" it. It stays when they asked for it by name (the must-do,
-    # a must-go), when it is a place they loved, and when a plan being changed already holds it (`keep`: a swap, and
-    # the way the `recovery` experiment plans its break). Whether a break is due is not decided here
+    # "left out" suggestion, and no meal is planned "near" it. It stays a card of the day when they asked for it by
+    # name (the must-do, a must-go), when it is a place they loved, and when a plan being changed holds it or a meal
+    # near it (`keep`: a swap, and the way the `recovery` experiment plans its break; a swap that cannot keep its
+    # stops is planned afresh, and then without the rest). Whether a break is due is not decided here
+    rest_gone: set[str] = set()
     if brief.rest_not_place:
         stays = {must_do, *brief.must_go, *(k.split("@")[-1].split("#")[0] for k in keep)} | loved_ids
-        real = [c for c in real if not c.rest or c.moment_id in stays]
+        rest_gone = {c.moment_id for c in real if c.rest and c.moment_id not in stays}
+        real = [c for c in real if c.moment_id not in rest_gone]
     # m403 `value_choice` (experiment): the bar an extra place must clear, as an appeal (the chance of Good
     # `extra_bar_p` on the rating model's own scale; 0.5 is the floor). A bar per place, not per hour: a first version
     # priced free time by the hour and the review found it paid a place for being long.
@@ -1137,7 +1140,8 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     top_ids = None
     if brief.extra and brief.extra_top:
         every = {m.id: float(pop.vector(moment_features(m, cond, aspiration_match=(amap.match(m, fields) if amap else 0.0)))
-                             @ b) - pen.get(m.id, 0.0) for m in moments if m.plannable() and m.id not in disliked_ids}
+                             @ b) - pen.get(m.id, 0.0) for m in moments if m.plannable() and m.id not in disliked_ids
+                 and m.id not in rest_gone}   # m404: a rest that cannot be planned takes none of the best places
         if place_fx or level_fx:
             from . import preference
             every = preference.adjust(every, place=place_fx, level=level_fx)

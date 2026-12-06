@@ -53,8 +53,8 @@ KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight",
 #   compared with one as a weak attraction." Today's planner scores it like any card, and with nothing against it
 #   (free, calm, indoors) it was planned for 87 of 160 panel travellers, who rated it 2.6 of 5. With the experiment
 #   it is not a place, not an extra, not a rain backup, and no meal is planned "near" it. It stays when asked for by
-#   name (the must-do, a must-go), when it is a place they loved, and when a plan being changed already holds it
-#   (`keep`, which is also how `recovery` plans its break). It does not decide when a break is due: that is
+#   name (the must-do, a must-go), when it is a place they loved, and when a plan being changed holds it or a meal
+#   near it (`keep`, which is also how `recovery` plans its break). It does not decide when a break is due: that is
 #   `recovery`'s and the coffee stop's question, which no measurement has yet answered well (m377, m381). On every
 #   path that plans a day (a trip day, a single day, a swap), never for the blind Test B pair. Beside `value_choice`
 #   that rule's own rest-free try finds nothing to do.

@@ -89,7 +89,56 @@ def test_asked_for_by_name_loved_or_already_in_the_plan_it_stays():
     assert _plan(True, must_go=(REST,))[0] == today                  # asked for by name on the trip: planned as today
     assert REST in _plan(True, keep={REST})[0]                       # a swap keeps it; a recovery break is planned so
     assert _plan(True, loved=[("The foyers", [REST])])[0] == _plan(False, loved=[("The foyers", [REST])])[0]
-    assert REST in _plan(True, keep={f"lunch@{REST}"}, lunch=True, seen=(seen := []))[0] or f"lunch@{REST}" in seen
+    # a plan made before the experiment may hold a lunch near the rest: kept, the slot is still there to keep
+    seen: list = []
+    _plan(True, keep={f"lunch@{REST}"}, lunch=True, seen=seen)
+    assert f"lunch@{REST}" in seen
+
+
+def test_it_is_not_offered_as_the_rain_backup():
+    """The fourth claim of the rule, true by how the backups are built and now pinned (the review): two outdoor
+    places and the rest indoors nearby, a little crowded so it is not planned. Today it is the place to go if it
+    rains; with the experiment no stop names it."""
+    out = [make_moment(f"t_out{i}", 51.5074 + 0.004 * i, -0.1278 + 0.004 * i, tags=dict(outdoor_exposure=2))
+           for i in (1, 2)]
+    rest = make_moment(REST, 51.5080, -0.1270, tags=dict(crowds=1)).model_copy(update={"feel_word": "Resting"})
+
+    def backups(flag):
+        brief = dayplan.Brief("Start", START, "10:00", "16:00", 2, time_limit_s=0.3, pace="medium", lunch=False,
+                              fast_search=True, travel_v2=True, rest_not_place=flag)
+        plan, stops, _, _ = dayplan.personal_plan(POP, prior_only(POP.delta_prior_sd), out + [rest], brief,
+                                                  LondonEstimate())
+        assert REST not in [s.moment_id for s in plan.stops] and len(plan.stops) == 2
+        return {st.get("rain_swap_id") for st in stops}
+    assert REST in backups(False) and REST not in backups(True)
+
+
+def test_with_extra_top_a_rest_that_cannot_be_planned_takes_none_of_the_best_places():
+    """The review: `extra_top` ranked every plannable card, the rest among them (8th of 76 at the population's
+    weights), so beside this rule only twelve cards could be extras, not thirteen."""
+    seen: list = []
+    inner = dayplan.plan_day
+
+    def tops(flag):
+        got = {}
+
+        def watch(cands, *a, **k):
+            got["weak"] = set(k.get("weak_ids") or ())
+            return inner(cands, *a, **k)
+        dayplan.plan_day = watch
+        try:
+            brief = dayplan.Brief("Start", START, "10:00", "16:00", 3, time_limit_s=0.3, pace="medium", lunch=False,
+                                  fast_search=True, travel_v2=True, rest_not_place=flag, extra=True, base_stops=2,
+                                  extra_top=2)
+            dayplan.personal_plan(POP, prior_only(POP.delta_prior_sd), _cards(), brief, LondonEstimate())
+        finally:
+            dayplan.plan_day = inner
+        return got["weak"]
+    # the best two of the four cards are the rest (nothing against it) and one place; the other two places are weak
+    assert REST not in tops(False) and len(tops(False)) == 2
+    # with the experiment the rest is no card of the day, and the best two are two places: one place is weak
+    assert len(tops(True)) == 1 and REST not in tops(True)
+    assert not seen
 
 
 def _app(tmp_path, experiments):
