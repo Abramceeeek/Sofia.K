@@ -98,7 +98,7 @@ I proposed two or three new place features, chosen by evidence. **I added none.*
 - **Two rounds of independent review** after it was built. Round one (three reviewers): no number wrong; one cost missing (the Relaxed days), now question 2; the read-out had rules no test would catch if broken; "the evidence supports no new tag" was too strong. Round two (two reviewers, on the rewrite): I had called the rest those days' "only" break, and each keeps its lunch; I had counted 14 Relaxed days where 13 held the rest; and the read-out lost a person's rating history when an older plan was set aside. All corrected. The read-out now has 18 planted faults, each caught by a test.
 - **Before measuring,** a reviewer found trip output byte-identical with `rest_not_place` not named, and with it named no rest on any of 96 gate days and never fewer places than asked.
 - **One commit.** Every panel run and every gate run in this report is on `6d90144`. The gate runs without the rule were first taken from earlier commits; run again on this one, the four with the counted search came out identical. The 1-second runs vary by nature (11, 11, 11 before; 11, 11, 12 now).
-- **Tests:** 8 for the rest rule, 4 for the plan's record, 17 in the read-out's file. The whole suite's count is in the PR.
+- **Tests:** 8 for the rest rule, 4 for the plan's record, 17 in the read-out's file. The whole suite: 993 passed on `8a738f8`, the last commit that changed code (979 at the end of Batch 22).
 
 ## Process waste, and what is still at risk
 
