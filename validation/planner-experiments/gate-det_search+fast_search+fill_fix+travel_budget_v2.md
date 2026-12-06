@@ -1,6 +1,6 @@
 # The London gate (m326)
 
-Run on 5 Dec 2026, from Brain commit 731a1fa.
+Run on 6 Dec 2026, from Brain commit 6d90144.
 
 **An experiment, not the planner as it is:** planner experiments det_search, fast_search, fill_fix, travel_budget_v2 on (m376). Nothing live changes.
 

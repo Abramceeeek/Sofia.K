@@ -59,7 +59,7 @@ No rating difference in the first three rows is outside its interval.
 | with `loved_value` | 12 | 10 | The friends' travel failure and dinner too soon after lunch gone |
 | with `loved_value` and `value_choice` | 14 | 15 | One day worse on travel (below) |
 
-Two days that failed on travel before still fail and got longer, on the development planner and with `loved_value`: Priya's from 114 to 121 minutes, and the family's from 114 to 124 against a gentle pace's 60. With the ordinary 1-second search, three runs each: with `loved_value` 11, 11, 11 → 10, 10, 10; with `value_choice` as well 16, 15, 15 → 14, 14, 15. Beside `recovery` or `coffee_auto` the gate's count is the rule's own (10).
+Two days that failed on travel before still fail and got longer, on the development planner and with `loved_value`: Priya's from 114 to 121 minutes, and the family's from 114 to 124 against a gentle pace's 60. With the ordinary 1-second search, three runs each: with `loved_value` 11, 11, 12 → 10, 10, 10; with `value_choice` as well 16, 15, 15 → 14, 14, 15. Beside `recovery` or `coffee_auto` the gate's count is the rule's own (10).
 
 **The one day that got worse.** Sam, Full, second day, with `value_choice`. Before: lunch at Wahaca, the foyer rest, the Hunterian, a Covent Garden wander, Burlington Arcade, dinner at Dishoom; 81 minutes of travel. After: the Hunterian, lunch at Wahaca, the Wellcome Collection, the British Library, the King's Cross canal, dinner at Padella in Borough; four main places instead of three and a rest, but 122 minutes of travel against a target of 90, 34 of them the ride to dinner. `value_choice` judged the fuller day worth the travel. On the panel the same pair shows no more days over the travel target (65 of 340 both ways).
 
@@ -96,7 +96,7 @@ I proposed two or three new place features, chosen by evidence. **I added none.*
 
 - **Three independent reviews** of this batch after it was built: no number wrong; one cost missing (the Relaxed days), now question 2; the read-out had rules no test would catch if broken, now 13 planted faults each caught; "the evidence supports no new tag" was too strong and is reworded above.
 - **Before measuring,** a reviewer found trip output byte-identical with `rest_not_place` not named, and with it named no rest on any of 96 gate days and never fewer places than asked.
-- **One commit.** Every panel run and every gate run in this report is on `6d90144`. The gate runs without the rule were first taken from earlier commits; run again on this one they came out identical.
+- **One commit.** Every panel run and every gate run in this report is on `6d90144`. The gate runs without the rule were first taken from earlier commits; run again on this one, the four with the counted search came out identical. The 1-second runs vary by nature (11, 11, 11 before; 11, 11, 12 now).
 - **Tests:** 8 for the rest rule, 4 for the plan's record, 17 in the read-out's file. The whole suite's count is in the PR.
 
 ## Process waste, and what is still at risk
