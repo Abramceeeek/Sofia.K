@@ -620,6 +620,9 @@ class Brief:
     extra_bar_p: float | None = None
     # m403 `extra_top` (experiment): an extra place must also be among the person's own best this many cards
     extra_top: int | None = None
+    # m404 `rest_not_place` (experiment): a seated rest is not one of the cards a day is planned from, unless it
+    # was asked for by name, is a place they loved, or a plan being changed already holds it
+    rest_not_place: bool = False
 
 
 @dataclass(frozen=True)
@@ -1112,6 +1115,17 @@ def _personal_plan(pop: PopulationModel, post: DeltaPosterior, moments: list[Mom
     real = [candidate_for(m, u_hat[m.id] - off.get(m.id, 0.0), brief.weekday, brief.date) for m in usable if m.id not in disliked_ids]
     idx = {n: i for i, n in enumerate(pop.names)}
     real = [replace(c, loved=True) if c.moment_id in loved_ids else c for c in real]   # m331: never far for them
+    # m404 `rest_not_place` (experiment). m384 (Abram, Batch 17): "A rest stop is optional, never an attraction, never
+    # compared with one as a weak attraction." A seated rest (the feeling word "Resting") is scored like any card,
+    # and with nothing against it (free, calm, indoors, a short journey) it filled a stop for 87 of 160 panel
+    # travellers, who rated it 2.6 of 5; on 34 days it took one of the places they had asked for (Batch 22). With the
+    # experiment it is not one of the cards a day is planned from: not a place, not an extra, not a rain backup or a
+    # "left out" suggestion, and no meal is planned "near" it. It stays when they asked for it by name (the must-do,
+    # a must-go), when it is a place they loved, and when a plan being changed already holds it (`keep`: a swap, and
+    # the way the `recovery` experiment plans its break). Whether a break is due is not decided here
+    if brief.rest_not_place:
+        stays = {must_do, *brief.must_go, *(k.split("@")[-1].split("#")[0] for k in keep)} | loved_ids
+        real = [c for c in real if not c.rest or c.moment_id in stays]
     # m403 `value_choice` (experiment): the bar an extra place must clear, as an appeal (the chance of Good
     # `extra_bar_p` on the rating model's own scale; 0.5 is the floor). A bar per place, not per hour: a first version
     # priced free time by the hour and the review found it paid a place for being long.

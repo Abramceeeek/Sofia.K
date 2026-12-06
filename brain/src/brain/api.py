@@ -1008,6 +1008,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             solutions_per_s=(settings.det_solutions_per_s or experiments.DET_SOLUTIONS_PER_S)
             if "det_search" in settings.planner_experiments and not body.blind else None,
             fill_fix="fill_fix" in settings.planner_experiments and not body.blind,
+            rest_not_place="rest_not_place" in settings.planner_experiments and not body.blind,   # m404 (experiment)
             # m387: the person's own travel maximum (hard, always kept); `travel_budget_v2` never for a blind plan
             travel_max_min=body.travel_max_min,
             travel_v2="travel_budget_v2" in settings.planner_experiments and not body.blind,
@@ -2051,6 +2052,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       level_free="level_free" in xp,     # m401 (experiment)
                                       solutions_per_s=(settings.det_solutions_per_s or experiments.DET_SOLUTIONS_PER_S) if "det_search" in xp else None,
                                       fill_fix="fill_fix" in xp,         # m401 (experiment)
+                                      rest_not_place="rest_not_place" in xp,   # m404 (experiment)
                                       extra_bar_p=bar_p, extra_top=extra_top,   # m403 (experiments)
                                       travel_max_min=cap, must_go=must_go_ids, travel_v2=v2,   # m387
                                       travel_steep="travel_steep" in xp,

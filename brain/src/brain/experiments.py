@@ -46,7 +46,18 @@ log = logging.getLogger("brain.experiments")
 KNOWN = frozenset({"anchor", "anchor_soft", "coffee", "coffee_auto", "daylight", "det_search", "discovery_offer",
                    "extra_top", "fast_search", "fill_fix", "full_discovery", "history", "level_free", "loved_choice",
                    "loved_value", "history_heavy", "history_kinds", "history_similar", "meal_route", "recovery",
-                   "travel_budget_v2", "travel_said", "travel_steep", "value_choice"})
+                   "rest_not_place", "travel_budget_v2", "travel_said", "travel_steep", "value_choice"})
+# m404 (after Batch 22). Off by default.
+# - `rest_not_place`: a seated rest (a card with the feeling word "Resting"; today the Royal Festival Hall's foyers)
+#   is not one of the cards a day is planned from. Abram's m384: "A rest stop is optional, never an attraction, never
+#   compared with one as a weak attraction." Today's planner scores it like any card, and with nothing against it
+#   (free, calm, indoors) it was planned for 87 of 160 panel travellers, who rated it 2.6 of 5. With the experiment
+#   it is not a place, not an extra, not a rain backup, and no meal is planned "near" it. It stays when asked for by
+#   name (the must-do, a must-go), when it is a place they loved, and when a plan being changed already holds it
+#   (`keep`, which is also how `recovery` plans its break). It does not decide when a break is due: that is
+#   `recovery`'s and the coffee stop's question, which no measurement has yet answered well (m377, m381). On every
+#   path that plans a day (a trip day, a single day, a swap), never for the blind Test B pair. Beside `value_choice`
+#   that rule's own rest-free try finds nothing to do.
 # m403 (Batch 22; Batch 18's finding, section 1.3: a trip day was chosen by the fewest "minutes wrong", never by what
 # the day is worth to the person, and that explained 73% of the value travellers lost). Both off by default.
 # - `value_choice`: a stretch's tries (the places asked for, then up to the day feel's extra places) are compared by
