@@ -295,6 +295,12 @@ def xp_defaults() -> tuple[dict, int]:
     return dict(experiments.EXTRA_BAR_P), experiments.EXTRA_TOP
 
 
+def population_version() -> str:
+    from brain.config import DATA_DIR
+    from brain.population import load_population
+    return load_population(DATA_DIR / "priors.yaml").version
+
+
 def manifest(flags: str, arm: str, no_answers: bool, rate: float | None, noise: float = 0.0,
              bar: float | None = None, extra_top: int | None = None) -> dict:
     root = HERE.parents[1]                    # the repository: the paths below are from here
@@ -309,6 +315,8 @@ def manifest(flags: str, arm: str, no_answers: bool, rate: float | None, noise: 
                             if "value_choice" in flags else None),
             "extra_top": (extra_top or xp_defaults()[1]) if "extra_top" in flags else None,
             "commit": git("rev-parse", "--short", "HEAD"),
+            # m404: the population version the run's predictions are utilities of (the read-out's dry run reads it)
+            "population": population_version(),
             "dirty": bool(git("status", "--porcelain", "--", "brain/src", "brain/data", "brain/scripts")),
             "panel_inputs": panel["inputs"], "travellers": len(panel["travellers"]),
             "evaluation_date": gate.ex.START.isoformat(), "time_limit_s": TIME_LIMIT_S,

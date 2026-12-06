@@ -133,7 +133,7 @@ Failures counted by the London gate's checks, run on every panel trip (the check
 | with `loved_value` and `value_choice` | G11 | 6 → 6 | 37 → 35 | 20 → 22 | 63 → 63 |
 | with `loved_value` and `value_choice` | G15 | 6 → 6 | 12 → 9 | 15 → 11 | 33 → 26 |
 
-On the development planner the Relaxed travellers with more G2b failures under the rule: hard_to_please-1, hard_to_please-2, hard_to_please-4, little_walking-3; 4 of 4 had the rest without it. Their day keeps the places asked for and loses the one scheduled break it had.
+On the development planner the Relaxed travellers with more G2b failures under the rule: hard_to_please-1, hard_to_please-2, hard_to_please-4, little_walking-3; 4 of 4 had the rest without it. Each of those days keeps its seated lunch and gets back the place it asked for; the rest had been a second scheduled break, and without it the visits after lunch run past three hours.
 
 ## 7. The cards that come in where the rest was, and who is given the Hunterian
 
@@ -186,3 +186,5 @@ Both exist already and are off. `recovery` (m376): where a day's activity runs p
 | with the rest rule and `coffee_auto` | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) | -0.206 (-0.619 to +0.000) | +0.059 (+0.000 to +0.178) | 158 of 160 |
 
 Relaxed travellers with fewer G2b failures than under the rest rule alone: with `recovery` hard_to_please-4, little_walking-3; with `coffee_auto` hard_to_please-1, hard_to_please-2.
+
+Days short of the places asked with `recovery` that are not short under the rest rule alone: books_and_music-1 12-05, books_and_music-3 12-04, green_and_quiet-4 12-04, hard_to_please-4 12-05, little_walking-3 12-05, slow_weekend_for_two-5 12-04, young_children-3 12-05. Where `recovery` gives a break back, it does so by putting the rest in the place of a stop again.

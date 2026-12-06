@@ -207,7 +207,8 @@ def main() -> None:
                   and int((b[k].get("gate") or {}).get("G2b", 0)) > int((a[k].get("gate") or {}).get("G2b", 0)))
     L += ["", f"On the development planner the Relaxed travellers with more G2b failures under the rule: "
           f"{', '.join(lost) or 'none'}; {sum(k in set(held['base']) for k in lost)} of {len(lost)} had the rest "
-          "without it. Their day keeps the places asked for and loses the one scheduled break it had.",
+          "without it. Each of those days keeps its seated lunch and gets back the place it asked for; the rest had been a "
+          "second scheduled break, and without it the visits after lunch run past three hours.",
           "", "## 7. The cards that come in where the rest was, and who is given the Hunterian", "",
           "The development planner. A card \"comes in\" for a traveller when it is a main place in their trip with "
           "the rule and was not without it; only travellers whose plan held the rest.", "",
@@ -280,9 +281,14 @@ def main() -> None:
         rel = [k for k in raw["base_rest"] if feel[k] == "relaxed"]
         fixed = lambda arm: sorted(k for k in rel if int((every[arm][k].get("gate") or {}).get("G2b", 0))  # noqa: E731
                                    < int((raw["base_rest"][k].get("gate") or {}).get("G2b", 0)))
+        newly = lambda arm: sorted((k, d) for k, r in every[arm].items() for d in short_days(r)  # noqa: E731
+                                   if d not in short_days(raw["base_rest"][k]))
         L += ["", f"Relaxed travellers with fewer G2b failures than under the rest rule alone: with `recovery` "
               f"{', '.join(fixed('base_rest_recov')) or 'none'}; with `coffee_auto` "
-              f"{', '.join(fixed('base_rest_coffee')) or 'none'}."]
+              f"{', '.join(fixed('base_rest_coffee')) or 'none'}.",
+              "", "Days short of the places asked with `recovery` that are not short under the rest rule alone: "
+              + ", ".join(f"{k} {d[5:]}" for k, d in newly("base_rest_recov")) + ". Where `recovery` gives a break "
+              "back, it does so by putting the rest in the place of a stop again."]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {OUT}")

@@ -100,7 +100,7 @@ def export_from_panel_run(run: dict, truth: dict[str, dict[str, int]]) -> dict:
     man = run["manifest"]
     # as a real plan's stamp holds them (versions.planner): the names expanded, bundles included
     flags = sorted(experiments.parse(str(man.get("experiments") or "").replace("none", "")))
-    version = load_population(DATA_DIR / "priors.yaml").version
+    version = man.get("population")   # None for a run stored before the manifest kept it: the read-out says so
     users, plans, ratings, n = [], [], [], 0
     for r in run["travellers"]:
         users.append({"id": r["key"], "profile": {"fields": list((r.get("profile") or {}).get("fields") or [])}})
@@ -131,9 +131,17 @@ def read_out(export: dict, synthetic: bool = False) -> list[str]:
     users = {u["id"]: u for u in export.get("users", [])}
     preds = predictions_from_plans(plans, pop.scales["rating"], pop.cutpoints["rating"][evaluation.GOOD_CUT])
     gone = {p["id"] for p in other}   # their ratings are left out with them, never counted as "kept no prediction"
-    ratings = [r for r in export.get("ratings", []) if r.get("user_id") not in visitors and r.get("plan_id") not in gone]
-    outs = [Outcome(r["plan_id"], r["moment_id"], r["rating"]) for r in ratings if r.get("plan_id") is not None]
+    kinds = {p["id"]: p.get("kind") for p in export.get("plans", [])}
+    ratings = [r for r in export.get("ratings", []) if r.get("user_id") not in visitors]
+    # a rating of a plan that is not a personal one (the generic plan of the Test B pair, a curated plan) has no
+    # prediction to be scored against, and is counted on a line of its own
+    not_personal = sum(kinds.get(r.get("plan_id")) not in (None, "personal") for r in ratings)
+    outs = [Outcome(r["plan_id"], r["moment_id"], r["rating"]) for r in ratings
+            if r.get("plan_id") is not None and r["plan_id"] not in gone
+            and kinds.get(r["plan_id"]) in (None, "personal")]
     made = {p["id"]: PlanMade(p["user_id"], p["created_at"]) for p in plans if p.get("created_at")}
+    # the person's whole history of rating, whichever plan each rating was of: a plan left out above still happened,
+    # and the plans made after it were made by someone who had rated that much (the second review)
     rated_at: dict[str, list[str]] = {}
     for r in ratings:
         if r.get("created_at"):
@@ -150,20 +158,25 @@ def read_out(export: dict, synthetic: bool = False) -> list[str]:
             continue
         tag = " (exploratory)" if row["exploratory"] else ""
         base = (f"; baseline {row['brier_baseline']}, gain {row['gain']:+.4f}" if "gain" in row else "; no baseline")
-        lines.append(f"  {row['milestone']}{tag}: {row['n']} rated stops from {row['people']} people; observed Good "
+        who = "1 person" if row["people"] == 1 else f"{row['people']} people"
+        lines.append(f"  {row['milestone']}{tag}: {row['n']} rated stops from {who}; observed Good "
                      f"{row['observed_good']:.0%}, mean predicted {row['mean_predicted']:.0%}; Brier {row['brier']}"
                      f"{base}; AUC {row['auc'] if row['auc'] is not None else 'n/a'}.")
     if r["rated_without_prediction"]:
         lines.append(f"Rated stops whose plan kept no prediction (made before m276): {r['rated_without_prediction']}. "
                      "They can't be placed here; evaluate_export.py checks them by the words they showed.")
+    if not_personal:
+        lines.append(f"Ratings of plans that are not personal ones (the generic plan of the Test B pair, a curated "
+                     f"plan): {not_personal}. They have no prediction and are not scored here.")
     if other:
         said = ", ".join(sorted({str(population_of(p)) for p in other}))
-        lines.append(f"Left out: {len(other)} plan(s) made with another population version ({said}). Their stored "
-                     f"predictions can't be read with version {pop.version}'s scale and cutpoints; read them with "
-                     "that version's priors.yaml.")
+        lines.append(f"Left out of every row above and below: {len(other)} plan(s) made with another population "
+                     f"version ({said}). Their stored predictions can't be read with version {pop.version}'s scale "
+                     "and cutpoints; read them with that version's priors.yaml. Their ratings still count in each "
+                     "person's history, so later plans keep their milestone.")
     if unrecorded:
-        lines.append(f"{unrecorded} plan(s) record no population version (made before m404): read as version "
-                     f"{pop.version}, which this read-out cannot check.")
+        lines.append(f"{unrecorded} plan(s) record no population version (made before m404, or a panel run stored "
+                     f"without it): read as version {pop.version}, which this read-out cannot check.")
     # m404: every rated stop together, with an interval, then each configuration apart
     overall = gain_overall(preds, outs, made, pop_only)
     if overall is not None:
