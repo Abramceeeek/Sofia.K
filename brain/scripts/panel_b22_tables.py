@@ -6,9 +6,11 @@ validation/planner-experiments/b22/extra-tables.md:
   1. the paired differences against `base` by day feel (the same cluster bootstrap as the report, over the scenarios
      of that day feel);
   2. the model's chance of Good against the hidden ratings (every card each traveller's model scored);
-  3. the places in each arm's plans that are not in the plans at the highest bar;
+  3. the main places in each arm's plans that are not in the plans at the highest bar;
   4. the seated rest: who is given it, and how they rate it;
-  5. arms compared with `value_choice` at 0.65 directly, not through `base`.
+  5. arms compared with `value_choice` at 0.65 directly, not through `base`;
+  6. the days that end early by the gate's own lines (m347), counted day by day;
+  7. three counts the report quotes (how a later try came to be kept, the plans `level_free` changes, planning time).
 
     python scripts/panel_b22_tables.py            # from brain/
 
@@ -119,25 +121,34 @@ def main() -> None:
         L.append(f"| {name} | {len(sel)} | {sum(p for p, _ in sel) / len(sel):.2f} | "
                  f"{sum(t >= 3 for _, t in sel) / len(sel):.0%} | {sum(t >= 4 for _, t in sel) / len(sel):.0%} | "
                  f"{sum(t for _, t in sel) / len(sel):.2f} |")
-    # 3. the places a lower bar adds
-    L += ["", "## 3. The places in the plans that are not in the plans at 0.85", "",
-          "Sets of cards over the whole trip, traveller by traveller (`panel_bench.added_dropped`). At 0.85 a fuller "
-          "day is kept on 7 of 340 stretches, so its plans are close to the days as asked.", "",
-          "| Arm | Places not in the plans at 0.85 | Great or better | Fine or worse | Mean rating | "
-          "Places in both | Their mean rating |", "|---|---|---|---|---|---|---|"]
+    # 3. the places a lower bar adds: main places only (not a meal, a coffee, their own time or the seated rest)
+    def mains(rec: dict) -> set[str]:
+        return {st["id"] for d in rec["days"] for st in d["stops"] if pb.main_place(st)}
+    L += ["", "## 3. The main places in the plans that are not in the plans at 0.85", "",
+          "Sets of main places over the whole trip, traveller by traveller (not a meal, a coffee, their own time or "
+          "the seated rest). At 0.85 a fuller day is kept on 7 of 340 stretches, so its plans are close to the days "
+          "as asked. The places counted here are the ones that differ from those plans: the extra places, and places "
+          "swapped for others. No interval: a description.", "",
+          "| Arm | Main places not in the plans at 0.85 | Great or better | Fine or worse | Mean rating | "
+          "Of them, under the arm's own bar by the model | Main places in both | Their mean rating |",
+          "|---|---|---|---|---|---|---|---|"]
+    bars = {"vc_075": 0.75, "vc_065": 0.65, "vc_057": 0.57, "vc_050": 0.5, "base": 0.65}
     for a in ("vc_075", "vc_065", "vc_057", "vc_050", "base"):
-        add, keep = [], []
+        add, keep, under = [], [], 0
         for k in raw["vc_085"]:
-            d = pb.added_dropped(raw["vc_085"][k], raw[a][k], by_key[k]["truth"])
-            add += d["added"]
-            keep += d["kept"]
+            truth, hi, lo = by_key[k]["truth"], mains(raw["vc_085"][k]), mains(raw[a][k])
+            add += [truth[c] for c in lo - hi if c in truth]
+            keep += [truth[c] for c in lo & hi if c in truth]
+            under += sum(p_good(raw[a][k]["appeal"][c]) < bars[a] for c in lo - hi if c in raw[a][k]["appeal"])
         L.append(f"| {a} | {len(add)} | {sum(x >= 4 for x in add) / len(add):.0%} | "
-                 f"{sum(x <= 2 for x in add) / len(add):.0%} | {sum(add) / len(add):.2f} | {len(keep)} | "
-                 f"{sum(keep) / len(keep):.2f} |")
-    every = [by_key[k]["truth"][st["id"]] for k, r in raw["vc_085"].items() for d in r["days"] for st in d["stops"]
-             if st["id"] in by_key[k]["truth"]]
-    L.append(f"| *every place in the plans at 0.85* | *{len(every)}* | *{sum(x >= 4 for x in every) / len(every):.0%}* | "
-             f"*{sum(x <= 2 for x in every) / len(every):.0%}* | *{sum(every) / len(every):.2f}* | | |")
+                 f"{sum(x <= 2 for x in add) / len(add):.0%} | {sum(add) / len(add):.2f} | {under / len(add):.0%} | "
+                 f"{len(keep)} | {sum(keep) / len(keep):.2f} |")
+    every = [by_key[k]["truth"][c] for k, r in raw["vc_085"].items() for c in mains(r) if c in by_key[k]["truth"]]
+    L.append(f"| *every main place in the plans at 0.85* | *{len(every)}* | *{sum(x >= 4 for x in every) / len(every):.0%}* | "
+             f"*{sum(x <= 2 for x in every) / len(every):.0%}* | *{sum(every) / len(every):.2f}* | | | |")
+    L += ["", "A place under the bar can be in a fuller day: the solver's rule (m333) is a count, at most as many "
+          "places under the bar as the number asked for, so a day with one place more holds at least one place over "
+          "it, not necessarily the one that was added. `base` is measured against the 0.65 line it uses."]
     # 4. the seated rest
     hidden = [t["truth"][REST] for t in people]
     chance = [p_good(r["appeal"][REST]) for r in raw["base"].values() if REST in r["appeal"]]
@@ -174,6 +185,42 @@ def main() -> None:
         p = pb.paired(rows["vc_065"], rows[x], "exp_mean")
         L.append(f"\n`{x}`: on the mean rating of their places {p['better']} travellers are higher, {p['same']} the same "
                  f"and {p['worse']} lower (line 0.10).")
+    # 6. days that end early by the gate's own lines (m347's G2b)
+    L += ["", "## 6. Days that end early, by the gate's own lines", "",
+          "m347's G2b: a Full day ends no more than 45 minutes early and a Balanced day no more than 90, from the last "
+          "stop's end to the day's end. Counted day by day (the report's \"minutes left\" is a mean).", "",
+          "| Arm | Full days ending more than 45 min early | Balanced days ending more than 90 min early |", "|---|---|---|"]
+    for a in ("base", "vc_050", "vc_057", "vc_065", "vc_075", "vc_085", "vc_mixed", "rec_vc", "rec_vc_mixed"):
+        n = {"full": [0, 0], "balanced": [0, 0]}
+        for k, r in raw[a].items():
+            if feel[k] not in n:
+                continue
+            end = dayplan.parse_hhmm(segs[r["segment"]]["trip"]["day_end"])
+            for day in sorted({d["date"] for d in r["days"] if d["stops"]}):
+                last = max(dayplan.parse_hhmm(st["depart"]) for d in r["days"] if d["date"] == day for st in d["stops"])
+                n[feel[k]][0] += end - last > (45 if feel[k] == "full" else 90)
+                n[feel[k]][1] += 1
+        L.append(f"| {a} | {n['full'][0]} of {n['full'][1]} | {n['balanced'][0]} of {n['balanced'][1]} |")
+    # 7. how each stretch's later try came to be kept, the plans level_free changes, and the time planning took
+    by: dict = {}
+    for r in raw["vc_065"].values():
+        for e in r.get("choice_log") or []:
+            if e["step"] == "try":
+                by.setdefault((r["key"], e["date"], e["part"]), []).append(e)
+    later = [t for t in by.values() if (k := [x for x in t if x["took"]][-1])["extra"] and k["places"] == k["need"]]
+    fell = sum(t[0]["places"] < t[0]["need"] for t in later)
+    plan = lambda r: [(d["date"], d["part"], [(st["id"], st["arrive"], st["depart"]) for st in d["stops"]]) for d in r["days"]]  # noqa: E731
+    differ = sum(plan(raw["lvl_vc"][k]) != plan(raw["vc_065"][k]) for k in raw["vc_065"])
+    L += ["", "## 7. Three counts the report quotes", "",
+          f"- At 0.65, {len(later)} stretches kept a later try, with more stops, that held exactly the places asked "
+          f"for: in {fell} the first try had fallen short of them (a stop spent on the rest), in {len(later) - fell} "
+          "the later try was worth more.",
+          f"- `lvl_vc` and `vc_065` give {differ} of {len(raw['vc_065'])} travellers a different plan (any stop or time).",
+          "- Planning time for the 160 travellers (three workers, 100 solutions a second; the sweep shared the machine "
+          "with gate runs, so these are rough): " + ", ".join(
+              f"`{a}` {load(a)['manifest']['wall_s']:.0f} s" for a in ("base", "vc_050", "vc_065", "vc_075", "vc_085")) + ".",
+          "  With `value_choice` every try of a stretch is searched (without it the tries stop once no minutes are "
+          "wrong), and a short stretch may be planned once more without the rest."]
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {OUT}")
 
