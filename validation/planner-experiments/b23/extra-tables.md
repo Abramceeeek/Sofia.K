@@ -1,0 +1,111 @@
+# The rest rule (`rest_not_place`, m404): each planner with the rule against the same planner without it
+
+**SYNTHETIC PEOPLE, diagnostic only (m396).** Written by `brain/scripts/panel_b23_tables.py` from the stored runs (`data/b23-panel-<arm>.json.gz`, all on commit 6d90144, 100 solutions a second). Intervals are the panel report's own cluster bootstrap (scenarios drawn with replacement). Every difference is the planner with the rule minus the same planner without it.
+
+## 1. The places asked for
+
+A day is short when it holds fewer main places than the traveller asked for (not a meal, a coffee, their own time or a seated rest).
+
+| Planner | Travellers given the rest: without the rule | with it | Days short of the places asked, of 340: without | with | Repaired | Newly short | Still short | Main places planned: without | with |
+|---|---|---|---|---|---|---|---|---|---|
+| Today's planner (`det_search` alone) | 87 | 0 | 43 | 15 | 30 | 2 | 13 | 1276 | 1346 |
+| The development planner | 87 | 0 | 39 | 6 | 33 | 0 | 6 | 1286 | 1356 |
+| with `loved_value` | 84 | 0 | 38 | 7 | 31 | 0 | 7 | 1299 | 1365 |
+| with `loved_value` and `value_choice` | 44 | 0 | 7 | 7 | 0 | 0 | 7 | 1244 | 1256 |
+
+No panel traveller asked for the rest by name, and none has it on file as a place they loved (two rated it Good on an earlier visit, which is not loved), so with the rule nobody is given it. Every day that was short without the rule belongs to a traveller whose plan held the rest, except under `value_choice`, whose own rest-free try had already repaired those days.
+
+## 2. The panel's measures, all travellers and apart by whether the plan held the rest
+
+### Today's planner (`det_search` alone)
+
+Plans identical with and without the rule: 63 of 73 travellers whose plan never held the rest, 0 of 87 whose plan did.
+
+| Measure | All 160 | Held the rest (87) | Never held it (73) |
+|---|---|---|---|
+| Mean rating of planned places | -0.006 (-0.030 to +0.019) | -0.016 (-0.061 to +0.029) | +0.006 (-0.010 to +0.025) |
+| Great or better a day | +0.002 (-0.041 to +0.044) | -0.021 (-0.096 to +0.057) | +0.030 (+0.000 to +0.068) |
+| Fine or worse a day | +0.009 (-0.055 to +0.073) | +0.023 (-0.081 to +0.136) | -0.007 (-0.072 to +0.053) |
+| The day's best place | +0.002 (-0.028 to +0.032) | -0.011 (-0.069 to +0.044) | +0.018 (+0.000 to +0.041) |
+| Places a day | -0.080 (-0.154 to -0.021) | -0.155 (-0.273 to -0.058) | +0.009 (-0.033 to +0.050) |
+| Minutes left at the end of the day | +1.818 (-2.985 to +7.075) | +3.663 (-5.508 to +13.559) | -0.381 (-2.079 to +1.058) |
+| Minutes travelled a day | -0.361 (-1.656 to +0.798) | -0.492 (-2.973 to +1.582) | -0.205 (-0.993 to +0.411) |
+
+### The development planner
+
+Plans identical with and without the rule: 66 of 73 travellers whose plan never held the rest, 0 of 87 whose plan did.
+
+| Measure | All 160 | Held the rest (87) | Never held it (73) |
+|---|---|---|---|
+| Mean rating of planned places | +0.000 (-0.019 to +0.020) | -0.004 (-0.038 to +0.028) | +0.006 (-0.000 to +0.014) |
+| Great or better a day | -0.000 (-0.031 to +0.031) | -0.011 (-0.071 to +0.051) | +0.014 (+0.000 to +0.037) |
+| Fine or worse a day | -0.015 (-0.071 to +0.036) | -0.015 (-0.103 to +0.069) | -0.014 (-0.043 to +0.013) |
+| The day's best place | -0.005 (-0.035 to +0.025) | -0.015 (-0.068 to +0.038) | +0.007 (+0.000 to +0.022) |
+| Places a day | -0.071 (-0.122 to -0.027) | -0.107 (-0.190 to -0.029) | -0.027 (-0.058 to -0.006) |
+| Minutes left at the end of the day | -1.476 (-4.781 to +1.484) | -2.979 (-8.729 to +1.880) | +0.315 (-1.233 to +1.840) |
+| Minutes travelled a day | +1.004 (-0.134 to +2.056) | +2.215 (+0.505 to +3.788) | -0.438 (-1.215 to +0.110) |
+
+### with `loved_value`
+
+Plans identical with and without the rule: 67 of 76 travellers whose plan never held the rest, 0 of 84 whose plan did.
+
+| Measure | All 160 | Held the rest (84) | Never held it (76) |
+|---|---|---|---|
+| Mean rating of planned places | +0.000 (-0.019 to +0.020) | +0.002 (-0.034 to +0.036) | -0.001 (-0.009 to +0.007) |
+| Great or better a day | -0.003 (-0.036 to +0.031) | -0.006 (-0.069 to +0.058) | +0.000 (+0.000 to +0.000) |
+| Fine or worse a day | -0.027 (-0.080 to +0.023) | -0.058 (-0.140 to +0.021) | +0.007 (-0.033 to +0.047) |
+| The day's best place | -0.005 (-0.032 to +0.023) | -0.010 (-0.061 to +0.042) | +0.000 (+0.000 to +0.000) |
+| Places a day | -0.067 (-0.119 to -0.019) | -0.121 (-0.203 to -0.044) | -0.007 (-0.051 to +0.036) |
+| Minutes left at the end of the day | -1.500 (-4.756 to +1.550) | -2.512 (-9.016 to +3.120) | -0.382 (-1.843 to +0.730) |
+| Minutes travelled a day | +1.090 (+0.125 to +2.045) | +1.944 (+0.076 to +3.831) | +0.145 (-0.103 to +0.470) |
+
+### with `loved_value` and `value_choice`
+
+Plans identical with and without the rule: 96 of 116 travellers whose plan never held the rest, 0 of 44 whose plan did.
+
+| Measure | All 160 | Held the rest (44) | Never held it (116) |
+|---|---|---|---|
+| Mean rating of planned places | -0.005 (-0.024 to +0.013) | +0.005 (-0.051 to +0.054) | -0.008 (-0.022 to +0.005) |
+| Great or better a day | +0.002 (-0.021 to +0.023) | -0.004 (-0.076 to +0.066) | +0.004 (-0.013 to +0.026) |
+| Fine or worse a day | -0.045 (-0.086 to -0.000) | -0.170 (-0.316 to -0.014) | +0.003 (-0.026 to +0.032) |
+| The day's best place | -0.016 (-0.041 to +0.007) | -0.068 (-0.131 to -0.004) | +0.004 (-0.017 to +0.027) |
+| Places a day | -0.107 (-0.136 to -0.080) | -0.333 (-0.409 to -0.269) | -0.022 (-0.040 to -0.005) |
+| Minutes left at the end of the day | +3.608 (+2.185 to +5.161) | +9.621 (+5.735 to +14.508) | +1.328 (+0.257 to +2.575) |
+| Minutes travelled a day | -0.033 (-0.784 to +0.777) | +0.477 (-1.795 to +2.867) | -0.227 (-0.778 to +0.320) |
+
+"Places a day" counts every planned card with a hidden rating, the rest among them, so it falls when a rest that was an extra goes; section 1 counts main places.
+
+## 3. What took the rest's stop
+
+The days that held the rest without the rule, compared with the same day with it: sets of main places.
+
+| Planner | Days that held the rest | Their hidden rating of it | Main places on those days: without | with | Places that came in | their mean rating | Great or better | Fine or worse | Places that went | their mean rating |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Today's planner (`det_search` alone) | 87 | 2.55 | 282 | 358 | 148 | 2.68 | 27 | 65 | 72 | 2.88 |
+| The development planner | 87 | 2.60 | 292 | 365 | 147 | 2.63 | 26 | 67 | 74 | 2.72 |
+| with `loved_value` | 84 | 2.56 | 283 | 349 | 137 | 2.56 | 19 | 66 | 71 | 2.61 |
+| with `loved_value` and `value_choice` | 44 | 2.45 | 179 | 196 | 52 | 2.52 | 7 | 25 | 35 | 2.60 |
+
+The day is planned again without the rest, so more changes than the one stop: places come in and others go.
+
+## 4. Days that end early, by the gate's own lines
+
+m347's G2b: a Full day ends no more than 45 minutes early and a Balanced day no more than 90, from the last stop's end to the day's end.
+
+| Planner | Full days ending more than 45 min early: without the rule | with | Balanced days ending more than 90 min early: without | with |
+|---|---|---|---|---|
+| Today's planner (`det_search` alone) | 36 of 93 | 39 of 94 | 43 of 180 | 44 of 180 |
+| The development planner | 36 of 95 | 43 of 95 | 48 of 180 | 46 of 180 |
+| with `loved_value` | 34 of 95 | 41 of 95 | 47 of 180 | 44 of 180 |
+| with `loved_value` and `value_choice` | 65 of 95 | 67 of 95 | 71 of 180 | 77 of 180 |
+
+## 5. The time planning took
+
+The 160 travellers, three workers; the runs shared the machine with gate runs, so these are rough. Today's planner has no fast search, and its run without the rule hit the search's time cap 6 times (the others: none), so that one arm is not exactly repeatable.
+
+| Planner | Without the rule | With it |
+|---|---|---|
+| Today's planner (`det_search` alone) | 1289 s | 1114 s |
+| The development planner | 238 s | 253 s |
+| with `loved_value` | 204 s | 249 s |
+| with `loved_value` and `value_choice` | 300 s | 286 s |

@@ -233,6 +233,66 @@ def learning_by_milestone(preds: list[Prediction], outs: list[Outcome], made: di
             "rows": rows, "rated_without_prediction": unplaced}
 
 
+# ---- the gain over the population's weights, with an interval, and by configuration (m404) -------------------------
+
+MIN_PEOPLE_FOR_INTERVAL = 5   # GUESS: fewer people and resampling them says nothing; the read-out prints no interval
+
+
+def gain_overall(preds: list[Prediction], outs: list[Outcome], made: dict[int, PlanMade],
+                 baseline: dict[tuple[int, str], float], *, draws: int = 2000, seed: int = 20261206) -> dict | None:
+    """Every rated stop that has both its plan's prediction and the population-only baseline: the Brier score of
+    each, the gain (baseline minus personal: above 0, the person's answers helped) and a 95% interval for the gain
+    from resampling PEOPLE with replacement (a person's stops are not independent of each other). No interval under
+    MIN_PEOPLE_FOR_INTERVAL people. Repeatable: the resampling has a fixed seed. None with nothing to compare."""
+    import random
+    by = {(p.plan_id, p.moment_id): p for p in preds}
+    rows: dict[str, list[tuple[float, float, int]]] = {}
+    for o in outs:
+        key = (o.plan_id, o.moment_id)
+        if key in by and key in baseline and o.plan_id in made:
+            rows.setdefault(made[o.plan_id].user_id, []).append(
+                (by[key].p_good, baseline[key], 1 if o.rating >= GOOD_RATING else 0))
+    flat = [x for v in rows.values() for x in v]
+    if not flat:
+        return None
+    brier = lambda xs, i: sum((x[i] - x[2]) ** 2 for x in xs) / len(xs)   # noqa: E731
+    out = {"n": len(flat), "people": len(rows), "brier": round(brier(flat, 0), 4),
+           "brier_baseline": round(brier(flat, 1), 4), "gain": round(brier(flat, 1) - brier(flat, 0), 4),
+           "auc": _auc([x[0] for x in flat], [x[2] for x in flat]),
+           "auc_baseline": _auc([x[1] for x in flat], [x[2] for x in flat]), "interval": None}
+    if len(rows) >= MIN_PEOPLE_FOR_INTERVAL:
+        rng, people, gains = random.Random(seed), sorted(rows), []
+        for _ in range(draws):
+            pick = [x for u in rng.choices(people, k=len(people)) for x in rows[u]]
+            gains.append(brier(pick, 1) - brier(pick, 0))
+        gains.sort()
+        out["interval"] = (round(gains[int(0.025 * draws)], 4), round(gains[int(0.975 * draws) - 1], 4))
+    return out
+
+
+def configuration(plan: dict) -> str:
+    """m404: the planner that made a stored plan, from the stamp it carries (versions.stamp): the Brain commit and
+    the planner experiments named. A plan made before the experiments were recorded says so, never "none"."""
+    v = (plan.get("intent") or {}).get("versions") or {}
+    if "experiments" not in v:
+        return f"{v.get('brain') or 'unknown commit'} · experiments not recorded"
+    return f"{v.get('brain') or 'unknown commit'} · {'+'.join(v['experiments']) or 'no experiments'}"
+
+
+def gain_by_configuration(plans: list[dict], preds: list[Prediction], outs: list[Outcome], made: dict[int, PlanMade],
+                          baseline: dict[tuple[int, str], float]) -> dict[str, dict]:
+    """`gain_overall` for the plans of each configuration apart, so ratings of days planned by different rules are
+    never read as one. Configurations in the order they first appear."""
+    which = {p["id"]: configuration(p) for p in plans}
+    out: dict[str, dict] = {}
+    for label in dict.fromkeys(which.values()):
+        ids = {i for i, c in which.items() if c == label}
+        g = gain_overall([p for p in preds if p.plan_id in ids], [o for o in outs if o.plan_id in ids], made, baseline)
+        if g is not None:
+            out[label] = g
+    return out
+
+
 def _auc(p: list[float], y: list[int]) -> float | None:
     pos = [pi for pi, yi in zip(p, y) if yi]
     neg = [pi for pi, yi in zip(p, y) if not yi]
@@ -243,4 +303,5 @@ def _auc(p: list[float], y: list[int]) -> float | None:
 
 
 __all__ = ["Prediction", "Outcome", "DayOutcome", "evaluate", "predictions_from_plans", "p_from_utility",
-           "shown_from_plans", "MILESTONES", "milestone", "PlanMade", "learning_by_milestone"]
+           "shown_from_plans", "MILESTONES", "milestone", "PlanMade", "learning_by_milestone", "gain_overall",
+           "configuration", "gain_by_configuration", "MIN_PEOPLE_FOR_INTERVAL"]

@@ -169,6 +169,90 @@ def test_the_milestone_read_out_runs_on_a_real_export_and_says_how_little_it_can
     assert "after 20 ratings: no rated stops yet." in text and "gain" in text
 
 
+def _six_people(better: float = 0.2):
+    """SYNTHETIC: six people, four rated stops each; half the stops Good. The personal prediction leans the right way
+    by `better`, the population's is 0.6 for every stop."""
+    from brain.evaluation import PlanMade
+    preds, outs, made, base = [], [], {}, {}
+    for u in range(6):
+        made[u] = PlanMade(f"u{u}", "2026-11-01T09:00:00+00:00")
+        for i in range(4):
+            good = i % 2 == 0
+            preds.append(Prediction(u, f"m{i}", 0.6 + (better if good else -better)))
+            outs.append(Outcome(u, f"m{i}", 4 if good else 2))
+            base[(u, f"m{i}")] = 0.6
+    return preds, outs, made, base
+
+
+def test_the_gain_over_the_populations_weights_comes_with_an_interval_over_people():
+    """m404: SYNTHETIC numbers, to test the arithmetic only."""
+    from brain.evaluation import MIN_PEOPLE_FOR_INTERVAL, gain_overall
+    preds, outs, made, base = _six_people()
+    g = gain_overall(preds, outs, made, base)
+    assert (g["n"], g["people"]) == (24, 6)
+    assert g["brier"] == round((0.2 ** 2 + 0.4 ** 2) / 2, 4)                     # 0.8 for a Good stop, 0.4 for one that wasn't
+    assert g["brier_baseline"] == round((0.4 ** 2 + 0.6 ** 2) / 2, 4)            # 0.6 for both
+    assert g["gain"] == round(g["brier_baseline"] - g["brier"], 4) > 0
+    # the six people are alike, so whichever of them are drawn the gain is the same: people are resampled, not stops
+    assert g["interval"] == (g["gain"], g["gain"]) and (g["auc"], g["auc_baseline"]) == (1.0, 0.5)
+    assert gain_overall(preds, outs, made, base) == g                            # the resampling repeats
+    worse = gain_overall(*_six_people(better=-0.2))
+    assert worse["gain"] < 0 and worse["interval"][1] < 0                        # answers that mislead show as a loss
+    # a stop with no baseline, or a plan nobody is known to have made, is left out: never guessed
+    few = gain_overall(preds, outs, {k: v for k, v in made.items() if k < MIN_PEOPLE_FOR_INTERVAL - 1},
+                       {k: v for k, v in base.items() if k[1] != "m3"})
+    assert (few["n"], few["people"]) == ((MIN_PEOPLE_FOR_INTERVAL - 1) * 3, MIN_PEOPLE_FOR_INTERVAL - 1)
+    assert few["interval"] is None                                               # too few people to resample
+    assert gain_overall(preds, outs, made, {}) is None and gain_overall([], [], {}, base) is None
+
+
+def test_ratings_of_days_planned_by_different_rules_are_read_apart():
+    """m404 (after-9-Nov #117): the stamp each plan carries names its configuration."""
+    from brain.evaluation import configuration, gain_by_configuration
+    stamp = lambda commit, flags: {"intent": {"versions": {"brain": commit, "app": None, "experiments": flags}}}  # noqa: E731
+    assert configuration(stamp("abc1234", [])) == "abc1234 · no experiments"
+    assert configuration(stamp("abc1234", ["fill_fix", "value_choice"])) == "abc1234 · fill_fix+value_choice"
+    assert configuration({"intent": {"versions": {"brain": "abc1234", "app": "ios-1"}}}) == \
+        "abc1234 · experiments not recorded"                                     # a plan from before the stamp: said so
+    assert configuration({}) == "unknown commit · experiments not recorded"
+    preds, outs, made, base = _six_people()
+    plans = [{"id": u, **stamp("abc1234", ["value_choice"] if u < 2 else [])} for u in range(6)]
+    by = gain_by_configuration(plans, preds, outs, made, base)
+    assert list(by) == ["abc1234 · value_choice", "abc1234 · no experiments"]
+    assert (by["abc1234 · value_choice"]["n"], by["abc1234 · value_choice"]["people"]) == (8, 2)
+    assert (by["abc1234 · no experiments"]["n"], by["abc1234 · no experiments"]["people"]) == (16, 4)
+    assert by["abc1234 · value_choice"]["interval"] is None                      # two people: no interval
+
+
+def test_the_read_out_dry_runs_on_a_stored_panel_run_and_says_it_is_synthetic():
+    """m404: a panel run as an export. Hidden ratings stand in for ratings; a slot with no appeal is not a stop; the
+    stretch before check-in is not a plan of its own."""
+    import importlib.util
+    from pathlib import Path
+    from brain.config import DATA_DIR
+    from brain.moments import load_moments
+    spec = importlib.util.spec_from_file_location("lm", Path(__file__).parents[1] / "scripts" / "learning_milestones.py")
+    lm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lm)
+    a, b = sorted(m.id for m in load_moments(DATA_DIR / "moments") if m.status == "ready")[:2]
+    stop = lambda i: {"id": i, "key": i, "rest": False, "arrive": "10:00", "depart": "11:00", "travel_min": 5}  # noqa: E731
+    run = {"manifest": {"arm": "t", "experiments": "det_search,value_choice", "commit": "abc1234",
+                        "evaluation_date": "2026-12-04"},
+           "travellers": [{"key": f"x-{n}", "profile": {"fields": ["food"]}, "appeal": {a: 0.5, b: -0.5},
+                           "days": [{"date": "2026-12-04", "part": "before", "stops": [stop(a)]},
+                                    {"date": "2026-12-04", "part": "plan",
+                                     "stops": [stop(a), stop(f"lunch@{a}"), stop(b)]}]} for n in range(6)]}
+    truth = {f"x-{n}": {a: 4, b: 2} for n in range(6)}
+    export = lm.export_from_panel_run(run, truth)
+    assert len(export["plans"]) == 6 and len(export["ratings"]) == 12
+    assert [s["moment_id"] for s in export["plans"][0]["stops"]] == [a, b]
+    assert export["plans"][0]["intent"]["versions"] == {"brain": "abc1234", "experiments": ["det_search", "value_choice"]}
+    text = "\n".join(lm.read_out(export, synthetic=True))
+    assert "SYNTHETIC" in text and "real ratings" not in text
+    assert "all plans (exploratory): 12 rated stops from 6 people" in text and "95% interval" in text
+    assert "One configuration made every plan: abc1234 · det_search+value_choice." in text
+
+
 def test_the_scored_event_is_the_one_the_model_predicts():
     """m401: ratings drawn from the rating model itself must come out calibrated. "Good or better" is rating >= 3 (the
     app's scale: 1 Disappointing, 2 Fine, 3 Good, 4 Great, 5 Unforgettable), the event behind the model's chance, the
